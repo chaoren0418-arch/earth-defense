@@ -534,6 +534,31 @@ def _grant(profile: dict, reward: dict) -> None:
     add_items(profile, reward.get("items", {}))
 
 
+def after_battle(profile: dict, stage: int, difficulty: str, cleared: bool, kills: int, now: int, gold: int) -> dict:
+    ensure(profile)
+    out = {"pet_gold": 0, "items": {}, "energy_refund": 0, "percent": 0}
+    if difficulty == "normal":
+        cells = int(balance.stage_params(stage, "normal")["cells"])
+        pct = 100 if cleared else min(99, max(0, (max(0, kills) * 100) // max(1, cells)))
+        record_stage_progress(profile, stage, pct)
+        out["percent"] = pct
+    eco = pet_economy(profile)
+    if cleared and eco["gold"] > 0.0:
+        out["pet_gold"] = rnd(gold * eco["gold"])
+        profile["gold"] = int(profile.get("gold", 0)) + out["pet_gold"]
+    if cleared and eco["egg"] > 0.0:
+        n = int(profile.get("stats", {}).get("battles", 0))
+        if balance.fnv1a32("%s|egg|%d" % (str(profile.get("player_id", "")), n)) % 100 < int(eco["egg"] * 100.0):
+            out["items"] = {"egg_common": 1}
+            add_items(profile, out["items"])
+    if not cleared and now >= 0:
+        refund = min(stage_energy_cost(stage, difficulty), int(cfg("energy")["fail_refund"]))
+        if refund > 0:
+            energy_add(profile, now, refund)
+            out["energy_refund"] = refund
+    return out
+
+
 # --- 副本 -------------------------------------------------------------------
 
 def dungeon_ids() -> list:

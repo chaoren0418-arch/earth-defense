@@ -56,6 +56,7 @@ import balance
 import community
 import google_auth
 import ops
+import meta
 import progression
 import social
 
@@ -424,7 +425,7 @@ def check_battle_result(profile: dict, session: dict, cleared: bool, duration: f
 
 
 def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weapon: str,
-                 kills: int = 0, day: str = "") -> dict:
+                 kills: int = 0, day: str = "", now: int = -1) -> dict:
     progress = profile["progress"]
     first_clear = cleared and stage > int(progress.get(difficulty, 0))
     used = weapon if weapon in owned(profile) else ""
@@ -446,14 +447,21 @@ def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weap
             progression.track(profile, "boss_clears", 1, day)
         if difficulty in ("hard", "hell"):
             progression.track(profile, difficulty + "_clears", 1, day)
+    extra = meta.after_battle(profile, stage, difficulty, cleared, int(kills), now, int(rewards["gold"]))
+    items = dict(rewards["items"])
+    for k, n in extra["items"].items():
+        items[k] = int(items.get(k, 0)) + int(n)
     return {
         "reward": rewards["gold"],
         "gold": rewards["gold"],
         "gems": rewards["gems"],
         "shards": rewards["shards"],
-        "items": rewards["items"],
+        "items": items,
         "first_clear": first_clear,
         "new_weapons": new_weapons,
+        "pet_gold": extra["pet_gold"],
+        "energy_refund": extra["energy_refund"],
+        "percent": extra["percent"],
     }
 
 

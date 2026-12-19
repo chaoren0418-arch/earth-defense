@@ -51,7 +51,7 @@ static func today() -> String:
 	return "%04d%02d%02d" % [d["year"], d["month"], d["day"]]
 
 
-static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "") -> Dictionary:
+static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "", now := -1) -> Dictionary:
 	var progress: Dictionary = profile["progress"]
 	var first_clear := cleared and stage > int(progress.get(difficulty, 0))
 	var used := weapon_id if int(profile["weapons"].get(weapon_id, {}).get("level", 0)) > 0 else ""
@@ -74,14 +74,21 @@ static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cl
 			Progression.track(profile, "boss_clears", 1, day)
 		if difficulty == "hard" or difficulty == "hell":
 			Progression.track(profile, difficulty + "_clears", 1, day)
+	var extra := Meta.after_battle(profile, stage, difficulty, cleared, kills, now, int(rewards["gold"]))
+	var items: Dictionary = rewards["items"].duplicate()
+	for k in extra["items"]:
+		items[k] = int(items.get(k, 0)) + int(extra["items"][k])
 	return {
 		"reward": int(rewards["gold"]),
 		"gold": int(rewards["gold"]),
 		"gems": int(rewards["gems"]),
 		"shards": rewards["shards"],
-		"items": rewards["items"],
+		"items": items,
 		"first_clear": first_clear,
 		"new_weapons": new_weapons,
+		"pet_gold": int(extra["pet_gold"]),
+		"energy_refund": int(extra["energy_refund"]),
+		"percent": int(extra["percent"]),
 	}
 
 

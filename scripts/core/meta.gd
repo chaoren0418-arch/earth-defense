@@ -22,6 +22,14 @@ extends RefCounted
 const RARITY_ORDER := ["green", "blue", "red", "purple", "gold"]
 
 
+## JSON 讀進來的數字是浮點數，用整數比對前先轉成整數陣列（Array.find 不會把 25 和 25.0 當成一樣）。
+static func ints(arr: Array) -> Array:
+	var out: Array = []
+	for v in arr:
+		out.append(int(v))
+	return out
+
+
 static func cfg(key: String) -> Variant:
 	return Balance.config()[key]
 
@@ -524,7 +532,7 @@ static func pet_economy(profile: Dictionary) -> Dictionary:
 
 static func stage_chest_reward(stage: int, milestone: int) -> Dictionary:
 	var c: Dictionary = cfg("stage_chests")
-	var i: int = c["milestones"].find(milestone)
+	var i: int = ints(c["milestones"]).find(milestone)
 	if i < 0:
 		return {}
 	var gold := rnd(Balance.first_clear_gold(stage) * float(c["gold_x"][i]))
@@ -555,7 +563,7 @@ static func claim_stage_chest(profile: Dictionary, stage: int, milestone: int) -
 	if int(profile["stage_best"].get(key, 0)) < milestone:
 		return {"error": "not_done"}
 	var claims: Dictionary = profile["stage_claims"]
-	var got: Array = claims.get(key, [])
+	var got: Array = ints(claims.get(key, []))
 	if got.has(milestone):
 		return {"error": "already_claimed"}
 	got.append(milestone)
@@ -569,6 +577,33 @@ static func _grant(profile: Dictionary, reward: Dictionary) -> void:
 	profile["gems"] = int(profile.get("gems", 0)) + int(reward.get("gems", 0))
 	profile["tickets"] = int(profile.get("tickets", 0)) + int(reward.get("tickets", 0))
 	Rules.add_items(profile, reward.get("items", {}))
+
+
+## 一場關卡打完後（Rules.apply_battle 最後呼叫）：記錄普通難度的進度、寵物的金幣與掉蛋、失敗退還體力。
+## now < 0 表示不處理體力（舊的呼叫）。
+static func after_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, kills: int, now: int, gold: int) -> Dictionary:
+	ensure(profile)
+	var out := {"pet_gold": 0, "items": {}, "energy_refund": 0, "percent": 0}
+	if difficulty == "normal":
+		var cells := int(Balance.stage_params(stage, "normal")["cells"])
+		var pct := 100 if cleared else clampi((maxi(0, kills) * 100) / maxi(1, cells), 0, 99)
+		record_stage_progress(profile, stage, pct)
+		out["percent"] = pct
+	var eco := pet_economy(profile)
+	if cleared and float(eco["gold"]) > 0.0:
+		out["pet_gold"] = rnd(gold * float(eco["gold"]))
+		profile["gold"] = int(profile.get("gold", 0)) + int(out["pet_gold"])
+	if cleared and float(eco["egg"]) > 0.0:
+		var n := int(profile.get("stats", {}).get("battles", 0))
+		if Balance.fnv1a32("%s|egg|%d" % [String(profile.get("player_id", "")), n]) % 100 < int(float(eco["egg"]) * 100.0):
+			out["items"] = {"egg_common": 1}
+			Rules.add_items(profile, out["items"])
+	if not cleared and now >= 0:
+		var refund := mini(stage_energy_cost(stage, difficulty), int(cfg("energy")["fail_refund"]))
+		if refund > 0:
+			energy_add(profile, now, refund)
+			out["energy_refund"] = refund
+	return out
 
 
 # --- 副本 -------------------------------------------------------------------
@@ -718,7 +753,7 @@ static func hall_params(profile: Dictionary, tier: String, week: String) -> Dict
 
 static func hall_reward(tier: String, milestone: int) -> Dictionary:
 	var c: Dictionary = cfg("challenge_hall")
-	var i: int = c["milestones"].find(milestone)
+	var i: int = ints(c["milestones"]).find(milestone)
 	var ti := 0
 	for k in c["tiers"].size():
 		if String(c["tiers"][k]["id"]) == tier:
@@ -748,7 +783,7 @@ static func claim_hall(profile: Dictionary, tier: String, milestone: int, week: 
 	if int(h["best"].get(tier, 0)) < milestone:
 		return {"error": "not_done"}
 	var claimed: Dictionary = h["claimed"]
-	var got: Array = claimed.get(tier, [])
+	var got: Array = ints(claimed.get(tier, []))
 	if got.has(milestone):
 		return {"error": "already_claimed"}
 	got.append(milestone)
