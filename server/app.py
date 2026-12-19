@@ -92,6 +92,7 @@ def default_profile(player_id: str, nickname: str) -> dict:
 def upgrade_profile(profile: dict) -> dict:
     """第一版存檔（只有 highest_cleared）升級成第二版。"""
     if int(profile.get("version", 1)) >= 2:
+        meta.ensure(profile)
         for d in balance.difficulties():
             profile.setdefault("progress", {}).setdefault(d, 0)
         for w, v in balance.new_weapons_state().items():
@@ -804,22 +805,63 @@ def r_put_profile(h: Handler, body):
 def r_battle_start(h: Handler, body):
     pid = h.player_id()
     now = getattr(h.server, "clock", time.time)()
-    if str(body.get("mode", "stage")) == CHALLENGE:
+    mode = str(body.get("mode", "stage"))
+    weapon = str(body.get("weapon", ""))
+    if mode == CHALLENGE:
         # 每日挑戰：關卡、路線、機制都由伺服器依今天的日期和玩家進度決定
-        weapon = str(body.get("weapon", ""))
         day = day_of(now)
         info = check_challenge_start(h.store.get_profile(pid), day, weapon)
         bid = h.store.start_battle(pid, int(info["stage"]), CHALLENGE, weapon, now)
         return HTTPStatus.OK, {"battle_id": bid, "challenge": info, "min_seconds": round(balance.challenge_min_seconds(info), 1)}
+    if mode in ("dungeon", "hall"):
+        # 副本、挑戰大廳：不花體力；副本每天有次數，挑戰大廳不限次數（獎勵每週各領一次）
+        profile = h.store.get_profile(pid)
+        if weapon not in owned(profile):
+            raise ApiError(HTTPStatus.CONFLICT, "weapon_locked", "還沒有這把武器")
+        if mode == "dungeon":
+            key = str(body.get("dungeon", ""))
+            err = meta.check_dungeon_start(profile, key, day_of(now))
+            if err:
+                raise ApiError(HTTPStatus.CONFLICT, err, "副本不能開始")
+        else:
+            key = str(body.get("tier", ""))
+            if not meta.hall_tier(key) or not meta.hall_unlocked(profile):
+                raise ApiError(HTTPStatus.CONFLICT, "locked", "挑戰大廳還沒解鎖")
+        bid = h.store.start_battle(pid, meta.dungeon_stage(profile), mode + ":" + key, weapon, now)
+        return HTTPStatus.OK, {"battle_id": bid, "week": meta.week_of(day_of(now))}
     try:
         stage = int(body.get("stage"))
         difficulty = str(body.get("difficulty", "normal"))
-        weapon = str(body.get("weapon", ""))
     except (TypeError, ValueError):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
     check_battle_start(h.store.get_profile(pid), stage, difficulty, weapon)
+
+    def spend(p):
+        err = meta.energy_spend(p, int(now), meta.stage_energy_cost(stage, difficulty))
+        if err:
+            raise ApiError(HTTPStatus.CONFLICT, err, "體力不夠")
+
+    profile = h.store.update_profile(pid, spend)
     bid = h.store.start_battle(pid, stage, difficulty, weapon, now)
-    return HTTPStatus.OK, {"battle_id": bid, "min_seconds": round(balance.min_clear_seconds(stage, difficulty), 1)}
+    return HTTPStatus.OK, {"battle_id": bid, "min_seconds": round(balance.min_clear_seconds(stage, difficulty), 1), "profile": profile}
+
+
+def _mode_percent(profile: dict, session: dict, kills: int, cleared: bool, elapsed: float, duration: float) -> tuple:
+    """副本、挑戰大廳的進度（擊殺比例 %）：擊殺數不能超過隻數；時間太短時進度打折（不可能比怪物進場還快打完）。"""
+    mode, key = str(session["difficulty"]).split(":", 1)
+    if mode == "dungeon":
+        params = meta.dungeon_params(profile, key)
+        variant = {"layout": params["layout"], "mechanics": [], "cells": params["cells"], "hp_x": float(meta.cfg("dungeons")["hp_x"])}
+    else:
+        params = meta.hall_params(profile, key, meta.week_of(session_day(session)))
+        variant = {"layout": params["layout"], "mechanics": params["mechanics"], "cells": params["cells"], "hp_x": float(meta.hall_tier(key).get("hp_x", 1.0))}
+    cells = int(params["cells"])
+    pct = 100 if cleared else min(99, max(0, int(kills) * 100 // max(1, cells)))
+    min_secs = balance.min_clear_seconds(int(session["stage"]), "normal", variant)
+    if min_secs > 0:
+        allowed = int(100 * min(elapsed, duration) / min_secs)
+        pct = min(pct, max(0, allowed))
+    return mode, key, pct
 
 
 def r_battle(h: Handler, body):
@@ -840,13 +882,31 @@ def r_battle(h: Handler, body):
         elapsed = duration
     holder = {}
 
+    if ":" in str(session["difficulty"]):
+        rng = random.Random()
+
+        def change_mode(p):
+            mode, key, pct = _mode_percent(p, session, kills, cleared, elapsed, duration)
+            if mode == "dungeon":
+                holder.update(meta.apply_dungeon(p, key, pct, session_day(session), RandInt(rng)))
+            else:
+                holder.update(meta.apply_hall(p, key, pct, meta.week_of(session_day(session))))
+            progression.track(p, "battles", 1, day_of(_now(h)))
+            progression.track(p, "kills", max(0, min(int(kills), 300)), day_of(_now(h)))
+            holder.setdefault("gold", 0)
+            holder["mode"] = mode
+
+        profile = h.store.update_profile(pid, change_mode)
+        h.store.log_battle(pid, int(session["stage"]), cleared, duration, int(holder.get("gold", 0)))
+        return HTTPStatus.OK, {"result": holder, "profile": profile}
+
     def change(p):
         check_battle_result(p, session, cleared, duration, elapsed)
         now_day = day_of(_now(h))
         if str(session["difficulty"]) == CHALLENGE:
             holder.update(apply_challenge(p, session_day(session), cleared, kills, now_day))
         else:
-            holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"]), kills, now_day))
+            holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"]), kills, now_day, int(_now(h))))
 
     profile = h.store.update_profile(pid, change)
     h.store.log_battle(pid, int(session["stage"]), cleared, duration, holder["gold"])
@@ -889,6 +949,36 @@ def r_shop_buy(h: Handler, body):
     # 以伺服器的日期為準，客戶端送來的日期不採用
     profile = h.store.update_profile(h.player_id(), lambda p: holder.update(apply_buy(p, slot, today())))
     return HTTPStatus.OK, {"profile": profile, "bought": holder}
+
+
+class RandInt:
+    """把 random.Random 包成 meta 規則要的介面（只用 randint）。"""
+
+    def __init__(self, rng):
+        self.rng = rng
+
+    def randint(self, a: int, b: int) -> int:
+        return self.rng.randint(a, b)
+
+
+def r_meta(h: Handler, body):
+    """養成與經濟的所有動作（寵物、裝備、造型、能力、商店、關卡寶箱、挑戰大廳領獎、買體力），規則在 server/meta.py。"""
+    action = str(body.get("action", ""))
+    args = body.get("args", {})
+    if not isinstance(args, dict):
+        args = {}
+    now = int(_now(h))
+    rng = RandInt(random.Random())
+    holder = {}
+    profile = h.store.update_profile(h.player_id(), lambda p: holder.update(meta.dispatch(p, action, args, now, today_at(now), rng)))
+    if holder.get("error"):
+        status = HTTPStatus.BAD_REQUEST if holder["error"] == "bad_request" else HTTPStatus.CONFLICT
+        return status, {"error": holder["error"], "message": "不能執行", "profile": profile}
+    return HTTPStatus.OK, {"result": holder, "profile": profile, "now": now}
+
+
+def today_at(ts: float) -> str:
+    return day_of(ts)
 
 
 def _now(h: Handler) -> float:
@@ -1085,6 +1175,7 @@ ROUTES = {
     ("PUT", "/api/v1/profile"): r_put_profile,
     ("POST", "/api/v1/battles/start"): r_battle_start,
     ("POST", "/api/v1/battles/result"): r_battle,
+    ("POST", "/api/v1/meta"): r_meta,
     ("POST", "/api/v1/turret/upgrade"): r_upgrade,
     ("POST", "/api/v1/weapons/upgrade"): r_weapon_upgrade,
     ("POST", "/api/v1/weapon/select"): r_weapon,
