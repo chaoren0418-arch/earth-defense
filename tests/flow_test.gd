@@ -41,6 +41,8 @@ func _run() -> void:
 	var flow = root.get_node("GameFlow")
 	pd.persist = false
 	pd.reset()
+	var settings = root.get_node("Settings")
+	settings.tutorial = []  # 每次測試都當成第一次玩，新手提示要出現
 	var expect_mode := "dev"
 	if acc.server_url() != "":
 		expect_mode = "offline" if OS.get_environment("EARTH_DEFENSE_EXPECT_OFFLINE") == "1" else "online"
@@ -81,6 +83,9 @@ func _run() -> void:
 	battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, battle.skill_levels)
 	var gold_before: int = pd.gold()
 	var shards_before: int = pd.weapon_shards(Balance.reward_weapon(1))
+	await _wait_frames(3)
+	_check(battle.hud.tip_text() != "", "第一次打第 1 關有新手提示（%s）" % battle.hud.tip_text())
+	_check(root.get_node("Music").current == "battle", "戰鬥時播放戰鬥音樂")
 	await _play(battle)
 	_check(battle.is_cleared(), "機器人通過第 1 關（%.1f 秒，抽卡 %d 張）" % [battle.elapsed, battle.cards_drawn])
 	_check(battle.cards_drawn > 0, "有打倒寶箱怪抽到卡")
@@ -93,9 +98,28 @@ func _run() -> void:
 	var sfx = root.get_node("Sfx")
 	_check(sfx.played_count.get("clear", 0) > 0 and sfx.played_count.get("hit", 0) > 0, "有播放命中與過關音效")
 
+	_check(settings.tutorial_seen("battle_basics"), "新手提示看完後記錄下來")
+
 	# 4. 回大廳、升級砲台
 	battle.hud.lobby_requested.emit()
 	_check(await _wait_scene("Lobby"), "從結算回到大廳")
+	_check(root.get_node("Music").current == "lobby", "大廳播放大廳音樂")
+
+	# 4a. 每日任務與七日登入（連線時由伺服器算，開發模式本機算）
+	_check(await acc.refresh_missions() == "", "讀取任務")
+	var daily: Array = acc.missions["daily"]
+	var d_battle: Dictionary = {}
+	for m in daily:
+		if m["id"] == "d_battle":
+			d_battle = m
+	_check(int(d_battle.get("progress", 0)) == 1, "出戰任務記到 1 場")
+	_check(int(pd.profile["stats"].get("kills", 0)) > 0, "擊殺數有記錄（%d）" % int(pd.profile["stats"].get("kills", 0)))
+	_check(acc.missions_badge() >= 1, "大廳任務紅點（%d）" % acc.missions_badge())
+	var gold_login: int = pd.gold()
+	_check(await acc.claim_mission("login") == "" and pd.gold() > gold_login, "領第 1 天登入獎勵（+%d 金幣）" % (pd.gold() - gold_login))
+	_check(await acc.claim_mission("login") == "already_claimed", "同一天不能再領登入獎勵")
+	_check(await acc.claim_mission("daily", "d_battle") == "not_done", "還沒完成的任務不能領")
+	_check(await acc.claim_mission("daily", "d_clear") == "not_done", "過關任務要 2 次")
 	var cost := Balance.upgrade_cost(1)
 	var gold_now: int = pd.gold()
 	var err: String = await acc.upgrade_turret()
@@ -132,9 +156,10 @@ func _run() -> void:
 	battle.hud.lobby_requested.emit()
 	await _wait_scene("Lobby")
 
-	# 6b. 連線模式：社交、團隊討伐、Google 綁定（伺服器要用 --test-hooks 啟動）
+	# 6b. 連線模式：社交、團隊討伐、Google 綁定（伺服器要用 --test-hooks 啟動）、信箱、排行榜
 	if expect_mode == "online":
 		await _online_social(acc, pd, flow)
+		await _online_mail_ranking(acc, pd)
 
 	# 7. 開發模式：商店、寶箱、武器升級（線上版由伺服器測試涵蓋）
 	if expect_mode == "dev":
@@ -173,6 +198,17 @@ func _run() -> void:
 		_check(not again["ok"] and again["error"] == "challenge_done", "同一天不能再領一次")
 		battle.hud.lobby_requested.emit()
 		await _wait_scene("Lobby")
+		var gems_m: int = pd.gems()
+		_check(await acc.claim_mission("daily", "d_challenge") == "" and pd.gems() - gems_m == 5, "領每日挑戰任務（寶石 +5）")
+		_check(await acc.claim_mission("daily", "d_chest") == "", "領開寶箱任務")
+		_check(await acc.claim_mission("achievement", "a_stage") == "not_done", "第 10 關前不能領過關成就")
+		_check(await acc.refresh_mail() == "needs_server", "開發模式沒有信箱")
+
+	# 7b. 刪除帳號：連線刪伺服器資料、開發模式刪本機存檔，都會登出
+	var old_id := String(pd.profile.get("player_id", ""))
+	_check(await acc.delete_account() == "" and not acc.logged_in and pd.highest("normal") == 0, "刪除帳號後登出、存檔清空")
+	await acc.login("重新開始")
+	_check(acc.logged_in and String(pd.profile.get("player_id", "")) != old_id and pd.highest("normal") == 0, "刪除後可以重新開始（新帳號）")
 
 	# 8. 登出
 	acc.logout()
@@ -250,6 +286,23 @@ func _online_social(acc, pd, flow) -> void:
 		var err: String = await acc.login_google("")
 		_check(err == "" and acc.google_linked(), "綁定 Google（%s）" % err)
 		_check(pd.highest("normal") == 40, "綁定後進度不變")
+
+
+func _online_mail_ranking(acc, pd) -> void:
+	_check(await acc.refresh_mail() == "" and acc.mail_unread >= 1, "信箱有歡迎信（未讀 %d）" % acc.mail_unread)
+	var gems_before: int = pd.gems()
+	_check(await acc.mail_action("claim") == "" and pd.gems() - gems_before == 30, "領歡迎信獎勵（寶石 +30）")
+	_check(await acc.mail_action("claim") == "nothing_to_claim", "領過的信不能再領")
+	var r: Dictionary = await acc.ranking("normal", "global")
+	_check(r["error"] == "" and r["me"] != null and int(r["me"]["value"]) == 40, "排行榜上有自己（第 %s 名）" % str(r.get("me", {}).get("rank", "?")))
+	var f: Dictionary = await acc.ranking("normal", "friends")
+	_check(f["error"] == "" and (f["top"] as Array).size() == 2, "好友榜有自己和隊友")
+	_check(await acc.refresh_missions() == "", "線上讀取任務")
+	var has_raid := false
+	for m in acc.missions["daily"]:
+		if m["id"] == "d_raid" and int(m["progress"]) == 1:
+			has_raid = true
+	_check(has_raid, "討伐出擊記進每日任務")
 
 
 func _finish() -> void:

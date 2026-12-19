@@ -348,6 +348,87 @@ func claim_mission(kind: String, id := "") -> String:
 	return err
 
 
+# --- 信箱、排行榜、刪除帳號 -------------------------------------------------
+
+## 最近一次讀到的信箱 {mails, unread}。信箱要連上伺服器。
+var mailbox: Dictionary = {}
+var mail_unread := 0
+
+
+func refresh_mail() -> String:
+	if mode != "online":
+		mailbox = {}
+		mail_unread = 0
+		return "needs_server"
+	var res := await api.get_json("/api/v1/mail")
+	return _take_mail(res)
+
+
+## action：read、claim、delete。claim 不帶 id 就全部領。
+func mail_action(action: String, id := -1) -> String:
+	if mode != "online":
+		return "needs_server"
+	var body := {}
+	if action == "claim":
+		body = {"ids": [] if id < 0 else [id]}
+	else:
+		body = {"id": id}
+	var res := await api.post_json("/api/v1/mail/" + action, body)
+	last_claim = {}
+	if res["ok"] and res["data"].has("claimed"):
+		last_claim = res["data"]["claimed"].get("reward", {})
+	return _take_mail(res)
+
+
+func _take_mail(res: Dictionary) -> String:
+	if res["ok"]:
+		mailbox = res["data"]
+		mail_unread = int(mailbox.get("unread", 0))
+		if mailbox.has("profile"):
+			PlayerData.replace(mailbox["profile"])
+		return ""
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return "offline"
+	return String(res["data"].get("error", "server"))
+
+
+## 排行榜 board：normal、hard、hell、guild；scope：global、friends、guild。回傳 {"error", 其餘是伺服器的內容}。
+func ranking(board: String, scope: String) -> Dictionary:
+	if mode != "online":
+		return {"error": "needs_server"}
+	var res := await api.get_json("/api/v1/ranking?board=%s&scope=%s" % [board.uri_encode(), scope.uri_encode()])
+	if res["ok"]:
+		var out: Dictionary = res["data"]
+		out["error"] = ""
+		return out
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return {"error": "offline"}
+	return {"error": String(res["data"].get("error", "server"))}
+
+
+## 刪除帳號。連線時刪掉伺服器上的資料；開發模式刪掉本機存檔。兩種都會登出。
+func delete_account() -> String:
+	if mode == "online":
+		var res := await api.post_json("/api/v1/account/delete", {"confirm": "DELETE"})
+		if not res["ok"]:
+			if res["network_error"]:
+				_go_offline_after_failure()
+				return "offline"
+			return String(res["data"].get("error", "server"))
+	elif mode != "dev":
+		return "offline"
+	PlayerData.reset()
+	if FileAccess.file_exists(DEVICE_ID_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(DEVICE_ID_PATH))
+	mailbox = {}
+	mail_unread = 0
+	missions = {}
+	logout()
+	return ""
+
+
 func upgrade_turret() -> String:
 	return await _call_or_local("/api/v1/turret/upgrade", {}, func() -> String: return Rules.upgrade_turret(PlayerData.profile))
 
