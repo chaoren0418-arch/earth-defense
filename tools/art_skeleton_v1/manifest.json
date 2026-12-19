@@ -1,0 +1,62 @@
+[
+  {
+    "file": "background.png",
+    "bytes": 297907,
+    "sha256": "690783ad759f157804fbb5b5874d6fb8da6ad177d7c18a6f1b067107df659cec"
+  },
+  {
+    "file": "blade.png",
+    "bytes": 25545,
+    "sha256": "c6e5f51cd806fd158ac2c8794f7945ae3928b3d5dc2aa6370e111a5a7298c5a3"
+  },
+  {
+    "file": "bullet.png",
+    "bytes": 6170,
+    "sha256": "7be6701affc979c3fda7d4f72e8a3f8fbcb77fb559cd2a20529b9e29d6f51aff"
+  },
+  {
+    "file": "card_frame.png",
+    "bytes": 28992,
+    "sha256": "a4c47a544ca55998b66cce6c32b029dd39d14d5d397298e807e8f6347ffd99d4"
+  },
+  {
+    "file": "enemy_cell.png",
+    "bytes": 27133,
+    "sha256": "37b4f9f9b2b722d30a50ba0bdcc2e12c92b0a6e4caef8cf21e4282b0872998d4"
+  },
+  {
+    "file": "enemy_chest.png",
+    "bytes": 26670,
+    "sha256": "2c892483e279284d24c054fd9f0d18887122cae96f4117d61097307380bf55e8"
+  },
+  {
+    "file": "icon_blade.png",
+    "bytes": 46442,
+    "sha256": "ec3f384c153927ef30df9c9f53a9ed4edde9b62bd1fac3336650d5cc5bba5e81"
+  },
+  {
+    "file": "icon_pierce.png",
+    "bytes": 33458,
+    "sha256": "ddb150b9b63a79db84194d3b2545308ec2c363ee2910818169fc8bd5ce4d9485"
+  },
+  {
+    "file": "icon_power.png",
+    "bytes": 34356,
+    "sha256": "05e3007a20967c0251c479f1290fb4775359146919aa00653d2af006be54c76e"
+  },
+  {
+    "file": "icon_rapid.png",
+    "bytes": 34975,
+    "sha256": "86a608520d8a20a00f06bc7e02bdec49e143a39c7857b5a781444aeee0fa8b72"
+  },
+  {
+    "file": "icon_spread.png",
+    "bytes": 45008,
+    "sha256": "c85627c5eec80fb98c2e30a6930b2d137e0665acd745066ff4a45331bb874553"
+  },
+  {
+    "file": "player.png",
+    "bytes": 34455,
+    "sha256": "6e25053d96cb38ddbf50dd7a5f743a1e004e5895b44004b7649f442631638367"
+  }
+]
