@@ -467,7 +467,8 @@ func _draw_raids(box: Control, s: Dictionary) -> void:
 			_:
 				state_text = I18n.t("raid.expired", {"pct": "%.1f" % (100.0 - pct)})
 		UiKit.label(card, state_text, Rect2(20, 96, 920, 44), 26)
-		UiKit.label(card, I18n.t("raid.my_damage", {"damage": Art.format_number(int(r["my_damage"])), "rank": _raid_rank(r)}), Rect2(20, 140, 560, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8))
+		var mine_text := I18n.t("raid.my_damage", {"damage": Art.format_number(int(r["my_damage"])), "rank": _raid_rank(r)}) if int(r["my_damage"]) > 0 else I18n.t("raid.my_damage_none")
+		UiKit.label(card, mine_text, Rect2(20, 140, 560, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8))
 		var rid := String(r["raid_id"])
 		if bool(r["claimable"]):
 			var claim := UiKit.button(card, I18n.t("raid.claim"), Rect2(620, 150, 320, 86), 32, "primary")

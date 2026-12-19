@@ -33,11 +33,10 @@
 
 ## 目前狀態
 
-第二階段完成：打擊感（命中火花、閃白、跳傷害數字、死亡爆炸、震屏、音效）、10 把武器分 5 種稀有度且各有專長、
-每關不同路線（1～3 條長龍、繞岩石）、5 種關卡機制、關主、普通／困難／地獄三種難度、碎片解鎖與升級、
-寶石、背包、商店、寶箱、每日挑戰、離線防作弊，以及 Android APK 匯出。
-評估與測試結果見 [docs/PHASE_REVIEW_02.md](docs/PHASE_REVIEW_02.md)（第一階段見 [PHASE_REVIEW_01](docs/PHASE_REVIEW_01.md)），
-活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，美術素材規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
+第三階段完成：好友、公會、隊伍，非同步團隊討伐（共用血條，全部由伺服器計算），Google 登入的伺服器驗證與訪客帳號綁定，
+稀有度改成 綠＜藍＜紅＜紫＜金。目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
+評估見 [docs/PHASE_REVIEW_03.md](docs/PHASE_REVIEW_03.md)（前兩階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)），
+活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩
 
@@ -97,4 +96,12 @@ xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 -
 `tools/android/build_apk.sh` 匯出除錯版 APK（需要 Android SDK 的 build-tools 與 platform-tools、JDK 17 以上、Godot 4.8 匯出範本，說明在腳本開頭）。
 套件名稱 `org.earthdefense.game` 是暫用的，上架前要換。
 
-連伺服器測試：先啟動伺服器，再加上環境變數 `EARTH_DEFENSE_SERVER=http://127.0.0.1:8787`。
+連伺服器測試（含社交、討伐、Google 綁定）：
+
+```
+TOK=$(python3 tools/testing/google_test_token.py /tmp/jwks.json test.apps flow-user)
+EARTH_DEFENSE_GOOGLE_CLIENT_IDS=test.apps python3 server/app.py --port 8787 --trust-client-time --test-hooks --google-test-jwks /tmp/jwks.json &
+EARTH_DEFENSE_SERVER=http://127.0.0.1:8787 EARTH_DEFENSE_GOOGLE_TEST_TOKEN=$TOK godot --headless --fixed-fps 60 --script res://tests/flow_test.gd
+```
+
+`--trust-client-time`、`--test-hooks`、`--google-test-jwks` 都只給自動測試用，正式環境不要開。

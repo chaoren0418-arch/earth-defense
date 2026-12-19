@@ -814,6 +814,9 @@ msgstr "巨獸已被打倒！"
 msgid "raid.my_damage"
 msgstr "我的傷害 {damage}（第 {rank} 名）"
 
+msgid "raid.my_damage_none"
+msgstr "我還沒出擊"
+
 msgid "raid.need_group"
 msgstr "要先在「社交」建立或加入隊伍、公會，才能開始團隊討伐。"
 

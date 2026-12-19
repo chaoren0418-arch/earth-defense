@@ -373,3 +373,4 @@ error.raid_running,錯誤訊息,討伐還在進行，打倒或時間到才能領
 error.not_participant,錯誤訊息,沒有參加這場討伐,,,,,
 error.already_claimed,錯誤訊息,已經領過獎勵了,,,,,
 error.bad_request,錯誤訊息,請求內容不正確,,,,,
+raid.my_damage_none,,我還沒出擊,,,,,
