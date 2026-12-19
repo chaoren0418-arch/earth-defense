@@ -1,0 +1,294 @@
+extends Node
+## 多語系（自動載入的單例，名稱 I18n）。
+##
+## - 文字：一律用 key 取字，I18n.t("lobby.start")、I18n.tn("lobby.stage_cells", n)。
+##   翻譯來源是 i18n/strings.csv，由 tools/i18n/build_i18n.py 產生 i18n/po/*.po。
+## - 數字與日期：依語系格式化（千分位、萬／億、K／M 等縮寫）。
+## - 字型：核心只帶拉丁字型（含越南文）與「語言名稱」小字型；
+##   中日韓等字型放在獨立的語言包 .pck，切換語言時才下載或載入；
+##   沒有語言包時退回系統字型，玩家輸入的名字也靠系統字型顯示。
+## - 右到左語言（阿拉伯文、希伯來文）：UiKit 依 is_rtl() 左右鏡像版面。
+## 語系設定在 i18n/locales.json。
+
+signal locale_changed
+
+const LOCALES_PATH := "res://i18n/locales.json"
+const SETTINGS_PATH := "user://settings.json"
+const PACK_DIR := "user://packs"
+const CORE_FONT := "res://i18n/fonts/core_latin.woff2"
+const FONT_DIR := "res://i18n/fonts"
+const DEV_PACK_DIR := "res://dist/packs"
+
+var data: Dictionary = {}
+var current := "en"
+## 測試用：強制右到左版面（環境變數 EARTH_DEFENSE_FORCE_RTL=1）。
+var force_rtl := false
+## 假語系（開發用）：字母換成帶重音的版本、加長約 40%、前後加括號，
+## 用來檢查版面會不會被長字串撐破、以及有沒有字串漏掉沒走字串表。
+var pseudo := false
+
+var _loaded_packs: Dictionary = {}
+var _font: FontFile
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	data = (load(LOCALES_PATH) as JSON).data
+	force_rtl = OS.get_environment("EARTH_DEFENSE_FORCE_RTL") == "1"
+	pseudo = OS.get_environment("EARTH_DEFENSE_PSEUDO") == "1"
+	var saved := String(_load_settings().get("locale", ""))
+	var env := OS.get_environment("EARTH_DEFENSE_LOCALE")
+	var code: String = env if env != "" else (saved if saved != "" else detect_os_locale())
+	_apply_locale(code)
+
+
+# --- 文字 ---
+
+func t(key: String, args: Dictionary = {}) -> String:
+	var text := String(TranslationServer.translate(key))
+	text = text.format(_stringify(args)) if not args.is_empty() else text
+	return _pseudo(text) if pseudo else text
+
+
+## 複數：key 在表裡寫成 key[one]、key[other]…；{n} 會自動帶入格式化後的數字。
+func tn(key: String, n: int, args: Dictionary = {}) -> String:
+	var text := String(TranslationServer.translate_plural(key, key + ".plural", n))
+	var all := args.duplicate()
+	all["n"] = format_int(n)
+	text = text.format(_stringify(all))
+	return _pseudo(text) if pseudo else text
+
+
+const _PSEUDO_FROM := "aeiouyAEIOUYcnsCNS"
+const _PSEUDO_TO := "áéíóúýÁÉÍÓÚÝçñšÇÑŠ"
+
+
+## 在套完參數之後才轉換，所以 {gold} 這類參數名稱不會被弄壞。
+func _pseudo(text: String) -> String:
+	var out := ""
+	var letters := 0
+	for ch in text:
+		var i := _PSEUDO_FROM.find(ch)
+		out += _PSEUDO_TO[i] if i >= 0 else ch
+		if ch != " " and ch != "\n":
+			letters += 1
+	var pad := "~".repeat(ceili(letters * 0.4 / 2.0))
+	return "[" + pad + out + pad + "]"
+
+
+func _stringify(args: Dictionary) -> Dictionary:
+	var out := {}
+	for k in args:
+		var v = args[k]
+		out[k] = format_int(v) if typeof(v) == TYPE_INT else str(v)
+	return out
+
+
+# --- 語系 ---
+
+func shipped_locales() -> Array:
+	var list := []
+	for code in data["shipped"]:
+		list.append({"code": code, "native": String(data["locales"][code]["native"])})
+	return list
+
+
+func locale_info(code := "") -> Dictionary:
+	return data["locales"].get(code if code != "" else current, {})
+
+
+func is_rtl() -> bool:
+	return force_rtl or bool(locale_info().get("rtl", false))
+
+
+func detect_os_locale() -> String:
+	var os_locale := OS.get_locale()  # 例：zh_TW、zh_Hant_HK、ja_JP、en_US
+	var lang := OS.get_locale_language()
+	if lang == "zh":
+		var traditional := os_locale.contains("Hant") or os_locale.contains("TW") \
+				or os_locale.contains("HK") or os_locale.contains("MO")
+		return "zh_TW" if traditional else "zh_CN"
+	for code in data["shipped"]:
+		if String(code) == lang:
+			return code
+	return String(data["fallback"])
+
+
+func set_locale(code: String) -> void:
+	_apply_locale(code)
+	_save_settings({"locale": current})
+	locale_changed.emit()
+
+
+func _apply_locale(code: String) -> void:
+	if not data["locales"].has(code) or not data["shipped"].has(code):
+		code = String(data["fallback"])
+	current = code
+	TranslationServer.set_locale(code)
+	_rebuild_font()
+
+
+# --- 數字與日期 ---
+
+func format_int(n: int) -> String:
+	var info := locale_info()
+	var sep := String(info.get("group", ","))
+	var neg := n < 0
+	var digits := str(absi(n))
+	var out := ""
+	while digits.length() > 3:
+		out = sep + digits.substr(digits.length() - 3) + out
+		digits = digits.substr(0, digits.length() - 3)
+	return ("-" if neg else "") + digits + out
+
+
+## 縮寫大數字：英文 12.3K / 4.5M，中文 12.3萬 / 4.5億，韓文 12.3만。
+func format_compact(n: int) -> String:
+	var info := locale_info()
+	var units: Array = info.get("compact", [])
+	var first_unit := float(units[units.size() - 1][0]) if units.size() > 0 else 1000.0
+	# 小於最小單位的 10 倍就寫完整數字，避免「1.2K」這種反而難讀的縮寫。
+	if absi(n) < int(first_unit * 10.0):
+		return format_int(n)
+	for u in units:
+		var size := float(u[0])
+		if absi(n) >= size:
+			var v := n / size
+			var text := ("%.1f" % v) if v < 100.0 else str(roundi(v))
+			text = text.trim_suffix(".0").replace(".", String(info.get("decimal", ".")))
+			return text + String(u[1])
+	return format_int(n)
+
+
+func format_decimal(x: float, digits := 2) -> String:
+	var text := ("%." + str(digits) + "f") % x
+	return text.replace(".", String(locale_info().get("decimal", ".")))
+
+
+func format_date(unix_time: int) -> String:
+	var d := Time.get_date_dict_from_unix_time(unix_time)
+	var pattern := String(locale_info().get("date", "{y}-{m}-{d}"))
+	return pattern.format({"y": d["year"], "m": "%02d" % d["month"], "d": "%02d" % d["day"]})
+
+
+# --- 字型與語言包 ---
+
+## 目前語系需要的語言包名稱（空字串 = 核心字型就夠）。
+func required_pack(code := "") -> String:
+	return String(locale_info(code).get("font_pack", ""))
+
+
+func has_pack(pack: String) -> bool:
+	return pack == "" or _loaded_packs.has(pack)
+
+
+## 本機（已下載或開發用資料夾）有這個語言包的檔案。
+func pack_file(pack: String) -> String:
+	var downloaded := PACK_DIR.path_join(pack + ".pck")
+	if FileAccess.file_exists(downloaded):
+		return downloaded
+	var dev := ProjectSettings.globalize_path(DEV_PACK_DIR).path_join(pack + ".pck")
+	if OS.is_debug_build() and FileAccess.file_exists(dev):
+		return dev
+	return ""
+
+
+## 載入語言包（已在本機的話）。回傳是否成功。
+func load_pack(pack: String) -> bool:
+	if has_pack(pack):
+		return true
+	var path := pack_file(pack)
+	if path == "" or not ProjectSettings.load_resource_pack(path, false):
+		return false
+	var font_path := "res://packs/%s/font.woff2" % pack
+	if not FileAccess.file_exists(font_path):
+		push_warning("Language pack %s has no font" % pack)
+		return false
+	var f := FontFile.new()
+	f.data = FileAccess.get_file_as_bytes(font_path)
+	_loaded_packs[pack] = f
+	_rebuild_font()
+	return true
+
+
+## 從伺服器下載語言包（伺服器 /packs/manifest.json 列出檔名、大小與 SHA-256）。
+## 回傳是否下載並載入成功；失敗時遊戲仍可用系統字型顯示。
+func download_pack(pack: String, base_url: String) -> bool:
+	if base_url == "":
+		return false
+	var api := ApiClient.new()
+	add_child(api)
+	api.base_url = base_url
+	api.timeout_sec = 60.0
+	var manifest := await api.get_json("/packs/manifest.json")
+	var entry: Dictionary = manifest["data"].get("packs", {}).get(pack, {}) if manifest["ok"] else {}
+	if entry.is_empty():
+		api.queue_free()
+		return false
+	var res := await api.get_bytes("/packs/" + String(entry["file"]))
+	api.queue_free()
+	if not res["ok"]:
+		return false
+	var bytes: PackedByteArray = res["bytes"]
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(bytes)
+	if ctx.finish().hex_encode() != String(entry["sha256"]):
+		push_warning("Language pack %s failed checksum; discarded" % pack)
+		return false
+	DirAccess.make_dir_recursive_absolute(PACK_DIR)
+	var f := FileAccess.open(PACK_DIR.path_join(pack + ".pck"), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_buffer(bytes)
+	f.close()
+	return load_pack(pack)
+
+
+func _rebuild_font() -> void:
+	if _font == null:
+		_font = FontFile.new()
+		var core := load(CORE_FONT) as FontFile
+		if core:
+			_font = core.duplicate()
+	var fallbacks: Array[Font] = []
+	var pack := required_pack()
+	if pack != "" and not _loaded_packs.has(pack):
+		load_pack(pack)
+	# 目前語系的字型包排第一（同一個漢字在中日韓字形不同，要先用對的那套）
+	if _loaded_packs.has(pack):
+		fallbacks.append(_loaded_packs[pack])
+	for other in _loaded_packs:
+		if other != pack:
+			fallbacks.append(_loaded_packs[other])
+	# 語言選單上各語言自己的名稱（例如「日本語」），核心內建的小字型
+	for pack_name in data["font_packs"]:
+		var names := load(FONT_DIR.path_join("names_%s.woff2" % pack_name)) as FontFile
+		if names:
+			fallbacks.append(names)
+	# 最後退回系統字型：沒下載語言包時、以及玩家輸入的名字含有罕見字時。
+	fallbacks.append(SystemFont.new())
+	_font.fallbacks = fallbacks
+	ThemeDB.fallback_font = _font
+
+
+func font() -> Font:
+	return _font
+
+
+# --- 設定存檔 ---
+
+func _load_settings() -> Dictionary:
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+	return d if typeof(d) == TYPE_DICTIONARY else {}
+
+
+func _save_settings(values: Dictionary) -> void:
+	var d := _load_settings()
+	for k in values:
+		d[k] = values[k]
+	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d))

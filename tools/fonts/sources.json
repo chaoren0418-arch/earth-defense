@@ -1,0 +1,15 @@
+{
+  "_note": "字型來源：Fontsource 在 npm 上發佈的 Noto Sans（SIL Open Font License 1.1）。版本與 SHA-512 固定，換版本時一起更新。",
+  "weight": 500,
+  "sources": {
+    "noto-sans": {
+      "version": "5.3.1",
+      "integrity": "sha512-jCGTbYXOPiAZJXQdxQU9DXhjBxLyfd4htSC8rcy0S7KQg0jsHQ7XfCasA4Uoth4ehDe4r+dhSpFb+Jy7ZRoohA==",
+      "files": ["latin", "latin-ext", "vietnamese"]
+    },
+    "noto-sans-tc": {"version": "5.3.2", "integrity": "sha512-72g+qYPu8cJwpz8jCm1Gv8OxKFh0HVLm+SMtGCW6IZwRbxLwqClCFhtQ9Fdm32m8ffNcq3bawvJqFXUrw/fEYQ==", "files": "numbered"},
+    "noto-sans-sc": {"version": "5.3.2", "integrity": "sha512-xtDKISO6CeW/gY7TlhAl6DGonszf4cxSqUyqeEOev+JjnKyJBVvnGq9ldXCyypcO3np86qI48Y8EYSwQ++sj2w==", "files": "numbered"},
+    "noto-sans-jp": {"version": "5.3.2", "integrity": "sha512-u0L7ctzYPVNcNXSgnclPMaf/VTTmT5bE4FucRZFpQKnezCx9Q2HNFBgMGy6U6FfYkxdymu5WWstp3dxicyRsnA==", "files": "numbered"},
+    "noto-sans-kr": {"version": "5.3.2", "integrity": "sha512-gCoLi2nOiym9pniPK9UQXMHZmRu8ZNJgn72DU7hfOXPtTmiz81cBUWZkxCJtbpU5zPiHXzoLmjRRsrgUXPUtCg==", "files": "numbered"}
+  }
+}

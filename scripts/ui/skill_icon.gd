@@ -1,0 +1,46 @@
+class_name SkillIcon
+extends Control
+## 技能圖示：有 assets/art/icon_<技能>.png 就畫圖，沒有就畫色塊加技能名第一個字。
+## skill_id 為空字串時畫空格子。圖示本身不含文字（多語系規則）。
+
+var skill_id := ""
+var level := 0
+var show_level := true
+
+
+func set_skill(id: String, lv: int) -> void:
+	skill_id = id
+	level = lv
+	queue_redraw()
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _draw() -> void:
+	var rect := Rect2(Vector2.ZERO, size)
+	var center := size * 0.5
+	var r := minf(size.x, size.y) * 0.5
+	if skill_id == "":
+		draw_circle(center, r - 2.0, Color(1, 1, 1, 0.08))
+		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 1, 1, 0.25), 2.0)
+		return
+	var info := SkillDB.info(skill_id)
+	var tex := Art.texture(String(info.get("icon", "")))
+	var font := ThemeDB.fallback_font
+	if tex:
+		draw_texture_rect(tex, rect, false)
+	else:
+		draw_circle(center, r - 2.0, SkillDB.color(skill_id))
+		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 1, 1, 0.8), 3.0)
+		var i18n := UiKit.i18n()
+		var skill_name: String = i18n.t(SkillDB.name_key(skill_id)) if i18n else skill_id
+		var fs := int(r * 0.9)
+		draw_string(font, Vector2(0, center.y + fs * 0.35), skill_name.substr(0, 1), HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
+	if show_level and level > 0:
+		var fs := int(maxf(16.0, r * 0.45))
+		var pos := Vector2(0, size.y - 2)
+		var text := "Lv%d" % level
+		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_RIGHT, size.x, fs, 6, Color.BLACK)
+		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_RIGHT, size.x, fs, Color(1, 0.95, 0.5))

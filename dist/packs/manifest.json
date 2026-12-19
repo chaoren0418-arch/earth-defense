@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "packs": {
+    "hant": {
+      "file": "hant.pck",
+      "locales": [
+        "zh_TW"
+      ],
+      "chars": 6009,
+      "size": 923684,
+      "sha256": "ced67e0d8cc4af0f7df7024f88c674336e5f4376884ea69015ada713e6d3009e"
+    },
+    "hans": {
+      "file": "hans.pck",
+      "locales": [
+        "zh_CN"
+      ],
+      "chars": 4494,
+      "size": 619300,
+      "sha256": "5565b7e66cc46d77968b1764433fe5396925c7cec7e8c4ed469ba7064906ae90"
+    },
+    "ja": {
+      "file": "ja.pck",
+      "locales": [
+        "ja"
+      ],
+      "chars": 3682,
+      "size": 499360,
+      "sha256": "2fd1783d18761ac97f84d784d2c06ac14590b083c79af8a551048016d9062c67"
+    },
+    "ko": {
+      "file": "ko.pck",
+      "locales": [
+        "ko"
+      ],
+      "chars": 3359,
+      "size": 240448,
+      "sha256": "b49067c02e7c459ee03a691226f0b8b409cff02f8b9aaf232138fbef37ce893d"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: 美術需求
+description: 向莫那魯道提出美術素材需求
+title: "[美術] "
+labels: ["art"]
+body:
+  - type: input
+    id: asset
+    attributes:
+      label: 素材名稱
+      description: 例如：玩家砲台（畫面下方的主角）
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: 用途
+      options:
+        - 遊戲內精靈圖（sprite）
+        - 背景
+        - UI 圖示 / 按鈕
+        - 宣傳圖 / 商店素材
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 畫面描述
+      description: 想要什麼樣子、什麼風格、什麼顏色；有參考圖可以直接拖進來附上
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: 尺寸與格式
+      description: 例如：512×512、PNG、透明背景、俯視角
+  - type: input
+    id: quantity
+    attributes:
+      label: 數量
+      description: 例如：先出 3 張候選挑一張
+  - type: textarea
+    id: notes
+    attributes:
+      label: 其他要求
+      description: 不要出現的元素、要跟哪張圖風格一致等

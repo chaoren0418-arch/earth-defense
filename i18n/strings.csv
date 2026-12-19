@@ -1,0 +1,112 @@
+key,comment,zh_TW,en,zh_CN,ja,ko,vi
+app.title,遊戲名稱,地球保衛戰,Earth Defense,地球保卫战,アースディフェンス,어스 디펜스,Phòng Thủ Trái Đất
+app.subtitle,標誌下的副標,EARTH DEFENSE,EARTH DEFENSE,EARTH DEFENSE,EARTH DEFENSE,EARTH DEFENSE,EARTH DEFENSE
+app.version,版本，{version} 是版本號,v{version} 原型,v{version} prototype,v{version} 原型,v{version} プロトタイプ,v{version} 프로토타입,v{version} bản thử
+common.default_nickname,沒輸入名稱時的預設暱稱,指揮官,Commander,指挥官,司令官,사령관,Chỉ huy
+common.list_separator,清單項目之間的分隔符號,・,", ",・,・,", ",", "
+login.name_label,,指揮官名稱,Commander name,指挥官名称,司令官名,사령관 이름,Tên chỉ huy
+login.name_placeholder,,最多 12 個字,Up to 12 characters,最多 12 个字,12文字まで,최대 12자,Tối đa 12 ký tự
+login.start,,開始遊戲,Start,开始游戏,スタート,시작,Bắt đầu
+login.signing_in,,登入中…,Signing in…,登录中…,ログイン中…,로그인 중…,Đang đăng nhập…
+login.server_none,,未設定伺服器：進度會存在這台裝置,No server set: progress is saved on this device,未设置服务器：进度会保存在这台设备,サーバー未設定：進行状況はこの端末に保存されます,서버 미설정: 진행 상황은 이 기기에 저장됩니다,Chưa đặt máy chủ: tiến trình được lưu trên thiết bị này
+login.server_url,{url} 是伺服器網址,伺服器：{url},Server: {url},服务器：{url},サーバー：{url},서버: {url},Máy chủ: {url}
+account.not_logged_in,,尚未登入,Not signed in,尚未登录,未ログイン,로그인하지 않음,Chưa đăng nhập
+account.connecting,,連線中…,Connecting…,连接中…,接続中…,연결 중…,Đang kết nối…
+account.online,,已連線,Online,已连接,オンライン,온라인,Trực tuyến
+account.offline_no_server,,離線模式（未設定伺服器）,Offline (no server set),离线模式（未设置服务器）,オフライン（サーバー未設定）,오프라인 (서버 미설정),Ngoại tuyến (chưa đặt máy chủ)
+account.offline_unreachable,,離線模式（連不上伺服器）,Offline (server unreachable),离线模式（连不上服务器）,オフライン（サーバーに接続できません）,오프라인 (서버에 연결할 수 없음),Ngoại tuyến (không kết nối được máy chủ)
+account.offline_server_error,{code} 是 HTTP 狀態碼,離線模式（伺服器錯誤 {code}）,Offline (server error {code}),离线模式（服务器错误 {code}）,オフライン（サーバーエラー {code}）,오프라인 (서버 오류 {code}),Ngoại tuyến (lỗi máy chủ {code})
+account.offline_lost,,離線模式（連線中斷，進度存在本機）,"Offline (connection lost, progress saved locally)",离线模式（连接中断，进度保存在本机）,オフライン（接続が切れました。進行状況は端末に保存）,"오프라인 (연결 끊김, 진행 상황은 기기에 저장)","Ngoại tuyến (mất kết nối, tiến trình lưu trên máy)"
+lobby.gold,{gold} 是金幣數量,金幣 {gold},Gold {gold},金币 {gold},ゴールド {gold},골드 {gold},Vàng {gold}
+stage.title,{n} 是關卡編號,第 {n} 關,Stage {n},第 {n} 关,ステージ {n},스테이지 {n},Màn {n}
+stage.checkpoint,每 10 關一次的檢定關,檢定關,Checkpoint,检定关,試練ステージ,시험 스테이지,Màn thử thách
+lobby.stage_cleared,,已通關（重複挑戰獎勵 40%）,Cleared (replays give 40% rewards),已通关（重复挑战奖励 40%）,クリア済み（再挑戦の報酬は40%）,클리어함 (재도전 보상 40%),Đã qua (chơi lại nhận 40% thưởng)
+lobby.stage_new,,尚未通關,Not cleared yet,尚未通关,未クリア,미클리어,Chưa qua
+lobby.stage_cells[one],複數：{n} 隻怪物,怪物 {n} 隻,{n} enemy,怪物 {n} 只,敵 {n} 体,적 {n}마리,{n} quái
+lobby.stage_cells[other],,怪物 {n} 隻,{n} enemies,怪物 {n} 只,敵 {n} 体,적 {n}마리,{n} quái
+lobby.stage_chests[one],複數：{n} 個寶箱,寶箱 {n},{n} chest,宝箱 {n},宝箱 {n},보물상자 {n},{n} rương
+lobby.stage_chests[other],,寶箱 {n},{n} chests,宝箱 {n},宝箱 {n},보물상자 {n},{n} rương
+lobby.stage_armored,{n} 是數量,裝甲 {n},{n} armored,装甲 {n},装甲 {n},장갑 {n},{n} bọc giáp
+lobby.stage_shielded,{n} 是數量,護盾 {n},{n} shielded,护盾 {n},シールド {n},보호막 {n},{n} có khiên
+lobby.suggested,{need} 建議等級，{mine} 目前等級,建議砲台 Lv {need}（目前 Lv {mine}）,Suggested turret Lv {need} (yours: Lv {mine}),建议炮台 Lv {need}（目前 Lv {mine}）,推奨砲台 Lv {need}（現在 Lv {mine}）,권장 포대 Lv {need} (현재 Lv {mine}),Tháp pháo đề xuất Lv {need} (hiện tại Lv {mine})
+lobby.weapons,,主武器,Main weapon,主武器,メイン武器,주무기,Vũ khí chính
+lobby.weapons_hint,,裝甲怪抗動能、護盾怪抗能量；爆炸都有效,"Armor resists kinetic, shields resist energy; explosives hit all",装甲怪抗动能、护盾怪抗能量；爆炸都有效,装甲は物理、シールドはエネルギーに強い。爆発は全てに有効,"장갑은 운동, 보호막은 에너지에 강함. 폭발은 모두에 유효","Giáp chống động năng, khiên chống năng lượng; nổ hiệu quả với tất cả"
+lobby.weapon_tag,{type} 傷害屬性、{pattern} 攻擊型態,{type}・{pattern},{type} · {pattern},{type}・{pattern},{type}・{pattern},{type} · {pattern},{type} · {pattern}
+lobby.weapon_in_use,,使用中,Equipped,使用中,装備中,장착 중,Đang dùng
+lobby.weapon_locked,,未解鎖,Locked,未解锁,未解放,잠김,Chưa mở khóa
+lobby.weapon_unlock_at,{n} 是關卡編號,通過第 {n} 關後解鎖,Unlocks after Stage {n},通过第 {n} 关后解锁,ステージ {n} クリアで解放,스테이지 {n} 클리어 후 해제,Mở khóa sau màn {n}
+lobby.turret_level,{level} 是等級,砲台 Lv {level},Turret Lv {level},炮台 Lv {level},砲台 Lv {level},포대 Lv {level},Tháp pháo Lv {level}
+lobby.turret_power,{from} 目前倍率，{to} 升級後倍率,火力 ×{from} → ×{to},Firepower ×{from} → ×{to},火力 ×{from} → ×{to},火力 ×{from} → ×{to},화력 ×{from} → ×{to},Hỏa lực ×{from} → ×{to}
+lobby.turret_power_max,{mult} 是倍率,火力 ×{mult}（已滿級）,Firepower ×{mult} (max level),火力 ×{mult}（已满级）,火力 ×{mult}（最大レベル）,화력 ×{mult} (최대 레벨),Hỏa lực ×{mult} (tối đa)
+lobby.upgrade,,升級,Upgrade,升级,強化,강화,Nâng cấp
+lobby.upgrade_max,,已滿級,Max level,已满级,最大,최대,Tối đa
+lobby.upgrade_cost,{cost} 是金幣,{cost} 金幣,{cost} gold,{cost} 金币,{cost} ゴールド,{cost} 골드,{cost} vàng
+lobby.start,,出擊,Launch,出击,出撃,출격,Xuất kích
+lobby.logout,,登出,Sign out,退出登录,ログアウト,로그아웃,Đăng xuất
+battle.weapon_line,{weapon} 武器名,{weapon}（{tag}）　砲台 Lv {level},{weapon} ({tag})  Turret Lv {level},{weapon}（{tag}）　炮台 Lv {level},{weapon}（{tag}）　砲台 Lv {level},{weapon} ({tag})  포대 Lv {level},{weapon} ({tag})  Tháp pháo Lv {level}
+battle.remaining,{left} 剩餘，{total} 總數,剩餘 {left} / {total},Left {left} / {total},剩余 {left} / {total},残り {left} / {total},남은 적 {left} / {total},Còn {left} / {total}
+battle.danger,,防線危險度,Defense line danger,防线危险度,防衛線の危険度,방어선 위험도,Mức nguy hiểm phòng tuyến
+battle.paused,,暫停,Paused,暂停,一時停止,일시정지,Tạm dừng
+battle.resume,,繼續,Resume,继续,再開,계속,Tiếp tục
+battle.give_up,,放棄，回大廳,Give up and return,放弃，回大厅,あきらめてロビーへ,포기하고 로비로,"Bỏ cuộc, về sảnh"
+battle.result_wait,,結算中…,Calculating results…,结算中…,集計中…,정산 중…,Đang tính kết quả…
+battle.cleared,,過關！,Cleared!,过关！,クリア！,클리어!,Qua màn!
+battle.stage_clear,{n} 是關卡編號,第 {n} 關 通過！,Stage {n} cleared!,第 {n} 关 通过！,ステージ {n} クリア！,스테이지 {n} 클리어!,Đã qua màn {n}!
+battle.all_clear,,全部通關！,All stages cleared!,全部通关！,全ステージクリア！,모든 스테이지 클리어!,Đã qua tất cả các màn!
+battle.defeat,,防線失守,Defense line breached,防线失守,防衛線突破,방어선 붕괴,Phòng tuyến thất thủ
+battle.gold_gained,{gold} 是金幣,獲得金幣 {gold},Gold earned: {gold},获得金币 {gold},獲得ゴールド {gold},획득 골드 {gold},Nhận được {gold} vàng
+battle.first_clear,,首次通關獎勵！,First clear bonus!,首次通关奖励！,初回クリア報酬！,첫 클리어 보상!,Thưởng lần đầu qua màn!
+battle.replay_note,,重複通關，獎勵 40%,Replay: 40% rewards,重复通关，奖励 40%,再クリア：報酬40%,재클리어: 보상 40%,Chơi lại: thưởng 40%
+battle.defeat_tip,,升級砲台或換把武器再試試,Upgrade your turret or try another weapon,升级炮台或换把武器再试试,砲台を強化するか、武器を変えて再挑戦,포대를 강화하거나 다른 무기로 도전하세요,Hãy nâng cấp tháp pháo hoặc đổi vũ khí
+battle.rejected,,伺服器沒有接受這場結果，這場不計獎勵,"The server rejected this result, so no rewards",服务器没有接受这场结果，这场不计奖励,サーバーがこの結果を受け付けませんでした（報酬なし）,서버가 이 결과를 거부했습니다 (보상 없음),"Máy chủ từ chối kết quả, không có thưởng"
+battle.next,,下一關,Next stage,下一关,次のステージ,다음 스테이지,Màn tiếp
+battle.lobby,,回大廳,Back to lobby,回大厅,ロビーへ,로비로,Về sảnh
+battle.retry,,再試一次,Try again,再试一次,もう一度,다시 도전,Thử lại
+picker.title,,寶箱開啟！選一張卡,Chest opened! Pick a card,宝箱开启！选一张卡,宝箱オープン！カードを1枚選択,보물상자 오픈! 카드를 한 장 고르세요,Mở rương! Chọn một thẻ
+picker.held,,已持有技能,Skills held,已持有技能,所持スキル,보유 스킬,Kỹ năng đang có
+picker.new,,新技能,New skill,新技能,新スキル,새 스킬,Kỹ năng mới
+picker.level_up,{from} → {to} 等級,Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to}
+damage.kinetic,傷害屬性,動能,Kinetic,动能,物理,운동,Động năng
+damage.energy,傷害屬性,能量,Energy,能量,エネルギー,에너지,Năng lượng
+damage.explosive,傷害屬性,爆炸,Explosive,爆炸,爆発,폭발,Nổ
+pattern.direct,攻擊型態,直射,Direct,直射,直射,직사,Bắn thẳng
+pattern.spread,攻擊型態,散射,Spread,散射,拡散,확산,Tỏa
+pattern.pierce,攻擊型態,貫穿,Piercing,贯穿,貫通,관통,Xuyên thấu
+pattern.area,攻擊型態,範圍,Area,范围,範囲,범위,Diện rộng
+weapon.cannon.name,,機砲,Autocannon,机炮,機関砲,기관포,Pháo tự động
+weapon.cannon.desc,,單發高射速，穩定好用,"Fast single shots, steady and reliable",单发高射速，稳定好用,高速連射の単発弾。扱いやすい,"빠른 단발 사격, 안정적","Bắn nhanh từng phát, ổn định"
+weapon.scatter.name,,散射砲,Scatter Gun,散射炮,拡散砲,산탄포,Pháo tỏa
+weapon.scatter.desc,,一次射出 4 發扇形子彈，適合怪多的時候,"Fires 4 shots in a fan, good against crowds",一次射出 4 发扇形子弹，适合怪多的时候,扇状に4発発射。敵が多いときに,"부채꼴로 4발 발사, 적이 많을 때 유리","Bắn 4 viên hình quạt, hợp khi nhiều quái"
+weapon.beam.name,,光束砲,Beam Cannon,光束炮,ビーム砲,빔 캐논,Pháo tia
+weapon.beam.desc,,能量光彈可貫穿 2 隻怪，專打裝甲,"Energy bolts pierce 2 enemies, great vs. armor",能量光弹可贯穿 2 只怪，专打装甲,エネルギー弾が2体を貫通。装甲に強い,"에너지탄이 적 2마리 관통, 장갑에 강함","Đạn năng lượng xuyên 2 quái, khắc chế giáp"
+weapon.missile.name,,飛彈莢艙,Missile Pod,飞弹荚舱,ミサイルポッド,미사일 포드,Bệ tên lửa
+weapon.missile.desc,,射速慢但命中會爆炸，波及周圍的怪，不怕裝甲和護盾,"Slow, but hits explode and splash nearby enemies; ignores armor and shields",射速慢但命中会爆炸，波及周围的怪，不怕装甲和护盾,連射は遅いが命中時に爆発し周囲を巻き込む。装甲もシールドも無視,"느리지만 명중 시 폭발해 주변 적에 피해, 장갑과 보호막 무시","Chậm nhưng nổ khi trúng, lan sang quái xung quanh; bỏ qua giáp và khiên"
+skillcat.stat,卡牌分類,強化類,Boost,强化类,強化,강화,Cường hóa
+skillcat.ballistic,卡牌分類,彈道類,Ballistic,弹道类,弾道,탄도,Đạn đạo
+skillcat.summon,卡牌分類,召喚類,Summon,召唤类,召喚,소환,Triệu hồi
+skillcat.area,卡牌分類,範圍類,Area,范围类,範囲,범위,Diện rộng
+skillcat.control,卡牌分類,控制類,Control,控制类,制御,제어,Khống chế
+skill.power.name,,強化彈頭,Power Rounds,强化弹头,強化弾頭,강화 탄두,Đầu đạn cường hóa
+skill.power.desc,,所有攻擊傷害 +30%,All damage +30%,所有攻击伤害 +30%,全ダメージ +30%,모든 피해 +30%,Mọi sát thương +30%
+skill.rapid.name,,連射模組,Rapid Fire,连射模组,連射モジュール,연사 모듈,Mô-đun bắn nhanh
+skill.rapid.desc,,主武器射速 +25%,Main weapon fire rate +25%,主武器射速 +25%,メイン武器の連射速度 +25%,주무기 연사 속도 +25%,Tốc độ bắn vũ khí chính +25%
+skill.crit.name,,爆擊晶片,Crit Chip,暴击芯片,クリティカルチップ,치명타 칩,Chip chí mạng
+skill.crit.desc,,主武器 12% 機率造成 2.5 倍傷害（每級 +12%）,Main weapon: 12% chance for 2.5× damage (+12% per level),主武器 12% 概率造成 2.5 倍伤害（每级 +12%）,メイン武器が12%の確率で2.5倍ダメージ（1レベルごとに+12%）,주무기 12% 확률로 2.5배 피해 (레벨당 +12%),"Vũ khí chính: 12% cơ hội gây 2,5 lần sát thương (+12% mỗi cấp)"
+skill.spread.name,,散射模組,Spread Module,散射模组,拡散モジュール,확산 모듈,Mô-đun tỏa
+skill.spread.desc,,主武器每次多射 1 發,Main weapon fires 1 more shot,主武器每次多射 1 发,メイン武器の弾数 +1,주무기 발사 수 +1,Vũ khí chính bắn thêm 1 viên
+skill.pierce.name,,穿甲彈,Piercing Rounds,穿甲弹,徹甲弾,철갑탄,Đạn xuyên giáp
+skill.pierce.desc,,主武器子彈多穿透 1 隻怪,Main weapon shots pierce 1 more enemy,主武器子弹多穿透 1 只怪,メイン武器の弾が1体多く貫通,주무기 탄환이 적 1마리 더 관통,Đạn vũ khí chính xuyên thêm 1 quái
+skill.blade.name,,迴旋刃,Whirl Blade,回旋刃,旋回ブレード,회전 칼날,Lưỡi xoáy
+skill.blade.desc,,定時射出穿透一切的旋轉刀刃（動能）,Periodically launches a spinning blade that pierces everything (kinetic),定时射出穿透一切的旋转刀刃（动能）,全てを貫く回転刃を定期的に発射（物理）,모든 것을 관통하는 회전 칼날을 주기적으로 발사 (운동),Định kỳ phóng lưỡi xoáy xuyên mọi thứ (động năng)
+skill.drone.name,,衛星僚機,Satellite Drone,卫星僚机,衛星ドローン,위성 드론,Máy bay vệ tinh
+skill.drone.desc,,僚機自動追蹤射擊最前面的怪（能量）；3 級起多一架,A drone auto-targets the front enemy (energy); a second drone joins at Lv 3,僚机自动追踪射击最前面的怪（能量）；3 级起多一架,ドローンが先頭の敵を自動追尾射撃（エネルギー）。Lv3で2機に,"드론이 맨 앞의 적을 자동 추적 사격 (에너지), Lv3부터 2대",Máy bay tự bắn quái đi đầu (năng lượng); từ cấp 3 có thêm một chiếc
+skill.lightning.name,,連鎖閃電,Chain Lightning,连锁闪电,チェインライトニング,연쇄 번개,Sét lan truyền
+skill.lightning.desc,,定時打中最前面的怪，再往後連鎖跳 2 隻（每級多跳 1 隻，能量）,"Periodically strikes the front enemy and chains to 2 more (+1 per level, energy)",定时打中最前面的怪，再往后连锁跳 2 只（每级多跳 1 只，能量）,定期的に先頭の敵を撃ち、後ろの2体へ連鎖（レベルごとに+1、エネルギー）,"주기적으로 맨 앞의 적을 때리고 2마리에 연쇄 (레벨당 +1, 에너지)","Định kỳ đánh quái đi đầu rồi lan sang 2 quái (+1 mỗi cấp, năng lượng)"
+skill.burst.name,,爆裂彈頭,Burst Warhead,爆裂弹头,炸裂弾頭,폭렬 탄두,Đầu đạn nổ
+skill.burst.desc,,主武器命中時小爆炸，波及周圍的怪（爆炸）,Main weapon hits cause a small explosion that splashes nearby enemies (explosive),主武器命中时小爆炸，波及周围的怪（爆炸）,メイン武器の命中時に小爆発し周囲を巻き込む（爆発）,주무기 명중 시 작은 폭발로 주변 적에 피해 (폭발),Vũ khí chính trúng đích gây nổ nhỏ lan sang quái xung quanh (nổ)
+skill.frost.name,,冰凍力場,Frost Field,冰冻力场,フロストフィールド,냉동 역장,Trường băng
+skill.frost.desc,,怪物鏈移動速度 -10%,Enemy chain speed -10%,怪物链移动速度 -10%,敵の列の移動速度 -10%,적 행렬 이동 속도 -10%,Tốc độ chuỗi quái -10%
+language.title,語言選單標題,選擇語言,Choose language,选择语言,言語を選択,언어 선택,Chọn ngôn ngữ
+language.downloading,,下載語言包中…,Downloading language pack…,下载语言包中…,言語パックをダウンロード中…,언어 팩 다운로드 중…,Đang tải gói ngôn ngữ…
+language.download_failed,,無法下載語言包，先用系統字型顯示,Couldn't download the language pack; using system fonts for now,无法下载语言包，先用系统字体显示,言語パックをダウンロードできません。システムフォントで表示します,언어 팩을 받을 수 없어 시스템 글꼴로 표시합니다,"Không tải được gói ngôn ngữ, tạm dùng phông hệ thống"
+common.close,,關閉,Close,关闭,閉じる,닫기,Đóng

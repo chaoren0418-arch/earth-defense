@@ -1,0 +1,379 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Quality: reviewed\n"
+"X-Generator: tools/i18n/build_i18n.py (do not edit; edit i18n/strings.csv)\n"
+
+msgid "account.connecting"
+msgstr "Connecting…"
+
+msgid "account.not_logged_in"
+msgstr "Not signed in"
+
+msgid "account.offline_lost"
+msgstr "Offline (connection lost, progress saved locally)"
+
+msgid "account.offline_no_server"
+msgstr "Offline (no server set)"
+
+#. {code} 是 HTTP 狀態碼
+msgid "account.offline_server_error"
+msgstr "Offline (server error {code})"
+
+msgid "account.offline_unreachable"
+msgstr "Offline (server unreachable)"
+
+msgid "account.online"
+msgstr "Online"
+
+#. 標誌下的副標
+msgid "app.subtitle"
+msgstr "EARTH DEFENSE"
+
+#. 遊戲名稱
+msgid "app.title"
+msgstr "Earth Defense"
+
+#. 版本，{version} 是版本號
+msgid "app.version"
+msgstr "v{version} prototype"
+
+msgid "battle.all_clear"
+msgstr "All stages cleared!"
+
+msgid "battle.cleared"
+msgstr "Cleared!"
+
+msgid "battle.danger"
+msgstr "Defense line danger"
+
+msgid "battle.defeat"
+msgstr "Defense line breached"
+
+msgid "battle.defeat_tip"
+msgstr "Upgrade your turret or try another weapon"
+
+msgid "battle.first_clear"
+msgstr "First clear bonus!"
+
+msgid "battle.give_up"
+msgstr "Give up and return"
+
+#. {gold} 是金幣
+msgid "battle.gold_gained"
+msgstr "Gold earned: {gold}"
+
+msgid "battle.lobby"
+msgstr "Back to lobby"
+
+msgid "battle.next"
+msgstr "Next stage"
+
+msgid "battle.paused"
+msgstr "Paused"
+
+msgid "battle.rejected"
+msgstr "The server rejected this result, so no rewards"
+
+#. {left} 剩餘，{total} 總數
+msgid "battle.remaining"
+msgstr "Left {left} / {total}"
+
+msgid "battle.replay_note"
+msgstr "Replay: 40% rewards"
+
+msgid "battle.result_wait"
+msgstr "Calculating results…"
+
+msgid "battle.resume"
+msgstr "Resume"
+
+msgid "battle.retry"
+msgstr "Try again"
+
+#. {n} 是關卡編號
+msgid "battle.stage_clear"
+msgstr "Stage {n} cleared!"
+
+#. {weapon} 武器名
+msgid "battle.weapon_line"
+msgstr "{weapon} ({tag})  Turret Lv {level}"
+
+msgid "common.close"
+msgstr "Close"
+
+#. 沒輸入名稱時的預設暱稱
+msgid "common.default_nickname"
+msgstr "Commander"
+
+#. 清單項目之間的分隔符號
+msgid "common.list_separator"
+msgstr ", "
+
+#. 傷害屬性
+msgid "damage.energy"
+msgstr "Energy"
+
+#. 傷害屬性
+msgid "damage.explosive"
+msgstr "Explosive"
+
+#. 傷害屬性
+msgid "damage.kinetic"
+msgstr "Kinetic"
+
+msgid "language.download_failed"
+msgstr "Couldn't download the language pack; using system fonts for now"
+
+msgid "language.downloading"
+msgstr "Downloading language pack…"
+
+#. 語言選單標題
+msgid "language.title"
+msgstr "Choose language"
+
+#. {gold} 是金幣數量
+msgid "lobby.gold"
+msgstr "Gold {gold}"
+
+msgid "lobby.logout"
+msgstr "Sign out"
+
+#. {n} 是數量
+msgid "lobby.stage_armored"
+msgstr "{n} armored"
+
+#. 複數：{n} 隻怪物
+msgid "lobby.stage_cells"
+msgid_plural "lobby.stage_cells.plural"
+msgstr[0] "{n} enemy"
+msgstr[1] "{n} enemies"
+
+#. 複數：{n} 個寶箱
+msgid "lobby.stage_chests"
+msgid_plural "lobby.stage_chests.plural"
+msgstr[0] "{n} chest"
+msgstr[1] "{n} chests"
+
+msgid "lobby.stage_cleared"
+msgstr "Cleared (replays give 40% rewards)"
+
+msgid "lobby.stage_new"
+msgstr "Not cleared yet"
+
+#. {n} 是數量
+msgid "lobby.stage_shielded"
+msgstr "{n} shielded"
+
+msgid "lobby.start"
+msgstr "Launch"
+
+#. {need} 建議等級，{mine} 目前等級
+msgid "lobby.suggested"
+msgstr "Suggested turret Lv {need} (yours: Lv {mine})"
+
+#. {level} 是等級
+msgid "lobby.turret_level"
+msgstr "Turret Lv {level}"
+
+#. {from} 目前倍率，{to} 升級後倍率
+msgid "lobby.turret_power"
+msgstr "Firepower ×{from} → ×{to}"
+
+#. {mult} 是倍率
+msgid "lobby.turret_power_max"
+msgstr "Firepower ×{mult} (max level)"
+
+msgid "lobby.upgrade"
+msgstr "Upgrade"
+
+#. {cost} 是金幣
+msgid "lobby.upgrade_cost"
+msgstr "{cost} gold"
+
+msgid "lobby.upgrade_max"
+msgstr "Max level"
+
+msgid "lobby.weapon_in_use"
+msgstr "Equipped"
+
+msgid "lobby.weapon_locked"
+msgstr "Locked"
+
+#. {type} 傷害屬性、{pattern} 攻擊型態
+msgid "lobby.weapon_tag"
+msgstr "{type} · {pattern}"
+
+#. {n} 是關卡編號
+msgid "lobby.weapon_unlock_at"
+msgstr "Unlocks after Stage {n}"
+
+msgid "lobby.weapons"
+msgstr "Main weapon"
+
+msgid "lobby.weapons_hint"
+msgstr "Armor resists kinetic, shields resist energy; explosives hit all"
+
+msgid "login.name_label"
+msgstr "Commander name"
+
+msgid "login.name_placeholder"
+msgstr "Up to 12 characters"
+
+msgid "login.server_none"
+msgstr "No server set: progress is saved on this device"
+
+#. {url} 是伺服器網址
+msgid "login.server_url"
+msgstr "Server: {url}"
+
+msgid "login.signing_in"
+msgstr "Signing in…"
+
+msgid "login.start"
+msgstr "Start"
+
+#. 攻擊型態
+msgid "pattern.area"
+msgstr "Area"
+
+#. 攻擊型態
+msgid "pattern.direct"
+msgstr "Direct"
+
+#. 攻擊型態
+msgid "pattern.pierce"
+msgstr "Piercing"
+
+#. 攻擊型態
+msgid "pattern.spread"
+msgstr "Spread"
+
+msgid "picker.held"
+msgstr "Skills held"
+
+#. {from} → {to} 等級
+msgid "picker.level_up"
+msgstr "Lv {from} → {to}"
+
+msgid "picker.new"
+msgstr "New skill"
+
+msgid "picker.title"
+msgstr "Chest opened! Pick a card"
+
+msgid "skill.blade.desc"
+msgstr "Periodically launches a spinning blade that pierces everything (kinetic)"
+
+msgid "skill.blade.name"
+msgstr "Whirl Blade"
+
+msgid "skill.burst.desc"
+msgstr "Main weapon hits cause a small explosion that splashes nearby enemies (explosive)"
+
+msgid "skill.burst.name"
+msgstr "Burst Warhead"
+
+msgid "skill.crit.desc"
+msgstr "Main weapon: 12% chance for 2.5× damage (+12% per level)"
+
+msgid "skill.crit.name"
+msgstr "Crit Chip"
+
+msgid "skill.drone.desc"
+msgstr "A drone auto-targets the front enemy (energy); a second drone joins at Lv 3"
+
+msgid "skill.drone.name"
+msgstr "Satellite Drone"
+
+msgid "skill.frost.desc"
+msgstr "Enemy chain speed -10%"
+
+msgid "skill.frost.name"
+msgstr "Frost Field"
+
+msgid "skill.lightning.desc"
+msgstr "Periodically strikes the front enemy and chains to 2 more (+1 per level, energy)"
+
+msgid "skill.lightning.name"
+msgstr "Chain Lightning"
+
+msgid "skill.pierce.desc"
+msgstr "Main weapon shots pierce 1 more enemy"
+
+msgid "skill.pierce.name"
+msgstr "Piercing Rounds"
+
+msgid "skill.power.desc"
+msgstr "All damage +30%"
+
+msgid "skill.power.name"
+msgstr "Power Rounds"
+
+msgid "skill.rapid.desc"
+msgstr "Main weapon fire rate +25%"
+
+msgid "skill.rapid.name"
+msgstr "Rapid Fire"
+
+msgid "skill.spread.desc"
+msgstr "Main weapon fires 1 more shot"
+
+msgid "skill.spread.name"
+msgstr "Spread Module"
+
+#. 卡牌分類
+msgid "skillcat.area"
+msgstr "Area"
+
+#. 卡牌分類
+msgid "skillcat.ballistic"
+msgstr "Ballistic"
+
+#. 卡牌分類
+msgid "skillcat.control"
+msgstr "Control"
+
+#. 卡牌分類
+msgid "skillcat.stat"
+msgstr "Boost"
+
+#. 卡牌分類
+msgid "skillcat.summon"
+msgstr "Summon"
+
+#. 每 10 關一次的檢定關
+msgid "stage.checkpoint"
+msgstr "Checkpoint"
+
+#. {n} 是關卡編號
+msgid "stage.title"
+msgstr "Stage {n}"
+
+msgid "weapon.beam.desc"
+msgstr "Energy bolts pierce 2 enemies, great vs. armor"
+
+msgid "weapon.beam.name"
+msgstr "Beam Cannon"
+
+msgid "weapon.cannon.desc"
+msgstr "Fast single shots, steady and reliable"
+
+msgid "weapon.cannon.name"
+msgstr "Autocannon"
+
+msgid "weapon.missile.desc"
+msgstr "Slow, but hits explode and splash nearby enemies; ignores armor and shields"
+
+msgid "weapon.missile.name"
+msgstr "Missile Pod"
+
+msgid "weapon.scatter.desc"
+msgstr "Fires 4 shots in a fan, good against crowds"
+
+msgid "weapon.scatter.name"
+msgstr "Scatter Gun"
+
