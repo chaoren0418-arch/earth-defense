@@ -1,0 +1,691 @@
+{
+ "format": "webp q85, base64 .b64 files; decode each .b64 to path in manifest",
+ "count": 137,
+ "files": [
+  {
+   "path": "actions/action_commander_sheet.webp",
+   "sha256": "3223971ba1fa90833ff6a89ac620ae267638fbab2b60686c00f2410a8ee5fb15",
+   "bytes": 167846
+  },
+  {
+   "path": "actions/action_pet_sheet.webp",
+   "sha256": "517eee35bf6924d4259c0e0938c46ae4c9de7f5ba66e4e0975ca7909fd25ca2f",
+   "bytes": 144236
+  },
+  {
+   "path": "actions/strip_commander_idle_6f.webp",
+   "sha256": "50590d5cf88082cb2a6791dea7f98b511e0b94ab8c1b440c6b842900681ca345",
+   "bytes": 98736
+  },
+  {
+   "path": "actions/strip_pet_idle_6f.webp",
+   "sha256": "867df4903d115dae62ec58d1bf5c4d052a8e8bc433bb404d5cbf3b70378fe59c",
+   "bytes": 137066
+  },
+  {
+   "path": "assets/art/bg_beach.webp",
+   "sha256": "0c2560a857b88c654b8d344a23227cf2125244bbed4c35ada61d82d0fbbb06d5",
+   "bytes": 21882
+  },
+  {
+   "path": "assets/art/bg_city.webp",
+   "sha256": "fdf904dde21747938c6cd955e9a128e494ec7be29f2a78369f13cc0c3a765407",
+   "bytes": 23614
+  },
+  {
+   "path": "assets/art/bg_desert.webp",
+   "sha256": "73d58f3ff0af4d4ffaebce527f1c7b0185826028d12c90f5d8e86a8bed054f2a",
+   "bytes": 23492
+  },
+  {
+   "path": "assets/art/bg_dungeon.webp",
+   "sha256": "261877899ef619e14a150c4f71f87f97f644310a94c8ee4f46ab7767577af625",
+   "bytes": 177986
+  },
+  {
+   "path": "assets/art/bg_forest.webp",
+   "sha256": "b433993374b95c8c7023bd08f11db514c028b393dc4c40b65869c97e9aacd7ad",
+   "bytes": 25982
+  },
+  {
+   "path": "assets/art/bg_grassland.webp",
+   "sha256": "c408c85bf88b09fb240922981c1ed5bee610cbc55f5a9efbcc858c2acba6745f",
+   "bytes": 21896
+  },
+  {
+   "path": "assets/art/bg_pets.webp",
+   "sha256": "dfcacbd808ee510fdd5c066aa4f4fbab2de8114846ed945878403e786a035758",
+   "bytes": 132078
+  },
+  {
+   "path": "assets/art/bg_shop.webp",
+   "sha256": "d727ba0a2ad2529d5665cbbc4c72abc3c967147ba9cf7874eb3e61c6d9f3de11",
+   "bytes": 253880
+  },
+  {
+   "path": "assets/art/bg_snow.webp",
+   "sha256": "4e2821f21c0f8aae98f8054571c1abb032b91f5dd9f2765af25eeaed29e30c31",
+   "bytes": 23000
+  },
+  {
+   "path": "assets/art/bg_volcano.webp",
+   "sha256": "1218de3f4f53f1fb6ece7c69c19e4eb1154f4c36df78aeefa3108415860468b9",
+   "bytes": 54850
+  },
+  {
+   "path": "assets/art/bg_waterfall.webp",
+   "sha256": "ec555993fedfd4fd7ab898f8f1f6f9685a2c950818b4432b98f8898041407cbd",
+   "bytes": 32510
+  },
+  {
+   "path": "assets/art/bullet_chakram.webp",
+   "sha256": "9c285695dd0e0d8d10796008017ce8280aa01a478f81f98d5e883293c2a56956",
+   "bytes": 6698
+  },
+  {
+   "path": "assets/art/bullet_grenade.webp",
+   "sha256": "77de7ccef71388a7b4728a23240b8bfb7e182493763aa989381ffa858e30bf1c",
+   "bytes": 2216
+  },
+  {
+   "path": "assets/art/bullet_knife.webp",
+   "sha256": "066f03e01fc87d2b5ea2c828bb8803a390c1394e28e8223dbcb93bb87c3eadbb",
+   "bytes": 2140
+  },
+  {
+   "path": "assets/art/bullet_pet_earth.webp",
+   "sha256": "87a5edc7550606d448bdbe1953884ff81418ab3afb24b2e0b0c8052fe0544e6f",
+   "bytes": 2532
+  },
+  {
+   "path": "assets/art/bullet_pet_fire.webp",
+   "sha256": "7172c14986a9e6558d2fea17ef2985f16a8525e1c0065bc593b8657ce5552331",
+   "bytes": 2000
+  },
+  {
+   "path": "assets/art/bullet_pet_ice.webp",
+   "sha256": "a4e80f1e6a04f03ad860525876858ce06a1e7f1f82880cfd890e50c4d351e947",
+   "bytes": 2564
+  },
+  {
+   "path": "assets/art/bullet_pet_thunder.webp",
+   "sha256": "757ae3f48fde57b12b0ebea499766c58a5f202d7e2e0e3473eba8d4bf7ee25e4",
+   "bytes": 2520
+  },
+  {
+   "path": "assets/art/bullet_pet_wind.webp",
+   "sha256": "82bf8f8c67e3e8c633786730b51b93191d080336a9dca01f2b7dae492447848a",
+   "bytes": 2494
+  },
+  {
+   "path": "assets/art/bullet_venom.webp",
+   "sha256": "93e754db167e3e844c1fc3c92b3dae31d255d3b45411057e4281c41aa557dd7a",
+   "bytes": 2324
+  },
+  {
+   "path": "assets/art/dungeon_egg.webp",
+   "sha256": "6856727cf0ec16cc278d1f5d4328d8457c5e9205006bcceb368f62538ce304cd",
+   "bytes": 14680
+  },
+  {
+   "path": "assets/art/dungeon_gear.webp",
+   "sha256": "7241783b4d79349c202ef4b4ce3984dc9bb243768252dcfa836d2461f723819f",
+   "bytes": 7580
+  },
+  {
+   "path": "assets/art/dungeon_gold.webp",
+   "sha256": "419eb31b81709b5d3702dc527a0211d929168a028263c04aeee61300558372a3",
+   "bytes": 9042
+  },
+  {
+   "path": "assets/art/dungeon_shard.webp",
+   "sha256": "82ed81fc3691780429d88249f9da214643483afef1fbc1521c1bb2b6c788503b",
+   "bytes": 12066
+  },
+  {
+   "path": "assets/art/enemy_armored.webp",
+   "sha256": "e266fbfc7398a146f9dd73fa5911aa3584a2b55aad430569bb270f23dda01d44",
+   "bytes": 8820
+  },
+  {
+   "path": "assets/art/enemy_boss.webp",
+   "sha256": "6854c08370a245c441508cd2b4040b9713506fc9300f1878253e4d1e051977a4",
+   "bytes": 21750
+  },
+  {
+   "path": "assets/art/enemy_cell.webp",
+   "sha256": "8ca5472f7630f3333d5fed2b1e6e9eca17747a5f8a77464e1b3f29b9286946e9",
+   "bytes": 9428
+  },
+  {
+   "path": "assets/art/enemy_chest.webp",
+   "sha256": "adead3698d34fa1ba76d286c83be613762602dc4fd232e28815ac3cc1f48f91a",
+   "bytes": 18794
+  },
+  {
+   "path": "assets/art/enemy_mini.webp",
+   "sha256": "e64418205ed40738558ae081ba789db859d93ebb2dce98a41edc2e2ea67fa9a9",
+   "bytes": 5354
+  },
+  {
+   "path": "assets/art/enemy_raid_boss.webp",
+   "sha256": "7bcda16887bd5aac67ebf36d685c293c300f4e4638bce82de057b5e8aabc4bfc",
+   "bytes": 33122
+  },
+  {
+   "path": "assets/art/enemy_shielded.webp",
+   "sha256": "4d509789e615573aae7f94dfc0ccf90e2f0ea77b482726faad5494f5fc58e4b8",
+   "bytes": 21808
+  },
+  {
+   "path": "assets/art/enemy_splitter.webp",
+   "sha256": "d2e35bbb686801c86e322734357ae2a53a285be534de82b914e5a1bf8d5ee6a8",
+   "bytes": 10458
+  },
+  {
+   "path": "assets/art/equip_armor.webp",
+   "sha256": "f540b1253e2ef029454fa7d239897979ae46963c90999ee65a45365577b49f93",
+   "bytes": 9120
+  },
+  {
+   "path": "assets/art/equip_boots.webp",
+   "sha256": "bc04883281a5b1d225de25afc1453d29b5e2b12f5880e45837e61c1ad805f7a5",
+   "bytes": 7104
+  },
+  {
+   "path": "assets/art/equip_gloves.webp",
+   "sha256": "243b3440119436d98a83edaa49805e6644d6ec17cdd13a21ff49557c4b7e6550",
+   "bytes": 10610
+  },
+  {
+   "path": "assets/art/equip_helmet.webp",
+   "sha256": "81dc9b1d8f2946845da9720808bc44ec454a43cfdbe24394ddc9dbad0d9f1c49",
+   "bytes": 8392
+  },
+  {
+   "path": "assets/art/frame_blue.webp",
+   "sha256": "ba5205ab7865c04d3317cc7343f9bf6602162f53f9c7b71e042f8efc6868f7a3",
+   "bytes": 8940
+  },
+  {
+   "path": "assets/art/frame_gold.webp",
+   "sha256": "c93b2fcd503c63988f8b04a991e104570421e14ea0e88477af88e2bffa4d91fb",
+   "bytes": 9460
+  },
+  {
+   "path": "assets/art/frame_green.webp",
+   "sha256": "627103a71108d4d438a64665f69f693049e5df0286baf32a6d914fdf8bb6f030",
+   "bytes": 8908
+  },
+  {
+   "path": "assets/art/frame_purple.webp",
+   "sha256": "a15909bc740e2c6e05a09fa4a91bd747ef147fb905ec715488c1356c1e72f15d",
+   "bytes": 8564
+  },
+  {
+   "path": "assets/art/frame_red.webp",
+   "sha256": "b64775b8b8a6b40e1fb8eb855fdd5900095f3945f40ba932efd835f74d2d97c8",
+   "bytes": 8996
+  },
+  {
+   "path": "assets/art/fx_slash.webp",
+   "sha256": "003f69e90bcabbed038e19848779e00d344169857e194b129b0c6ec1a4c54dd5",
+   "bytes": 10414
+  },
+  {
+   "path": "assets/art/fx_sword.webp",
+   "sha256": "3593ac76d112e0497719fb8e9983745d1752178e74c8014820fec20647d8e979",
+   "bytes": 3186
+  },
+  {
+   "path": "assets/art/hall_trophy.webp",
+   "sha256": "551df04aa53c647b3ceadd2cb6ec8710d3e83a9a87995efda8894ed1dc6d46b9",
+   "bytes": 11292
+  },
+  {
+   "path": "assets/art/icon_energy.webp",
+   "sha256": "0584947361efd3296fb673bb1cb88399ac4bdd93a986efca4999c98b3ef0621e",
+   "bytes": 3698
+  },
+  {
+   "path": "assets/art/icon_gem.webp",
+   "sha256": "fd65aa9c51bf9edf7d3e7e9c26ecfff7d500efa5a31b61acad6412467033adea",
+   "bytes": 3424
+  },
+  {
+   "path": "assets/art/icon_gold.webp",
+   "sha256": "4d0ee855b393656acbbb46051ecda588ca7ac7054d169d9976563e67af6483c8",
+   "bytes": 4518
+  },
+  {
+   "path": "assets/art/icon_shard.webp",
+   "sha256": "da22cfd81001a9c3d020ef78974bd38ed7d4144168bbbd4bf6d92194ee81d5da",
+   "bytes": 4006
+  },
+  {
+   "path": "assets/art/icon_ticket.webp",
+   "sha256": "54fef2a6ce16dcc0c092fd8f171c92bb52d6f8aa185ad1d974b4db00d1e18c1d",
+   "bytes": 3086
+  },
+  {
+   "path": "assets/art/item_chest_common.webp",
+   "sha256": "14e34e2e6d62b9ba65c980705cc251af40df24385bdcf419939f286767c85248",
+   "bytes": 9666
+  },
+  {
+   "path": "assets/art/item_chest_epic.webp",
+   "sha256": "95d5610d16fb40de1c209d1be56df68711094a1d6b8b1512f964dfa9eb477168",
+   "bytes": 15548
+  },
+  {
+   "path": "assets/art/item_chest_rare.webp",
+   "sha256": "c141203afce1ba0bc35b9eacd011d822f74a1ef227c262d0a81f58512d047e98",
+   "bytes": 10632
+  },
+  {
+   "path": "assets/art/item_egg_common.webp",
+   "sha256": "2384a6183512135b529d866f05d55ad1d6153ead22a4a08e9155eb5180115803",
+   "bytes": 11044
+  },
+  {
+   "path": "assets/art/item_egg_rare.webp",
+   "sha256": "f3d6322a971079e34ffe84be2cd513242907034cc9e04ee1eefe2848f0c525fa",
+   "bytes": 13338
+  },
+  {
+   "path": "assets/art/item_progress_chest.webp",
+   "sha256": "c38e241f923d60613e65a82d9d39758be4a8d89d86fe8ea8ca9d8fb70a49e3b3",
+   "bytes": 15358
+  },
+  {
+   "path": "assets/art/lobby_bg.webp",
+   "sha256": "7f4d96981079b03083caaf530dbe8d56de00169175a8fe9b6ef30481e05c2e4b",
+   "bytes": 350718
+  },
+  {
+   "path": "assets/art/login_bg.webp",
+   "sha256": "e9c0e6fe868112523286dcbaaae7825bfe8d94f5a83c8f733ff39a05624b7657",
+   "bytes": 297804
+  },
+  {
+   "path": "assets/art/pet_bolt_cat.webp",
+   "sha256": "afee6ce6ec1584d289600d0b8552bcaa583dadc78bd8465d89376cb992befdac",
+   "bytes": 33782
+  },
+  {
+   "path": "assets/art/pet_cloud_sheep.webp",
+   "sha256": "a553b85a5edd86ac25c29d6a5527a42cf88045c75501143f96eef6e3133c4219",
+   "bytes": 40036
+  },
+  {
+   "path": "assets/art/pet_egg_hen.webp",
+   "sha256": "8e0a74e8163fab88834bb29615b1ab2d1029d4b88240fbd1c4b9e44dfef8e122",
+   "bytes": 27172
+  },
+  {
+   "path": "assets/art/pet_ember_pig.webp",
+   "sha256": "3b6d8cd757559b15b719a527755b25856a8cdefd3dc7833312f8ebb8370c349b",
+   "bytes": 24534
+  },
+  {
+   "path": "assets/art/pet_flame_dog.webp",
+   "sha256": "91f506181861f084e649f2782e46d5f2c685ac1e0e48275dfd48346721ab152d",
+   "bytes": 34316
+  },
+  {
+   "path": "assets/art/pet_frost_sheep.webp",
+   "sha256": "29b3621b8ee19e71d0bda828bcaf967929d51efae689769d6294272d3c8834c3",
+   "bytes": 40992
+  },
+  {
+   "path": "assets/art/pet_gem_mouse.webp",
+   "sha256": "0efa498aa4bd8bc6d7d6518a80e99600b1ac8d15e9df0481c60876ff1ee1bf38",
+   "bytes": 36062
+  },
+  {
+   "path": "assets/art/pet_moon_rabbit.webp",
+   "sha256": "18d929682c114632db0e23c4830d1a28ce0fd89fdfdc72b45fd8db676f680a54",
+   "bytes": 33486
+  },
+  {
+   "path": "assets/art/pet_mud_pig.webp",
+   "sha256": "0f5c1c8274bd8510f333d8e2e33d405237746e3272f2b067fe3a096652ab7cdf",
+   "bytes": 30020
+  },
+  {
+   "path": "assets/art/pet_ninja_cat.webp",
+   "sha256": "91b2e10d9faaf638f1abfd11d0a8a45b9cc81c16f9bf3c3b5ce6e21b9a31167f",
+   "bytes": 31940
+  },
+  {
+   "path": "assets/art/pet_peck_chick.webp",
+   "sha256": "ee7f8753681649684f8ca8f4858d21306626b145feea2ca1c2eae0e06e193e45",
+   "bytes": 18720
+  },
+  {
+   "path": "assets/art/pet_rocket_rabbit.webp",
+   "sha256": "5d3e399f1ce82c2c4b2231e25e77a9eab786a9de324fbfd3db083434ea182532",
+   "bytes": 39636
+  },
+  {
+   "path": "assets/art/pet_rush_ox.webp",
+   "sha256": "eb9bfca6bbcbcdc76ebaf5e5ceb1914e2cb8f34f234a9ba14bf25d7fb0e4f296",
+   "bytes": 37090
+  },
+  {
+   "path": "assets/art/pet_scout_dog.webp",
+   "sha256": "b9d6df5353ca1d22d0bd3bf05e7208eea5738e77d1f85d2f66a44cfb6648e581",
+   "bytes": 33192
+  },
+  {
+   "path": "assets/art/pet_spark_mouse.webp",
+   "sha256": "426c915b4ca5ccc546eaeca7caf20bcb4a7824640001bade9323fb8648276f38",
+   "bytes": 42750
+  },
+  {
+   "path": "assets/art/pet_thunder_ox.webp",
+   "sha256": "97da482ed17beb741b43f837506d990fc1fa435892099d63326b86de8a0a68e4",
+   "bytes": 40284
+  },
+  {
+   "path": "assets/art/skin_archer.webp",
+   "sha256": "389bfc4b44cd0c49566aaf2660400b8e82a1fb98d8aef668127fb895b2268961",
+   "bytes": 35064
+  },
+  {
+   "path": "assets/art/skin_cadet.webp",
+   "sha256": "f66f033049cc9600c95db58bded7a3be484981f1d0879ec0458b7427a595602d",
+   "bytes": 35558
+  },
+  {
+   "path": "assets/art/skin_centurion.webp",
+   "sha256": "6b929bfc8b73d57f28abfc31bb806738fe2b0548465b39a3a9c1b0e9bf9181fc",
+   "bytes": 39208
+  },
+  {
+   "path": "assets/art/skin_commander.webp",
+   "sha256": "a6ca757e46a7d411ee9c2108c4f825be228b4590f8e771aa4376ffbdb4b11cb5",
+   "bytes": 56856
+  },
+  {
+   "path": "assets/art/skin_commander_f.webp",
+   "sha256": "8290947335838dfe2e2145105420ea168b0b1abb00c964ff256dc2cfa9175890",
+   "bytes": 56384
+  },
+  {
+   "path": "assets/art/skin_knight.webp",
+   "sha256": "044558d81020f3a67ad676a19894257c70a5c5e84085abca995247819ef1594f",
+   "bytes": 42640
+  },
+  {
+   "path": "assets/art/skin_musketeer.webp",
+   "sha256": "cf5ca93c5293bcc77fc49e1af11fe4e43d56762f60b6e51e54b1815327ce3453",
+   "bytes": 46064
+  },
+  {
+   "path": "assets/art/skin_pirate.webp",
+   "sha256": "23fd63d7536fcc1ae06c7b3137d6b6c74c9af86622edc70236a43e9f7fc28323",
+   "bytes": 42446
+  },
+  {
+   "path": "assets/art/skin_samurai.webp",
+   "sha256": "b7110a920942e4ca0ef4ba988b427298d7a7e83fef67d047e546baa9db098c5c",
+   "bytes": 40704
+  },
+  {
+   "path": "assets/art/skin_viking.webp",
+   "sha256": "0bbf7e1a780f65f2f0fe2dd58eae98c87b5206c3d8e0bc201f73f85311aaaf3f",
+   "bytes": 41420
+  },
+  {
+   "path": "assets/art/tab_battle.webp",
+   "sha256": "16f0779e9fdcd86c7681301eb40f0b1d3db48c9054b52c5bd46a853e4ddcdc21",
+   "bytes": 6778
+  },
+  {
+   "path": "assets/art/tab_character.webp",
+   "sha256": "cc8b505210a0d21a0d5846f8052525f8cfb7b6ed0e837c2e67c4264f9dff6f2d",
+   "bytes": 6572
+  },
+  {
+   "path": "assets/art/tab_events.webp",
+   "sha256": "f62f98578c9f4603c9bf88a540cf1a5af1eb39c93785f28c4b6ddfe9fd609a3c",
+   "bytes": 6046
+  },
+  {
+   "path": "assets/art/tab_pets.webp",
+   "sha256": "65da183ebd55a6ba961a115b78293a3d61b7a87b1c3afa6a98aa2bd650d5329a",
+   "bytes": 7088
+  },
+  {
+   "path": "assets/art/tab_shop.webp",
+   "sha256": "e29da822770653fd5267024deece88d7622f03472585cffacfb57d3e5ee0861f",
+   "bytes": 4956
+  },
+  {
+   "path": "assets/art/tab_weapons.webp",
+   "sha256": "b4d5356f2d2afdae77070c6c38e43324bea37d57420fa972b2aba8ef1c48d844",
+   "bytes": 6820
+  },
+  {
+   "path": "assets/art/ui_button_confirm.webp",
+   "sha256": "2ceebab0abb54609a49925508f6b470c7854e96bc77e25eb144d71893a12e68b",
+   "bytes": 2458
+  },
+  {
+   "path": "assets/art/ui_button_danger.webp",
+   "sha256": "139d574a7d84d7e6a732ee70ba1b2e3fc06d997f42469ae43cc8bff175995d21",
+   "bytes": 2526
+  },
+  {
+   "path": "assets/art/ui_button_primary.webp",
+   "sha256": "56a7e25403df9971e4c191d0c3c16827cb87a2630d66e9f2d82435d857515f5b",
+   "bytes": 2454
+  },
+  {
+   "path": "assets/art/ui_button_secondary.webp",
+   "sha256": "9a1e3cc0a0153dc3b6cb44142afa027a8d8782e13ac636c661c66679223d300b",
+   "bytes": 2238
+  },
+  {
+   "path": "assets/art/ui_button_selected.webp",
+   "sha256": "c4a56536adcdd1b2f1914f17045968193be832eb69d671561c52a107ebc652e9",
+   "bytes": 3082
+  },
+  {
+   "path": "assets/art/ui_panel.webp",
+   "sha256": "2ae99128508c17188ca877b20512a6b02dcaa55875e2eb35852ce48551686cbe",
+   "bytes": 2748
+  },
+  {
+   "path": "assets/art/ui_topbar.webp",
+   "sha256": "e1e145718c1890916732a94f9b17a4509e492cb78865cbe39cdf131c48d50569",
+   "bytes": 2744
+  },
+  {
+   "path": "assets/art/weapon_arc.webp",
+   "sha256": "1e7ed87602bf0dddb39c9579b26ca0e1615aa773639d0d26c0b00c43a355b57d",
+   "bytes": 19464
+  },
+  {
+   "path": "assets/art/weapon_beam.webp",
+   "sha256": "df61deebf1c17d32059a43cb523592da2070728dac42197ef3e0ae17161a09f5",
+   "bytes": 12836
+  },
+  {
+   "path": "assets/art/weapon_cannon.webp",
+   "sha256": "82943a7e359fa7504c928b7307821729a23c4d54feb2954075fce6607ea5b688",
+   "bytes": 13628
+  },
+  {
+   "path": "assets/art/weapon_chakram.webp",
+   "sha256": "01e1993fc0eeb8eb316f01dd1687a18b4ab4470fd2b275c2c3c95a5600f372da",
+   "bytes": 21838
+  },
+  {
+   "path": "assets/art/weapon_cluster.webp",
+   "sha256": "42c7163fe8021a3d78abde325a54ef38764e5b32daaaf43ec68eccdd9c9bb000",
+   "bytes": 15702
+  },
+  {
+   "path": "assets/art/weapon_cryo.webp",
+   "sha256": "6d8934876e323103456bf1db3c9dcbcc462620fea3ba6db260b17de7a74d2ddc",
+   "bytes": 18970
+  },
+  {
+   "path": "assets/art/weapon_gatling.webp",
+   "sha256": "d86b8cdf91ef7b831613ab9122d4d199ee46f27b9ee986a4cd9a30b25e11b087",
+   "bytes": 12722
+  },
+  {
+   "path": "assets/art/weapon_grenade.webp",
+   "sha256": "4dc590ca61cae7d55bf4478813f3cb999c43d0e41d439a599de58009835afbec",
+   "bytes": 11980
+  },
+  {
+   "path": "assets/art/weapon_hunter.webp",
+   "sha256": "b455d0b03c234eb0d75e575ba94960b6cc0f2b73a2ac7adf264fe86e634d433e",
+   "bytes": 13212
+  },
+  {
+   "path": "assets/art/weapon_iaido.webp",
+   "sha256": "bcbd90ae94c832dfb0c1167598bbcf9e137fa09607d46df98b2e347aaa0c0acf",
+   "bytes": 10930
+  },
+  {
+   "path": "assets/art/weapon_knives.webp",
+   "sha256": "c086aa351424a5456b95c17e29749b3ef18f0f9b0682b5a3eef349e80306df7f",
+   "bytes": 23848
+  },
+  {
+   "path": "assets/art/weapon_lance.webp",
+   "sha256": "ad4e450e65cbe44da60de15887532ed5b3ef336aa95404c477fcf38861bc8300",
+   "bytes": 12060
+  },
+  {
+   "path": "assets/art/weapon_missile.webp",
+   "sha256": "040d36e4bc70e32dff135bcdc97551fe43ca90b660c3fb338896292192f65919",
+   "bytes": 12192
+  },
+  {
+   "path": "assets/art/weapon_mortar.webp",
+   "sha256": "60fe3938266a98501e922faa4cba20e70bc928a0801f4853426a557365cdd53c",
+   "bytes": 12478
+  },
+  {
+   "path": "assets/art/weapon_orbital.webp",
+   "sha256": "5c673388fdffb49cf5da536651ebb5a54056b19b673b2543f54f41c963ed4c5e",
+   "bytes": 18192
+  },
+  {
+   "path": "assets/art/weapon_prism.webp",
+   "sha256": "1804e842ccaa0978835bf910701fef736621e4e8ab9d147627c1dd97257ef687",
+   "bytes": 12074
+  },
+  {
+   "path": "assets/art/weapon_quake.webp",
+   "sha256": "8ab4b9d504576e6fc3a46d16c244fc228bbc64768e1a3acf0515ec7dc1cfdba2",
+   "bytes": 19616
+  },
+  {
+   "path": "assets/art/weapon_railgun.webp",
+   "sha256": "e18b43e5fdddf2c5f163a5fa3fd808cd673268b77a5b8b653a503a09b8e26441",
+   "bytes": 15460
+  },
+  {
+   "path": "assets/art/weapon_scatter.webp",
+   "sha256": "c63aeb847919fdb87724ad889c1158829bb98a55688a849dcdbfff24ae53a4a4",
+   "bytes": 12872
+  },
+  {
+   "path": "assets/art/weapon_singularity.webp",
+   "sha256": "267dc61f12c3c828562c74144bdb4a71055974360740ea95f6db82d008769060",
+   "bytes": 23278
+  },
+  {
+   "path": "assets/art/weapon_sniper.webp",
+   "sha256": "89b8b7ff4dcfd275d0e3347e67a7364e7271fa4e34ccb115a0070d0e6b8c096a",
+   "bytes": 9972
+  },
+  {
+   "path": "assets/art/weapon_sunflare.webp",
+   "sha256": "8bb50f763a1cf266fb17470c014eec2c1f626adbd10f03547b27a88e0e6ab8ff",
+   "bytes": 13480
+  },
+  {
+   "path": "assets/art/weapon_swordrain.webp",
+   "sha256": "e6012bb2cbe3b80fb9cba9e93762a903e00a794e1b742f1612a4dbe331fae3ee",
+   "bytes": 32506
+  },
+  {
+   "path": "assets/art/weapon_swordwave.webp",
+   "sha256": "0b6bfeaafaaa8c01f6fa578fe4e9bc34a2a31fe12b76c8a49b1771d039480dde",
+   "bytes": 17792
+  },
+  {
+   "path": "assets/art/weapon_venom.webp",
+   "sha256": "a5dce577fd1a3314d11d359740f7c080f98095da239cbf75df35eeeed5428671",
+   "bytes": 20538
+  },
+  {
+   "path": "skeleton/commander_arm_l.webp",
+   "sha256": "0c9bb50e9d781198139aac7102739d69fa77723cde6d78349543a6e4cfef33d5",
+   "bytes": 9686
+  },
+  {
+   "path": "skeleton/commander_arm_r.webp",
+   "sha256": "e9f041d6359dae693af7ba9e552ef6b8d3ae26bf2417d43bf25093909b9b1bae",
+   "bytes": 10498
+  },
+  {
+   "path": "skeleton/commander_body.webp",
+   "sha256": "c94fd3975c2ef4e65b9fa2e70b611816e3aeafce94b45c20edbdb7d2e7473787",
+   "bytes": 20100
+  },
+  {
+   "path": "skeleton/commander_head.webp",
+   "sha256": "5f60b3eb5bd3d38a4674b1373cbeabd766fac73567e86a94bf15603a06c4d90e",
+   "bytes": 15154
+  },
+  {
+   "path": "skeleton/commander_leg_l.webp",
+   "sha256": "c7ff2121f7fd7c6d53387ed7bbff2407621ee73e5340a5dc56dff2d6164b891c",
+   "bytes": 11944
+  },
+  {
+   "path": "skeleton/commander_leg_r.webp",
+   "sha256": "4a8590ca4d095df19b14572fae1f40885be2147068b471c520fdfa123b6ca0f6",
+   "bytes": 11832
+  },
+  {
+   "path": "skeleton/commander_weapon.webp",
+   "sha256": "f8e566aef39a89781c59785c14a8f406bcf579da34b3686cb122d6e8b8755ebf",
+   "bytes": 13146
+  },
+  {
+   "path": "skeleton/pet_body.webp",
+   "sha256": "a5dac2b1a16fb47b8cb055c9617ecea5386dc61bd0f261dad884449a438138c5",
+   "bytes": 20810
+  },
+  {
+   "path": "skeleton/pet_head.webp",
+   "sha256": "4a065592c06db4b55510c5f59f2c8060e9a8d93dffb63ebdaf24f8a9d85d20e9",
+   "bytes": 22960
+  },
+  {
+   "path": "skeleton/pet_tail.webp",
+   "sha256": "b8b27cd3e5e7b3f98614942b84b143693ba977a3792e97b61f29e46f2c998368",
+   "bytes": 12544
+  },
+  {
+   "path": "skeleton/skeleton_commander.webp",
+   "sha256": "bbc1b4cd50f85d250c2639206dcd6faefa6a0d908ea831137c9b24c85f8e5194",
+   "bytes": 36662
+  },
+  {
+   "path": "skeleton/skeleton_pet.webp",
+   "sha256": "29bfd3918565ffdab3abd63af8fa2d776572dee39dd3877eb5134a807b967252",
+   "bytes": 24234
+  }
+ ]
+}
