@@ -39,6 +39,20 @@ var player: Player
 var overcharge := 0.0
 ## 附加在 source 的其他資料（磁軌砲的 armor_pierce 等）。
 var extra_source: Dictionary = {}
+## 光矛「助跑」：每飛 100 像素傷害 +dist_bonus。
+var dist_bonus := 0.0
+## 飛輪「迴旋」：飛出 return_after 像素後折返飛回 return_to（砲台），回程傷害乘 back_x，回程可以再打中同一隻。
+var return_after := 0.0
+var return_to: Node2D = null
+var back_x := 1.0
+## 稜鏡分出來的光不再分裂。
+var can_split := true
+## 不是零就換成這個大小的碰撞框（劍氣、飛輪比一般子彈寬）。
+var hit_size := Vector2.ZERO
+
+var _start := Vector2.ZERO
+var _traveled := 0.0
+var _returning := false
 
 var _hit_ids: Dictionary = {}
 var _hits := 0
@@ -46,7 +60,12 @@ var _spent := false
 
 
 func _ready() -> void:
+	_start = position
 	area_entered.connect(_on_area_entered)
+	if hit_size != Vector2.ZERO:
+		var rect := RectangleShape2D.new()
+		rect.size = hit_size
+		($CollisionShape2D as CollisionShape2D).shape = rect
 	if is_crit:
 		scale = Vector2(1.5, 1.5)
 
@@ -58,6 +77,18 @@ func _physics_process(delta: float) -> void:
 		else:
 			homing_target = null
 	position += velocity * delta
+	_traveled += velocity.length() * delta
+	if return_after > 0.0:
+		if not _returning and _traveled >= return_after:
+			_returning = true
+			_hit_ids.clear()
+			damage *= back_x
+		if _returning and is_instance_valid(return_to):
+			var to := return_to.global_position + Vector2(0, -60)
+			velocity = (to - position).normalized() * velocity.length()
+			if position.distance_to(to) < 50.0:
+				queue_free()
+				return
 	if spin_speed != 0.0:
 		rotation += spin_speed * delta
 	elif homing_target != null:
@@ -92,7 +123,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	_hit_ids[id] = true
 	var hit_pos := cell.position
-	var amount := damage * (1.0 + overcharge * _hits)
+	var amount := damage * (1.0 + overcharge * _hits) * (1.0 + dist_bonus * _traveled / 100.0)
 	if player and weapon_id != "":
 		amount *= player.focus_multiplier(cell)
 	var source := {"weapon": weapon_id, "crit": is_crit}
@@ -132,6 +163,31 @@ func _splash(center: Vector2, hit: ChainCell, radius_px: float, amount: float, t
 
 func _draw() -> void:
 	if Art.draw_centered(self, art_id, art_size):
+		return
+	if placeholder_shape == 2:
+		# 月牙刀光（劍氣）：寬寬的弧形，凸面朝上
+		var w := art_size.x * 0.5
+		var pts := PackedVector2Array()
+		for i in 13:
+			var a := PI + PI * i / 12.0
+			pts.append(Vector2(cos(a) * w, sin(a) * w * 0.38))
+		for i in 13:
+			var a := TAU - PI * i / 12.0
+			pts.append(Vector2(cos(a) * w * 0.8, sin(a) * w * 0.18 + 6.0))
+		draw_colored_polygon(pts, Color(color.r, color.g, color.b, 0.75))
+		draw_polyline(pts.slice(0, 13), Color(1, 1, 1, 0.95), 3.0)
+		return
+	if placeholder_shape == 3:
+		# 飛刀
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -radius * 2.4), Vector2(radius * 0.6, 0), Vector2(0, radius * 0.6), Vector2(-radius * 0.6, 0)]), color)
+		draw_rect(Rect2(-radius * 0.35, radius * 0.5, radius * 0.7, radius * 1.4), Color(0.55, 0.35, 0.2))
+		return
+	if placeholder_shape == 4:
+		# 飛輪：圓環 + 刃
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, color, 7.0)
+		for i in 6:
+			var d := Vector2.RIGHT.rotated(TAU * i / 6.0)
+			draw_colored_polygon(PackedVector2Array([d * radius, d.rotated(0.5) * (radius + 14.0), d.rotated(0.2) * (radius - 2.0)]), Color(1, 1, 1, 0.9))
 		return
 	if placeholder_shape == 1:
 		# 四角星形刀刃

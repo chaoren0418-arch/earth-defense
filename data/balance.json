@@ -69,43 +69,128 @@
   "weapons": {
     "cannon": {
       "unlock_stage": 0,
-      "rarity": "green"
+      "rarity": "green",
+      "category": "firearm"
     },
     "scatter": {
-      "unlock_stage": 10,
-      "rarity": "green"
+      "unlock_stage": 8,
+      "rarity": "green",
+      "category": "pierce"
+    },
+    "knives": {
+      "unlock_stage": 16,
+      "rarity": "green",
+      "category": "blade"
+    },
+    "grenade": {
+      "unlock_stage": 24,
+      "rarity": "green",
+      "category": "blast"
+    },
+    "venom": {
+      "unlock_stage": 32,
+      "rarity": "green",
+      "category": "element"
+    },
+    "hunter": {
+      "unlock_stage": 40,
+      "rarity": "blue",
+      "category": "firearm"
     },
     "beam": {
-      "unlock_stage": 20,
-      "rarity": "blue"
+      "unlock_stage": 48,
+      "rarity": "blue",
+      "category": "pierce"
+    },
+    "swordwave": {
+      "unlock_stage": 56,
+      "rarity": "blue",
+      "category": "blade"
     },
     "missile": {
-      "unlock_stage": 40,
-      "rarity": "blue"
-    },
-    "arc": {
-      "unlock_stage": 60,
-      "rarity": "red"
+      "unlock_stage": 64,
+      "rarity": "blue",
+      "category": "blast"
     },
     "cryo": {
-      "unlock_stage": 80,
-      "rarity": "red"
+      "unlock_stage": 72,
+      "rarity": "blue",
+      "category": "element"
     },
-    "railgun": {
-      "unlock_stage": 100,
-      "rarity": "purple"
+    "sniper": {
+      "unlock_stage": 80,
+      "rarity": "red",
+      "category": "firearm"
+    },
+    "lance": {
+      "unlock_stage": 88,
+      "rarity": "red",
+      "category": "pierce"
+    },
+    "iaido": {
+      "unlock_stage": 96,
+      "rarity": "red",
+      "category": "blade"
+    },
+    "cluster": {
+      "unlock_stage": 104,
+      "rarity": "red",
+      "category": "blast"
+    },
+    "arc": {
+      "unlock_stage": 112,
+      "rarity": "red",
+      "category": "element"
+    },
+    "gatling": {
+      "unlock_stage": 120,
+      "rarity": "purple",
+      "category": "firearm"
+    },
+    "prism": {
+      "unlock_stage": 128,
+      "rarity": "purple",
+      "category": "pierce"
+    },
+    "chakram": {
+      "unlock_stage": 136,
+      "rarity": "purple",
+      "category": "blade"
     },
     "mortar": {
-      "unlock_stage": 120,
-      "rarity": "purple"
+      "unlock_stage": 144,
+      "rarity": "purple",
+      "category": "blast"
     },
-    "singularity": {
-      "unlock_stage": 150,
-      "rarity": "gold"
+    "quake": {
+      "unlock_stage": 152,
+      "rarity": "purple",
+      "category": "element"
+    },
+    "railgun": {
+      "unlock_stage": 160,
+      "rarity": "gold",
+      "category": "firearm"
     },
     "orbital": {
-      "unlock_stage": 180,
-      "rarity": "gold"
+      "unlock_stage": 168,
+      "rarity": "gold",
+      "category": "pierce"
+    },
+    "swordrain": {
+      "unlock_stage": 176,
+      "rarity": "gold",
+      "category": "blade"
+    },
+    "singularity": {
+      "unlock_stage": 184,
+      "rarity": "gold",
+      "category": "blast"
+    },
+    "sunflare": {
+      "unlock_stage": 192,
+      "rarity": "gold",
+      "category": "element"
     }
   },
   "weapon_levels": {
