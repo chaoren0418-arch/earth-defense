@@ -22,6 +22,8 @@ I18n="*res://scripts/core/i18n.gd"
 PlayerData="*res://scripts/core/player_data.gd"
 AccountService="*res://scripts/core/account_service.gd"
 GameFlow="*res://scripts/core/game_flow.gd"
+Settings="*res://scripts/core/settings.gd"
+Sfx="*res://scripts/core/sfx.gd"
 
 [display]
 

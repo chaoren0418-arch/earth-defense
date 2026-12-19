@@ -1,13 +1,14 @@
 extends Node
 ## 帳號與連線（自動載入的單例，名稱 AccountService）。
 ##
-## 兩種模式：
+## 三種模式：
 ## - online：有設定伺服器網址且連得上。用訪客帳號（裝置 ID）登入，
-##   金幣、過關、升級都由伺服器計算後回傳，本機只是快取。
-## - offline：沒設定伺服器或連不上。所有計算在本機用同一套公式，
-##   存在 user://profile.json；之後連上線時把進度送上去合併。
+##   開戰前先跟伺服器拿「開戰憑證」，金幣、碎片、過關、升級、商店都由伺服器計算後回傳，本機只是快取。
+## - dev（開發模式）：沒設定伺服器（目前的測試版）。所有計算在本機用同一套規則（Rules），存在 user://profile.json。
+## - offline：有設定伺服器但連不上。防作弊：只能重打已經過的關當練習，沒有獎勵，
+##   也不能升級、買東西；新進度一定要連上伺服器才算。
 ##
-## 伺服器網址：專案設定 earth_defense/server_url（預設空白 = 離線）。
+## 伺服器網址：專案設定 earth_defense/server_url（預設空白 = 開發模式）。
 ## 也可以用環境變數 EARTH_DEFENSE_SERVER 覆蓋（自動測試用）。
 ## 狀態文字存成翻譯 key（status_key、status_args），顯示時才翻譯。
 
@@ -20,6 +21,8 @@ var status_key := "account.not_logged_in"
 var status_args: Dictionary = {}
 var logged_in := false
 var api: ApiClient
+## 伺服器發的開戰憑證（線上模式）。
+var _battle_id := ""
 
 
 func _ready() -> void:
@@ -39,16 +42,28 @@ func is_online() -> bool:
 	return mode == "online"
 
 
+func is_dev() -> bool:
+	return mode == "dev"
+
+
+## 能不能改變進度（升級、購買、拿獎勵）：離線練習時不行。
+func can_progress() -> bool:
+	return mode == "online" or mode == "dev"
+
+
 func status_text() -> String:
 	return I18n.t(status_key, status_args)
 
 
-## 登入。有伺服器就用訪客帳號登入；沒有或失敗就進離線模式。
+## 登入。有伺服器就用訪客帳號登入；沒設定伺服器就進開發模式；連不上就進離線練習。
 func login(nickname: String) -> void:
 	api.base_url = server_url()
 	api.token = ""
 	if api.base_url == "":
-		_login_offline(nickname, "account.offline_no_server", {})
+		if not PlayerData.has_profile():
+			PlayerData.create_local(nickname)
+		logged_in = true
+		_set_status("dev", "account.dev_mode", {})
 		return
 	_set_status("online", "account.connecting", {})
 	var res := await api.post_json("/api/v1/auth/guest", {
@@ -56,20 +71,14 @@ func login(nickname: String) -> void:
 		"nickname": nickname,
 	})
 	if not res["ok"]:
-		if res["network_error"]:
-			_login_offline(nickname, "account.offline_unreachable", {})
-		else:
-			_login_offline(nickname, "account.offline_server_error", {"code": str(res["status"])})
+		_login_offline(nickname, "account.offline_unreachable" if res["network_error"] else "account.offline_server_error",
+			{} if res["network_error"] else {"code": str(res["status"])})
 		return
 	var data: Dictionary = res["data"]
 	api.token = String(data.get("token", ""))
-	var had_pending: bool = PlayerData.pending_sync
-	var local_progress: Dictionary = PlayerData.profile.duplicate(true)
 	PlayerData.replace(data.get("profile", {}))
 	logged_in = true
 	_set_status("online", "account.online", {})
-	if had_pending:
-		await _push_offline_progress(local_progress)
 
 
 func logout() -> void:
@@ -78,45 +87,98 @@ func logout() -> void:
 	_set_status("offline", "account.not_logged_in", {})
 
 
-## 回報戰鬥結果。回傳 {"reward": int, "first_clear": bool}。
-func report_battle(stage: int, cleared: bool, duration_sec: float) -> Dictionary:
-	if is_online():
+## 開戰前呼叫。回傳 {"ok": bool, "error": 錯誤代碼, "practice": 是否為離線練習}。
+func begin_battle(stage: int, difficulty: String, weapon_id: String) -> Dictionary:
+	_battle_id = ""
+	if mode == "offline":
+		if PlayerData.is_cleared(stage, difficulty):
+			return {"ok": true, "practice": true}
+		return {"ok": false, "error": "offline_new_stage"}
+	if not PlayerData.can_play(stage, difficulty):
+		return {"ok": false, "error": "stage_locked"}
+	if mode == "online":
+		var res := await api.post_json("/api/v1/battles/start", {"stage": stage, "difficulty": difficulty, "weapon": weapon_id})
+		if res["ok"]:
+			_battle_id = String(res["data"].get("battle_id", ""))
+			return {"ok": true}
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return await begin_battle(stage, difficulty, weapon_id)
+		return {"ok": false, "error": String(res["data"].get("error", "server"))}
+	return {"ok": true}
+
+
+## 回報戰鬥結果。回傳 {"gold", "gems", "shards": {武器: 數量}, "first_clear", "new_weapons", "practice"}。
+func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: float, weapon_id: String) -> Dictionary:
+	if mode == "online" and _battle_id != "":
 		var res := await api.post_json("/api/v1/battles/result", {
-			"stage": stage,
+			"battle_id": _battle_id,
 			"cleared": cleared,
 			"duration_sec": duration_sec,
 		})
+		_battle_id = ""
 		if res["ok"]:
 			var data: Dictionary = res["data"]
 			PlayerData.replace(data.get("profile", {}))
-			return {"reward": int(data.get("reward", 0)), "first_clear": bool(data.get("first_clear", false))}
+			var out: Dictionary = data.get("result", {})
+			return out
 		if res["network_error"]:
+			# 連線在戰鬥中斷掉：這場不算（防作弊），下次連上再打。
 			_go_offline_after_failure()
-		else:
-			push_warning("Server rejected battle result: %s" % str(res["data"]))
-			return {"reward": 0, "first_clear": false, "rejected": true}
-	var result: Dictionary = PlayerData.apply_battle_result_local(stage, cleared)
-	_mark_pending()
-	return result
+			return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "lost": true}
+		push_warning("Server rejected battle result: %s" % str(res["data"]))
+		return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "rejected": true}
+	if mode == "dev":
+		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id)
+	return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "practice": true}
 
 
-func upgrade_turret() -> bool:
-	if is_online():
-		var res := await api.post_json("/api/v1/turret/upgrade", {})
+func upgrade_turret() -> String:
+	return await _call_or_local("/api/v1/turret/upgrade", {}, func() -> String: return Rules.upgrade_turret(PlayerData.profile))
+
+
+func upgrade_weapon(weapon_id: String, use_gold: bool) -> String:
+	return await _call_or_local("/api/v1/weapons/upgrade", {"weapon": weapon_id, "use_gold": use_gold},
+		func() -> String: return Rules.upgrade_weapon(PlayerData.profile, weapon_id, use_gold))
+
+
+func buy(slot: String) -> String:
+	return await _call_or_local("/api/v1/shop/buy", {"slot": slot, "day": Rules.today()},
+		func() -> String: return String(Rules.buy(PlayerData.profile, slot, Rules.today()).get("error", "")))
+
+
+## 開背包裡的寶箱。回傳 {"error", "gold", "shards", "new_weapons"}。
+var last_open: Dictionary = {}
+
+
+func open_item(item_id: String) -> String:
+	last_open = {}
+	if mode == "online":
+		var res := await api.post_json("/api/v1/items/open", {"item": item_id})
 		if res["ok"]:
 			PlayerData.replace(res["data"].get("profile", {}))
-			return true
-		if not res["network_error"]:
-			return false
-		_go_offline_after_failure()
-	var ok: bool = PlayerData.upgrade_turret_local()
-	if ok:
-		_mark_pending()
-	return ok
+			last_open = res["data"].get("opened", {})
+			return ""
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return "offline"
+		return String(res["data"].get("error", "server"))
+	if mode == "dev":
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		last_open = Rules.open_chest(PlayerData.profile, item_id, rng)
+		var err := String(last_open.get("error", ""))
+		if err == "":
+			PlayerData.save_local()
+			PlayerData.changed.emit()
+		return err
+	return "offline"
 
 
 func select_weapon(weapon_id: String) -> bool:
-	if is_online():
+	if not PlayerData.owns(weapon_id):
+		return false
+	if mode == "online":
 		var res := await api.post_json("/api/v1/weapon/select", {"weapon": weapon_id})
 		if res["ok"]:
 			PlayerData.replace(res["data"].get("profile", {}))
@@ -124,10 +186,31 @@ func select_weapon(weapon_id: String) -> bool:
 		if not res["network_error"]:
 			return false
 		_go_offline_after_failure()
-	var ok: bool = PlayerData.select_weapon_local(weapon_id)
-	if ok:
-		_mark_pending()
-	return ok
+	# 選武器不算進度，離線也可以換（練習用）。
+	PlayerData.profile["selected_weapon"] = weapon_id
+	PlayerData.save_local()
+	PlayerData.changed.emit()
+	return true
+
+
+## 會改變進度的操作：線上送伺服器、開發模式在本機算、離線不允許。回傳錯誤代碼（成功是空字串）。
+func _call_or_local(path: String, body: Dictionary, local: Callable) -> String:
+	if mode == "online":
+		var res := await api.post_json(path, body)
+		if res["ok"]:
+			PlayerData.replace(res["data"].get("profile", {}))
+			return ""
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return "offline"
+		return String(res["data"].get("error", "server"))
+	if mode == "dev":
+		var err: String = local.call()
+		if err == "":
+			PlayerData.save_local()
+			PlayerData.changed.emit()
+		return err
+	return "offline"
 
 
 func device_id() -> String:
@@ -151,19 +234,6 @@ func _login_offline(nickname: String, key: String, args: Dictionary) -> void:
 
 func _go_offline_after_failure() -> void:
 	_set_status("offline", "account.offline_lost", {})
-
-
-func _mark_pending() -> void:
-	if server_url() != "":
-		PlayerData.pending_sync = true
-		PlayerData.save_local()
-
-
-## 把離線時的進度送上伺服器合併（伺服器取較高的進度）。
-func _push_offline_progress(local_profile: Dictionary) -> void:
-	var res := await api.put_json("/api/v1/profile", {"profile": local_profile})
-	if res["ok"]:
-		PlayerData.replace(res["data"].get("profile", {}))
 
 
 func _set_status(new_mode: String, key: String, args: Dictionary) -> void:

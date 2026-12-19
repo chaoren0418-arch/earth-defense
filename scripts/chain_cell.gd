@@ -6,8 +6,13 @@ extends Area2D
 ##   armored  裝甲怪：動能傷害減半
 ##   shielded 護盾怪：能量傷害減半
 ##   chest    寶箱怪：打倒可抽卡
+##   boss     關主：每 10 關在鏈頭，體型大、血很多
+##   splitter 分裂怪：打倒會裂成 2 隻小怪（分裂機制的關卡才有）
+##   mini     分裂出來的小怪
 
 signal died(cell: ChainCell)
+## 每次受到傷害（含暴擊旗標），給傷害數字與音效用。
+signal damaged(cell: ChainCell, amount: int, crit: bool)
 
 const RADIUS := 46.0
 const ART_IDS := {
@@ -15,26 +20,48 @@ const ART_IDS := {
 	"armored": "enemy_armored",
 	"shielded": "enemy_shielded",
 	"chest": "enemy_chest",
+	"boss": "enemy_boss",
+	"splitter": "enemy_splitter",
+	"mini": "enemy_mini",
 }
+const SIZES := {"boss": 68.0, "mini": 30.0}
 
 var max_hp := 1
 var hp := 1
 var kind := "normal"
+var radius := RADIUS
 ## 抗性屬性受到的傷害倍率（例：0.5 = 減半）。
 var resist_multiplier := 0.5
+## 屬於哪一條鏈（Chain.tracks 的索引）。
+var track := 0
 ## 與鏈頭的距離（像素）。鏈子前進時，這隻怪的位置 = 鏈頭進度 - offset。
 var offset := 0.0
 ## 是否已經進到路線上（還沒進場的不能被打）。
 var on_path := false
 ## 沿路線走了多遠（由 Chain 每格更新），用來判斷誰在最前面。
 var progress := 0.0
+## progress ÷ 這條路線總長（0～1），比較不同路線上的怪誰比較危險用。
+var danger := 0.0
+## 再生機制：每秒回復最大血量的比例（0 = 不再生），以及受傷後要等幾秒才開始回。
+var regen_per_sec := 0.0
+var regen_delay := 2.0
+## 電弧砲專長「感電」：這段時間內受到的所有傷害提高。
+var shock_until := 0.0
+var shock_bonus := 0.0
+## 最後一擊的來源資料（飛彈專長「誘爆」用）。
+var last_source: Dictionary = {}
+## 自己的時鐘（秒），感電計時用。
+var clock := 0.0
 
 var is_chest: bool:
 	get:
 		return kind == "chest"
 
 var _flash := 0.0
+var _punch := 0.0
+var _since_hit := 99.0
 var _dying := false
+var _regen_accum := 0.0
 
 
 func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float) -> void:
@@ -43,7 +70,16 @@ func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float)
 	kind = cell_kind
 	offset = chain_offset
 	resist_multiplier = resist
+	radius = float(SIZES.get(kind, RADIUS))
 	visible = false
+
+
+func _ready() -> void:
+	if not is_equal_approx(radius, RADIUS):
+		var shape := $CollisionShape2D as CollisionShape2D
+		var circle := CircleShape2D.new()
+		circle.radius = radius
+		shape.shape = circle
 
 
 func is_targetable() -> bool:
@@ -57,21 +93,36 @@ func set_on_path(value: bool) -> void:
 	visible = value
 
 
+func is_shocked() -> bool:
+	return clock < shock_until
+
+
 ## 這種怪對某屬性的傷害倍率。
-func damage_multiplier(damage_type: String) -> float:
+## source 可帶：armor_pierce（磁軌砲對裝甲的倍率，取代減半）、vs_elite（對關主與寶箱怪的倍率）。
+func damage_multiplier(damage_type: String, source: Dictionary = {}) -> float:
+	var m := 1.0
 	if kind == "armored" and damage_type == "kinetic":
-		return resist_multiplier
-	if kind == "shielded" and damage_type == "energy":
-		return resist_multiplier
-	return 1.0
+		m = float(source["armor_pierce"]) if source.has("armor_pierce") else resist_multiplier
+	elif kind == "shielded" and damage_type == "energy":
+		m = resist_multiplier
+	if is_shocked():
+		m *= 1.0 + shock_bonus
+	if kind == "boss" or kind == "chest":
+		m *= float(source.get("vs_elite", 1.0))
+	return m
 
 
-func take_damage(amount: float, damage_type: String) -> void:
+## source：攻擊者附帶的資料，例如 {"weapon": "missile", "crit": true, "detonate": 120.0}。
+func take_damage(amount: float, damage_type: String, source: Dictionary = {}) -> void:
 	if not is_targetable():
 		return
-	var dealt := maxi(1, roundi(amount * damage_multiplier(damage_type)))
+	var dealt := maxi(1, roundi(amount * damage_multiplier(damage_type, source)))
 	hp -= dealt
-	_flash = 0.06
+	_flash = 0.07
+	_punch = 1.0
+	_since_hit = 0.0
+	last_source = source
+	damaged.emit(self, dealt, bool(source.get("crit", false)))
 	queue_redraw()
 	if hp <= 0:
 		_dying = true
@@ -79,49 +130,100 @@ func take_damage(amount: float, damage_type: String) -> void:
 		queue_free()
 
 
+## 進化機制：存活的怪物血量上限與目前血量都提高。
+func evolve(ratio: float) -> void:
+	var gain := maxi(1, roundi(max_hp * ratio))
+	max_hp += gain
+	hp += gain
+	_punch = 1.0
+	queue_redraw()
+
+
 func _process(delta: float) -> void:
+	clock += delta
+	_since_hit += delta
+	var redraw := false
 	if _flash > 0.0:
 		_flash -= delta
-		if _flash <= 0.0:
-			queue_redraw()
+		redraw = true
+	if _punch > 0.0:
+		_punch = maxf(0.0, _punch - delta * 9.0)
+		scale = Vector2.ONE * (1.0 + 0.14 * _punch)
+	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp and on_path:
+		_regen_accum += max_hp * regen_per_sec * delta
+		if _regen_accum >= 1.0:
+			var add := int(_regen_accum)
+			_regen_accum -= add
+			hp = mini(max_hp, hp + add)
+			redraw = true
+	if shock_until > 0.0 and clock < shock_until + 0.1:
+		redraw = true
+	if redraw:
+		queue_redraw()
 
 
 func _draw() -> void:
-	var tint := Color(1.6, 1.6, 1.6) if _flash > 0.0 else Color.WHITE
-	if not Art.draw_centered(self, String(ART_IDS.get(kind, "enemy_cell")), Vector2(RADIUS, RADIUS) * 2.4, tint):
+	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
+	var art_size := Vector2(radius, radius) * 2.4
+	if not Art.draw_centered(self, String(ART_IDS.get(kind, "enemy_cell")), art_size, tint):
 		_draw_placeholder()
+	elif _flash > 0.0:
+		draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
+	if is_shocked():
+		draw_arc(Vector2.ZERO, radius + 6, 0.0, TAU, 24, Color(0.55, 0.9, 1.0, 0.8), 4.0)
+	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp:
+		draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
 	var font := ThemeDB.fallback_font
 	var text := Art.format_number(hp)
-	var size := 34 if text.length() <= 3 else (28 if text.length() <= 5 else 24)
-	var pos := Vector2(-RADIUS, size * 0.35)
-	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2, size, 8, Color(0, 0, 0, 0.85))
-	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2, size, Color.WHITE)
+	var base := 34
+	if kind == "mini":
+		base = 24
+	elif kind == "boss":
+		base = 46
+	var size := base if text.length() <= 3 else (base - 6 if text.length() <= 5 else base - 10)
+	var pos := Vector2(-radius, size * 0.35)
+	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
+	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
 
 
 func _draw_placeholder() -> void:
 	if _flash > 0.0:
-		draw_circle(Vector2.ZERO, RADIUS, Color(1.0, 0.72, 0.85))
+		draw_circle(Vector2.ZERO, radius, Color(1.0, 0.92, 0.96))
 		return
 	match kind:
 		"chest":
-			draw_circle(Vector2.ZERO, RADIUS + 10, Color(1.0, 0.85, 0.2, 0.25))
-			var rect := Rect2(-RADIUS, -RADIUS, RADIUS * 2, RADIUS * 2)
+			draw_circle(Vector2.ZERO, radius + 10, Color(1.0, 0.85, 0.2, 0.25))
+			var rect := Rect2(-radius, -radius, radius * 2, radius * 2)
 			draw_rect(rect, Color(0.95, 0.68, 0.12))
 			draw_rect(rect.grow(-8), Color(1.0, 0.82, 0.3))
-			draw_rect(Rect2(-RADIUS, -6, RADIUS * 2, 12), Color(0.6, 0.35, 0.08))
+			draw_rect(Rect2(-radius, -6, radius * 2, 12), Color(0.6, 0.35, 0.08))
 		"armored":
-			# 裝甲怪：灰色八角形外殼
 			var pts := PackedVector2Array()
 			for i in 8:
-				pts.append(Vector2.RIGHT.rotated(TAU * (i + 0.5) / 8.0) * (RADIUS + 2))
+				pts.append(Vector2.RIGHT.rotated(TAU * (i + 0.5) / 8.0) * (radius + 2))
 			draw_colored_polygon(pts, Color(0.45, 0.48, 0.55))
-			draw_circle(Vector2.ZERO, RADIUS - 12, Color(0.62, 0.22, 0.45))
+			draw_circle(Vector2.ZERO, radius - 12, Color(0.62, 0.22, 0.45))
 		"shielded":
-			# 護盾怪：外圍一圈藍色能量盾
-			draw_circle(Vector2.ZERO, RADIUS, Color(0.3, 0.6, 1.0, 0.35))
-			draw_arc(Vector2.ZERO, RADIUS - 2, 0.0, TAU, 32, Color(0.55, 0.85, 1.0), 5.0)
-			draw_circle(Vector2.ZERO, RADIUS - 12, Color(0.86, 0.3, 0.58))
+			draw_circle(Vector2.ZERO, radius, Color(0.3, 0.6, 1.0, 0.35))
+			draw_arc(Vector2.ZERO, radius - 2, 0.0, TAU, 32, Color(0.55, 0.85, 1.0), 5.0)
+			draw_circle(Vector2.ZERO, radius - 12, Color(0.86, 0.3, 0.58))
+		"boss":
+			# 關主：外圈尖刺 + 深紅核心
+			var spikes := PackedVector2Array()
+			for i in 24:
+				var rr := radius + (14.0 if i % 2 == 0 else 0.0)
+				spikes.append(Vector2.RIGHT.rotated(TAU * i / 24.0) * rr)
+			draw_colored_polygon(spikes, Color(0.95, 0.35, 0.2))
+			draw_circle(Vector2.ZERO, radius - 4, Color(0.7, 0.12, 0.15))
+			draw_circle(Vector2.ZERO, radius - 22, Color(0.25, 0.04, 0.08))
+		"splitter":
+			draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
+			draw_circle(Vector2.ZERO, radius - 8, Color(0.95, 0.6, 0.25))
+			draw_line(Vector2(-radius * 0.7, -radius * 0.7), Vector2(radius * 0.7, radius * 0.7), Color(0.35, 0.15, 0.05), 6.0)
+		"mini":
+			draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
+			draw_circle(Vector2.ZERO, radius - 5, Color(0.95, 0.6, 0.25))
 		_:
-			draw_circle(Vector2.ZERO, RADIUS, Color(0.55, 0.15, 0.4))
-			draw_circle(Vector2.ZERO, RADIUS - 6, Color(0.86, 0.3, 0.58))
+			draw_circle(Vector2.ZERO, radius, Color(0.55, 0.15, 0.4))
+			draw_circle(Vector2.ZERO, radius - 6, Color(0.86, 0.3, 0.58))
 			draw_circle(Vector2(-14, -14), 8, Color(1, 1, 1, 0.35))

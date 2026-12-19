@@ -10,21 +10,22 @@ msgstr ""
 msgid "account.connecting"
 msgstr "Đang kết nối…"
 
+#. 沒設定伺服器時
+msgid "account.dev_mode"
+msgstr "Chế độ phát triển (lưu trên thiết bị này)"
+
 msgid "account.not_logged_in"
 msgstr "Chưa đăng nhập"
 
 msgid "account.offline_lost"
-msgstr "Ngoại tuyến (mất kết nối, tiến trình lưu trên máy)"
-
-msgid "account.offline_no_server"
-msgstr "Ngoại tuyến (chưa đặt máy chủ)"
+msgstr "Luyện tập ngoại tuyến (mất kết nối; tiến trình mới cần máy chủ)"
 
 #. {code} 是 HTTP 狀態碼
 msgid "account.offline_server_error"
-msgstr "Ngoại tuyến (lỗi máy chủ {code})"
+msgstr "Luyện tập ngoại tuyến (lỗi máy chủ {code})"
 
 msgid "account.offline_unreachable"
-msgstr "Ngoại tuyến (không kết nối được máy chủ)"
+msgstr "Luyện tập ngoại tuyến (không kết nối máy chủ; chỉ chơi lại màn đã qua)"
 
 msgid "account.online"
 msgstr "Trực tuyến"
@@ -41,11 +42,35 @@ msgstr "Phòng Thủ Trái Đất"
 msgid "app.version"
 msgstr "v{version} bản thử"
 
+msgid "backpack.empty"
+msgstr "Chưa có vật phẩm. Lần đầu qua màn trùm sẽ nhận rương"
+
+msgid "backpack.items"
+msgstr "Vật phẩm"
+
+msgid "backpack.open"
+msgstr "Mở"
+
+msgid "backpack.opened"
+msgstr "Nhận được: {list}"
+
+msgid "backpack.weapon_owned"
+msgstr "Lv {level} · {shards} mảnh"
+
+msgid "backpack.weapons"
+msgstr "Vũ khí"
+
 msgid "battle.all_clear"
 msgstr "Đã qua tất cả các màn!"
 
+msgid "battle.boss_incoming"
+msgstr "Trùm xuất hiện!"
+
 msgid "battle.cleared"
 msgstr "Qua màn!"
+
+msgid "battle.connection_lost"
+msgstr "Mất kết nối: trận này không được tính"
 
 msgid "battle.danger"
 msgstr "Mức nguy hiểm phòng tuyến"
@@ -59,6 +84,9 @@ msgstr "Hãy nâng cấp tháp pháo hoặc đổi vũ khí"
 msgid "battle.first_clear"
 msgstr "Thưởng lần đầu qua màn!"
 
+msgid "battle.gems_gained"
+msgstr "Đá quý +{n}"
+
 msgid "battle.give_up"
 msgstr "Bỏ cuộc, về sảnh"
 
@@ -69,11 +97,17 @@ msgstr "Nhận được {gold} vàng"
 msgid "battle.lobby"
 msgstr "Về sảnh"
 
+msgid "battle.mechanics"
+msgstr "Luật: {list}"
+
 msgid "battle.next"
 msgstr "Màn tiếp"
 
 msgid "battle.paused"
 msgstr "Tạm dừng"
+
+msgid "battle.practice_note"
+msgstr "Luyện tập ngoại tuyến: trận này không có thưởng"
 
 msgid "battle.rejected"
 msgstr "Máy chủ từ chối kết quả, không có thưởng"
@@ -94,13 +128,18 @@ msgstr "Tiếp tục"
 msgid "battle.retry"
 msgstr "Thử lại"
 
+msgid "battle.shards_gained"
+msgstr "Mảnh {weapon} +{n}"
+
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
 msgstr "Đã qua màn {n}!"
 
-#. {weapon} 武器名
-msgid "battle.weapon_line"
-msgstr "{weapon} ({tag})  Tháp pháo Lv {level}"
+msgid "battle.weapon_line2"
+msgstr "{weapon} Lv {wlevel}  Tháp pháo Lv {level}"
+
+msgid "battle.weapon_obtained"
+msgstr "Vũ khí mới: {weapon}!"
 
 msgid "common.close"
 msgstr "Đóng"
@@ -125,6 +164,112 @@ msgstr "Nổ"
 msgid "damage.kinetic"
 msgstr "Động năng"
 
+#. 難度
+msgid "difficulty.hard"
+msgstr "Khó"
+
+#. 難度
+msgid "difficulty.hell"
+msgstr "Địa ngục"
+
+#. 難度
+msgid "difficulty.normal"
+msgstr "Thường"
+
+#. 錯誤訊息
+msgid "error.bad_battle"
+msgstr "Trận này đã được báo cáo"
+
+#. 錯誤訊息
+msgid "error.bad_difficulty"
+msgstr "Độ khó không tồn tại"
+
+#. 錯誤訊息
+msgid "error.bad_item"
+msgstr "Không mở được vật phẩm này"
+
+#. 錯誤訊息
+msgid "error.bad_slot"
+msgstr "Món này không có trong cửa hàng hôm nay"
+
+#. 錯誤訊息
+msgid "error.bad_stage"
+msgstr "Số màn không hợp lệ"
+
+#. 錯誤訊息
+msgid "error.bad_weapon"
+msgstr "Vũ khí không tồn tại"
+
+#. 錯誤訊息
+msgid "error.implausible"
+msgstr "Sức mạnh quá thấp so với màn, không được tính"
+
+#. 錯誤訊息
+msgid "error.max_level"
+msgstr "Đã đạt cấp tối đa"
+
+#. 錯誤訊息
+msgid "error.no_item"
+msgstr "Bạn không có vật phẩm này"
+
+#. 錯誤訊息
+msgid "error.not_enough_gems"
+msgstr "Không đủ đá quý"
+
+#. 錯誤訊息
+msgid "error.not_enough_gold"
+msgstr "Không đủ vàng"
+
+#. 錯誤訊息
+msgid "error.not_enough_shards"
+msgstr "Không đủ mảnh"
+
+#. 錯誤訊息
+msgid "error.offline"
+msgstr "Không dùng được khi ngoại tuyến"
+
+#. 錯誤訊息
+msgid "error.offline_new_stage"
+msgstr "Ngoại tuyến chỉ chơi lại màn đã qua"
+
+#. 錯誤訊息
+msgid "error.server"
+msgstr "Máy chủ gặp sự cố, thử lại sau"
+
+#. 錯誤訊息
+msgid "error.sold_out"
+msgstr "Hôm nay đã hết"
+
+#. 錯誤訊息
+msgid "error.stage_locked"
+msgstr "Màn này chưa mở"
+
+#. 錯誤訊息
+msgid "error.too_fast"
+msgstr "Thời gian qua màn bất thường, không được tính"
+
+#. 錯誤訊息
+msgid "error.weapon_locked"
+msgstr "Bạn chưa có vũ khí này"
+
+msgid "item.chest_common.desc"
+msgstr "2 gói mảnh vũ khí ngẫu nhiên và vàng"
+
+msgid "item.chest_common.name"
+msgstr "Rương thường"
+
+msgid "item.chest_epic.desc"
+msgstr "Nhiều mảnh, chắc chắn có mảnh vũ khí mới tiếp theo"
+
+msgid "item.chest_epic.name"
+msgstr "Rương sử thi"
+
+msgid "item.chest_rare.desc"
+msgstr "3 gói mảnh lớn ngẫu nhiên và vàng"
+
+msgid "item.chest_rare.name"
+msgstr "Rương hiếm"
+
 msgid "language.download_failed"
 msgstr "Không tải được gói ngôn ngữ, tạm dùng phông hệ thống"
 
@@ -135,12 +280,54 @@ msgstr "Đang tải gói ngôn ngữ…"
 msgid "language.title"
 msgstr "Chọn ngôn ngữ"
 
+msgid "lobby.backpack"
+msgstr "Túi đồ"
+
+#. {prev} 是前一個難度名稱
+msgid "lobby.difficulty_locked"
+msgstr "Hãy qua Màn 1 độ khó {prev} trước"
+
+#. {gems} 是寶石數量
+msgid "lobby.gems"
+msgstr "Đá quý {gems}"
+
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "Vàng {gold}"
 
 msgid "lobby.logout"
 msgstr "Đăng xuất"
+
+msgid "lobby.offline_practice_only"
+msgstr "Ngoại tuyến chỉ chơi lại màn đã qua; màn mới cần máy chủ"
+
+#. 戰力 = 砲台等級加上武器等級換算
+msgid "lobby.power"
+msgstr "Sức mạnh đề nghị {need} (bạn: {mine})"
+
+#. 第一次過關的獎勵
+msgid "lobby.reward_first"
+msgstr "Lần đầu: {list}"
+
+msgid "lobby.reward_gems"
+msgstr "Đá quý ×{n}"
+
+msgid "lobby.reward_gold"
+msgstr "{gold} vàng"
+
+#. 重打的獎勵
+msgid "lobby.reward_replay"
+msgstr "Chơi lại: {list}"
+
+#. {weapon} 武器名
+msgid "lobby.reward_shards"
+msgstr "Mảnh {weapon} ×{n}"
+
+msgid "lobby.settings"
+msgstr "Cài đặt"
+
+msgid "lobby.shop"
+msgstr "Cửa hàng"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -151,6 +338,11 @@ msgid "lobby.stage_cells"
 msgid_plural "lobby.stage_cells.plural"
 msgstr[0] "{n} quái"
 
+#. 怪物鏈條數
+msgid "lobby.stage_chains"
+msgid_plural "lobby.stage_chains.plural"
+msgstr[0] "{n} chuỗi"
+
 #. 複數：{n} 個寶箱
 msgid "lobby.stage_chests"
 msgid_plural "lobby.stage_chests.plural"
@@ -159,8 +351,16 @@ msgstr[0] "{n} rương"
 msgid "lobby.stage_cleared"
 msgstr "Đã qua (chơi lại nhận 40% thưởng)"
 
+#. {list} 是機制名稱清單
+msgid "lobby.stage_mechanics"
+msgstr "Luật đặc biệt: {list}"
+
 msgid "lobby.stage_new"
 msgstr "Chưa qua"
+
+#. 有擋子彈的岩石
+msgid "lobby.stage_rocks"
+msgstr "Địa hình đá"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -168,10 +368,6 @@ msgstr "{n} có khiên"
 
 msgid "lobby.start"
 msgstr "Xuất kích"
-
-#. {need} 建議等級，{mine} 目前等級
-msgid "lobby.suggested"
-msgstr "Tháp pháo đề xuất Lv {need} (hiện tại Lv {mine})"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -195,25 +391,43 @@ msgstr "{cost} vàng"
 msgid "lobby.upgrade_max"
 msgstr "Tối đa"
 
-msgid "lobby.weapon_in_use"
-msgstr "Đang dùng"
+msgid "lobby.weapon_collect"
+msgstr "Gom mảnh {have}/{need} để nhận"
 
-msgid "lobby.weapon_locked"
-msgstr "Chưa mở khóa"
+msgid "lobby.weapon_get_at"
+msgstr "Đủ mảnh khoảng Màn {n}"
 
-#. {type} 傷害屬性、{pattern} 攻擊型態
-msgid "lobby.weapon_tag"
-msgstr "{type} · {pattern}"
+msgid "lobby.weapon_level"
+msgstr "Lv {level}"
 
-#. {n} 是關卡編號
-msgid "lobby.weapon_unlock_at"
-msgstr "Mở khóa sau màn {n}"
+msgid "lobby.weapon_locked_short"
+msgstr "Chưa có"
+
+msgid "lobby.weapon_max"
+msgstr "Cấp tối đa"
+
+msgid "lobby.weapon_shards"
+msgstr "Mảnh {have}/{need}"
+
+msgid "lobby.weapon_special"
+msgstr "Sở trường: {special}"
+
+#. 武器名・稀有度・屬性・型態
+msgid "lobby.weapon_title"
+msgstr "{weapon} ({rarity} · {type} · {pattern})"
+
+msgid "lobby.weapon_upgrade"
+msgstr "Nâng cấp ({need} mảnh)"
+
+#. 碎片不夠時用金幣補
+msgid "lobby.weapon_upgrade_gold"
+msgstr "Nâng cấp, trả {gold} vàng cho {n} mảnh thiếu"
 
 msgid "lobby.weapons"
 msgstr "Vũ khí chính"
 
-msgid "lobby.weapons_hint"
-msgstr "Giáp chống động năng, khiên chống năng lượng; nổ hiệu quả với tất cả"
+msgid "lobby.weapons_hint2"
+msgstr "Gom đủ mảnh để nhận vũ khí, rồi dùng mảnh để nâng cấp"
 
 msgid "login.name_label"
 msgstr "Tên chỉ huy"
@@ -234,17 +448,84 @@ msgstr "Đang đăng nhập…"
 msgid "login.start"
 msgstr "Bắt đầu"
 
+#. 機制觸發時的提示
+msgid "mechanic.enrage.banner"
+msgstr "Cuồng nộ! Kẻ địch tăng tốc"
+
+msgid "mechanic.enrage.desc"
+msgstr "Hạ một nửa thì số còn lại tăng tốc"
+
+#. 關卡機制
+msgid "mechanic.enrage.name"
+msgstr "Cuồng nộ"
+
+#. 機制觸發時的提示
+msgid "mechanic.evolve.banner"
+msgstr "Tiến hóa! Máu kẻ địch tăng"
+
+#. 關卡機制
+msgid "mechanic.evolve.name"
+msgstr "Tiến hóa"
+
+#. 機制觸發時的提示
+msgid "mechanic.regen.banner"
+msgstr "Kẻ địch hồi máu"
+
+#. 關卡機制
+msgid "mechanic.regen.name"
+msgstr "Hồi phục"
+
+#. 機制觸發時的提示
+msgid "mechanic.splitter.banner"
+msgstr "Kẻ địch phân tách xuất hiện"
+
+#. 關卡機制
+msgid "mechanic.splitter.name"
+msgstr "Phân tách"
+
+#. 機制觸發時的提示
+msgid "mechanic.surge.banner"
+msgstr "Xung kích!"
+
+#. 關卡機制
+msgid "mechanic.surge.name"
+msgstr "Xung kích"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "Diện rộng"
+
+#. 攻擊型態
+msgid "pattern.chain"
+msgstr "Dây chuyền"
 
 #. 攻擊型態
 msgid "pattern.direct"
 msgstr "Bắn thẳng"
 
 #. 攻擊型態
+msgid "pattern.frost"
+msgstr "Băng giá"
+
+#. 攻擊型態
+msgid "pattern.gravity"
+msgstr "Trọng lực"
+
+#. 攻擊型態
+msgid "pattern.lob"
+msgstr "Bắn cầu vồng"
+
+#. 攻擊型態
+msgid "pattern.orbital"
+msgstr "Quỹ đạo"
+
+#. 攻擊型態
 msgid "pattern.pierce"
 msgstr "Xuyên thấu"
+
+#. 攻擊型態
+msgid "pattern.rail"
+msgstr "Ray từ"
 
 #. 攻擊型態
 msgid "pattern.spread"
@@ -263,65 +544,208 @@ msgstr "Kỹ năng mới"
 msgid "picker.title"
 msgstr "Mở rương! Chọn một thẻ"
 
+#. 稀有度（藍）
+msgid "rarity.blue"
+msgstr "Hiếm"
+
+#. 稀有度（金）
+msgid "rarity.gold"
+msgstr "Huyền thoại"
+
+#. 稀有度（綠）
+msgid "rarity.green"
+msgstr "Cao cấp"
+
+#. 稀有度（紫）
+msgid "rarity.purple"
+msgstr "Sử thi"
+
+#. 稀有度（紅）
+msgid "rarity.red"
+msgstr "Anh hùng"
+
+msgid "settings.numbers"
+msgstr "Số sát thương"
+
+msgid "settings.off"
+msgstr "Tắt"
+
+msgid "settings.on"
+msgstr "Bật"
+
+msgid "settings.sfx"
+msgstr "Âm lượng hiệu ứng"
+
+msgid "settings.shake"
+msgstr "Rung màn hình"
+
+msgid "shop.gems_note"
+msgstr "Đá quý hiện chỉ có từ màn trùm và độ khó Khó/Địa ngục; chưa mở nạp tiền"
+
+msgid "shop.gold_pack"
+msgstr "{gold} vàng"
+
+msgid "shop.limit"
+msgstr "Hôm nay còn {left}/{limit} lần"
+
+msgid "shop.price_gems"
+msgstr "{price} đá quý"
+
+msgid "shop.price_gold"
+msgstr "{price} vàng"
+
+msgid "shop.refresh_note"
+msgstr "Đổi mặt hàng lúc 0 giờ UTC mỗi ngày"
+
+msgid "shop.shards"
+msgstr "{n} mảnh"
+
+#. 真錢購買寶石的按鈕（未開放）
+msgid "shop.topup"
+msgstr "Nạp đá quý (chưa mở)"
+
+#. 還沒擁有的武器
+msgid "shop.upcoming"
+msgstr "(vũ khí mới tiếp theo)"
+
+msgid "skill.area.desc"
+msgstr "Mọi phạm vi, vụ nổ, tầm lan +{value}%"
+
+msgid "skill.area.name"
+msgstr "Trường lan rộng"
+
 msgid "skill.blade.desc"
-msgstr "Định kỳ phóng lưỡi xoáy xuyên mọi thứ (động năng)"
+msgstr "Phóng lưỡi xoáy xuyên thấu (cấp +1, sát thương +{value}%)"
 
 msgid "skill.blade.name"
 msgstr "Lưỡi xoáy"
 
 msgid "skill.burst.desc"
-msgstr "Vũ khí chính trúng đích gây nổ nhỏ lan sang quái xung quanh (nổ)"
+msgstr "Trúng đích gây nổ nhỏ (cấp +1, sát thương +{value}%)"
 
 msgid "skill.burst.name"
 msgstr "Đầu đạn nổ"
 
 msgid "skill.crit.desc"
-msgstr "Vũ khí chính: 12% cơ hội gây 2,5 lần sát thương (+12% mỗi cấp)"
+msgstr "Tỉ lệ chí mạng +{value}% (tổng {total}%)"
 
 msgid "skill.crit.name"
 msgstr "Chip chí mạng"
 
+msgid "skill.critdmg.desc"
+msgstr "Sát thương chí mạng +{value}% (cơ bản 200%)"
+
+msgid "skill.critdmg.name"
+msgstr "Bộ khuếch đại chí mạng"
+
 msgid "skill.drone.desc"
-msgstr "Máy bay tự bắn quái đi đầu (năng lượng); từ cấp 3 có thêm một chiếc"
+msgstr "Máy bay tự bắn kẻ địch nguy hiểm nhất (cấp +1, sát thương +{value}%)"
 
 msgid "skill.drone.name"
 msgstr "Máy bay vệ tinh"
 
+msgid "skill.elite.desc"
+msgstr "+{value}% sát thương lên trùm và rương"
+
+msgid "skill.elite.name"
+msgstr "Thợ săn tinh nhuệ"
+
 msgid "skill.frost.desc"
-msgstr "Tốc độ chuỗi quái -10%"
+msgstr "Mọi chuỗi chậm {value}% (tổng -{total}%)"
 
 msgid "skill.frost.name"
 msgstr "Trường băng"
 
 msgid "skill.lightning.desc"
-msgstr "Định kỳ đánh quái đi đầu rồi lan sang 2 quái (+1 mỗi cấp, năng lượng)"
+msgstr "Định kỳ sét đánh kẻ địch nguy hiểm nhất (cấp +1, sát thương +{value}%)"
 
 msgid "skill.lightning.name"
 msgstr "Sét lan truyền"
 
 msgid "skill.pierce.desc"
-msgstr "Đạn vũ khí chính xuyên thêm 1 quái"
+msgstr "Đạn xuyên thêm {value} kẻ địch"
 
 msgid "skill.pierce.name"
 msgstr "Đạn xuyên giáp"
 
+#. {value} 是這張卡的百分比、{total} 是累積
 msgid "skill.power.desc"
-msgstr "Mọi sát thương +30%"
+msgstr "Tấn công +{value}% (tổng +{total}%)"
 
 msgid "skill.power.name"
 msgstr "Đầu đạn cường hóa"
 
 msgid "skill.rapid.desc"
-msgstr "Tốc độ bắn vũ khí chính +25%"
+msgstr "Tốc độ bắn +{value}% (tổng +{total}%)"
 
 msgid "skill.rapid.name"
 msgstr "Mô-đun bắn nhanh"
 
+#. 第 3 級專屬卡
+msgid "skill.sig.awaken"
+msgstr "Thức tỉnh! Sở trường của {weapon} đạt tối đa: {special}"
+
+#. {weapon} 武器名、{special} 專長說明
+msgid "skill.sig.desc"
+msgstr "Tăng cường sở trường của {weapon}: {special}"
+
+#. 武器專屬卡
+msgid "skill.sig_arc.name"
+msgstr "Cuộn điện giật"
+
+#. 武器專屬卡
+msgid "skill.sig_beam.name"
+msgstr "Lăng kính quá tải"
+
+#. 武器專屬卡
+msgid "skill.sig_cannon.name"
+msgstr "Lõi tập trung"
+
+#. 武器專屬卡
+msgid "skill.sig_cryo.name"
+msgstr "Lõi đóng băng"
+
+#. 武器專屬卡
+msgid "skill.sig_missile.name"
+msgstr "Ngòi kích nổ"
+
+#. 武器專屬卡
+msgid "skill.sig_mortar.name"
+msgstr "Bộ nạp plasma"
+
+#. 武器專屬卡
+msgid "skill.sig_orbital.name"
+msgstr "Vệ tinh khóa mục tiêu"
+
+#. 武器專屬卡
+msgid "skill.sig_railgun.name"
+msgstr "Bộ tăng tốc phá giáp"
+
+#. 武器專屬卡
+msgid "skill.sig_scatter.name"
+msgstr "Vỏ đạn va chạm"
+
+#. 武器專屬卡
+msgid "skill.sig_singularity.name"
+msgstr "Thấu kính trọng lực"
+
 msgid "skill.spread.desc"
-msgstr "Vũ khí chính bắn thêm 1 viên"
+msgstr "Vũ khí chính bắn thêm {value} viên"
 
 msgid "skill.spread.name"
 msgstr "Mô-đun tỏa"
+
+msgid "skill.velocity.desc"
+msgstr "Tốc độ đạn +{value}%"
+
+msgid "skill.velocity.name"
+msgstr "Cuộn tăng tốc"
+
+msgid "skill.warp.desc"
+msgstr "Giảm {value}% hiệu ứng tăng tốc của cuồng nộ và xung kích"
+
+msgid "skill.warp.name"
+msgstr "Bẻ cong thời gian"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -336,12 +760,20 @@ msgid "skillcat.control"
 msgstr "Khống chế"
 
 #. 卡牌分類
+msgid "skillcat.signature"
+msgstr "Chuyên dụng"
+
+#. 卡牌分類
 msgid "skillcat.stat"
 msgstr "Cường hóa"
 
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "Triệu hồi"
+
+#. 關主關
+msgid "stage.boss"
+msgstr "Màn trùm"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"
@@ -351,11 +783,25 @@ msgstr "Màn thử thách"
 msgid "stage.title"
 msgstr "Màn {n}"
 
+msgid "weapon.arc.desc"
+msgstr "Đánh kẻ địch gần nhất phía trước rồi nhảy sang 3 kẻ gần đó (năng lượng)"
+
+msgid "weapon.arc.name"
+msgstr "Cuộn hồ quang"
+
+#. 武器專長
+msgid "weapon.arc.special"
+msgstr "Điện giật: địch bị giật nhận +12% mọi sát thương; thức tỉnh: còn bị làm chậm"
+
 msgid "weapon.beam.desc"
 msgstr "Đạn năng lượng xuyên 2 quái, khắc chế giáp"
 
 msgid "weapon.beam.name"
 msgstr "Pháo tia"
+
+#. 武器專長
+msgid "weapon.beam.special"
+msgstr "Quá tải: mỗi lần xuyên +15% sát thương; thức tỉnh: xuyên vô hạn"
 
 msgid "weapon.cannon.desc"
 msgstr "Bắn nhanh từng phát, ổn định"
@@ -363,15 +809,77 @@ msgstr "Bắn nhanh từng phát, ổn định"
 msgid "weapon.cannon.name"
 msgstr "Pháo tự động"
 
+#. 武器專長
+msgid "weapon.cannon.special"
+msgstr "Tập trung: bắn liên tục một mục tiêu tăng sát thương (tối đa +50%); thức tỉnh: +50% với trùm và rương"
+
+msgid "weapon.cryo.desc"
+msgstr "Đạn băng bắn nhanh, làm chậm chuỗi bị trúng (động năng)"
+
+msgid "weapon.cryo.name"
+msgstr "Pháo băng"
+
+#. 武器專長
+msgid "weapon.cryo.special"
+msgstr "Đóng băng: chậm tối đa 25%; thức tỉnh: chuỗi lạnh tối đa bị đóng băng 1 giây"
+
 msgid "weapon.missile.desc"
 msgstr "Chậm nhưng nổ khi trúng, lan sang quái xung quanh; bỏ qua giáp và khiên"
 
 msgid "weapon.missile.name"
 msgstr "Bệ tên lửa"
 
+#. 武器專長
+msgid "weapon.missile.special"
+msgstr "Kích nổ: địch bị tên lửa hạ sẽ nổ tiếp, có thể dây chuyền; thức tỉnh: nổ to hơn"
+
+msgid "weapon.mortar.desc"
+msgstr "Bắn cầu vồng qua đá vào kẻ địch nguy hiểm nhất (nổ)"
+
+msgid "weapon.mortar.name"
+msgstr "Súng cối plasma"
+
+#. 武器專長
+msgid "weapon.mortar.special"
+msgstr "Vùng cháy: để lại vũng plasma đốt kẻ địch đi qua; thức tỉnh: bắn 2 quả cùng lúc"
+
+msgid "weapon.orbital.desc"
+msgstr "Gọi cột laser từ quỹ đạo đánh mọi kẻ địch trên cột, bỏ qua đá (năng lượng)"
+
+msgid "weapon.orbital.name"
+msgstr "Laser quỹ đạo"
+
+#. 武器專長
+msgid "weapon.orbital.special"
+msgstr "Khóa mục tiêu: cột laser bám theo kẻ địch nguy hiểm nhất; thức tỉnh: thêm một cột"
+
+msgid "weapon.railgun.desc"
+msgstr "Phát bắn chậm nhưng mạnh, xuyên mọi thứ kể cả đá (động năng)"
+
+msgid "weapon.railgun.name"
+msgstr "Pháo ray"
+
+#. 武器專長
+msgid "weapon.railgun.special"
+msgstr "Phá giáp: bỏ qua giáp, +30% với địch bọc giáp; thức tỉnh: bắn thêm một phát"
+
 msgid "weapon.scatter.desc"
 msgstr "Bắn 4 viên hình quạt, hợp khi nhiều quái"
 
 msgid "weapon.scatter.name"
 msgstr "Pháo tỏa"
+
+#. 武器專長
+msgid "weapon.scatter.special"
+msgstr "Va chạm: đẩy lùi chuỗi bị bắn trúng; thức tỉnh: hạ địch bắn ra mảnh vỡ"
+
+msgid "weapon.singularity.desc"
+msgstr "Trúng mục tiêu tạo hố đen gây sát thương xung quanh (nổ)"
+
+msgid "weapon.singularity.name"
+msgstr "Pháo kỳ dị"
+
+#. 武器專長
+msgid "weapon.singularity.special"
+msgstr "Giếng trọng lực: hố đen kéo lùi các chuỗi; thức tỉnh: to và lâu hơn"
 

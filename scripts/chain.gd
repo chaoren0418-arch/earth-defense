@@ -1,101 +1,184 @@
 class_name Chain
 extends Node2D
-## 怪物鏈：一長串怪物沿 S 形路線往下走。
+## 怪物鏈：一關裡的所有怪物。第二階段起一關可以有 1～3 條鏈（track），
+## 每條各走自己的路線（data/layouts.json），可能從左右兩側進場、繞過岩石。
 ## - 開場先快速進場，之後用關卡設定的速度前進。
-## - 打掉的怪物留下空位，後面的怪不會補上來（鏈子整體等速前進）。
-## - 還活著的怪物裡最前面那隻走到終點 = 防線失守，直接輸。
+## - 打掉的怪物留下空位，後面的怪不會補上來（每條鏈整體等速前進）。
+## - 任何一條鏈裡還活著的怪物走到終點 = 防線失守，直接輸。
 ## - 全部打光 = 過關。
+## - 岩石會擋住玩家的子彈（磁軌砲、電弧、迫擊砲等例外，見各武器）。
+## 關卡機制也在這裡處理：狂暴加速、再生、分裂、突進、進化。
 
 signal cell_died(cell: ChainCell)
+signal cell_damaged(cell: ChainCell, amount: int, crit: bool)
 signal chest_opened(cell: ChainCell)
 signal reached_end
 signal cleared
+## 關卡機制觸發（"enrage"／"surge"／"evolve"），HUD 用來提示、音效用來播放。
+signal mechanic_triggered(id: String)
 
 const CELL_SCENE := preload("res://scenes/chain_cell.tscn")
+
+
+class Track:
+	var curve: Curve2D
+	var length := 0.0
+	var head := 0.0
+	var rush_until := 0.0
+	var cells: Array[ChainCell] = []
+	## 冰晶砲專長：減速程度（0～上限）。
+	var chill := 0.0
+	var chill_cap := 0.3
+	## 冰晶砲覺醒：凍結到這個時間點前完全停住。
+	var frozen_until := 0.0
+	## 散射砲專長：這一秒內還能被擊退幾像素。
+	var knock_budget := 0.0
+	var end_point := Vector2.ZERO
+
 
 ## 相鄰兩隻怪物沿路線的間距。
 @export var spacing := 100.0
 @export var rush_speed := 900.0
 
+var tracks: Array[Track] = []
+## 第一條鏈的路線（舊程式相容用）。
 var curve: Curve2D
 var path_length := 0.0
-var head_progress := 0.0
 var speed := 55.0
 ## 冰凍力場等效果會調低這個倍率。
 var speed_multiplier := 1.0
-var rush_until := 0.0
+## 時間扭曲卡：關卡機制（狂暴、突進）的加速打幾折（0.3 = 加速幅度少 30%）。
+var warp := 0.0
 var total_cells := 0
+var killed := 0
+var mechanics: Array = []
+var enraged := false
+## 岩石：Vector3(x, y, 半徑)。
+var rocks: Array[Vector3] = []
+## 散射砲專長：每秒最多擊退幾像素（Player 依卡牌等級設定）。
+var knock_cap_per_sec := 0.0
+var time := 0.0
 
-var _cells: Array[ChainCell] = []
+var _initial_cells := 0
+var _pending_spawns := 0
 var _running := false
+var _surge_until := -1.0
+var _next_surge := 0.0
+var _next_evolve := 0.0
 
 
 ## params 來自 Balance.stage_params()。
 func start(params: Dictionary) -> void:
-	for cell in _cells:
-		if is_instance_valid(cell):
-			cell.queue_free()
-	_cells.clear()
-
-	curve = ChainPath.build(int(params["rows"]))
-	path_length = curve.get_baked_length()
+	for t in tracks:
+		for cell in t.cells:
+			if is_instance_valid(cell):
+				cell.queue_free()
+	tracks.clear()
+	rocks.clear()
+	spacing = float(params.get("spacing", spacing))
+	var layout: Dictionary = Balance.layouts().get(String(params.get("layout", "snake_l")), Balance.layouts()["snake_l"])
+	for r in layout.get("rocks", []):
+		rocks.append(Vector3(float(r[0]), float(r[1]), float(r[2])))
+	var shares: Array = []
+	for tdef in layout["tracks"]:
+		var t := Track.new()
+		t.curve = ChainPath.build_track(tdef, int(params["rows"]))
+		t.length = t.curve.get_baked_length()
+		t.rush_until = t.length * float(params["rush_ratio"])
+		t.head = -float(tdef.get("delay", 0.0))
+		var pts := t.curve.get_baked_points()
+		t.end_point = pts[pts.size() - 1]
+		tracks.append(t)
+		shares.append(float(tdef["share"]))
+	curve = tracks[0].curve
+	path_length = tracks[0].length
 	speed = float(params["speed"])
 	speed_multiplier = 1.0
-	rush_until = path_length * float(params["rush_ratio"])
-	head_progress = 0.0
+	mechanics = params.get("mechanics", [])
+	enraged = false
+	killed = 0
+	_pending_spawns = 0
+	time = 0.0
+	_surge_until = -1.0
+	_next_surge = float(Balance.mechanic("surge").get("every", 12.0))
+	_next_evolve = float(Balance.mechanic("evolve").get("every", 20.0))
+
 	var hps: Array = params["hps"]
 	var kinds: Array = params["kinds"]
 	var resist := float(params.get("resist_multiplier", 0.5))
+	var assign := Balance.assign_tracks(hps.size(), shares)
 	total_cells = hps.size()
+	_initial_cells = total_cells
 	for i in total_cells:
-		var cell := CELL_SCENE.instantiate() as ChainCell
-		cell.setup(int(hps[i]), String(kinds[i]), spacing * i, resist)
-		cell.position = curve.sample_baked(0.0)
-		cell.died.connect(_on_cell_died)
-		add_child(cell)
-		_cells.append(cell)
+		var ti := int(assign[i][0])
+		_spawn_cell(ti, int(hps[i]), String(kinds[i]), spacing * int(assign[i][1]), resist)
 	_running = true
 	queue_redraw()
+
+
+func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist: float) -> ChainCell:
+	var t := tracks[track_index]
+	var cell := CELL_SCENE.instantiate() as ChainCell
+	cell.setup(hp, kind, offset, resist)
+	cell.track = track_index
+	cell.position = t.curve.sample_baked(0.0)
+	if mechanics.has("regen"):
+		var m := Balance.mechanic("regen")
+		cell.regen_per_sec = float(m["per_sec"])
+		cell.regen_delay = float(m["delay"])
+	cell.died.connect(_on_cell_died)
+	cell.damaged.connect(func(c: ChainCell, amount: int, crit: bool) -> void: cell_damaged.emit(c, amount, crit))
+	add_child(cell)
+	t.cells.append(cell)
+	return cell
 
 
 func stop() -> void:
 	_running = false
 
 
+func is_running() -> bool:
+	return _running
+
+
 func remaining() -> int:
-	return _cells.size()
+	var n := _pending_spawns
+	for t in tracks:
+		n += t.cells.size()
+	return n
 
 
-## 最前面那隻還活著的怪物走了多遠（像素）。
-func front_progress() -> float:
-	var front := 0.0
-	for cell in _cells:
-		front = maxf(front, head_progress - cell.offset)
-	return front
-
-
-## 0 = 剛進場，1 = 已到終點。HUD 用來顯示危險程度。
-func danger_ratio() -> float:
-	if path_length <= 0.0:
-		return 0.0
-	return clampf(front_progress() / path_length, 0.0, 1.0)
-
-
-## 已進場的怪，從最前面排到最後面。
-func cells_from_front() -> Array[ChainCell]:
+func all_cells() -> Array[ChainCell]:
 	var list: Array[ChainCell] = []
-	for cell in _cells:
-		if cell.is_targetable():
-			list.append(cell)
-	list.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.progress > b.progress)
+	for t in tracks:
+		list.append_array(t.cells)
 	return list
 
 
-## 最前面那隻還活著、已進場的怪物。
+## 0 = 剛進場，1 = 已到終點。取所有鏈裡最危險的那條。HUD 用來顯示危險程度。
+func danger_ratio() -> float:
+	var worst := 0.0
+	for t in tracks:
+		for cell in t.cells:
+			worst = maxf(worst, cell.danger)
+	return clampf(worst, 0.0, 1.0)
+
+
+## 已進場的怪，從最危險（最接近終點）排到最不危險。
+func cells_from_front() -> Array[ChainCell]:
+	var list: Array[ChainCell] = []
+	for cell in all_cells():
+		if cell.is_targetable():
+			list.append(cell)
+	list.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.danger > b.danger)
+	return list
+
+
+## 最危險（最接近終點）的那隻還活著、已進場的怪物。
 func front_cell() -> ChainCell:
 	var best: ChainCell = null
-	for cell in _cells:
-		if cell.is_targetable() and (best == null or cell.progress > best.progress):
+	for cell in all_cells():
+		if cell.is_targetable() and (best == null or cell.danger > best.danger):
 			best = cell
 	return best
 
@@ -103,54 +186,188 @@ func front_cell() -> ChainCell:
 ## 範圍內所有可被攻擊的怪。
 func cells_near(center: Vector2, radius: float) -> Array[ChainCell]:
 	var list: Array[ChainCell] = []
-	var r2 := (radius + ChainCell.RADIUS) * (radius + ChainCell.RADIUS)
-	for cell in _cells:
-		if cell.is_targetable() and cell.position.distance_squared_to(center) <= r2:
+	for cell in all_cells():
+		if not cell.is_targetable():
+			continue
+		var r := radius + cell.radius
+		if cell.position.distance_squared_to(center) <= r * r:
 			list.append(cell)
 	return list
 
 
-func _physics_process(delta: float) -> void:
-	if not _running or curve == null:
+## 這個點是否在岩石裡（擋子彈用）。
+func rock_at(point: Vector2, margin := 0.0) -> bool:
+	for r in rocks:
+		var rr := r.z + margin
+		if Vector2(r.x, r.y).distance_squared_to(point) <= rr * rr:
+			return true
+	return false
+
+
+## 從 (x, y_from) 往正上方直射到 y_to，中間會不會被岩石擋住。
+func line_blocked(x: float, y_from: float, y_to: float, half_width := 10.0) -> bool:
+	for r in rocks:
+		if absf(r.x - x) < r.z + half_width and r.y < y_from and r.y > y_to:
+			return true
+	return false
+
+
+## 散射砲專長：把被打中的那條鏈往回推（每秒有上限，且不會推回進場衝刺區）。
+func knock_back(track_index: int, pixels: float) -> void:
+	if track_index < 0 or track_index >= tracks.size():
 		return
-	var v := rush_speed if head_progress < rush_until else speed * speed_multiplier
-	head_progress += v * delta
-	var front := -INF
-	for cell in _cells:
-		var d := head_progress - cell.offset
-		cell.progress = d
-		if d < 0.0:
-			cell.set_on_path(false)
-			continue
-		cell.set_on_path(true)
-		cell.position = curve.sample_baked(minf(d, path_length))
-		front = maxf(front, d)
-	if front >= path_length:
-		_running = false
-		reached_end.emit()
+	var t := tracks[track_index]
+	var amount := minf(pixels, t.knock_budget)
+	if amount <= 0.0:
+		return
+	t.knock_budget -= amount
+	t.head = maxf(t.rush_until, t.head - amount)
+
+
+## 奇點砲的黑洞：把那條鏈往回拉（不受散射砲的每秒上限影響，但同樣不會拉回進場衝刺區）。
+func pull_back(track_index: int, pixels: float) -> void:
+	if track_index < 0 or track_index >= tracks.size():
+		return
+	var t := tracks[track_index]
+	t.head = maxf(t.rush_until, t.head - pixels)
+
+
+## 冰晶砲專長：被打中的那條鏈變慢（疊加到上限，會慢慢退）。
+func add_chill(track_index: int, amount: float, cap: float) -> void:
+	if track_index < 0 or track_index >= tracks.size():
+		return
+	var t := tracks[track_index]
+	t.chill_cap = maxf(t.chill_cap, cap)
+	t.chill = minf(t.chill_cap, t.chill + amount)
+
+
+func freeze(track_index: int, seconds: float) -> void:
+	if track_index < 0 or track_index >= tracks.size():
+		return
+	var t := tracks[track_index]
+	t.frozen_until = maxf(t.frozen_until, time + seconds)
+
+
+func track_chill(track_index: int) -> float:
+	return tracks[track_index].chill if track_index < tracks.size() else 0.0
+
+
+## 目前整體的速度倍率（不含冰晶減速）：卡牌、狂暴、突進。
+func global_speed_x() -> float:
+	var x := speed_multiplier
+	if enraged:
+		x *= 1.0 + (float(Balance.mechanic("enrage")["speed_x"]) - 1.0) * (1.0 - warp)
+	if time < _surge_until:
+		x *= 1.0 + (float(Balance.mechanic("surge")["speed_x"]) - 1.0) * (1.0 - warp)
+	return x
+
+
+func is_surging() -> bool:
+	return time < _surge_until
+
+
+func _physics_process(delta: float) -> void:
+	if not _running or tracks.is_empty():
+		return
+	time += delta
+	_update_mechanics()
+	var gx := global_speed_x()
+	for ti in tracks.size():
+		var t := tracks[ti]
+		t.knock_budget = minf(knock_cap_per_sec, t.knock_budget + knock_cap_per_sec * delta)
+		t.chill = maxf(0.0, t.chill - 0.12 * delta)
+		var v := rush_speed
+		if t.head >= t.rush_until:
+			v = speed * gx * (1.0 - t.chill)
+			if time < t.frozen_until:
+				v = 0.0
+		t.head += v * delta
+		for cell in t.cells:
+			var d := t.head - cell.offset
+			cell.progress = d
+			cell.danger = d / t.length
+			if d < 0.0:
+				cell.set_on_path(false)
+				continue
+			cell.set_on_path(true)
+			cell.position = t.curve.sample_baked(minf(d, t.length))
+			if d >= t.length and _running:
+				_running = false
+				reached_end.emit()
+				return
+
+
+func _update_mechanics() -> void:
+	if mechanics.has("surge") and time >= _next_surge:
+		var m := Balance.mechanic("surge")
+		_surge_until = time + float(m["duration"])
+		_next_surge = time + float(m["every"])
+		mechanic_triggered.emit("surge")
+	if mechanics.has("evolve") and time >= _next_evolve:
+		var m := Balance.mechanic("evolve")
+		_next_evolve = time + float(m["every"])
+		for cell in all_cells():
+			if cell.is_targetable():
+				cell.evolve(float(m["hp_gain"]))
+		mechanic_triggered.emit("evolve")
 
 
 func _on_cell_died(cell: ChainCell) -> void:
-	_cells.erase(cell)
+	if cell.track < tracks.size():
+		tracks[cell.track].cells.erase(cell)
+	killed += 1
+	if cell.kind == "splitter":
+		_split(cell)
 	cell_died.emit(cell)
 	if cell.is_chest:
 		chest_opened.emit(cell)
-	if _cells.is_empty() and _running:
+	if mechanics.has("enrage") and not enraged and killed >= _initial_cells * float(Balance.mechanic("enrage")["at_kill_ratio"]):
+		enraged = true
+		mechanic_triggered.emit("enrage")
+	if remaining() == 0 and _running:
 		_running = false
 		cleared.emit()
 
 
+## 分裂怪被打倒：在原地後面生出小怪（同一條鏈，跟著鏈走）。
+func _split(cell: ChainCell) -> void:
+	var m := Balance.mechanic("splitter")
+	var n := int(m["minis"])
+	for k in n:
+		var off := cell.offset + spacing * 0.33 * (k + 1)
+		_pending_spawns += 1
+		_spawn_pending.call_deferred(cell.track, maxi(1, roundi(cell.max_hp * float(m["mini_hp"]))), off, cell.resist_multiplier)
+	total_cells += n
+
+
+func _spawn_pending(track_index: int, hp: int, offset: float, resist: float) -> void:
+	_pending_spawns -= 1
+	if _running:
+		_spawn_cell(track_index, hp, "mini", offset, resist)
+
+
 func _draw() -> void:
-	if curve == null:
+	if tracks.is_empty():
 		return
-	# 用不透明色畫，轉角重疊處才不會出現深淺不一的接縫；轉角補圓讓接頭變圓。
-	var pts := curve.get_baked_points()
-	var track := Color(0.08, 0.11, 0.22)
-	draw_polyline(pts, track, 104.0)
-	for i in curve.point_count:
-		draw_circle(curve.get_point_position(i), 52.0, track)
-	draw_polyline(pts, Color(0.3, 0.42, 0.7), 3.0, true)
-	# 終點：防線
-	var end := pts[pts.size() - 1]
-	draw_circle(end, 60.0, Color(1.0, 0.25, 0.25, 0.25))
-	draw_arc(end, 60.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.35, 0.8), 4.0)
+	# 用不透明色畫，轉角重疊處才不會出現深淺不一的接縫。
+	var track_color := Color(0.08, 0.11, 0.22)
+	for t in tracks:
+		var pts := t.curve.get_baked_points()
+		draw_polyline(pts, track_color, 104.0)
+		for i in t.curve.point_count:
+			draw_circle(t.curve.get_point_position(i), 52.0, track_color)
+	for t in tracks:
+		draw_polyline(t.curve.get_baked_points(), Color(0.3, 0.42, 0.7), 3.0, true)
+		# 終點：防線
+		draw_circle(t.end_point, 60.0, Color(1.0, 0.25, 0.25, 0.25))
+		draw_arc(t.end_point, 60.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.35, 0.8), 4.0)
+	# 岩石（佔位圖形，現階段不請美術畫）
+	for r in rocks:
+		var c := Vector2(r.x, r.y)
+		var pts := PackedVector2Array()
+		for i in 9:
+			var rr := r.z * (0.88 + 0.12 * sin(i * 2.3 + r.x))
+			pts.append(c + Vector2.RIGHT.rotated(TAU * i / 9.0) * rr)
+		draw_colored_polygon(pts, Color(0.32, 0.3, 0.36))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.55, 0.52, 0.6), 3.0, true)
+		draw_circle(c + Vector2(-r.z * 0.25, -r.z * 0.3), r.z * 0.22, Color(0.45, 0.43, 0.5))

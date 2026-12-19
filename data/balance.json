@@ -1,9 +1,25 @@
 {
-  "version": 1,
+  "version": 2,
   "stage": {
     "max_stage": 200,
     "hp_base": 150.0,
-    "early_hp_x": [0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.74, 0.78, 0.82, 0.86, 0.89, 0.92, 0.95, 0.97, 0.99],
+    "early_hp_x": [
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.74,
+      0.78,
+      0.82,
+      0.86,
+      0.89,
+      0.92,
+      0.95,
+      0.97,
+      0.99
+    ],
     "hp_growth_per_stage": 1.038,
     "hp_growth_along_chain": 0.06,
     "checkpoint_every": 10,
@@ -25,7 +41,9 @@
     "special_ratio_start": 0.1,
     "special_ratio_per_stage": 0.002,
     "special_ratio_max": 0.35,
-    "resist_multiplier": 0.5
+    "resist_multiplier": 0.5,
+    "boss_hp_x": 6.0,
+    "boss_from": 10
   },
   "economy": {
     "first_clear_gold_base": 20.0,
@@ -39,9 +57,384 @@
     "turret_level_max": 400
   },
   "weapons": {
-    "cannon": {"unlock_stage": 0},
-    "scatter": {"unlock_stage": 8},
-    "beam": {"unlock_stage": 20},
-    "missile": {"unlock_stage": 40}
+    "cannon": {
+      "unlock_stage": 0,
+      "rarity": "green"
+    },
+    "scatter": {
+      "unlock_stage": 10,
+      "rarity": "green"
+    },
+    "beam": {
+      "unlock_stage": 20,
+      "rarity": "blue"
+    },
+    "missile": {
+      "unlock_stage": 40,
+      "rarity": "blue"
+    },
+    "arc": {
+      "unlock_stage": 60,
+      "rarity": "purple"
+    },
+    "cryo": {
+      "unlock_stage": 80,
+      "rarity": "purple"
+    },
+    "railgun": {
+      "unlock_stage": 100,
+      "rarity": "red"
+    },
+    "mortar": {
+      "unlock_stage": 120,
+      "rarity": "red"
+    },
+    "singularity": {
+      "unlock_stage": 150,
+      "rarity": "gold"
+    },
+    "orbital": {
+      "unlock_stage": 180,
+      "rarity": "gold"
+    }
+  },
+  "weapon_levels": {
+    "max": 10,
+    "damage_per_level": 0.05,
+    "shards": [
+      2,
+      4,
+      6,
+      10,
+      15,
+      20,
+      30,
+      40,
+      55
+    ],
+    "rarity_shards_x": {
+      "green": 1.0,
+      "blue": 1.25,
+      "purple": 1.5,
+      "red": 1.75,
+      "gold": 2.0
+    },
+    "gold_per_missing_shard_x": 1.5,
+    "sig_start_level": 5
+  },
+  "shards": {
+    "first_clear_base": 2,
+    "first_clear_every": 30,
+    "boss_x": 3,
+    "replay": 1,
+    "window": 8,
+    "unlock": {
+      "green": 10,
+      "blue": 20,
+      "purple": 30,
+      "red": 40,
+      "gold": 50
+    }
+  },
+  "shop": {
+    "shard_price_x": 0.3,
+    "slots": [
+      {
+        "id": "s1",
+        "currency": "gold",
+        "shards": 5,
+        "price_x": 1.0,
+        "limit": 2
+      },
+      {
+        "id": "s2",
+        "currency": "gold",
+        "shards": 5,
+        "price_x": 1.0,
+        "limit": 2
+      },
+      {
+        "id": "s3",
+        "currency": "gold",
+        "shards": 12,
+        "price_x": 0.9,
+        "limit": 1
+      },
+      {
+        "id": "next",
+        "currency": "gold",
+        "shards": 4,
+        "price_x": 1.3,
+        "limit": 1,
+        "upcoming": true
+      },
+      {
+        "id": "g1",
+        "currency": "gems",
+        "shards": 20,
+        "gems": 40,
+        "limit": 1
+      }
+    ],
+    "item_slots": [
+      {
+        "id": "c1",
+        "item": "chest_common",
+        "currency": "gold",
+        "price_x": 3.0,
+        "limit": 1
+      },
+      {
+        "id": "c2",
+        "item": "chest_rare",
+        "currency": "gems",
+        "gems": 60,
+        "limit": 2
+      },
+      {
+        "id": "c3",
+        "item": "chest_epic",
+        "currency": "gems",
+        "gems": 150,
+        "limit": 1
+      },
+      {
+        "id": "gp",
+        "item": "gold",
+        "currency": "gems",
+        "gems": 30,
+        "gold_x": 5.0,
+        "limit": 3
+      }
+    ]
+  },
+  "mechanics": {
+    "order": [
+      "enrage",
+      "regen",
+      "splitter",
+      "surge",
+      "evolve"
+    ],
+    "enrage": {
+      "from": 15,
+      "at_kill_ratio": 0.5,
+      "speed_x": 1.35,
+      "hp_x": 1.0
+    },
+    "regen": {
+      "from": 35,
+      "delay": 2.0,
+      "per_sec": 0.04,
+      "hp_x": 1.0
+    },
+    "splitter": {
+      "from": 55,
+      "ratio": 0.2,
+      "minis": 2,
+      "mini_hp": 0.3,
+      "hp_x": 1.0
+    },
+    "surge": {
+      "from": 75,
+      "every": 12.0,
+      "duration": 1.5,
+      "speed_x": 2.2,
+      "hp_x": 1.0
+    },
+    "evolve": {
+      "from": 95,
+      "every": 20.0,
+      "hp_gain": 0.1,
+      "hp_x": 1.0
+    },
+    "boss_enrage_from": 20,
+    "boss_second_from": 120
+  },
+  "layouts": {
+    "spacing": 100.0,
+    "schedule": [
+      {
+        "from": 1,
+        "pool": [
+          "snake_l"
+        ]
+      },
+      {
+        "from": 6,
+        "pool": [
+          "snake_l",
+          "snake_r"
+        ]
+      },
+      {
+        "from": 12,
+        "pool": [
+          "snake_l",
+          "snake_r",
+          "side_r",
+          "rocks_a"
+        ]
+      },
+      {
+        "from": 25,
+        "pool": [
+          "snake_l",
+          "snake_r",
+          "side_r",
+          "rocks_a",
+          "twin"
+        ]
+      },
+      {
+        "from": 45,
+        "pool": [
+          "snake_r",
+          "side_r",
+          "rocks_a",
+          "twin",
+          "pincer",
+          "canyon"
+        ]
+      },
+      {
+        "from": 70,
+        "pool": [
+          "side_r",
+          "rocks_a",
+          "twin",
+          "pincer",
+          "canyon",
+          "triple"
+        ]
+      },
+      {
+        "from": 110,
+        "pool": [
+          "rocks_a",
+          "twin",
+          "pincer",
+          "canyon",
+          "triple",
+          "rocks_b"
+        ]
+      }
+    ],
+    "boss_schedule": [
+      {
+        "from": 10,
+        "pool": [
+          "snake_l"
+        ]
+      },
+      {
+        "from": 30,
+        "pool": [
+          "snake_l",
+          "side_r"
+        ]
+      },
+      {
+        "from": 50,
+        "pool": [
+          "twin",
+          "side_r"
+        ]
+      },
+      {
+        "from": 80,
+        "pool": [
+          "twin",
+          "pincer",
+          "triple"
+        ]
+      }
+    ]
+  },
+  "anti_cheat": {
+    "min_time_ratio": 0.7,
+    "power_margin_levels": 25,
+    "max_speed_x": 4.0
+  },
+  "rarities": {
+    "order": [
+      "green",
+      "blue",
+      "purple",
+      "red",
+      "gold"
+    ],
+    "shop_price_x": {
+      "green": 1.0,
+      "blue": 1.2,
+      "purple": 1.5,
+      "red": 1.8,
+      "gold": 2.2
+    }
+  },
+  "difficulties": {
+    "order": [
+      "normal",
+      "hard",
+      "hell"
+    ],
+    "normal": {
+      "hp_x": 1.0,
+      "speed_x": 1.0,
+      "extra_mechanics": 0,
+      "gold_x": 1.0,
+      "shards_x": 1,
+      "gems": 0,
+      "boss_gems": 5
+    },
+    "hard": {
+      "hp_x": 2.2,
+      "speed_x": 1.1,
+      "extra_mechanics": 1,
+      "gold_x": 2.0,
+      "shards_x": 2,
+      "gems": 1,
+      "boss_gems": 10
+    },
+    "hell": {
+      "hp_x": 5.0,
+      "speed_x": 1.2,
+      "extra_mechanics": 2,
+      "gold_x": 4.0,
+      "shards_x": 4,
+      "gems": 3,
+      "boss_gems": 20
+    }
+  },
+  "items": {
+    "chest_common": {
+      "rarity": "green",
+      "rolls": 2,
+      "shards_min": 2,
+      "shards_max": 4,
+      "gold_x": 0.5,
+      "upcoming_bonus": 0
+    },
+    "chest_rare": {
+      "rarity": "blue",
+      "rolls": 3,
+      "shards_min": 3,
+      "shards_max": 7,
+      "gold_x": 1.0,
+      "upcoming_bonus": 0
+    },
+    "chest_epic": {
+      "rarity": "purple",
+      "rolls": 3,
+      "shards_min": 6,
+      "shards_max": 12,
+      "gold_x": 2.0,
+      "upcoming_bonus": 8
+    }
+  },
+  "boss_chest": {
+    "normal": "chest_common",
+    "hard": "chest_rare",
+    "hell": "chest_epic"
   }
 }

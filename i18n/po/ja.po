@@ -10,21 +10,22 @@ msgstr ""
 msgid "account.connecting"
 msgstr "接続中…"
 
+#. 沒設定伺服器時
+msgid "account.dev_mode"
+msgstr "開発モード（進行状況はこの端末に保存）"
+
 msgid "account.not_logged_in"
 msgstr "未ログイン"
 
 msgid "account.offline_lost"
-msgstr "オフライン（接続が切れました。進行状況は端末に保存）"
-
-msgid "account.offline_no_server"
-msgstr "オフライン（サーバー未設定）"
+msgstr "オフライン練習（接続が切れました。新しい進行はサーバー接続が必要）"
 
 #. {code} 是 HTTP 狀態碼
 msgid "account.offline_server_error"
-msgstr "オフライン（サーバーエラー {code}）"
+msgstr "オフライン練習（サーバーエラー {code}）"
 
 msgid "account.offline_unreachable"
-msgstr "オフライン（サーバーに接続できません）"
+msgstr "オフライン練習（サーバーに接続できません。クリア済みのステージのみ）"
 
 msgid "account.online"
 msgstr "オンライン"
@@ -41,11 +42,35 @@ msgstr "アースディフェンス"
 msgid "app.version"
 msgstr "v{version} プロトタイプ"
 
+msgid "backpack.empty"
+msgstr "アイテムはまだありません。ボス初回クリアで宝箱"
+
+msgid "backpack.items"
+msgstr "アイテム"
+
+msgid "backpack.open"
+msgstr "開ける"
+
+msgid "backpack.opened"
+msgstr "入手：{list}"
+
+msgid "backpack.weapon_owned"
+msgstr "Lv {level}・かけら {shards}"
+
+msgid "backpack.weapons"
+msgstr "武器"
+
 msgid "battle.all_clear"
 msgstr "全ステージクリア！"
 
+msgid "battle.boss_incoming"
+msgstr "ボス接近！"
+
 msgid "battle.cleared"
 msgstr "クリア！"
+
+msgid "battle.connection_lost"
+msgstr "接続が切れたため、この戦闘は記録されません"
 
 msgid "battle.danger"
 msgstr "防衛線の危険度"
@@ -59,6 +84,9 @@ msgstr "砲台を強化するか、武器を変えて再挑戦"
 msgid "battle.first_clear"
 msgstr "初回クリア報酬！"
 
+msgid "battle.gems_gained"
+msgstr "ジェム +{n}"
+
 msgid "battle.give_up"
 msgstr "あきらめてロビーへ"
 
@@ -69,11 +97,17 @@ msgstr "獲得ゴールド {gold}"
 msgid "battle.lobby"
 msgstr "ロビーへ"
 
+msgid "battle.mechanics"
+msgstr "ルール：{list}"
+
 msgid "battle.next"
 msgstr "次のステージ"
 
 msgid "battle.paused"
 msgstr "一時停止"
+
+msgid "battle.practice_note"
+msgstr "オフライン練習のため報酬なし"
 
 msgid "battle.rejected"
 msgstr "サーバーがこの結果を受け付けませんでした（報酬なし）"
@@ -94,13 +128,18 @@ msgstr "再開"
 msgid "battle.retry"
 msgstr "もう一度"
 
+msgid "battle.shards_gained"
+msgstr "{weapon}のかけら +{n}"
+
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
 msgstr "ステージ {n} クリア！"
 
-#. {weapon} 武器名
-msgid "battle.weapon_line"
-msgstr "{weapon}（{tag}）　砲台 Lv {level}"
+msgid "battle.weapon_line2"
+msgstr "{weapon} Lv {wlevel}　砲台 Lv {level}"
+
+msgid "battle.weapon_obtained"
+msgstr "新しい武器：{weapon}！"
 
 msgid "common.close"
 msgstr "閉じる"
@@ -125,6 +164,112 @@ msgstr "爆発"
 msgid "damage.kinetic"
 msgstr "物理"
 
+#. 難度
+msgid "difficulty.hard"
+msgstr "ハード"
+
+#. 難度
+msgid "difficulty.hell"
+msgstr "ヘル"
+
+#. 難度
+msgid "difficulty.normal"
+msgstr "ノーマル"
+
+#. 錯誤訊息
+msgid "error.bad_battle"
+msgstr "この戦闘は報告済みです"
+
+#. 錯誤訊息
+msgid "error.bad_difficulty"
+msgstr "不明な難易度です"
+
+#. 錯誤訊息
+msgid "error.bad_item"
+msgstr "このアイテムは開けません"
+
+#. 錯誤訊息
+msgid "error.bad_slot"
+msgstr "本日のショップにない商品です"
+
+#. 錯誤訊息
+msgid "error.bad_stage"
+msgstr "ステージ番号が不正です"
+
+#. 錯誤訊息
+msgid "error.bad_weapon"
+msgstr "不明な武器です"
+
+#. 錯誤訊息
+msgid "error.implausible"
+msgstr "戦力がステージに比べ低すぎるため無効です"
+
+#. 錯誤訊息
+msgid "error.max_level"
+msgstr "すでに最大レベルです"
+
+#. 錯誤訊息
+msgid "error.no_item"
+msgstr "そのアイテムを持っていません"
+
+#. 錯誤訊息
+msgid "error.not_enough_gems"
+msgstr "ジェムが足りません"
+
+#. 錯誤訊息
+msgid "error.not_enough_gold"
+msgstr "ゴールドが足りません"
+
+#. 錯誤訊息
+msgid "error.not_enough_shards"
+msgstr "かけらが足りません"
+
+#. 錯誤訊息
+msgid "error.offline"
+msgstr "オフラインでは使えません"
+
+#. 錯誤訊息
+msgid "error.offline_new_stage"
+msgstr "オフラインではクリア済みステージのみ"
+
+#. 錯誤訊息
+msgid "error.server"
+msgstr "サーバーで問題が発生しました"
+
+#. 錯誤訊息
+msgid "error.sold_out"
+msgstr "本日は売り切れです"
+
+#. 錯誤訊息
+msgid "error.stage_locked"
+msgstr "このステージはまだロック中"
+
+#. 錯誤訊息
+msgid "error.too_fast"
+msgstr "クリア時間が不自然なため無効です"
+
+#. 錯誤訊息
+msgid "error.weapon_locked"
+msgstr "この武器はまだ持っていません"
+
+msgid "item.chest_common.desc"
+msgstr "武器のかけらランダム 2 つとゴールド"
+
+msgid "item.chest_common.name"
+msgstr "ノーマル宝箱"
+
+msgid "item.chest_epic.desc"
+msgstr "大量のかけら。次の新武器のかけら確定"
+
+msgid "item.chest_epic.name"
+msgstr "エピック宝箱"
+
+msgid "item.chest_rare.desc"
+msgstr "多めのかけらランダム 3 つとゴールド"
+
+msgid "item.chest_rare.name"
+msgstr "レア宝箱"
+
 msgid "language.download_failed"
 msgstr "言語パックをダウンロードできません。システムフォントで表示します"
 
@@ -135,12 +280,54 @@ msgstr "言語パックをダウンロード中…"
 msgid "language.title"
 msgstr "言語を選択"
 
+msgid "lobby.backpack"
+msgstr "バッグ"
+
+#. {prev} 是前一個難度名稱
+msgid "lobby.difficulty_locked"
+msgstr "先に{prev}のステージ 1 をクリアしてください"
+
+#. {gems} 是寶石數量
+msgid "lobby.gems"
+msgstr "ジェム {gems}"
+
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "ゴールド {gold}"
 
 msgid "lobby.logout"
 msgstr "ログアウト"
+
+msgid "lobby.offline_practice_only"
+msgstr "オフラインではクリア済みステージのみ。新しいステージはサーバー接続が必要"
+
+#. 戰力 = 砲台等級加上武器等級換算
+msgid "lobby.power"
+msgstr "推奨戦力 {need}（現在 {mine}）"
+
+#. 第一次過關的獎勵
+msgid "lobby.reward_first"
+msgstr "初回クリア：{list}"
+
+msgid "lobby.reward_gems"
+msgstr "ジェム ×{n}"
+
+msgid "lobby.reward_gold"
+msgstr "{gold} ゴールド"
+
+#. 重打的獎勵
+msgid "lobby.reward_replay"
+msgstr "再挑戦：{list}"
+
+#. {weapon} 武器名
+msgid "lobby.reward_shards"
+msgstr "{weapon}のかけら ×{n}"
+
+msgid "lobby.settings"
+msgstr "設定"
+
+msgid "lobby.shop"
+msgstr "ショップ"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -151,6 +338,11 @@ msgid "lobby.stage_cells"
 msgid_plural "lobby.stage_cells.plural"
 msgstr[0] "敵 {n} 体"
 
+#. 怪物鏈條數
+msgid "lobby.stage_chains"
+msgid_plural "lobby.stage_chains.plural"
+msgstr[0] "{n} 列"
+
 #. 複數：{n} 個寶箱
 msgid "lobby.stage_chests"
 msgid_plural "lobby.stage_chests.plural"
@@ -159,8 +351,16 @@ msgstr[0] "宝箱 {n}"
 msgid "lobby.stage_cleared"
 msgstr "クリア済み（再挑戦の報酬は40%）"
 
+#. {list} 是機制名稱清單
+msgid "lobby.stage_mechanics"
+msgstr "特殊ルール：{list}"
+
 msgid "lobby.stage_new"
 msgstr "未クリア"
+
+#. 有擋子彈的岩石
+msgid "lobby.stage_rocks"
+msgstr "岩場"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -168,10 +368,6 @@ msgstr "シールド {n}"
 
 msgid "lobby.start"
 msgstr "出撃"
-
-#. {need} 建議等級，{mine} 目前等級
-msgid "lobby.suggested"
-msgstr "推奨砲台 Lv {need}（現在 Lv {mine}）"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -195,25 +391,43 @@ msgstr "{cost} ゴールド"
 msgid "lobby.upgrade_max"
 msgstr "最大"
 
-msgid "lobby.weapon_in_use"
-msgstr "装備中"
+msgid "lobby.weapon_collect"
+msgstr "かけら {have}/{need} で入手"
 
-msgid "lobby.weapon_locked"
-msgstr "未解放"
+msgid "lobby.weapon_get_at"
+msgstr "ステージ {n} 前後で入手"
 
-#. {type} 傷害屬性、{pattern} 攻擊型態
-msgid "lobby.weapon_tag"
-msgstr "{type}・{pattern}"
+msgid "lobby.weapon_level"
+msgstr "Lv {level}"
 
-#. {n} 是關卡編號
-msgid "lobby.weapon_unlock_at"
-msgstr "ステージ {n} クリアで解放"
+msgid "lobby.weapon_locked_short"
+msgstr "未所持"
+
+msgid "lobby.weapon_max"
+msgstr "最大レベル"
+
+msgid "lobby.weapon_shards"
+msgstr "かけら {have}/{need}"
+
+msgid "lobby.weapon_special"
+msgstr "特技：{special}"
+
+#. 武器名・稀有度・屬性・型態
+msgid "lobby.weapon_title"
+msgstr "{weapon}（{rarity}・{type}・{pattern}）"
+
+msgid "lobby.weapon_upgrade"
+msgstr "強化（かけら {need}）"
+
+#. 碎片不夠時用金幣補
+msgid "lobby.weapon_upgrade_gold"
+msgstr "{gold} ゴールドで不足分 {n} 個を補って強化"
 
 msgid "lobby.weapons"
 msgstr "メイン武器"
 
-msgid "lobby.weapons_hint"
-msgstr "装甲は物理、シールドはエネルギーに強い。爆発は全てに有効"
+msgid "lobby.weapons_hint2"
+msgstr "かけらを集めると武器を入手、さらにかけらで強化"
 
 msgid "login.name_label"
 msgstr "司令官名"
@@ -234,17 +448,84 @@ msgstr "ログイン中…"
 msgid "login.start"
 msgstr "スタート"
 
+#. 機制觸發時的提示
+msgid "mechanic.enrage.banner"
+msgstr "激昂！敵が加速"
+
+msgid "mechanic.enrage.desc"
+msgstr "半分倒すと残りが加速"
+
+#. 關卡機制
+msgid "mechanic.enrage.name"
+msgstr "激昂"
+
+#. 機制觸發時的提示
+msgid "mechanic.evolve.banner"
+msgstr "進化！敵の HP 上昇"
+
+#. 關卡機制
+msgid "mechanic.evolve.name"
+msgstr "進化"
+
+#. 機制觸發時的提示
+msgid "mechanic.regen.banner"
+msgstr "敵が再生する"
+
+#. 關卡機制
+msgid "mechanic.regen.name"
+msgstr "再生"
+
+#. 機制觸發時的提示
+msgid "mechanic.splitter.banner"
+msgstr "分裂する敵が出現"
+
+#. 關卡機制
+msgid "mechanic.splitter.name"
+msgstr "分裂"
+
+#. 機制觸發時的提示
+msgid "mechanic.surge.banner"
+msgstr "突進！"
+
+#. 關卡機制
+msgid "mechanic.surge.name"
+msgstr "突進"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "範囲"
+
+#. 攻擊型態
+msgid "pattern.chain"
+msgstr "連鎖"
 
 #. 攻擊型態
 msgid "pattern.direct"
 msgstr "直射"
 
 #. 攻擊型態
+msgid "pattern.frost"
+msgstr "氷結"
+
+#. 攻擊型態
+msgid "pattern.gravity"
+msgstr "重力"
+
+#. 攻擊型態
+msgid "pattern.lob"
+msgstr "曲射"
+
+#. 攻擊型態
+msgid "pattern.orbital"
+msgstr "軌道"
+
+#. 攻擊型態
 msgid "pattern.pierce"
 msgstr "貫通"
+
+#. 攻擊型態
+msgid "pattern.rail"
+msgstr "レール"
 
 #. 攻擊型態
 msgid "pattern.spread"
@@ -263,65 +544,208 @@ msgstr "新スキル"
 msgid "picker.title"
 msgstr "宝箱オープン！カードを1枚選択"
 
+#. 稀有度（藍）
+msgid "rarity.blue"
+msgstr "レア"
+
+#. 稀有度（金）
+msgid "rarity.gold"
+msgstr "レジェンド"
+
+#. 稀有度（綠）
+msgid "rarity.green"
+msgstr "アンコモン"
+
+#. 稀有度（紫）
+msgid "rarity.purple"
+msgstr "エピック"
+
+#. 稀有度（紅）
+msgid "rarity.red"
+msgstr "ヒーロー"
+
+msgid "settings.numbers"
+msgstr "ダメージ表示"
+
+msgid "settings.off"
+msgstr "オフ"
+
+msgid "settings.on"
+msgstr "オン"
+
+msgid "settings.sfx"
+msgstr "効果音の音量"
+
+msgid "settings.shake"
+msgstr "画面の揺れ"
+
+msgid "shop.gems_note"
+msgstr "ジェムは現在ボスステージとハード・ヘルでのみ入手。課金は未実装"
+
+msgid "shop.gold_pack"
+msgstr "ゴールド {gold}"
+
+msgid "shop.limit"
+msgstr "本日残り {left}/{limit} 回"
+
+msgid "shop.price_gems"
+msgstr "{price} ジェム"
+
+msgid "shop.price_gold"
+msgstr "{price} ゴールド"
+
+msgid "shop.refresh_note"
+msgstr "毎日 UTC 0 時（日本時間 9 時）に入れ替え"
+
+msgid "shop.shards"
+msgstr "かけら ×{n}"
+
+#. 真錢購買寶石的按鈕（未開放）
+msgid "shop.topup"
+msgstr "ジェム購入（準備中）"
+
+#. 還沒擁有的武器
+msgid "shop.upcoming"
+msgstr "（次の新武器）"
+
+msgid "skill.area.desc"
+msgstr "範囲・爆発・連鎖距離 +{value}%"
+
+msgid "skill.area.name"
+msgstr "拡散フィールド"
+
 msgid "skill.blade.desc"
-msgstr "全てを貫く回転刃を定期的に発射（物理）"
+msgstr "貫通する回転刃を発射（Lv +1、ダメージ +{value}%）"
 
 msgid "skill.blade.name"
 msgstr "旋回ブレード"
 
 msgid "skill.burst.desc"
-msgstr "メイン武器の命中時に小爆発し周囲を巻き込む（爆発）"
+msgstr "命中時に小爆発（Lv +1、ダメージ +{value}%）"
 
 msgid "skill.burst.name"
 msgstr "炸裂弾頭"
 
 msgid "skill.crit.desc"
-msgstr "メイン武器が12%の確率で2.5倍ダメージ（1レベルごとに+12%）"
+msgstr "クリティカル率 +{value}%（合計 {total}%）"
 
 msgid "skill.crit.name"
 msgstr "クリティカルチップ"
 
+msgid "skill.critdmg.desc"
+msgstr "クリティカルダメージ +{value}%（基本 200%）"
+
+msgid "skill.critdmg.name"
+msgstr "会心増幅器"
+
 msgid "skill.drone.desc"
-msgstr "ドローンが先頭の敵を自動追尾射撃（エネルギー）。Lv3で2機に"
+msgstr "ドローンが最も危険な敵を自動攻撃（Lv +1、ダメージ +{value}%）"
 
 msgid "skill.drone.name"
 msgstr "衛星ドローン"
 
+msgid "skill.elite.desc"
+msgstr "ボスと宝箱へのダメージ +{value}%"
+
+msgid "skill.elite.name"
+msgstr "エリートハンター"
+
 msgid "skill.frost.desc"
-msgstr "敵の列の移動速度 -10%"
+msgstr "全列の移動速度 -{value}%（合計 -{total}%）"
 
 msgid "skill.frost.name"
 msgstr "フロストフィールド"
 
 msgid "skill.lightning.desc"
-msgstr "定期的に先頭の敵を撃ち、後ろの2体へ連鎖（レベルごとに+1、エネルギー）"
+msgstr "定期的に最も危険な敵へ落雷（Lv +1、ダメージ +{value}%）"
 
 msgid "skill.lightning.name"
 msgstr "チェインライトニング"
 
 msgid "skill.pierce.desc"
-msgstr "メイン武器の弾が1体多く貫通"
+msgstr "メイン武器の貫通 +{value}"
 
 msgid "skill.pierce.name"
 msgstr "徹甲弾"
 
+#. {value} 是這張卡的百分比、{total} 是累積
 msgid "skill.power.desc"
-msgstr "全ダメージ +30%"
+msgstr "攻撃力 +{value}%（合計 +{total}%）"
 
 msgid "skill.power.name"
 msgstr "強化弾頭"
 
 msgid "skill.rapid.desc"
-msgstr "メイン武器の連射速度 +25%"
+msgstr "連射速度 +{value}%（合計 +{total}%）"
 
 msgid "skill.rapid.name"
 msgstr "連射モジュール"
 
+#. 第 3 級專屬卡
+msgid "skill.sig.awaken"
+msgstr "覚醒！{weapon}の特技が完全解放：{special}"
+
+#. {weapon} 武器名、{special} 專長說明
+msgid "skill.sig.desc"
+msgstr "{weapon}の特技を強化：{special}"
+
+#. 武器專屬卡
+msgid "skill.sig_arc.name"
+msgstr "感電コイル"
+
+#. 武器專屬卡
+msgid "skill.sig_beam.name"
+msgstr "過負荷プリズム"
+
+#. 武器專屬卡
+msgid "skill.sig_cannon.name"
+msgstr "集中コア"
+
+#. 武器專屬卡
+msgid "skill.sig_cryo.name"
+msgstr "凍結コア"
+
+#. 武器專屬卡
+msgid "skill.sig_missile.name"
+msgstr "誘爆信管"
+
+#. 武器專屬卡
+msgid "skill.sig_mortar.name"
+msgstr "プラズマローダー"
+
+#. 武器專屬卡
+msgid "skill.sig_orbital.name"
+msgstr "ロックオン衛星"
+
+#. 武器專屬卡
+msgid "skill.sig_railgun.name"
+msgstr "破甲アクセラレータ"
+
+#. 武器專屬卡
+msgid "skill.sig_scatter.name"
+msgstr "衝撃シェル"
+
+#. 武器專屬卡
+msgid "skill.sig_singularity.name"
+msgstr "重力レンズ"
+
 msgid "skill.spread.desc"
-msgstr "メイン武器の弾数 +1"
+msgstr "メイン武器の弾数 +{value}"
 
 msgid "skill.spread.name"
 msgstr "拡散モジュール"
+
+msgid "skill.velocity.desc"
+msgstr "弾速 +{value}%"
+
+msgid "skill.velocity.name"
+msgstr "加速コイル"
+
+msgid "skill.warp.desc"
+msgstr "激昂・突進の加速 -{value}%"
+
+msgid "skill.warp.name"
+msgstr "タイムワープ"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -336,12 +760,20 @@ msgid "skillcat.control"
 msgstr "制御"
 
 #. 卡牌分類
+msgid "skillcat.signature"
+msgstr "専用"
+
+#. 卡牌分類
 msgid "skillcat.stat"
 msgstr "強化"
 
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "召喚"
+
+#. 關主關
+msgid "stage.boss"
+msgstr "ボスステージ"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"
@@ -351,11 +783,25 @@ msgstr "試練ステージ"
 msgid "stage.title"
 msgstr "ステージ {n}"
 
+msgid "weapon.arc.desc"
+msgstr "正面の最も近い敵に命中し、近くの 3 体へ連鎖（エネルギー）"
+
+msgid "weapon.arc.name"
+msgstr "アークコイル"
+
+#. 武器專長
+msgid "weapon.arc.special"
+msgstr "感電：感電した敵は全ダメージ +12%。覚醒で減速も"
+
 msgid "weapon.beam.desc"
 msgstr "エネルギー弾が2体を貫通。装甲に強い"
 
 msgid "weapon.beam.name"
 msgstr "ビーム砲"
+
+#. 武器專長
+msgid "weapon.beam.special"
+msgstr "オーバーチャージ：貫通ごとに +15%。覚醒で無限貫通"
 
 msgid "weapon.cannon.desc"
 msgstr "高速連射の単発弾。扱いやすい"
@@ -363,15 +809,77 @@ msgstr "高速連射の単発弾。扱いやすい"
 msgid "weapon.cannon.name"
 msgstr "機関砲"
 
+#. 武器專長
+msgid "weapon.cannon.special"
+msgstr "集中：同じ敵に連続で当てるとダメージ上昇（最大 +50%）。覚醒でボスと宝箱に +50%"
+
+msgid "weapon.cryo.desc"
+msgstr "高速の氷弾。当たった列を遅くする（物理）"
+
+msgid "weapon.cryo.name"
+msgstr "クライオ砲"
+
+#. 武器專長
+msgid "weapon.cryo.special"
+msgstr "凍結：最大 25% 減速。覚醒で最大まで冷えた列を 1 秒凍結"
+
 msgid "weapon.missile.desc"
 msgstr "連射は遅いが命中時に爆発し周囲を巻き込む。装甲もシールドも無視"
 
 msgid "weapon.missile.name"
 msgstr "ミサイルポッド"
 
+#. 武器專長
+msgid "weapon.missile.special"
+msgstr "誘爆：ミサイルで倒した敵が爆発し連鎖する。覚醒で範囲拡大"
+
+msgid "weapon.mortar.desc"
+msgstr "岩を越えて最も危険な敵に砲弾を落とす（爆発）"
+
+msgid "weapon.mortar.name"
+msgstr "プラズマ迫撃砲"
+
+#. 武器專長
+msgid "weapon.mortar.special"
+msgstr "焼却地帯：着弾点にプラズマ溜まりが残り通る敵を焼く。覚醒で 2 発同時"
+
+msgid "weapon.orbital.desc"
+msgstr "天からの光柱が縦一列の敵すべてを焼く。岩を無視（エネルギー）"
+
+msgid "weapon.orbital.name"
+msgstr "軌道レーザー"
+
+#. 武器專長
+msgid "weapon.orbital.special"
+msgstr "ロックオン：光柱が最も危険な敵を追う。覚醒で 2 本目"
+
+msgid "weapon.railgun.desc"
+msgstr "遅いが重い一撃。無限貫通し岩も貫く（物理）"
+
+msgid "weapon.railgun.name"
+msgstr "レールガン"
+
+#. 武器專長
+msgid "weapon.railgun.special"
+msgstr "破甲：装甲を無視し装甲の敵に +30%。覚醒で追撃"
+
 msgid "weapon.scatter.desc"
 msgstr "扇状に4発発射。敵が多いときに"
 
 msgid "weapon.scatter.name"
 msgstr "拡散砲"
+
+#. 武器專長
+msgid "weapon.scatter.special"
+msgstr "衝撃：弾が当たった列を押し戻す。覚醒で倒した敵から破片が飛ぶ"
+
+msgid "weapon.singularity.desc"
+msgstr "命中地点にブラックホールを作り周囲にダメージ（爆発）"
+
+msgid "weapon.singularity.name"
+msgstr "シンギュラリティ砲"
+
+#. 武器專長
+msgid "weapon.singularity.special"
+msgstr "重力井戸：ブラックホールが列を引き戻す。覚醒でより大きく長く"
 

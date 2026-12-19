@@ -1,0 +1,179 @@
+class_name Rules
+extends RefCounted
+## 遊戲進度規則（遊戲端），和 server/app.py 的同名函式一一對應：
+##   apply_battle、upgrade_turret、upgrade_weapon、buy、max_playable。
+## 連線時由伺服器執行；開發模式（沒設定伺服器）時遊戲在本機執行同一套規則。
+## 失敗時回傳錯誤代碼（和伺服器的 error 相同），成功回傳空字串。
+
+
+## 前一個難度（困難的前一個是普通）。普通回傳空字串。
+static func previous_difficulty(difficulty: String) -> String:
+	var order := Balance.difficulties()
+	var i := order.find(difficulty)
+	return String(order[i - 1]) if i > 0 else ""
+
+
+static func max_playable(profile: Dictionary, difficulty: String) -> int:
+	var progress: Dictionary = profile.get("progress", {})
+	var n := mini(int(progress.get(difficulty, 0)) + 1, Balance.max_stage())
+	var prev := previous_difficulty(difficulty)
+	if prev != "":
+		n = mini(n, int(progress.get(prev, 0)))
+	return n
+
+
+## 今天的日期（UTC，商店每天 UTC 0 點、台灣時間早上 8 點換品項）。
+static func today() -> String:
+	var d := Time.get_date_dict_from_system(true)
+	return "%04d%02d%02d" % [d["year"], d["month"], d["day"]]
+
+
+static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String) -> Dictionary:
+	var progress: Dictionary = profile["progress"]
+	var first_clear := cleared and stage > int(progress.get(difficulty, 0))
+	var used := weapon_id if int(profile["weapons"].get(weapon_id, {}).get("level", 0)) > 0 else ""
+	var rewards := Balance.stage_rewards(stage, difficulty, cleared, first_clear, used)
+	profile["gold"] = int(profile.get("gold", 0)) + int(rewards["gold"])
+	profile["gems"] = int(profile.get("gems", 0)) + int(rewards["gems"])
+	var new_weapons: Array = []
+	for w in rewards["shards"]:
+		new_weapons.append_array(Balance.add_shards(profile["weapons"], String(w), int(rewards["shards"][w])))
+	add_items(profile, rewards["items"])
+	if first_clear:
+		progress[difficulty] = stage
+	var stats: Dictionary = profile.get("stats", {})
+	stats["battles"] = int(stats.get("battles", 0)) + 1
+	if cleared:
+		stats["clears"] = int(stats.get("clears", 0)) + 1
+	profile["stats"] = stats
+	return {
+		"reward": int(rewards["gold"]),
+		"gold": int(rewards["gold"]),
+		"gems": int(rewards["gems"]),
+		"shards": rewards["shards"],
+		"items": rewards["items"],
+		"first_clear": first_clear,
+		"new_weapons": new_weapons,
+	}
+
+
+static func upgrade_turret(profile: Dictionary) -> String:
+	var level := int(profile.get("turret_level", 1))
+	if level >= Balance.turret_level_max():
+		return "max_level"
+	var cost := Balance.upgrade_cost(level)
+	if int(profile.get("gold", 0)) < cost:
+		return "not_enough_gold"
+	profile["gold"] = int(profile["gold"]) - cost
+	profile["turret_level"] = level + 1
+	return ""
+
+
+## 用碎片升級武器；碎片不夠時，use_gold 為 true 就用金幣補上缺的碎片。
+static func weapon_upgrade_price(profile: Dictionary, weapon_id: String) -> Dictionary:
+	var w: Dictionary = profile["weapons"].get(weapon_id, {})
+	var level := int(w.get("level", 0))
+	var need := Balance.weapon_upgrade_shards(weapon_id, level)
+	var missing := maxi(0, need - int(w.get("shards", 0)))
+	var progress: Dictionary = profile.get("progress", {})
+	return {"shards": need, "missing": missing, "gold": missing * Balance.gold_per_missing_shard(int(progress.get("normal", 0)))}
+
+
+static func upgrade_weapon(profile: Dictionary, weapon_id: String, use_gold: bool) -> String:
+	if not profile["weapons"].has(weapon_id):
+		return "bad_weapon"
+	var w: Dictionary = profile["weapons"][weapon_id]
+	var level := int(w.get("level", 0))
+	if level <= 0:
+		return "weapon_locked"
+	if level >= Balance.weapon_level_max():
+		return "max_level"
+	var price := weapon_upgrade_price(profile, weapon_id)
+	if int(price["missing"]) > 0:
+		if not use_gold:
+			return "not_enough_shards"
+		if int(profile.get("gold", 0)) < int(price["gold"]):
+			return "not_enough_gold"
+		profile["gold"] = int(profile["gold"]) - int(price["gold"])
+		w["shards"] = 0
+	else:
+		w["shards"] = int(w["shards"]) - int(price["shards"])
+	w["level"] = level + 1
+	return ""
+
+
+static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
+	var owned: Array = []
+	for id in profile["weapons"]:
+		if int(profile["weapons"][id].get("level", 0)) > 0:
+			owned.append(String(id))
+	var offers := Balance.shop_offers(String(profile.get("player_id", "")), day, int(profile["progress"].get("normal", 0)), owned)
+	var offer: Dictionary = {}
+	for o in offers:
+		if String(o["slot"]) == slot:
+			offer = o
+	if offer.is_empty():
+		return {"error": "bad_slot"}
+	var shop: Dictionary = profile.get("shop", {})
+	if String(shop.get("day", "")) != day:
+		shop = {"day": day, "bought": {}}
+	var bought: Dictionary = shop.get("bought", {})
+	if int(bought.get(slot, 0)) >= int(offer["limit"]):
+		return {"error": "sold_out"}
+	var wallet := "gems" if offer["currency"] == "gems" else "gold"
+	if int(profile.get(wallet, 0)) < int(offer["price"]):
+		return {"error": "not_enough_" + wallet}
+	profile[wallet] = int(profile[wallet]) - int(offer["price"])
+	bought[slot] = int(bought.get(slot, 0)) + 1
+	shop["bought"] = bought
+	profile["shop"] = shop
+	var item := String(offer.get("item", ""))
+	if item == "gold":
+		profile["gold"] = int(profile.get("gold", 0)) + int(offer["gold"])
+		return {"error": "", "gold": offer["gold"]}
+	if item != "":
+		add_items(profile, {item: 1})
+		return {"error": "", "item": item}
+	var got := Balance.add_shards(profile["weapons"], String(offer["weapon"]), int(offer["shards"]))
+	return {"error": "", "weapon": offer["weapon"], "shards": offer["shards"], "new_weapons": got}
+
+
+static func add_items(profile: Dictionary, items: Dictionary) -> void:
+	var bag: Dictionary = profile.get("items", {})
+	for id in items:
+		bag[id] = int(bag.get(id, 0)) + int(items[id])
+	profile["items"] = bag
+
+
+## 開寶箱：隨機給幾種武器的碎片（已擁有的武器和下一把新武器）加上金幣。
+## 隨機結果由執行的那一端決定（連線時是伺服器），所以兩端不需要一樣。
+static func open_chest(profile: Dictionary, item_id: String, rng: RandomNumberGenerator) -> Dictionary:
+	var bag: Dictionary = profile.get("items", {})
+	if int(bag.get(item_id, 0)) <= 0:
+		return {"error": "no_item"}
+	var info := Balance.item_info(item_id)
+	if info.is_empty():
+		return {"error": "bad_item"}
+	bag[item_id] = int(bag[item_id]) - 1
+	if int(bag[item_id]) <= 0:
+		bag.erase(item_id)
+	var owned: Array = []
+	for id in profile["weapons"]:
+		if int(profile["weapons"][id].get("level", 0)) > 0:
+			owned.append(String(id))
+	var pool := owned.duplicate()
+	var next := Balance.upcoming_weapon(owned)
+	if next != "":
+		pool.append(next)
+	var shards := {}
+	for i in int(info["rolls"]):
+		var w := String(pool[rng.randi_range(0, pool.size() - 1)])
+		shards[w] = int(shards.get(w, 0)) + rng.randi_range(int(info["shards_min"]), int(info["shards_max"]))
+	if next != "" and int(info.get("upcoming_bonus", 0)) > 0:
+		shards[next] = int(shards.get(next, 0)) + int(info["upcoming_bonus"])
+	var gold := roundi(Balance.first_clear_gold(maxi(1, int(profile["progress"].get("normal", 0)))) * float(info["gold_x"]))
+	profile["gold"] = int(profile.get("gold", 0)) + gold
+	var new_weapons: Array = []
+	for w in shards:
+		new_weapons.append_array(Balance.add_shards(profile["weapons"], String(w), int(shards[w])))
+	return {"error": "", "gold": gold, "shards": shards, "new_weapons": new_weapons}

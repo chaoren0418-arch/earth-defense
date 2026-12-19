@@ -41,75 +41,119 @@ func _run() -> void:
 	var flow = root.get_node("GameFlow")
 	pd.persist = false
 	pd.reset()
-	var online: bool = acc.server_url() != ""
-	print("[flow] server=%s" % acc.server_url())
+	var expect_mode := "dev"
+	if acc.server_url() != "":
+		expect_mode = "offline" if OS.get_environment("EARTH_DEFENSE_EXPECT_OFFLINE") == "1" else "online"
+	print("[flow] server=%s expect=%s" % [acc.server_url(), expect_mode])
 
 	# 1. 登入畫面
 	change_scene_to_file("res://scenes/login.tscn")
 	_check(await _wait_scene("Login"), "登入畫面載入")
 	await acc.login("測試指揮官")
 	_check(acc.logged_in, "登入成功")
-	_check(acc.is_online() == online, "連線模式正確（%s：%s）" % [acc.mode, acc.status_text()])
+	_check(acc.mode == expect_mode, "模式正確（%s：%s）" % [acc.mode, acc.status_text()])
 	_check(pd.nickname() == "測試指揮官", "暱稱已存")
-	_check(pd.highest_cleared() == 0 and pd.turret_level() == 1, "新帳號從第 1 關、砲台 Lv1 開始")
+	_check(pd.highest("normal") == 0 and pd.turret_level() == 1 and pd.owns("cannon") and not pd.owns("scatter"),
+		"新帳號：第 1 關、砲台 Lv1、只有機砲")
 
 	# 2. 大廳
 	flow.goto_lobby()
 	_check(await _wait_scene("Lobby"), "大廳載入")
-	var locked_ok: bool = await acc.select_weapon("missile")
-	_check(not locked_ok, "未解鎖的武器不能選")
+	_check(not await acc.select_weapon("missile"), "還沒擁有的武器不能選")
+
+	if expect_mode == "offline":
+		# 離線防作弊：沒過的關不能打、不能升級
+		var r: Dictionary = await acc.begin_battle(1, "normal", "cannon")
+		_check(not r["ok"] and r["error"] == "offline_new_stage", "離線時不能打新關卡")
+		_check(await acc.upgrade_turret() == "offline", "離線時不能升級")
+		_check(not acc.can_progress(), "離線時不能改變進度")
+		_finish()
+		return
 
 	# 3. 戰鬥第 1 關（機器人玩家）
+	var start: Dictionary = await acc.begin_battle(1, "normal", "cannon")
+	_check(start["ok"], "開戰（%s）" % str(start))
 	flow.start_battle(1)
 	_check(await _wait_scene("Battle"), "戰鬥畫面載入")
 	var battle = current_scene
 	battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, battle.skill_levels)
 	var gold_before: int = pd.gold()
-	var frames := 0
-	while frames < 60 * 240 and not battle.hud.is_overlay_visible():
-		TestBot.steer(battle)
-		await physics_frame
-		frames += 1
-	# 等結算（線上要等伺服器回應；--fixed-fps 下影格跑得比真實時間快，所以用真實時間計時）
-	var deadline := Time.get_ticks_msec() + 15000
-	while battle.hud.primary_action() == "" and Time.get_ticks_msec() < deadline:
-		await process_frame
+	var shards_before: int = pd.weapon_shards(Balance.reward_weapon(1))
+	await _play(battle)
 	_check(battle.is_cleared(), "機器人通過第 1 關（%.1f 秒，抽卡 %d 張）" % [battle.elapsed, battle.cards_drawn])
 	_check(battle.cards_drawn > 0, "有打倒寶箱怪抽到卡")
-	_check(pd.highest_cleared() == 1, "存檔記錄通過第 1 關")
-	var gained: int = pd.gold() - gold_before
-	_check(gained == Balance.first_clear_gold(1), "首通獎勵金幣正確（%d）" % gained)
+	_check(pd.highest("normal") == 1, "存檔記錄通過第 1 關")
+	var expect := Balance.stage_rewards(1, "normal", true, true, "cannon")
+	_check(pd.gold() - gold_before == int(expect["gold"]), "首通金幣正確（%d）" % (pd.gold() - gold_before))
+	var w1 := Balance.reward_weapon(1)
+	_check(pd.weapon_shards(w1) - shards_before == int(expect["shards"][w1]), "首通碎片正確（%s +%d）" % [w1, int(expect["shards"][w1])])
 	_check(battle.hud.primary_action() == "next", "結算畫面有「下一關」")
+	var sfx = root.get_node("Sfx")
+	_check(sfx.played_count.get("clear", 0) > 0 and sfx.played_count.get("hit", 0) > 0, "有播放命中與過關音效")
 
 	# 4. 回大廳、升級砲台
 	battle.hud.lobby_requested.emit()
 	_check(await _wait_scene("Lobby"), "從結算回到大廳")
 	var cost := Balance.upgrade_cost(1)
 	var gold_now: int = pd.gold()
-	var up_ok: bool = await acc.upgrade_turret()
-	_check(up_ok and pd.turret_level() == 2 and pd.gold() == gold_now - cost, "升級砲台扣金幣、等級 +1")
+	var err: String = await acc.upgrade_turret()
+	_check(err == "" and pd.turret_level() == 2 and pd.gold() == gold_now - cost, "升級砲台扣金幣、等級 +1")
 
-	# 5. 重複挑戰第 1 關、故意輸（不開火）→ 失敗只拿安慰獎
+	# 5. 難度：困難第 1 關解鎖了，困難第 2 關還沒
+	_check(pd.max_playable_stage("hard") == 1 and pd.max_playable_stage("hell") == 0, "過普通第 1 關後，困難第 1 關解鎖、地獄還沒")
+	var locked: Dictionary = await acc.begin_battle(2, "hard", "cannon")
+	_check(not locked["ok"], "困難第 2 關還不能打")
+
+	# 6. 故意輸（不開火）→ 失敗只拿安慰獎
+	await acc.begin_battle(1, "normal", "cannon")
 	flow.start_battle(1)
 	await _wait_scene("Battle")
 	battle = current_scene
 	battle.player.firing_enabled = false
 	gold_now = pd.gold()
-	frames = 0
-	while frames < 60 * 240 and battle.hud.primary_action() == "":
-		await physics_frame
-		frames += 1
+	await _play(battle, false)
 	_check(battle.is_game_over(), "不開火會輸")
 	_check(battle.hud.primary_action() == "retry", "失敗畫面有「再試一次」")
-	_check(pd.gold() - gold_now == Balance.battle_reward(1, false, false), "失敗安慰獎正確")
-	_check(pd.highest_cleared() == 1, "失敗不影響最高通關")
-
-	# 6. 登出
+	_check(pd.gold() - gold_now == int(Balance.stage_rewards(1, "normal", false, false, "cannon")["gold"]), "失敗安慰獎正確")
+	_check(pd.highest("normal") == 1, "失敗不影響最高通關")
 	battle.hud.lobby_requested.emit()
 	await _wait_scene("Lobby")
+
+	# 7. 開發模式：商店、寶箱、武器升級（線上版由伺服器測試涵蓋）
+	if expect_mode == "dev":
+		pd.profile["gold"] = 1000000
+		pd.profile["gems"] = 500
+		var offers: Array = pd.shop_today()
+		_check(offers.size() >= 6, "商店有碎片、寶箱、金幣品項（%d 格）" % offers.size())
+		_check(await acc.buy("c3") == "", "用寶石買史詩寶箱")
+		_check(int(pd.items().get("chest_epic", 0)) == 1, "背包裡有史詩寶箱")
+		_check(await acc.open_item("chest_epic") == "", "開史詩寶箱")
+		_check(pd.items().is_empty() and not (acc.last_open["shards"] as Dictionary).is_empty(), "寶箱開出碎片 %s" % str(acc.last_open["shards"]))
+		pd.profile["weapons"]["cannon"]["shards"] = Balance.weapon_upgrade_shards("cannon", 1)
+		_check(await acc.upgrade_weapon("cannon", false) == "" and pd.weapon_level("cannon") == 2, "用碎片升級機砲")
+		_check(await acc.upgrade_weapon("cannon", false) == "not_enough_shards", "碎片不夠時不能升級")
+		_check(await acc.upgrade_weapon("cannon", true) == "" and pd.weapon_level("cannon") == 3, "碎片不夠時可以用金幣補")
+
+	# 8. 登出
 	acc.logout()
 	flow.goto_login()
 	_check(await _wait_scene("Login"), "登出回到登入畫面")
+	_finish()
 
+
+func _play(battle, expect_win := true) -> void:
+	var frames := 0
+	while frames < 60 * 300 and not battle.hud.is_overlay_visible():
+		if expect_win:
+			TestBot.steer(battle)
+		await physics_frame
+		frames += 1
+	# 等結算（線上要等伺服器回應；用真實時間計時）
+	var deadline := Time.get_ticks_msec() + 15000
+	while battle.hud.primary_action() == "" and Time.get_ticks_msec() < deadline:
+		await process_frame
+
+
+func _finish() -> void:
 	print("[flow] RESULT %s（%d 項失敗）" % ["PASS" if _failures.is_empty() else "FAIL", _failures.size()])
 	quit(0 if _failures.is_empty() else 1)

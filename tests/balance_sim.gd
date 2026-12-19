@@ -3,13 +3,15 @@ extends SceneTree
 ##
 ## 用法：
 ##   godot --headless --fixed-fps 60 --script res://tests/balance_sim.gd -- \
-##       stages=1,10,50 weapons=cannon,beam offsets=0,-5 seeds=3 bot=chase
+##       stages=1,10,50 weapons=cannon,beam offsets=0,-5 seeds=3 bot=chase difficulties=normal,hard
 ##
 ## 參數：
 ##   stages   要模擬的關卡
-##   weapons  主武器；all = 該關已解鎖的全部武器
+##   weapons  主武器；all = 照預期進度在該關已經擁有的全部武器（Balance.expected_weapons）
+##            指定的武器沒擁有時，也用該關的預期平均等級模擬（看新武器如果提早拿到會怎樣）
 ##   offsets  砲台等級 = 建議等級（Balance.expected_turret_level）+ offset
 ##   seeds    每個組合跑幾場（不同亂數種子：抽到的卡不同）
+##   difficulties  normal／hard／hell，可多個；困難、地獄的砲台等級會再加上建議戰力差
 ##   bot      chase = 追著最前面的怪打；still = 站在中間不動
 ##   max_sec  單場最長模擬秒數（預設 400）
 ## 結果行以 "SIM " 開頭，方便 tools/run_balance.py 收集。
@@ -23,7 +25,7 @@ var _max_danger := 0.0
 
 
 func _initialize() -> void:
-	_cfg = {"stages": "1", "weapons": "cannon", "offsets": "0", "seeds": "1", "bot": "chase", "max_sec": "400"}
+	_cfg = {"stages": "1", "weapons": "cannon", "offsets": "0", "seeds": "1", "bot": "chase", "max_sec": "400", "difficulties": "normal"}
 	for a in OS.get_cmdline_user_args():
 		var kv: PackedStringArray = a.split("=", true, 1)
 		if kv.size() == 2:
@@ -33,20 +35,26 @@ func _initialize() -> void:
 	root.get_node("PlayerData").persist = false
 	for s_text in String(_cfg["stages"]).split(","):
 		var stage := int(s_text)
+		var expected := Balance.expected_weapons(stage)
 		var weapons: Array = []
 		if _cfg["weapons"] == "all":
 			for id in WeaponDB.ORDER:
-				if Balance.weapon_unlocked(id, stage - 1):
+				if int(expected.get(id, 0)) > 0:
 					weapons.append(id)
 		else:
 			for w in String(_cfg["weapons"]).split(","):
-				if Balance.weapon_unlocked(w, stage - 1):
-					weapons.append(w)
-		for w in weapons:
-			for o_text in String(_cfg["offsets"]).split(","):
-				for seed_i in int(_cfg["seeds"]):
-					var level := clampi(Balance.expected_turret_level(stage) + int(o_text), 1, Balance.turret_level_max())
-					_jobs.append({"stage": stage, "weapon": w, "offset": int(o_text), "level": level, "seed": seed_i})
+				weapons.append(w)
+		for d in String(_cfg["difficulties"]).split(","):
+			# 困難、地獄：玩家應該比普通強多少（血量倍率換算成砲台等級）
+			var extra := roundi(Balance.recommended_power(stage, d) - Balance.recommended_power(stage, "normal"))
+			for w in weapons:
+				var wl: int = int(expected.get(w, 0))
+				if wl <= 0:
+					wl = Balance.expected_weapon_level(stage)
+				for o_text in String(_cfg["offsets"]).split(","):
+					for seed_i in int(_cfg["seeds"]):
+						var level := clampi(Balance.expected_turret_level(stage) + extra + int(o_text), 1, Balance.turret_level_max())
+						_jobs.append({"stage": stage, "difficulty": d, "weapon": w, "wlevel": wl, "offset": int(o_text), "level": level, "seed": seed_i})
 	print("SIMINFO jobs=", _jobs.size())
 	_next_job()
 
@@ -60,11 +68,13 @@ func _next_job() -> void:
 		quit(0)
 		return
 	_job = _jobs.pop_front()
-	seed(hash([_job["stage"], _job["weapon"], _job["offset"], _job["seed"]]))
+	seed(hash([_job["stage"], _job["difficulty"], _job["weapon"], _job["offset"], _job["seed"]]))
 	var flow = root.get_node("GameFlow")
 	flow.battle_stage = _job["stage"]
+	flow.battle_difficulty = _job["difficulty"]
 	flow.battle_weapon = _job["weapon"]
 	flow.battle_turret_level = _job["level"]
+	flow.battle_weapon_level = _job["wlevel"]
 	_battle = (load("res://scenes/battle.tscn") as PackedScene).instantiate()
 	_battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, _battle.skill_levels)
 	root.add_child(_battle)
@@ -90,8 +100,9 @@ func _physics_process(_delta: float) -> bool:
 
 func _report() -> void:
 	var out := {
-		"stage": _job["stage"], "weapon": _job["weapon"], "offset": _job["offset"], "level": _job["level"],
-		"seed": _job["seed"], "bot": _cfg["bot"],
+		"stage": _job["stage"], "difficulty": _job["difficulty"], "weapon": _job["weapon"], "wlevel": _job["wlevel"],
+		"offset": _job["offset"], "level": _job["level"], "seed": _job["seed"], "bot": _cfg["bot"],
+		"layout": _battle.params["layout"], "mechanics": _battle.params["mechanics"], "boss": _battle.params["boss"],
 		"cleared": _battle.is_cleared(), "time": snappedf(_battle.elapsed, 0.1),
 		"cards": _battle.cards_drawn, "remaining": _battle.chain.remaining(),
 		"total": _battle.chain.total_cells, "max_danger": snappedf(_max_danger, 0.001),

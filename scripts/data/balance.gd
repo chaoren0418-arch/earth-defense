@@ -1,22 +1,48 @@
 class_name Balance
 extends RefCounted
-## 關卡與經濟公式（遊戲端）。數值來源：res://data/balance.json。
+## 關卡與經濟公式（遊戲端）。數值來源：res://data/balance.json、res://data/layouts.json。
 ## 伺服器端的 server/balance.py 用同一份資料、同一套公式；
 ## server/tests/test_balance_parity.py 會比對兩邊 200 關的結果。
+##
+## 第二階段新增：
+## - 路線（layout）：每關從排程挑一種路線，1～3 條怪物鏈，可能有擋子彈的岩石。
+## - 關卡機制（mechanics）：狂暴加速、再生、分裂、突進、進化，依關卡排程出現。
+## - 關主：每 10 關的怪物鏈最前面是一隻關主。
+## - 武器等級與碎片、新武器入手、每日商店、防作弊用的最短過關時間與戰力檢查。
 
 const BALANCE_PATH := "res://data/balance.json"
+const LAYOUTS_PATH := "res://data/layouts.json"
+const BAKED_PATH := "res://data/layouts_baked.json"
 
 static var _config: Dictionary = {}
+static var _layouts: Dictionary = {}
+static var _baked: Dictionary = {}
 
 
 static func config() -> Dictionary:
 	if _config.is_empty():
-		var res := load(BALANCE_PATH) as JSON
-		if res == null:
-			push_error("Cannot load %s" % BALANCE_PATH)
-			return {}
-		_config = res.data
+		_config = _load_json(BALANCE_PATH)
 	return _config
+
+
+static func layouts() -> Dictionary:
+	if _layouts.is_empty():
+		_layouts = _load_json(LAYOUTS_PATH)
+	return _layouts
+
+
+static func baked() -> Dictionary:
+	if _baked.is_empty() and ResourceLoader.exists(BAKED_PATH):
+		_baked = _load_json(BAKED_PATH)
+	return _baked
+
+
+static func _load_json(path: String) -> Dictionary:
+	var res := load(path) as JSON
+	if res == null:
+		push_error("Cannot load %s" % path)
+		return {}
+	return res.data
 
 
 static func max_stage() -> int:
@@ -28,6 +54,10 @@ static func is_checkpoint(stage: int) -> bool:
 	return every > 0 and stage % every == 0
 
 
+static func has_boss(stage: int) -> bool:
+	return is_checkpoint(stage) and stage >= int(config()["stage"].get("boss_from", 10))
+
+
 static func special_ratio(stage: int) -> float:
 	var c: Dictionary = config()["stage"]
 	if stage < int(c["armored_from"]):
@@ -36,61 +66,182 @@ static func special_ratio(stage: int) -> float:
 	return minf(float(c["special_ratio_max"]), ratio)
 
 
-## 回傳 "normal" / "armored" / "shielded" / "chest"。用固定公式決定，兩端結果一致。
-static func cell_kind(stage: int, index: int, chest_indices: Array) -> String:
+static func rows_for(stage: int) -> int:
+	return 6 if stage >= int(config()["stage"]["rows_6_from"]) else 5
+
+
+# --- 路線與機制排程 ---------------------------------------------------------
+
+static func _pick_from_schedule(schedule: Array, stage: int) -> String:
+	var pool: Array = []
+	for entry in schedule:
+		if stage >= int(entry["from"]):
+			pool = entry["pool"]
+	if pool.is_empty():
+		return "snake_l"
+	return String(pool[(stage * 7 + 3) % pool.size()])
+
+
+static func layout_id(stage: int) -> String:
+	var l: Dictionary = config()["layouts"]
+	if has_boss(stage):
+		return _pick_from_schedule(l["boss_schedule"], stage)
+	return _pick_from_schedule(l["schedule"], stage)
+
+
+static func layout(stage: int) -> Dictionary:
+	return layouts().get(layout_id(stage), layouts()["snake_l"])
+
+
+## 這一關的特殊機制，依固定公式決定，兩端一致。困難、地獄會再多加幾種。
+static func mechanics(stage: int, difficulty := "normal") -> Array:
+	var m: Dictionary = config()["mechanics"]
+	var unlocked: Array = []
+	for id in m["order"]:
+		if stage >= int(m[id]["from"]):
+			unlocked.append(String(id))
+	var out: Array = []
+	if has_boss(stage):
+		if stage >= int(m["boss_enrage_from"]):
+			out.append("enrage")
+		if stage >= int(m["boss_second_from"]):
+			var others: Array = unlocked.filter(func(x: String) -> bool: return x != "enrage")
+			if not others.is_empty():
+				out.append(String(others[(stage / 10) % others.size()]))
+	elif not unlocked.is_empty():
+		var k := fnv1a32("mech|%d" % stage) % (unlocked.size() + 2)
+		if k < unlocked.size():
+			out.append(String(unlocked[k]))
+	var extra := int(difficulty_info(difficulty)["extra_mechanics"])
+	if extra > 0:
+		var pool: Array = unlocked.duplicate() if not unlocked.is_empty() else ["enrage"]
+		var first := (stage * 3) % pool.size()
+		for i in pool.size():
+			if extra <= 0:
+				break
+			var id := String(pool[(first + i) % pool.size()])
+			if not out.has(id):
+				out.append(id)
+				extra -= 1
+	return out
+
+
+static func mechanic(id: String) -> Dictionary:
+	return config()["mechanics"].get(id, {})
+
+
+## 回傳 normal / armored / shielded / chest / boss / splitter。用固定公式決定，兩端結果一致。
+static func cell_kind(stage: int, index: int, chest_indices: Array, mechs: Array = []) -> String:
+	if index == 0 and has_boss(stage):
+		return "boss"
 	if chest_indices.has(index):
 		return "chest"
 	var c: Dictionary = config()["stage"]
 	var ratio := special_ratio(stage)
-	if ratio <= 0.0:
-		return "normal"
-	var roll := (index * 37 + stage * 61) % 100
-	if roll >= ratio * 100.0:
-		return "normal"
-	if stage < int(c["shielded_from"]):
-		return "armored"
-	return "armored" if (index + stage) % 2 == 0 else "shielded"
+	if ratio > 0.0:
+		var roll := (index * 37 + stage * 61) % 100
+		if roll < ratio * 100.0:
+			if stage < int(c["shielded_from"]):
+				return "armored"
+			return "armored" if (index + stage) % 2 == 0 else "shielded"
+	if mechs.has("splitter"):
+		var roll2 := (index * 53 + stage * 29) % 100
+		if roll2 < float(mechanic("splitter")["ratio"]) * 100.0:
+			return "splitter"
+	return "normal"
 
 
-## 第 stage 關（1 起算）的完整參數。
-static func stage_params(stage: int) -> Dictionary:
+## 這一關所有血量要乘的倍率：路線 × 機制 × 預期武器等級。
+static func stage_hp_x(stage: int, difficulty := "normal") -> float:
+	var x := float(layout(stage).get("hp_x", 1.0))
+	for id in mechanics(stage, difficulty):
+		x *= float(mechanic(id).get("hp_x", 1.0))
+	x *= weapon_multiplier(expected_weapon_level(stage))
+	x *= float(difficulty_info(difficulty)["hp_x"])
+	return x
+
+
+## 第 stage 關（1 起算）、某個難度的完整參數。
+static func stage_params(stage: int, difficulty := "normal") -> Dictionary:
 	var c: Dictionary = config()["stage"]
 	var s := maxi(1, stage)
 	var cells := mini(int(c["cells_max"]), int(c["cells_base"]) + int(floor(float(c["cells_per_stage"]) * (s - 1))))
-	var rows := 6 if s >= int(c["rows_6_from"]) else 5
 	var speed := minf(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
+	speed *= float(difficulty_info(difficulty)["speed_x"])
 	var hp_head := float(c["hp_base"]) * pow(float(c["hp_growth_per_stage"]), s - 1)
 	if is_checkpoint(s):
 		hp_head *= float(c["checkpoint_hp_x"])
 	var early: Array = c.get("early_hp_x", [])
 	if s <= early.size():
 		hp_head *= float(early[s - 1])
+	hp_head *= stage_hp_x(s, difficulty)
 	var chests_n := mini(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) / int(c["chests_every_stages"]))
 	var chests: Array = []
 	for k in chests_n:
 		chests.append(_round_half_even((k + 0.5) * cells * 0.85 / chests_n))
+	var mechs := mechanics(s, difficulty)
 	var hps: Array = []
 	var kinds: Array = []
 	for i in cells:
-		var kind := cell_kind(s, i, chests)
+		var kind := cell_kind(s, i, chests, mechs)
 		var hp := hp_head * (1.0 + float(c["hp_growth_along_chain"]) * i)
 		if kind == "chest":
 			hp *= float(c["chest_hp_x"])
+		elif kind == "boss":
+			hp = hp_head * float(c["boss_hp_x"])
 		hps.append(maxi(1, _round_half_even(hp)))
 		kinds.append(kind)
 	return {
 		"stage": s,
+		"difficulty": difficulty,
 		"cells": cells,
-		"rows": rows,
+		"rows": rows_for(s),
 		"speed": speed,
 		"rush_ratio": float(c["rush_ratio"]),
 		"chests": chests,
 		"hps": hps,
 		"kinds": kinds,
 		"checkpoint": is_checkpoint(s),
+		"boss": has_boss(s),
 		"resist_multiplier": float(c["resist_multiplier"]),
+		"layout": layout_id(s),
+		"mechanics": mechs,
+		"spacing": float(config()["layouts"]["spacing"]),
 	}
 
+
+## 把怪物依路線的 share 分到各條鏈：回傳每隻怪的 [鏈編號, 在那條鏈上的第幾隻]。
+## 依序把每隻怪給「目前分到的數量 ÷ share」最小的那條鏈，所以每條鏈的強弱和寶箱分佈都平均。
+static func assign_tracks(cells: int, shares: Array) -> Array:
+	var counts: Array = []
+	for _s in shares:
+		counts.append(0)
+	var out: Array = []
+	for i in cells:
+		var best := 0
+		var best_v := INF
+		for t in shares.size():
+			var v: float = (counts[t] + 0.5) / maxf(0.0001, float(shares[t]))
+			if v < best_v - 1e-9:
+				best_v = v
+				best = t
+		out.append([best, counts[best]])
+		counts[best] += 1
+	return out
+
+
+# --- 難度 -----------------------------------------------------------------
+
+static func difficulties() -> Array:
+	return config()["difficulties"]["order"]
+
+
+static func difficulty_info(difficulty: String) -> Dictionary:
+	var d: Dictionary = config()["difficulties"]
+	return d.get(difficulty, d["normal"])
+
+
+# --- 經濟：關卡獎勵 -----------------------------------------------------------
 
 static func first_clear_gold(stage: int) -> int:
 	var e: Dictionary = config()["economy"]
@@ -100,17 +251,55 @@ static func first_clear_gold(stage: int) -> int:
 	return _round_half_even(gold)
 
 
-static func battle_reward(stage: int, cleared: bool, first_clear: bool) -> int:
+## 普通難度第一次過關給的碎片數（困難、地獄再乘難度倍率）。
+static func first_clear_shards(stage: int) -> int:
+	var sh: Dictionary = config()["shards"]
+	var n := int(sh["first_clear_base"]) + (stage - 1) / int(sh["first_clear_every"])
+	if is_checkpoint(stage):
+		n *= int(sh["boss_x"])
+	return n
+
+
+## 第 stage 關第一次過關送哪把武器的碎片：
+## 新武器入手關（unlock_stage）前 window 關送那把新武器的碎片，集滿就得到它；
+## 其他關輪流送已經擁有的武器（依那時候預期擁有的武器）。
+static func reward_weapon(stage: int) -> String:
+	var window := int(config()["shards"]["window"])
+	for id in weapon_ids():
+		var m := weapon_unlock_stage(String(id))
+		if m > 0 and stage > m - window and stage <= m:
+			return String(id)
+	var owned: Array = []
+	for id in weapon_ids():
+		if weapon_unlock_stage(String(id)) < stage:
+			owned.append(String(id))
+	return String(owned[(stage * 3) % owned.size()])
+
+
+## 一場戰鬥的獎勵：{"gold": int, "shards": {武器: 數量}, "gems": int, "items": {道具: 數量}}。
+## 關主關第一次過關另外給寶箱（普通給一般寶箱、困難給稀有寶箱、地獄給史詩寶箱）。
+## 第一次過關：金幣 + 這關指定武器的碎片（+ 寶石）；重打過關：部分金幣 + 這場用的武器 1 個碎片；失敗：少量金幣。
+static func stage_rewards(stage: int, difficulty: String, cleared: bool, first_clear: bool, used_weapon: String) -> Dictionary:
 	var e: Dictionary = config()["economy"]
-	var full := first_clear_gold(stage)
+	var d := difficulty_info(difficulty)
+	var full := first_clear_gold(stage) * float(d["gold_x"])
+	var out := {"gold": 0, "shards": {}, "gems": 0, "items": {}}
 	if cleared and first_clear:
-		return full
-	if cleared:
-		return _round_half_even(full * float(e["replay_ratio"]))
-	return _round_half_even(full * float(e["fail_ratio"]))
+		out["gold"] = _round_half_even(full)
+		out["shards"] = {reward_weapon(stage): first_clear_shards(stage) * int(d["shards_x"])}
+		out["gems"] = int(d["gems"]) + (int(d["boss_gems"]) if is_checkpoint(stage) else 0)
+		if has_boss(stage):
+			out["items"] = {String(config()["boss_chest"][difficulty]): 1}
+	elif cleared:
+		out["gold"] = _round_half_even(full * float(e["replay_ratio"]))
+		if used_weapon != "":
+			out["shards"] = {used_weapon: int(config()["shards"]["replay"]) * int(d["shards_x"])}
+	else:
+		out["gold"] = _round_half_even(full * float(e["fail_ratio"]))
+	return out
 
 
-## 從 level 升到 level+1 要花的金幣。
+## 從 level 升到 level+1 要花的金幣（砲台）。
 static func upgrade_cost(level: int) -> int:
 	var e: Dictionary = config()["economy"]
 	return _round_half_even(float(e["upgrade_cost_base"]) * pow(float(e["upgrade_cost_growth"]), level - 1))
@@ -124,17 +313,139 @@ static func turret_level_max() -> int:
 	return int(config()["economy"]["turret_level_max"])
 
 
+# --- 武器：稀有度、解鎖、等級 -------------------------------------------------------
+
+static func weapon_ids() -> Array:
+	return config()["weapons"].keys()
+
+
+static func weapon_rarity(weapon_id: String) -> String:
+	return String(config()["weapons"].get(weapon_id, {}).get("rarity", "green"))
+
+
+static func rarity_index(rarity: String) -> int:
+	return maxi(0, (config()["rarities"]["order"] as Array).find(rarity))
+
+
+## 新武器入手關：通過這一關前後，碎片就會集滿。大廳用來提示「第幾關可得到」。
 static func weapon_unlock_stage(weapon_id: String) -> int:
 	var w: Dictionary = config()["weapons"].get(weapon_id, {})
 	return int(w.get("unlock_stage", 999999))
 
 
-static func weapon_unlocked(weapon_id: String, highest_cleared: int) -> bool:
-	return highest_cleared >= weapon_unlock_stage(weapon_id)
+## 集滿幾個碎片可以得到這把武器（依稀有度）。
+static func weapon_unlock_shards(weapon_id: String) -> int:
+	if weapon_unlock_stage(weapon_id) <= 0:
+		return 0
+	return int(config()["shards"]["unlock"][weapon_rarity(weapon_id)])
+
+
+static func weapon_level_max() -> int:
+	return int(config()["weapon_levels"]["max"])
+
+
+static func weapon_multiplier(level: int) -> float:
+	return 1.0 + float(config()["weapon_levels"]["damage_per_level"]) * (maxi(1, level) - 1)
+
+
+## 武器從 level 升到 level+1 要幾個碎片（依稀有度；滿級回傳 0）。
+static func weapon_upgrade_shards(weapon_id: String, level: int) -> int:
+	var wl: Dictionary = config()["weapon_levels"]
+	var costs: Array = wl["shards"]
+	if level < 1 or level > costs.size():
+		return 0
+	return maxi(1, _round_half_even(float(costs[level - 1]) * float(wl["rarity_shards_x"][weapon_rarity(weapon_id)])))
+
+
+## 碎片不夠時，每缺一個碎片要補多少金幣。
+static func gold_per_missing_shard(highest_cleared: int) -> int:
+	return maxi(1, _round_half_even(shard_gold_value(highest_cleared) * float(config()["weapon_levels"]["gold_per_missing_shard_x"])))
+
+
+## 收到碎片後的處理（兩端一致）：還沒擁有且碎片集滿 → 得到武器（1 級）。
+## weapons 是 profile["weapons"]：{武器: {"level": 0=未擁有, "shards": 持有碎片}}。回傳這次新得到的武器。
+static func add_shards(weapons: Dictionary, weapon_id: String, amount: int) -> Array:
+	var got: Array = []
+	if not config()["weapons"].has(weapon_id) or amount <= 0:
+		return got
+	var w: Dictionary = weapons.get(weapon_id, {"level": 0, "shards": 0})
+	w["shards"] = int(w.get("shards", 0)) + amount
+	var need := weapon_unlock_shards(weapon_id)
+	if int(w.get("level", 0)) <= 0 and int(w["shards"]) >= need:
+		w["shards"] = int(w["shards"]) - need
+		w["level"] = 1
+		got.append(weapon_id)
+	weapons[weapon_id] = w
+	return got
+
+
+## 預期的武器養成進度：假設玩家照順序第一次通過普通難度的每一關、碎片一拿到就用（先升等級最低的）。
+## 回傳 {武器: 等級}（打第 stage 關之前）。評估文件、平衡模擬、血量曲線都用這個當基準。
+static var _progress_cache: Dictionary = {}
+
+
+static func expected_weapons(stage: int) -> Dictionary:
+	if _progress_cache.is_empty():
+		var weapons := {}
+		for id in weapon_ids():
+			weapons[String(id)] = {"level": 1 if weapon_unlock_shards(String(id)) == 0 else 0, "shards": 0}
+		for s in range(1, max_stage() + 2):
+			var snap := {}
+			for id in weapons:
+				snap[id] = int(weapons[id]["level"])
+			_progress_cache[s] = snap
+			add_shards(weapons, reward_weapon(s), first_clear_shards(s))
+			_spend_shards(weapons)
+	return _progress_cache.get(clampi(stage, 1, max_stage() + 1), {})
+
+
+static func _spend_shards(weapons: Dictionary) -> void:
+	while true:
+		var best := ""
+		for id in weapons:
+			var w: Dictionary = weapons[id]
+			var lv := int(w["level"])
+			if lv <= 0 or lv >= weapon_level_max():
+				continue
+			if int(w["shards"]) < weapon_upgrade_shards(id, lv):
+				continue
+			if best == "" or lv < int(weapons[best]["level"]):
+				best = id
+		if best == "":
+			return
+		var bw: Dictionary = weapons[best]
+		bw["shards"] = int(bw["shards"]) - weapon_upgrade_shards(best, int(bw["level"]))
+		bw["level"] = int(bw["level"]) + 1
+
+
+## 打到第 stage 關時，擁有的武器平均等級（四捨五入）。血量曲線用它，讓武器升級的成長被吃進難度裡。
+static func expected_weapon_level(stage: int) -> int:
+	var levels := expected_weapons(stage)
+	var total := 0
+	var n := 0
+	for id in levels:
+		if int(levels[id]) > 0:
+			total += int(levels[id])
+			n += 1
+	return maxi(1, _round_half_even(float(total) / maxi(1, n)))
+
+
+# --- 戰力（防作弊與大廳建議用）------------------------------------------------
+
+## 把砲台等級和武器等級換算成同一把尺：「相當於幾級砲台」。
+static func power_level(turret_level: int, weapon_level: int) -> float:
+	var per := float(config()["economy"]["turret_damage_per_level"])
+	return turret_level + log(weapon_multiplier(weapon_level)) / log(per)
+
+
+## 建議戰力：預期砲台等級 + 預期武器等級，困難、地獄再加上血量倍率換算的等級。
+static func recommended_power(stage: int, difficulty := "normal") -> float:
+	var per := float(config()["economy"]["turret_damage_per_level"])
+	var p := power_level(expected_turret_level(stage), expected_weapon_level(stage))
+	return p + log(float(difficulty_info(difficulty)["hp_x"])) / log(per)
 
 
 ## 只靠每關第一次過關的金幣、全部拿去升砲台時，打到第 stage 關時的砲台等級。
-## 大廳用它當「建議砲台等級」，評估文件也用同一個基準。
 static func expected_turret_level(stage: int) -> int:
 	var level := 1
 	var gold := 0
@@ -144,6 +455,118 @@ static func expected_turret_level(stage: int) -> int:
 			gold -= upgrade_cost(level)
 			level += 1
 	return level
+
+
+## 理論上最快的過關秒數（最後一隻怪物進場的時間 × 寬限比例）。
+## 怪物要走進路線才能被打，所以再強也不可能比這個快。伺服器用它擋掉假的過關回報。
+static func min_clear_seconds(stage: int, difficulty := "normal") -> float:
+	var p := stage_params(stage, difficulty)
+	var lay := layout(stage)
+	var tracks: Array = lay["tracks"]
+	var shares: Array = []
+	for t in tracks:
+		shares.append(float(t["share"]))
+	var assign := assign_tracks(int(p["cells"]), shares)
+	var last_index: Array = []
+	for _t in tracks:
+		last_index.append(-1)
+	for a in assign:
+		last_index[int(a[0])] = maxi(int(last_index[int(a[0])]), int(a[1]))
+	var lengths := track_lengths(String(p["layout"]), int(p["rows"]))
+	var ac: Dictionary = config()["anti_cheat"]
+	var fast := float(p["speed"]) * float(ac["max_speed_x"])
+	var rush_speed := 900.0
+	var worst := 0.0
+	for t in tracks.size():
+		var off := float(p["spacing"]) * maxi(0, int(last_index[t])) + float(tracks[t].get("delay", 0.0))
+		var rush_len := float(p["rush_ratio"]) * float(lengths[mini(t, lengths.size() - 1)])
+		var secs := minf(off, rush_len) / rush_speed + maxf(0.0, off - rush_len) / fast
+		worst = maxf(worst, secs)
+	return worst * float(ac["min_time_ratio"])
+
+
+## tools/bake_layouts.gd 預先算好的每條路線長度（像素）。
+static func track_lengths(layout_name: String, rows: int) -> Array:
+	var entry: Dictionary = baked().get(layout_name, {})
+	return entry.get(str(rows), entry.get("*", [7000.0]))
+
+
+# --- 每日商店 -------------------------------------------------------------
+
+## 一個碎片換算多少金幣（商店價格與「用金幣補碎片」的基準），跟著玩家進度成長。
+static func shard_gold_value(highest_cleared: int) -> float:
+	return float(config()["shop"]["shard_price_x"]) * first_clear_gold(maxi(1, highest_cleared))
+
+
+## 商店每一格的內容：哪把武器的碎片、幾個、價格。用玩家 ID + 日期決定，兩端一致。
+## owned 是已擁有的武器；標了 upcoming 的格子賣「下一把還沒拿到的武器」的碎片。
+static func shop_offers(player_id: String, day: String, highest_cleared: int, owned: Array) -> Array:
+	var sh: Dictionary = config()["shop"]
+	var mine: Array = []
+	for id in weapon_ids():
+		if owned.has(String(id)):
+			mine.append(String(id))
+	if mine.is_empty():
+		mine.append("cannon")
+	var next := upcoming_weapon(owned)
+	var unit := shard_gold_value(highest_cleared)
+	var out: Array = []
+	for slot in sh["slots"]:
+		var sid := String(slot["id"])
+		var weapon := ""
+		if bool(slot.get("upcoming", false)):
+			if next == "":
+				continue
+			weapon = next
+		else:
+			weapon = String(mine[fnv1a32("%s|%s|%s" % [player_id, day, sid]) % mine.size()])
+		var offer := {
+			"slot": sid,
+			"weapon": weapon,
+			"shards": int(slot["shards"]),
+			"currency": String(slot["currency"]),
+			"limit": int(slot["limit"]),
+		}
+		if offer["currency"] == "gems":
+			offer["price"] = int(slot["gems"])
+		else:
+			var rx := float(config()["rarities"]["shop_price_x"][weapon_rarity(weapon)])
+			offer["price"] = maxi(1, _round_half_even(int(slot["shards"]) * unit * float(slot["price_x"]) * rx))
+		out.append(offer)
+	for slot in sh.get("item_slots", []):
+		var item := String(slot["item"])
+		var offer := {"slot": String(slot["id"]), "item": item, "weapon": "", "shards": 0,
+			"currency": String(slot["currency"]), "limit": int(slot["limit"])}
+		if offer["currency"] == "gems":
+			offer["price"] = int(slot["gems"])
+		else:
+			offer["price"] = maxi(1, _round_half_even(unit * float(slot["price_x"])))
+		if item == "gold":
+			offer["gold"] = _round_half_even(first_clear_gold(maxi(1, highest_cleared)) * float(slot["gold_x"]))
+		out.append(offer)
+	return out
+
+
+static func item_info(item_id: String) -> Dictionary:
+	return config()["items"].get(item_id, {})
+
+
+## 還沒擁有的武器裡最早解鎖的那把（商店的「下一把武器」格）。
+static func upcoming_weapon(owned: Array) -> String:
+	var best := ""
+	for id in weapon_ids():
+		if owned.has(String(id)):
+			continue
+		if best == "" or weapon_unlock_stage(String(id)) < weapon_unlock_stage(best):
+			best = String(id)
+	return best
+
+
+static func fnv1a32(text: String) -> int:
+	var h := 2166136261
+	for b in text.to_utf8_buffer():
+		h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+	return h
 
 
 ## 和 Python 的 round() 一樣用「四捨六入五成雙」，兩端數字才會完全一致。
