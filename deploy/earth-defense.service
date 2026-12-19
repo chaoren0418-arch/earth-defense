@@ -1,0 +1,25 @@
+# 不用 Docker 時的 systemd 服務設定（Ubuntu／Debian）。放到 /etc/systemd/system/ 後：
+#   sudo systemctl daemon-reload && sudo systemctl enable --now earth-defense
+# 前面要另外放 Caddy 或 nginx 處理 HTTPS（設定見 deploy/Caddyfile），伺服器只聽本機。
+[Unit]
+Description=Earth Defense game server
+After=network-online.target
+
+[Service]
+User=earth
+WorkingDirectory=/opt/earth-defense
+Environment=EARTH_DEFENSE_HOST=127.0.0.1
+Environment=EARTH_DEFENSE_PORT=8787
+Environment=EARTH_DEFENSE_DB=/var/lib/earth-defense/earth_defense.db
+Environment=EARTH_DEFENSE_TRUST_PROXY=1
+EnvironmentFile=-/etc/earth-defense.env
+ExecStart=/usr/bin/python3 server/app.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/earth-defense
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -71,6 +71,12 @@ func login(nickname: String) -> void:
 		"nickname": nickname,
 	})
 	if not res["ok"]:
+		var code := String(res["data"].get("error", "")) if not res["network_error"] else ""
+		if code == "banned" or code == "rate_limited":
+			# 停權或登入太頻繁：不進離線模式，留在登入畫面顯示原因
+			logged_in = false
+			_set_status("offline", "error." + code, {})
+			return
 		_login_offline(nickname, "account.offline_unreachable" if res["network_error"] else "account.offline_server_error",
 			{} if res["network_error"] else {"code": str(res["status"])})
 		return

@@ -1,0 +1,14 @@
+.git
+.godot
+build
+docs
+assets
+i18n
+scenes
+scripts
+tests
+tools
+server/data
+**/__pycache__
+deploy/.env
+deploy/backups

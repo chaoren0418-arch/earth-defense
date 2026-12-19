@@ -33,10 +33,11 @@
 
 ## 目前狀態
 
-第四階段完成：每日任務、成就、七日登入獎勵、信箱、排行榜、刪除帳號、新手提示、背景音樂、手機震動回饋。
-前三階段（PR #1、#4、#5）已合併進 `main`。目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
-評估見 [docs/PHASE_REVIEW_04.md](docs/PHASE_REVIEW_04.md)（前幾階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)），
-活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
+第五階段完成：上線準備（Docker 部署包、自動 HTTPS、每日備份、營運管理工具、限流、停權、請求記錄、壓力測試、隱私權政策草稿）。
+第四階段（每日任務、成就、登入獎勵、信箱、排行榜、新手提示、音樂）在 PR #6；前三階段已合併進 `main`。
+目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
+評估見 [docs/PHASE_REVIEW_05.md](docs/PHASE_REVIEW_05.md)（前幾階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)、[04](docs/PHASE_REVIEW_04.md)），
+部署見 [docs/DEPLOY.md](docs/DEPLOY.md)，活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩
 
@@ -52,6 +53,8 @@
 ```
 python3 server/app.py --port 8787
 ```
+
+正式部署（Docker、HTTPS、備份、營運工具）見 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
 遊戲端在 `project.godot` 的 `earth_defense/server_url` 填網址，或執行時設環境變數 `EARTH_DEFENSE_SERVER=http://127.0.0.1:8787`。
 伺服器決定金幣與進度（防作弊），斷線時遊戲會改成離線模式，連回來後再同步。語言包也由伺服器的 `/packs/` 提供下載。
@@ -74,7 +77,8 @@ python3 server/app.py --port 8787
 | `scripts/data/` | 武器、卡牌、關卡數值公式（讀 `data/balance.json`） |
 | `scripts/ui/` | 戰鬥介面、抽卡、語言選單、共用介面元件 |
 | `data/balance.json` | 所有數值，遊戲與伺服器共用，調難度改這裡 |
-| `server/` | 帳號存檔伺服器與測試 |
+| `server/` | 帳號存檔伺服器、營運工具（`admin.py`）與測試 |
+| `deploy/` | Docker、docker compose（含 HTTPS 與備份）、systemd 設定 |
 | `i18n/` | 字串表、語系設定、產生的翻譯檔、核心字型 |
 | `tools/` | 字串、字型、平衡與經濟模擬、截圖、音效與音樂合成、一鍵檢查的工具 |
 | `assets/music/` | 背景音樂（大廳、戰鬥、關主），同名 .ogg 覆蓋即可換成正式音樂 |

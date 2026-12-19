@@ -1,0 +1,11 @@
+# Caddy 會自動申請、續約 HTTPS 憑證（網域要先指到這台主機）。
+{$DOMAIN} {
+	encode gzip
+	# 遊戲 API 與語言包都轉給遊戲伺服器
+	reverse_proxy server:8787
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+}
