@@ -1,0 +1,1182 @@
+{
+  "fails": 0,
+  "mode": "dev",
+  "steps": [
+    {
+      "action": "開啟遊戲進到登入畫面",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "登入畫面",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": "dev_01_login.png"
+    },
+    {
+      "action": "點右上角語言按鈕",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "語言選單打開",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": "dev_02_language.png"
+    },
+    {
+      "action": "關閉語言選單",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "點「用 Google 登入」",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "電腦版顯示「這個平台還不能用 Google 登入」的說明",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "輸入名字後點「開始遊戲」",
+      "detail": "",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "進到大廳、名字存好",
+      "detail": "暱稱：審查指揮官",
+      "ok": true,
+      "section": "登入",
+      "shot": ""
+    },
+    {
+      "action": "新帳號大廳（第一次會有新手提示）",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_03_lobby_new.png"
+    },
+    {
+      "action": "點右上「任務」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "任務：每日任務與七日登入",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_04_missions_daily.png"
+    },
+    {
+      "action": "點七日登入「領取」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "第 1 天登入獎勵入帳",
+      "detail": "金幣 +10",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "切到「成就」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "任務：成就",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_05_missions_achievements.png"
+    },
+    {
+      "action": "關閉任務",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點「出擊」",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "進到戰鬥畫面",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "第 1 關：新手提示",
+      "detail": "按住畫面左右拖曳移動砲台，砲台會自動往上射擊。",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": "dev_06_battle_tutorial.png"
+    },
+    {
+      "action": "點右上暫停",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "遊戲暫停",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "暫停畫面（音效、音樂開關）",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": "dev_07_pause.png"
+    },
+    {
+      "action": "點「音效：開」關掉音效",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "音效關掉",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "再點一次打開音效",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "音效恢復原本音量",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "點「繼續」",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "繼續戰鬥",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "第 1 關戰鬥中（命中、跳數字）",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": "dev_08_battle_s1.png"
+    },
+    {
+      "action": "三選一卡牌畫面",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": "dev_09_card_pick.png"
+    },
+    {
+      "action": "打倒寶箱怪出現三選一，卡牌用點的選",
+      "detail": "抽卡 3 次、點擊成功 3 次",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "第 1 關過關",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "第 1 關結算（首通）",
+      "detail": "獲得金幣 20／機砲碎片 +2／首次通關獎勵！",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": "dev_10_result_s1.png"
+    },
+    {
+      "action": "首通獎勵入帳和公式一致",
+      "detail": "金幣 +20（公式 20）、cannon 碎片 +2（公式 2）",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "結算畫面顯示的金幣和實際入帳一樣",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "點「下一關」",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "進到第 2 關",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "第 2 關過關",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "結算點「回大廳」",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "回到大廳",
+      "detail": "",
+      "ok": true,
+      "section": "第 1 關",
+      "shot": ""
+    },
+    {
+      "action": "過兩關後的大廳",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_11_lobby_after2.png"
+    },
+    {
+      "action": "點「升級砲台」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "砲台升 1 級、扣掉升級金幣",
+      "detail": "Lv1→Lv2，-15 金幣",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點「困難」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "切到困難難度",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "選困難難度",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_12_lobby_hard.png"
+    },
+    {
+      "action": "點「地獄」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "地獄還沒解鎖：留在困難，下方提示解鎖條件",
+      "detail": "先通過困難難度的第 1 關",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "地獄未解鎖",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_13_lobby_hell_locked.png"
+    },
+    {
+      "action": "點「普通」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點「<」看前一關",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "關卡往前一關",
+      "detail": "第 3 → 2 關",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點「>」回到下一關",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "關卡往後一關",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "下一關還沒解鎖：「>」按鈕停用",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點「出擊」第 3 關",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "不開火，怪物走到底 → 失敗",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "失敗結算",
+      "detail": "獲得金幣 2／升級砲台或換把武器再試試",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": "dev_14_defeat.png"
+    },
+    {
+      "action": "失敗安慰獎和公式一致",
+      "detail": "金幣 +2（公式 2）",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "點「再試一次」",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "重新開始同一關",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "點暫停",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "點「放棄並回大廳」",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "放棄後回到大廳",
+      "detail": "",
+      "ok": true,
+      "section": "失敗與重試",
+      "shot": ""
+    },
+    {
+      "action": "出擊：普通第 31 關首通",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "普通第 31 關首通：入帳和公式一致",
+      "detail": "金幣 +115（公式 115）、寶石 +0（公式 0）、cannon 碎片 +3（公式 3）、寶箱 無",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "出擊：普通第 30 關（關主關）重打",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "普通第 30 關（關主關）重打：入帳和公式一致",
+      "detail": "金幣 +87（公式 87）、寶石 +0（公式 0）、cannon 碎片 +1（公式 1）、寶箱 無",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": "dev_15_result_normal_30.png"
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "出擊：困難第 10 關（關主關）首通",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "困難第 10 關（關主關）首通：入帳和公式一致",
+      "detail": "金幣 +136（公式 136）、寶石 +11（公式 11）、scatter 碎片 +12（公式 12）、寶箱 { \"chest_rare\": 1 }",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "出擊：地獄第 10 關（關主關）首通",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "地獄第 10 關（關主關）首通：入帳和公式一致",
+      "detail": "金幣 +272（公式 272）、寶石 +23（公式 23）、scatter 碎片 +24（公式 24）、寶箱 { \"chest_epic\": 1 }",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": "dev_16_result_hell_10.png"
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "出擊：地獄第 9 關失敗",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "地獄第 9 關失敗：入帳和公式一致",
+      "detail": "金幣 +13（公式 13）、寶石 +0（公式 0）、cannon 碎片 +0（公式 0）、寶箱 無",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": "dev_17_result_hell_9.png"
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "戰鬥獎勵",
+      "shot": ""
+    },
+    {
+      "action": "中期存檔大廳（第 64 關、6 把武器）",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": "dev_18_lobby_mid.png"
+    },
+    {
+      "action": "點武器「機砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "已擁有 → 選成出擊武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「散射砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "已擁有 → 選成出擊武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「光束砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "已擁有 → 選成出擊武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「飛彈莢艙」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "已擁有 → 選成出擊武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「電弧砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "已擁有 → 選成出擊武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「冰晶砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有武器的介紹（冰晶砲）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_19_weapon_locked.png"
+    },
+    {
+      "action": "點武器「磁軌砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「電漿迫擊砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「奇點砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「軌道雷射」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "回到機砲",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "機砲介紹與升級按鈕",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_20_weapon_cannon.png"
+    },
+    {
+      "action": "點「用碎片升級」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "機砲升 1 級、扣碎片",
+      "detail": "Lv5→Lv6，-15 碎片",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "碎片不夠時點「金幣補足」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "用金幣補足碎片升級",
+      "detail": "-6660 金幣",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點「商店」",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "商店（每天換一批）",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": "dev_21_shop.png"
+    },
+    {
+      "action": "買 s1（金幣 1112）",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "扣款正確、限購數 +1",
+      "detail": "gold -1112",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "買 g1（寶石 40）",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "扣款正確、限購數 +1",
+      "detail": "gems -40",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "購買後的商店",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": "dev_22_shop_after.png"
+    },
+    {
+      "action": "關閉商店",
+      "detail": "",
+      "ok": true,
+      "section": "商店",
+      "shot": ""
+    },
+    {
+      "action": "點「背包」",
+      "detail": "",
+      "ok": true,
+      "section": "背包",
+      "shot": ""
+    },
+    {
+      "action": "背包：武器碎片與寶箱",
+      "detail": "",
+      "ok": true,
+      "section": "背包",
+      "shot": "dev_23_backpack.png"
+    },
+    {
+      "action": "點寶箱「開啟」",
+      "detail": "",
+      "ok": true,
+      "section": "背包",
+      "shot": ""
+    },
+    {
+      "action": "寶箱少 1 個、開出碎片",
+      "detail": "{ \"error\": \"\", \"gold\": 741, \"shards\": { \"cannon\": 5, \"missile\": 3, \"scatter\": 4 }, \"new_weapons\": [] }",
+      "ok": true,
+      "section": "背包",
+      "shot": ""
+    },
+    {
+      "action": "開寶箱結果",
+      "detail": "",
+      "ok": true,
+      "section": "背包",
+      "shot": "dev_24_backpack_opened.png"
+    },
+    {
+      "action": "關閉背包",
+      "detail": "",
+      "ok": true,
+      "section": "背包",
+      "shot": ""
+    },
+    {
+      "action": "點「活動」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "活動：每日挑戰與團隊討伐",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": "dev_25_events.png"
+    },
+    {
+      "action": "點「開始挑戰」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "進到每日挑戰戰鬥",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "每日挑戰戰鬥（今天的特殊機制）",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": "dev_26_challenge_battle.png"
+    },
+    {
+      "action": "通過挑戰、寶石入帳",
+      "detail": "寶石 +5",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "每日挑戰結算",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": "dev_27_challenge_result.png"
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "活動：每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "第 61 關資訊（兩條長鏈、岩石）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_28_lobby_stage61.png"
+    },
+    {
+      "action": "出擊第 61 關",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "第 61 關戰鬥中（兩條長鏈夾擊、岩石、命中與傷害數字）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_29_battle_s61.png"
+    },
+    {
+      "action": "暫停",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "放棄回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "出擊困難第 20 關（關主）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "困難第 20 關：關主戰",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_30_battle_boss.png"
+    },
+    {
+      "action": "暫停",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "放棄回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "點右上「設定」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "設定",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": "dev_31_settings.png"
+    },
+    {
+      "action": "音效點「50%」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "音效音量變 50%",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "畫面震動點「開／關」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "畫面震動切換",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "點「語言」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "語言選單打開",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "關閉語言選單",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "點「刪除帳號」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "刪除帳號：第一次確認",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": "dev_32_delete_1.png"
+    },
+    {
+      "action": "點「我確定要刪除」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "刪除帳號：第二次確認",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": "dev_33_delete_2.png"
+    },
+    {
+      "action": "點「先不要」",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "沒有刪除，回到設定",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "關閉設定",
+      "detail": "",
+      "ok": true,
+      "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "點「社交」",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "沒連伺服器時顯示說明",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "關閉社交",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "點「信箱」",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "關閉信箱",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "點「排行榜」",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "關閉排行榜",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
+      "shot": ""
+    },
+    {
+      "action": "返回鍵：問要不要離開遊戲",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    },
+    {
+      "action": "返回鍵：離開確認",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": "dev_34_quit_confirm.png"
+    },
+    {
+      "action": "點「繼續玩」",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    },
+    {
+      "action": "點「登出」",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    },
+    {
+      "action": "回到登入畫面",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    },
+    {
+      "action": "全部流程跑完",
+      "detail": "3／3 段",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    }
+  ]
+}

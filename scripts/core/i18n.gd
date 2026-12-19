@@ -38,7 +38,11 @@ func _ready() -> void:
 	pseudo = OS.get_environment("EARTH_DEFENSE_PSEUDO") == "1"
 	var saved := String(_load_settings().get("locale", ""))
 	var env := OS.get_environment("EARTH_DEFENSE_LOCALE")
-	var code: String = env if env != "" else (saved if saved != "" else detect_os_locale())
+	var code: String = saved if saved != "" else detect_os_locale()
+	if not enabled_codes().has(code):
+		code = default_code()  # 以前存的語言現在沒開放（例如英文）→ 回到預設的繁體中文
+	if env != "":
+		code = env  # 測試用：可以強制任何已建檔的語系
 	_apply_locale(code)
 
 
@@ -86,11 +90,22 @@ func _stringify(args: Dictionary) -> Dictionary:
 
 # --- 語系 ---
 
-func shipped_locales() -> Array:
+## 玩家看得到、可以切換的語系（i18n/locales.json 的 "enabled"）。
+## 目前只開放繁體中文：其他語言還沒翻完（第四階段之後的新字只有中文），開放了會變成中英混雜。
+## 翻譯完成後把語系加進 "enabled" 就會出現在語言選單。all=true 列出所有已建檔的語系（測試用）。
+func shipped_locales(all := false) -> Array:
 	var list := []
-	for code in data["shipped"]:
+	for code in (data["shipped"] if all else enabled_codes()):
 		list.append({"code": code, "native": String(data["locales"][code]["native"])})
 	return list
+
+
+func enabled_codes() -> Array:
+	return data.get("enabled", data["shipped"])
+
+
+func default_code() -> String:
+	return String(data.get("default", data["fallback"]))
 
 
 func locale_info(code := "") -> Dictionary:
@@ -107,11 +122,12 @@ func detect_os_locale() -> String:
 	if lang == "zh":
 		var traditional := os_locale.contains("Hant") or os_locale.contains("TW") \
 				or os_locale.contains("HK") or os_locale.contains("MO")
-		return "zh_TW" if traditional else "zh_CN"
-	for code in data["shipped"]:
+		var zh := "zh_TW" if traditional else "zh_CN"
+		return zh if enabled_codes().has(zh) else default_code()
+	for code in enabled_codes():
 		if String(code) == lang:
 			return code
-	return String(data["fallback"])
+	return default_code()
 
 
 func set_locale(code: String) -> void:

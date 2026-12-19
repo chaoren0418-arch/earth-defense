@@ -51,7 +51,7 @@ func _run() -> void:
 	_check(keys.size() > 50, "字串表讀到 %d 個鍵" % keys.size())
 
 	var codes: Array[String] = []
-	for entry in i18n.shipped_locales():
+	for entry in i18n.shipped_locales(true):
 		codes.append(String(entry["code"]))
 	for code in codes:
 		i18n.set_locale(code)
