@@ -34,7 +34,7 @@ const ORDER: Array[String] = [
 const WEAPONS := {
 	"cannon": {
 		"pattern": "direct", "damage_type": "kinetic",
-		"damage": 11.5, "interval": 0.18, "shots": 1, "spread_deg": 4.0, "pierce": 0,
+		"damage": 17.5, "interval": 0.18, "shots": 1, "spread_deg": 4.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1900.0,
 		"bullet_art": "bullet", "color": Color(1.0, 0.9, 0.5), "sfx": "shot_cannon",
 		# 集火：連續打同一隻，每發傷害累加，對關主與寶箱怪特別有用
@@ -42,7 +42,7 @@ const WEAPONS := {
 	},
 	"scatter": {
 		"pattern": "spread", "damage_type": "kinetic",
-		"damage": 7.8, "interval": 0.32, "shots": 4, "spread_deg": 7.0, "pierce": 0,
+		"damage": 8.4, "interval": 0.32, "shots": 4, "spread_deg": 7.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1700.0,
 		"bullet_art": "bullet_scatter", "color": Color(1.0, 0.75, 0.35), "sfx": "shot_scatter",
 		# 衝擊：每顆彈丸把被打中的那條怪物鏈往回推
@@ -50,7 +50,7 @@ const WEAPONS := {
 	},
 	"beam": {
 		"pattern": "pierce", "damage_type": "energy",
-		"damage": 16.0, "interval": 0.34, "shots": 1, "spread_deg": 0.0, "pierce": 2,
+		"damage": 13.5, "interval": 0.34, "shots": 1, "spread_deg": 0.0, "pierce": 2,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2300.0,
 		"bullet_art": "bullet_beam", "color": Color(0.45, 0.9, 1.0), "sfx": "shot_beam",
 		# 過載：每穿過一隻，後面的傷害越高；覺醒後無限貫穿
@@ -58,7 +58,7 @@ const WEAPONS := {
 	},
 	"missile": {
 		"pattern": "area", "damage_type": "explosive",
-		"damage": 31.0, "interval": 0.62, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 36.0, "interval": 0.62, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 120.0, "splash_ratio": 0.5, "bullet_speed": 1300.0,
 		"bullet_art": "bullet_missile", "color": Color(1.0, 0.55, 0.35), "sfx": "shot_missile",
 		# 誘爆：被飛彈打死的怪會再爆炸一次，可以連鎖
@@ -116,7 +116,7 @@ const WEAPONS := {
 	# --- 第七階段新增 ----------------------------------------------------------
 	"hunter": {
 		"category": "firearm", "pattern": "seek", "damage_type": "kinetic",
-		"damage": 13.0, "interval": 0.22, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 26.0, "interval": 0.22, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1700.0,
 		"bullet_art": "bullet", "color": Color(1.0, 0.85, 0.35), "sfx": "shot_cannon",
 		# 尋寶：子彈自動追向畫面上的寶箱怪，對寶箱怪傷害加倍；覺醒後沒有寶箱怪時改追關主與菁英
@@ -124,10 +124,10 @@ const WEAPONS := {
 	},
 	"sniper": {
 		"category": "firearm", "pattern": "snipe", "damage_type": "kinetic",
-		"damage": 120.0, "interval": 1.25, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 190.0, "interval": 1.25, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 4200.0,
 		"bullet_art": "bullet_rail", "color": Color(1.0, 0.95, 0.8), "sfx": "shot_rail",
-		# 爆頭：鎖定畫面上血最多的怪，暴擊率額外提高；覺醒後擊殺時立刻再裝填
+		# 爆頭：鎖定最前面 10 隻裡血最多的怪，暴擊率額外提高；覺醒後擊殺時立刻再裝填
 		"special": {"id": "headshot", "crit": 0.25, "crit_lv": 0.12},
 	},
 	"gatling": {
@@ -140,7 +140,7 @@ const WEAPONS := {
 	},
 	"lance": {
 		"category": "pierce", "pattern": "pierce", "damage_type": "energy",
-		"damage": 34.0, "interval": 0.75, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"damage": 23.0, "interval": 0.75, "shots": 1, "spread_deg": 0.0, "pierce": -1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1500.0,
 		"bullet_art": "bullet_beam", "color": Color(0.6, 1.0, 0.85), "sfx": "shot_beam",
 		# 助跑：無限貫穿，飛得越遠傷害越高（每 100 像素 +x%）；覺醒後光矛變寬
@@ -156,7 +156,7 @@ const WEAPONS := {
 	},
 	"grenade": {
 		"category": "blast", "pattern": "lob", "damage_type": "explosive",
-		"damage": 15.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 17.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 80.0, "splash_ratio": 0.6, "bullet_speed": 0.0,
 		"bullet_art": "bullet_grenade", "color": Color(0.6, 0.9, 0.4), "sfx": "shot_mortar",
 		# 彈跳：拋過岩石落在最前面的怪，爆炸後往後彈一次再炸（每級多彈 1 次）
@@ -164,7 +164,7 @@ const WEAPONS := {
 	},
 	"cluster": {
 		"category": "blast", "pattern": "lob", "damage_type": "explosive",
-		"damage": 22.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 26.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 90.0, "splash_ratio": 0.5, "bullet_speed": 0.0,
 		"bullet_art": "bullet_grenade", "color": Color(1.0, 0.65, 0.25), "sfx": "shot_mortar",
 		# 子母彈：落地後灑出一圈小炸彈，各自再炸一次；覺醒後小炸彈也會灑一次
@@ -172,15 +172,15 @@ const WEAPONS := {
 	},
 	"knives": {
 		"category": "blade", "pattern": "spread", "damage_type": "kinetic",
-		"damage": 7.0, "interval": 0.3, "shots": 3, "spread_deg": 11.0, "pierce": 0,
+		"damage": 11.0, "interval": 0.3, "shots": 3, "spread_deg": 11.0, "pierce": 1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1800.0,
 		"bullet_art": "bullet_knife", "color": Color(0.85, 0.95, 1.0), "sfx": "shot_scatter",
 		# 流血：被飛刀劃到的怪會持續流血 2 秒；覺醒後流血傷害加倍
-		"special": {"id": "bleed", "ratio": 0.35, "ratio_lv": 0.2, "duration": 2.0},
+		"special": {"id": "bleed", "ratio": 0.5, "ratio_lv": 0.2, "duration": 2.0},
 	},
 	"swordwave": {
 		"category": "blade", "pattern": "wave", "damage_type": "kinetic",
-		"damage": 30.0, "interval": 0.85, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"damage": 18.0, "interval": 0.85, "shots": 1, "spread_deg": 0.0, "pierce": -1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1050.0,
 		"bullet_art": "fx_slash", "color": Color(0.7, 0.95, 1.0), "sfx": "shot_blade",
 		# 劍氣：指揮官揮劍，一道月牙刀光往上飛，穿過岩石、砍中一路上所有怪；覺醒後一次揮出兩道

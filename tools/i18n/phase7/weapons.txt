@@ -72,3 +72,6 @@ skill.sig_swordrain.name|武器專屬卡|萬劍陣
 skill.sig_venom.name|武器專屬卡|劇毒腺
 skill.sig_quake.name|武器專屬卡|大地之心
 skill.sig_sunflare.name|武器專屬卡|日核碎片
+weapon.sniper.special|武器專長|爆頭：鎖定最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填
+weapon.sniper.desc|武器說明|射得慢，但一發重擊前排血最多的怪
+weapon.knives.desc|武器說明|一次扇形丟出 3 把刀，可以穿過 1 隻，劃到的怪會流血

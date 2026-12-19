@@ -28,7 +28,7 @@ lobby.stage_chests[other],,寶箱 {n},{n} chests,宝箱 {n},宝箱 {n},보물상
 lobby.stage_armored,{n} 是數量,裝甲 {n},{n} armored,装甲 {n},装甲 {n},장갑 {n},{n} bọc giáp
 lobby.stage_shielded,{n} 是數量,護盾 {n},{n} shielded,护盾 {n},シールド {n},보호막 {n},{n} có khiên
 lobby.weapons,,主武器,Main weapon,主武器,メイン武器,주무기,Vũ khí chính
-lobby.turret_level,{level} 是等級,砲台 Lv {level},Turret Lv {level},炮台 Lv {level},砲台 Lv {level},포대 Lv {level},Tháp pháo Lv {level}
+lobby.turret_level,{level} 是等級,攻擊 Lv {level},,,,,
 lobby.turret_power,{from} 目前倍率，{to} 升級後倍率,火力 ×{from} → ×{to},Firepower ×{from} → ×{to},火力 ×{from} → ×{to},火力 ×{from} → ×{to},화력 ×{from} → ×{to},Hỏa lực ×{from} → ×{to}
 lobby.turret_power_max,{mult} 是倍率,火力 ×{mult}（已滿級）,Firepower ×{mult} (max level),火力 ×{mult}（已满级）,火力 ×{mult}（最大レベル）,화력 ×{mult} (최대 레벨),Hỏa lực ×{mult} (tối đa)
 lobby.upgrade,,升級,Upgrade,升级,強化,강화,Nâng cấp
@@ -139,7 +139,7 @@ lobby.weapon_get_at,,約第 {n} 關集滿碎片,Shards complete around Stage {n}
 lobby.weapon_upgrade,,升級（碎片 {need}）,Upgrade ({need} shards),升级（碎片 {need}）,強化（かけら {need}）,강화 (조각 {need}),Nâng cấp ({need} mảnh)
 lobby.weapon_upgrade_gold,碎片不夠時用金幣補,用 {gold} 金幣補 {n} 個碎片升級,"Upgrade, paying {gold} gold for {n} missing shards",用 {gold} 金币补 {n} 个碎片升级,{gold} ゴールドで不足分 {n} 個を補って強化,{gold} 골드로 부족한 조각 {n}개 보충,"Nâng cấp, trả {gold} vàng cho {n} mảnh thiếu"
 battle.boss_incoming,,關主來襲！,Boss incoming!,关主来袭！,ボス接近！,보스 출현!,Trùm xuất hiện!
-battle.weapon_line2,,{weapon} Lv {wlevel}　砲台 Lv {level},{weapon} Lv {wlevel}  Turret Lv {level},{weapon} Lv {wlevel}　炮台 Lv {level},{weapon} Lv {wlevel}　砲台 Lv {level},{weapon} Lv {wlevel}  포탑 Lv {level},{weapon} Lv {wlevel}  Tháp pháo Lv {level}
+battle.weapon_line2,戰鬥左上：武器等級、攻擊（原砲台）等級,{weapon} Lv {wlevel}　攻擊 Lv {level},,,,,
 battle.mechanics,,機制：{list},Rules: {list},机制：{list},ルール：{list},규칙: {list},Luật: {list}
 battle.shards_gained,,{weapon}碎片 +{n},{weapon} shards +{n},{weapon}碎片 +{n},{weapon}のかけら +{n},{weapon} 조각 +{n},Mảnh {weapon} +{n}
 battle.gems_gained,,寶石 +{n},Gems +{n},宝石 +{n},ジェム +{n},보석 +{n},Đá quý +{n}
@@ -297,7 +297,7 @@ social.decline,按鈕,拒絕,,,,,
 social.cancel,按鈕,取消,,,,,
 social.remove,按鈕,刪除,,,,,
 social.invite,按鈕：邀請加入隊伍,邀請組隊,,,,,
-social.progress,{n} 普通難度進度，{level} 砲台等級,第 {n} 關・砲台 Lv{level},,,,,
+social.progress,{n} 普通難度進度，{level} 攻擊等級,第 {n} 關・指揮官 Lv{level},,,,,
 social.leader,,隊長,,,,,
 social.leave,按鈕,離開,,,,,
 social.create,按鈕,建立,,,,,
@@ -450,11 +450,11 @@ settings.delete_no,按鈕,不要刪除,,,,,
 tutorial.move,戰鬥中的新手提示,按住畫面左右拖曳移動砲台，砲台會自動往上射擊。,,,,,
 tutorial.defense_line,戰鬥中的新手提示,怪物鏈的頭碰到下方的防線就輸了，優先打最前面的！,,,,,
 tutorial.chest,戰鬥中的新手提示,發光的方塊是寶箱怪，打掉可以三選一，挑一張卡強化。,,,,,
-tutorial.lobby_start,大廳下方的新手提示；「出擊」是大廳的開始按鈕,按「出擊」挑戰第 1 關！,,,,,
-tutorial.lobby_upgrade,大廳下方的新手提示,用金幣升級砲台，傷害會變高。,,,,,
-tutorial.lobby_missions,大廳下方的新手提示,點右上角「任務」可以領每日任務和登入獎勵。,,,,,
-tutorial.lobby_weapons,大廳下方的新手提示,拿到新武器了！點武器就能換上。,,,,,
-tutorial.lobby_events,大廳下方的新手提示,每日挑戰開放了！點「活動」看看今天的關卡。,,,,,
+tutorial.lobby_start,大廳新手提示,按下方「開始戰鬥」挑戰第 1 關！,,,,,
+tutorial.lobby_upgrade,大廳新手提示,到下方「角色」用金幣升級攻擊，全部武器傷害都會變高。,,,,,
+tutorial.lobby_missions,大廳新手提示,點左邊「任務」可以領每日任務和登入獎勵。,,,,,
+tutorial.lobby_weapons,大廳新手提示,拿到新武器了！到下方「武器」就能換上。,,,,,
+tutorial.lobby_events,大廳新手提示,每日挑戰開放了！點下方「活動」看看今天的關卡。,,,,,
 error.bad_mission,錯誤訊息,沒有這個任務,,,,,
 error.not_done,錯誤,還沒達成,,,,,
 error.no_mail,錯誤訊息,沒有這封信,,,,,
@@ -493,8 +493,8 @@ weapon.hunter.name,,尋寶砲,,,,,
 weapon.hunter.desc,,子彈會自動追向寶箱怪，抽卡更快,,,,,
 weapon.hunter.special,武器專長,尋寶：子彈追蹤寶箱怪、無視岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主,,,,,
 weapon.sniper.name,,狙擊砲,,,,,
-weapon.sniper.desc,,射得慢，但一發重擊血最多的怪,,,,,
-weapon.sniper.special,武器專長,爆頭：鎖定畫面上血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填,,,,,
+weapon.sniper.desc,武器說明,射得慢，但一發重擊前排血最多的怪,,,,,
+weapon.sniper.special,武器專長,爆頭：鎖定最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填,,,,,
 weapon.gatling.name,,旋轉機槍,,,,,
 weapon.gatling.desc,,站著不動越射越快，移動就慢下來,,,,,
 weapon.gatling.special,武器專長,轉速：站定 2.5 秒射速最高 ×1.8；覺醒後滿轉速時子彈貫穿 1 隻,,,,,
@@ -511,7 +511,7 @@ weapon.cluster.name,,集束炸彈,,,,,
 weapon.cluster.desc,,落地灑出一圈小炸彈，清一大片,,,,,
 weapon.cluster.special,武器專長,子母彈：落地灑出 5 顆小炸彈；覺醒後小炸彈也會再灑一次,,,,,
 weapon.knives.name,,飛刀,,,,,
-weapon.knives.desc,,一次扇形丟出 3 把刀，劃到的怪會流血,,,,,
+weapon.knives.desc,武器說明,一次扇形丟出 3 把刀，可以穿過 1 隻，劃到的怪會流血,,,,,
 weapon.knives.special,武器專長,流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍,,,,,
 weapon.swordwave.name,,劍氣,,,,,
 weapon.swordwave.desc,,揮劍放出月牙刀光，穿過岩石砍中一整排,,,,,
@@ -783,3 +783,9 @@ error.not_enough_copies,錯誤,重複的寵物不夠,,,,,
 error.not_found,錯誤,找不到,,,,,
 error.not_owned,錯誤,還沒擁有,,,,,
 error.slot_locked,錯誤,這個位置還沒開放,,,,,
+energy.title,補充體力視窗標題,體力,,,,,
+energy.rules,{min} 分鐘回 1 點、上限 {max}、每場 {cost}、普通前 {free} 關免費、失敗退 {refund},"每 {min} 分鐘回復 1 點，自然回復最多到 {max}。
+普通第 {free} 關以後、困難和地獄每場花 {cost} 點；沒過關退還 {refund} 點。副本、挑戰大廳、每日挑戰不花體力。",,,,,
+energy.refill,{gems} 寶石換 {n} 體力,{gems} 寶石補 {n} 體力,,,,,
+energy.refill_left,今天還能買幾次,今天還能買 {n}/{max} 次（用買的可以超過上限）,,,,,
+energy.to_shop,去商城,去商城看體力特惠,,,,,

@@ -61,6 +61,15 @@ func _build_top_bar() -> void:
 	_energy_label = _resource(420, 22, "icon_energy", UiKit.COLOR_ENERGY)
 	_energy_timer = UiKit.label(self, "", Rect2(466, 70, 170, 30), 18, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
 	_energy_timer.z_index = 3
+	# 點體力那一塊打開「補充體力」
+	var eb := Button.new()
+	eb.flat = true
+	eb.position = Vector2(410, 16)
+	eb.size = Vector2(220, 80)
+	eb.z_index = 3
+	eb.focus_mode = Control.FOCUS_NONE
+	eb.pressed.connect(open_energy)
+	add_child(eb)
 	_gold_label = _resource(640, 22, "icon_gold", UiKit.COLOR_GOLD)
 	_gem_label = _resource(640, 78, "icon_gem", UiKit.COLOR_GEM)
 	_ticket_label = _resource(420, 96, "icon_ticket", UiKit.COLOR_TICKET)
@@ -102,6 +111,28 @@ func _build_tab_bar() -> void:
 		_tab_buttons[id] = b
 
 
+const LOBBY_TIPS := [
+	["lobby_start", 0], ["lobby_upgrade", 1], ["lobby_missions", 2], ["lobby_weapons", 3], ["lobby_events", 5],
+]
+
+
+## 新手提示（前 10 關）：每種只顯示到玩家做過那件事為止，顯示在下方訊息列。
+func show_tutorial_tip() -> void:
+	var highest := PlayerData.highest_cleared()
+	if highest >= 10 or _message.text != "":
+		return
+	for tip in LOBBY_TIPS:
+		var id := String(tip[0])
+		if highest < int(tip[1]) or Settings.tutorial_seen(id):
+			continue
+		if id == "lobby_start" and highest > 0:
+			continue
+		if id == "lobby_weapons" and PlayerData.owned_weapons().size() < 2:
+			continue
+		show_note(I18n.t("tutorial." + id))
+		return
+
+
 ## 切換分頁。
 func show_tab(id: String) -> void:
 	if busy and _page != null:
@@ -125,6 +156,9 @@ func show_tab(id: String) -> void:
 	_page.build()
 	show_error("")
 	refresh()
+	if id == "events":
+		Settings.mark_tutorial("lobby_events")
+	show_tutorial_tip()
 
 
 func refresh() -> void:
@@ -373,6 +407,35 @@ func handle_back() -> void:
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	var stay := UiKit.button(_sheet, I18n.t("lobby.quit_no"), Rect2(140, 600, 800, 120), 40, "primary")
 	stay.pressed.connect(close_sheet)
+
+
+## 補充體力：說明回復速度，用寶石買體力（每天有次數），或去商城買體力包。
+func open_energy() -> void:
+	var sheet := make_sheet(I18n.t("energy.title"))
+	var c: Dictionary = Balance.config()["energy"]
+	var now := AccountService.now_unix()
+	var cur := Meta.energy_now(PlayerData.profile, now)
+	UiKit.icon(sheet, "icon_energy", Rect2(440, 300, 200, 200), UiKit.COLOR_ENERGY)
+	UiKit.label(sheet, "%d / %d" % [cur, int(c["max"])], Rect2(40, 510, 1000, 90), 64, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_ENERGY)
+	UiKit.label(sheet, I18n.t("energy.rules", {"min": int(c["regen_seconds"]) / 60, "max": int(c["max"]), "cost": int(c["stage_cost"]), "free": int(c["free_until_stage"]), "refund": int(c["fail_refund"])}),
+		Rect2(80, 620, 920, 220), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+	var r: Dictionary = c["refill"]
+	var used := 0
+	var s2: Dictionary = PlayerData.profile.get("shop2", {})
+	if String(s2.get("day", "")) == Rules.today():
+		used = int(s2.get("refills", 0))
+	var left := int(r["daily_limit"]) - used
+	var b := UiKit.button(sheet, I18n.t("energy.refill", {"gems": int(r["gems"]), "n": int(r["amount"])}), Rect2(190, 880, 700, 140), 40, "yellow")
+	b.disabled = left <= 0 or PlayerData.gems() < int(r["gems"]) or busy or not AccountService.can_progress()
+	b.pressed.connect(func() -> void:
+		var err: String = await act(func() -> String: return await AccountService.meta("energy_refill"), "coin")
+		open_energy()
+		show_error(err))
+	UiKit.label(sheet, I18n.t("energy.refill_left", {"n": left, "max": int(r["daily_limit"])}), Rect2(40, 1030, 1000, 50), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	var shop := UiKit.button(sheet, I18n.t("energy.to_shop"), Rect2(290, 1120, 500, 110), 32, "secondary")
+	shop.pressed.connect(func() -> void:
+		close_sheet()
+		show_tab("shop"))
 
 
 ## 整頁視窗：深色底、標題、下方「關閉」。

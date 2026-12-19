@@ -201,8 +201,10 @@ func _on_start() -> void:
 	var err: String = await GameFlow.request_battle(stage, difficulty)
 	lobby.busy = false
 	if err != "" and is_inside_tree():
-		lobby.show_error(err)
 		refresh()
+		if err == "not_enough_energy":
+			lobby.open_energy()
+		lobby.show_error(err)
 
 
 # --- 選關列表 ---------------------------------------------------------------

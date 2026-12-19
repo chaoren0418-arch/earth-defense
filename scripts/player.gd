@@ -555,14 +555,21 @@ func _seek_target() -> ChainCell:
 	return best
 
 
-## 狙擊砲：瞄準畫面上血最多的怪（一樣多時選比較前面的），子彈很快、無視岩石。
+## 狙擊砲：瞄準最前面 10 隻裡血最多的怪（一樣多時選比較前面的），子彈很快、無視岩石。
+## 只看前段：鏈子越後面血越多，看整條會一直打到最後面，前面的怪就衝下來了。
+const SNIPE_FRONT := 10
+
 func _fire_snipe() -> void:
 	if chain == null:
 		return
 	var target: ChainCell = null
+	var seen := 0
 	for c in chain.cells_from_front():
 		if c.position.y > position.y - 60.0:
 			continue
+		seen += 1
+		if seen > SNIPE_FRONT:
+			break
 		if target == null or c.hp > target.hp:
 			target = c
 	if target == null:

@@ -191,8 +191,9 @@ msgstr "{name}：{state}"
 msgid "battle.stage_clear"
 msgstr "Đã qua màn {n}!"
 
+#. 戰鬥左上：武器等級、攻擊（原砲台）等級
 msgid "battle.weapon_line2"
-msgstr "{weapon} Lv {wlevel}  Tháp pháo Lv {level}"
+msgstr "{weapon} Lv {wlevel}　攻擊 Lv {level}"
 
 msgid "battle.weapon_obtained"
 msgstr "Vũ khí mới: {weapon}!"
@@ -489,6 +490,26 @@ msgstr "雷"
 #. 屬性
 msgid "element.wind"
 msgstr "風"
+
+#. {gems} 寶石換 {n} 體力
+msgid "energy.refill"
+msgstr "{gems} 寶石補 {n} 體力"
+
+#. 今天還能買幾次
+msgid "energy.refill_left"
+msgstr "今天還能買 {n}/{max} 次（用買的可以超過上限）"
+
+#. {min} 分鐘回 1 點、上限 {max}、每場 {cost}、普通前 {free} 關免費、失敗退 {refund}
+msgid "energy.rules"
+msgstr "每 {min} 分鐘回復 1 點，自然回復最多到 {max}。\n普通第 {free} 關以後、困難和地獄每場花 {cost} 點；沒過關退還 {refund} 點。副本、挑戰大廳、每日挑戰不花體力。"
+
+#. 補充體力視窗標題
+msgid "energy.title"
+msgstr "體力"
+
+#. 去商城
+msgid "energy.to_shop"
+msgstr "去商城看體力特惠"
 
 #. 裝備部位
 msgid "equip.armor"
@@ -1185,7 +1206,7 @@ msgstr "Xuất kích"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
-msgstr "Tháp pháo Lv {level}"
+msgstr "攻擊 Lv {level}"
 
 #. {from} 目前倍率，{to} 升級後倍率
 msgid "lobby.turret_power"
@@ -2522,9 +2543,9 @@ msgstr "用隊伍碼加入"
 msgid "social.party_none"
 msgstr "還沒有隊伍。建立隊伍後把隊伍碼給朋友，或從好友、公會清單邀請。"
 
-#. {n} 普通難度進度，{level} 砲台等級
+#. {n} 普通難度進度，{level} 攻擊等級
 msgid "social.progress"
-msgstr "第 {n} 關・砲台 Lv{level}"
+msgstr "第 {n} 關・指揮官 Lv{level}"
 
 #. 按鈕
 msgid "social.remove"
@@ -2596,25 +2617,25 @@ msgstr "發光的方塊是寶箱怪，打掉可以三選一，挑一張卡強化
 msgid "tutorial.defense_line"
 msgstr "怪物鏈的頭碰到下方的防線就輸了，優先打最前面的！"
 
-#. 大廳下方的新手提示
+#. 大廳新手提示
 msgid "tutorial.lobby_events"
-msgstr "每日挑戰開放了！點「活動」看看今天的關卡。"
+msgstr "每日挑戰開放了！點下方「活動」看看今天的關卡。"
 
-#. 大廳下方的新手提示
+#. 大廳新手提示
 msgid "tutorial.lobby_missions"
-msgstr "點右上角「任務」可以領每日任務和登入獎勵。"
+msgstr "點左邊「任務」可以領每日任務和登入獎勵。"
 
-#. 大廳下方的新手提示；「出擊」是大廳的開始按鈕
+#. 大廳新手提示
 msgid "tutorial.lobby_start"
-msgstr "按「出擊」挑戰第 1 關！"
+msgstr "按下方「開始戰鬥」挑戰第 1 關！"
 
-#. 大廳下方的新手提示
+#. 大廳新手提示
 msgid "tutorial.lobby_upgrade"
-msgstr "用金幣升級砲台，傷害會變高。"
+msgstr "到下方「角色」用金幣升級攻擊，全部武器傷害都會變高。"
 
-#. 大廳下方的新手提示
+#. 大廳新手提示
 msgid "tutorial.lobby_weapons"
-msgstr "拿到新武器了！點武器就能換上。"
+msgstr "拿到新武器了！到下方「武器」就能換上。"
 
 #. 戰鬥中的新手提示
 msgid "tutorial.move"
@@ -2720,8 +2741,9 @@ msgstr "居合斬"
 msgid "weapon.iaido.special"
 msgstr "拔刀：瞬間斬中最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺"
 
+#. 武器說明
 msgid "weapon.knives.desc"
-msgstr "一次扇形丟出 3 把刀，劃到的怪會流血"
+msgstr "一次扇形丟出 3 把刀，可以穿過 1 隻，劃到的怪會流血"
 
 msgid "weapon.knives.name"
 msgstr "飛刀"
@@ -2820,15 +2842,16 @@ msgstr "Pháo kỳ dị"
 msgid "weapon.singularity.special"
 msgstr "Giếng trọng lực: hố đen kéo lùi các chuỗi; thức tỉnh: to và lâu hơn"
 
+#. 武器說明
 msgid "weapon.sniper.desc"
-msgstr "射得慢，但一發重擊血最多的怪"
+msgstr "射得慢，但一發重擊前排血最多的怪"
 
 msgid "weapon.sniper.name"
 msgstr "狙擊砲"
 
 #. 武器專長
 msgid "weapon.sniper.special"
-msgstr "爆頭：鎖定畫面上血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填"
+msgstr "爆頭：鎖定最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填"
 
 msgid "weapon.sunflare.desc"
 msgstr "在最前面引爆小太陽，大範圍重傷加灼燒"

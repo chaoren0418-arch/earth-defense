@@ -1,0 +1,3 @@
+battle.weapon_line2|戰鬥左上：武器等級、攻擊（原砲台）等級|{weapon} Lv {wlevel}　攻擊 Lv {level}
+social.progress|{n} 普通難度進度，{level} 攻擊等級|第 {n} 關・指揮官 Lv{level}
+lobby.turret_level|{level} 是等級|攻擊 Lv {level}

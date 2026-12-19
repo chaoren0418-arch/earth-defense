@@ -151,6 +151,17 @@ func _find_in(node: Node, text: String) -> Button:
 	return null
 
 
+## 找按鈕裡面有某個文字標籤的按鈕（按鈕本身沒有文字、內容是好幾個標籤時用，例如選關列表、武器卡）。
+func _find_with_label(node: Node, text: String) -> Button:
+	var all: Array = []
+	_buttons(node, all)
+	for b in all:
+		for c in b.get_children():
+			if c is Label and (c as Label).text == text:
+				return b
+	return null
+
+
 ## 點文字是 text 的按鈕，記一筆結果。
 func tap(text: String, action := "", contains := false, first := false) -> bool:
 	var b := _find(text, contains, first)
@@ -218,6 +229,15 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 	return {"picks": picks, "tapped": tapped, "pick_shot": pick_shot}
 
 
+## 離開戰鬥：已經打完就按結算的「回大廳」，還在打就暫停後「放棄並回大廳」。
+func _leave_battle(battle) -> void:
+	if battle.hud.is_overlay_visible():
+		await tap(T("battle.lobby"), "已經打完：點「回大廳」")
+		return
+	await tap("II", "暫停")
+	await tap(T("battle.give_up"), "放棄回大廳", true)
+
+
 func overlay_text(battle) -> String:
 	return String(battle.hud._overlay_lines.text)
 
@@ -242,7 +262,10 @@ func _run() -> void:
 	print("[audit] mode=", _mode)
 
 	var parts := 0
-	if _mode == "dev":
+	if _mode == "dev" and OS.get_environment("AUDIT_PART") == "mid":
+		parts = 1  # 只跑中期存檔那段（改審查腳本時用）
+		await _mid_game()
+	elif _mode == "dev":
 		parts = 3
 		await _new_player()
 		await _rewards_matrix()
@@ -332,26 +355,30 @@ func _new_player() -> void:
 	check(lobby != null, "回到大廳")
 
 	_section = "大廳（新帳號）"
-	await screen("lobby_after2", "過兩關後的大廳")
+	await screen("lobby_after2", "過兩關後的大廳（首頁關卡卡片、新手提示）", lobby.message_text())
+	await tap(T("tab.character"), "點下方「角色」分頁")
+	var cpage = lobby._page
 	var lv0: int = pd.turret_level()
 	var g0: int = pd.gold()
 	var cost := Balance.upgrade_cost(lv0)
-	await tap_node(lobby._upgrade_button, "點「升級砲台」")
-	check(pd.turret_level() == lv0 + 1 and g0 - pd.gold() == cost, "砲台升 1 級、扣掉升級金幣", "Lv%d→Lv%d，-%d 金幣" % [lv0, pd.turret_level(), cost])
+	await tap_node(cpage._stat_rows["attack"][2], "點「攻擊」的「升級」")
+	check(pd.turret_level() == lv0 + 1 and g0 - pd.gold() == cost, "攻擊（砲台）升 1 級、扣掉升級金幣", "Lv%d→Lv%d，-%d 金幣" % [lv0, pd.turret_level(), cost])
+	await screen("character_new", "角色分頁：攻擊、暴擊、急速、皮膚")
+	await tap(T("tab.battle"), "回到「戰鬥」分頁")
+	var bpage = lobby._page
 	await tap(T("difficulty.hard"), "點「困難」")
-	check(lobby._difficulty == "hard", "切到困難難度")
+	check(bpage.difficulty == "hard", "切到困難難度")
 	await screen("lobby_hard", "選困難難度")
 	await tap(T("difficulty.hell"), "點「地獄」")
-	check(lobby._difficulty == "hard" and lobby._message.text != "", "地獄還沒解鎖：留在困難，下方提示解鎖條件", lobby._message.text)
+	check(bpage.difficulty == "hard" and lobby.message_text() != "", "地獄還沒解鎖：留在困難，下方提示解鎖條件", lobby.message_text())
 	await screen("lobby_hell_locked", "地獄未解鎖")
 	await tap(T("difficulty.normal"), "點「普通」")
-	var st0: int = lobby._stage
+	var st0: int = bpage.stage
 	await tap("<", "點「<」看前一關")
-	check(lobby._stage == st0 - 1, "關卡往前一關", "第 %d → %d 關" % [st0, lobby._stage])
+	check(bpage.stage == st0 - 1, "關卡往前一關", "第 %d → %d 關" % [st0, bpage.stage])
 	await tap(">", "點「>」回到下一關")
-	check(lobby._stage == st0, "關卡往後一關")
-	var nb: Button = lobby._next_button
-	check(nb.disabled and lobby._stage == st0, "下一關還沒解鎖：「>」按鈕停用")
+	check(bpage.stage == st0, "關卡往後一關")
+	check(bpage._next.disabled and bpage.stage == st0, "下一關還沒解鎖：「>」按鈕停用")
 
 	_section = "失敗與重試"
 	await tap(T("lobby.start"), "點「出擊」第 %d 關" % st0)
@@ -396,10 +423,11 @@ func _rewards_matrix() -> void:
 		var before := {"gold": pd.gold(), "gems": pd.gems(), "shards": pd.weapon_shards(Balance.reward_weapon(stage) if first else "cannon"), "items": (pd.items() as Dictionary).duplicate(), "unowned": first and not pd.owns(Balance.reward_weapon(stage))}
 		flow.goto_lobby()
 		var lobby := await _wait_scene("Lobby", null, 1200)
-		lobby._on_difficulty(diff)
-		lobby._stage = stage
-		lobby._refresh_stage()
-		await tap(T("lobby.start"), "出擊：" + String(c[3]))
+		var bp = lobby._page
+		bp._on_difficulty(diff)
+		bp.stage = stage
+		bp.refresh()
+		await tap_node(bp._start, "開始戰鬥：" + String(c[3]))
 		var battle := await _wait_scene("Battle", null, 1200)
 		if battle == null:
 			check(false, String(c[3]), "沒進到戰鬥")
@@ -430,7 +458,7 @@ func _rewards_matrix() -> void:
 	_parts_done += 1
 
 
-## 中期存檔：武器、背包、商店、活動（每日挑戰）、設定、社交／信箱／排行榜（開發模式顯示要連線）。
+## 中期存檔：六個分頁全部點一遍（武器、商城、角色、寵物、活動：副本／挑戰大廳／每日挑戰）、設定、社交／信箱／排行榜。
 func _mid_game() -> void:
 	_section = "大廳（中期存檔）"
 	pd.reset()
@@ -438,42 +466,64 @@ func _mid_game() -> void:
 	pd.profile["progress"] = {"normal": 63, "hard": 21, "hell": 0}
 	pd.profile["turret_level"] = 41
 	pd.profile["gold"] = 128500
-	pd.profile["gems"] = 185
-	pd.profile["items"] = {"chest_common": 2, "chest_rare": 1}
-	var levels := {"cannon": [5, 60], "scatter": [4, 3], "beam": [3, 9], "missile": [2, 1], "arc": [1, 4], "cryo": [0, 12]}
+	pd.profile["gems"] = 1185
+	pd.profile["tickets"] = 420
+	pd.profile["items"] = {"chest_common": 2, "chest_rare": 1, "egg_common": 2, "egg_rare": 1}
+	var levels := {"cannon": [5, 60], "scatter": [4, 3], "hunter": [3, 9], "knives": [2, 1], "swordwave": [1, 4], "lance": [0, 12]}
 	for w in levels:
 		pd.profile["weapons"][w] = {"level": levels[w][0], "shards": levels[w][1]}
 	pd.profile["selected_weapon"] = "cannon"
+	Meta.ensure(pd.profile)
+	Meta.gear_add(pd.profile, "helmet", "blue")
+	for i in 3:
+		Meta.gear_add(pd.profile, "gloves", "green")
 	flow.goto_lobby()
 	var lobby := await _wait_scene("Lobby", null, 1200)
-	await screen("lobby_mid", "中期存檔大廳（第 64 關、6 把武器）")
+	await screen("lobby_mid", "中期存檔首頁（第 64 關：怪物外形、獎勵、進度寶箱、指揮官與寵物）")
+	var bp = lobby._page
+	await tap(T("home.stage_list"), "點「選關」")
+	await _frames(5)
+	await screen("stage_list", "選關列表（每頁 10 關、最佳進度）")
+	await tap(T("home.older"), "點「前面的關卡」換頁")
+	await _frames(3)
+	await tap_node(_find_with_label(lobby._sheet, T("stage.title", {"n": 60})), "選第 60 關（關主關）")
+	await _frames(5)
+	check(lobby._page.stage == 60, "選關後首頁換成第 60 關", "第 %d 關" % lobby._page.stage)
+	await screen("lobby_stage60", "第 60 關（關主關）資訊")
 
 	_section = "武器"
-	for id in WeaponDB.ORDER:
-		var ok: bool = await tap_node(lobby._weapon_buttons[id], "點武器「%s」" % T(WeaponDB.name_key(id)))
-		if ok and pd.owns(id):
-			check(pd.selected_weapon() == id, "已擁有 → 選成出擊武器")
-		elif ok:
-			check(lobby._weapon_view == id and pd.selected_weapon() != id, "未擁有 → 只顯示介紹與收集進度，不能選")
-		if id == "cryo":
-			await screen("weapon_locked", "未擁有武器的介紹（冰晶砲）")
-	await tap_node(lobby._weapon_buttons["cannon"], "回到機砲")
-	await screen("weapon_cannon", "機砲介紹與升級按鈕")
+	await tap(T("tab.weapons"), "點下方「武器」分頁")
+	var wp = lobby._page
+	for cat in WeaponDB.CATEGORIES:
+		await tap(T("weaponcat." + String(cat)), "切到「%s」" % T("weaponcat." + String(cat)))
+		for id in WeaponDB.ORDER:
+			if String(Balance.config()["weapons"][id].get("category", "")) != String(cat):
+				continue
+			await tap_node(_find_with_label(lobby._page._grid, T(WeaponDB.name_key(id))), "點武器「%s」" % T(WeaponDB.name_key(id)))
+			check(wp.view == id, "顯示「%s」的介紹" % T(WeaponDB.name_key(id)))
+		await screen("weapons_" + String(cat), "武器：%s" % T("weaponcat." + String(cat)))
+	await tap(T("weaponcat.firearm"), "回到槍械")
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.hunter.name")), "點尋寶砲")
+	await tap(T("weapons.equip"), "點「裝上」")
+	check(pd.selected_weapon() == "hunter", "尋寶砲換成出戰武器")
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.cannon.name")), "點機砲")
+	await tap(T("weapons.equip"), "換回機砲")
 	var wl: int = pd.weapon_level("cannon")
 	var need := Balance.weapon_upgrade_shards("cannon", wl)
 	var sh0: int = pd.weapon_shards("cannon")
-	await tap_node(lobby._wup_button, "點「用碎片升級」")
+	await tap(T("lobby.weapon_upgrade", {"need": need}), "點「用碎片升級」")
 	check(pd.weapon_level("cannon") == wl + 1 and sh0 - pd.weapon_shards("cannon") == need, "機砲升 1 級、扣碎片", "Lv%d→Lv%d，-%d 碎片" % [wl, pd.weapon_level("cannon"), need])
 	pd.profile["weapons"]["cannon"]["shards"] = 0
-	lobby._refresh()
+	lobby.refresh()
 	var g0: int = pd.gold()
 	var wl2: int = pd.weapon_level("cannon")
-	await tap_node(lobby._wgold_button, "碎片不夠時點「金幣補足」")
+	var price := Rules.weapon_upgrade_price(pd.profile, "cannon")
+	await tap(T("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), "碎片不夠時點「金幣補足」")
 	check(pd.weapon_level("cannon") == wl2 + 1 and pd.gold() < g0, "用金幣補足碎片升級", "-%d 金幣" % (g0 - pd.gold()))
 
-	_section = "商店"
-	await tap(T("lobby.shop"), "點「商店」")
-	await screen("shop", "商店（每天換一批）")
+	_section = "商城"
+	await tap(T("tab.shop"), "點下方「商城」分頁")
+	await screen("shop", "商城：特惠（倒數、刷新、折扣格）")
 	var offers: Array = pd.shop_today()
 	var gold_slot := ""
 	var gem_slot := ""
@@ -490,40 +540,116 @@ func _mid_game() -> void:
 		var cur := String(o["currency"])
 		var before: int = pd.gold() if cur == "gold" else pd.gems()
 		var price_key := "shop.price_gems" if cur == "gems" else "shop.price_gold"
-		await tap(T(price_key, {"price": Art.format_number(int(o["price"]))}), "買 %s（%s %d）" % [slot, "金幣" if cur == "gold" else "寶石", int(o["price"])])
+		await tap(T(price_key, {"price": Art.format_number(int(o["price"]))}), "買 %s（%s %d）" % [slot, "金幣" if cur == "gold" else "寶石", int(o["price"])], false, true)
 		await _frames(5)
 		var after: int = pd.gold() if cur == "gold" else pd.gems()
-		check(before - after == int(o["price"]), "扣款正確、限購數 +1", "%s -%d" % [cur, before - after])
-	await screen("shop_after", "購買後的商店")
-	await tap(T("common.close"), "關閉商店")
+		check(before - after == int(o["price"]), "扣款正確", "%s -%d" % [cur, before - after])
+	var key0 := Meta.shop_key(pd.profile, Rules.today())
+	var gm0: int = pd.gems()
+	await tap(T("shop.refresh", {"n": Meta.shop_refresh_cost(pd.profile, Rules.today())}), "點「刷新」")
+	check(Meta.shop_key(pd.profile, Rules.today()) != key0 and pd.gems() < gm0, "花寶石換一組新商品", "寶石 -%d" % (gm0 - pd.gems()))
+	await tap(T("shop.tab_gacha"), "切到「寶箱」")
+	gm0 = pd.gems()
+	await tap(T("shop.gacha_one", {"n": int(Balance.config()["shop2"]["gacha"]["single"])}), "點「抽 1 次」")
+	await _frames(5)
+	check(gm0 - pd.gems() == int(Balance.config()["shop2"]["gacha"]["single"]), "抽 1 次扣 60 寶石、顯示開出的東西")
+	await screen("shop_gacha", "商城：寶箱抽獎結果")
+	await tap(T("shop.tab_limited"), "切到「限時」")
+	await screen("shop_limited", "商城：限時禮包")
+	var e0 := Meta.energy_now(pd.profile, acc.now_unix())
+	await tap(T("shop.price_gems", {"price": 120}), "買體力補給包（120 寶石）")
+	check(Meta.energy_now(pd.profile, acc.now_unix()) > e0, "體力增加（可以超過上限）", "%d → %d" % [e0, Meta.energy_now(pd.profile, acc.now_unix())])
+	await tap(T("shop.tab_exchange"), "切到「兌換」")
+	var t0: int = pd.tickets()
+	await tap(T("shop.price_tickets", {"price": 60}), "用 60 挑戰券換寵物蛋")
+	check(t0 - pd.tickets() == 60, "挑戰券扣 60")
+	await screen("shop_exchange", "商城：兌換（挑戰券）")
+	await tap(T("shop.tab_topup"), "切到「儲值」")
+	await screen("shop_topup", "商城：儲值（尚未開放）")
 
-	_section = "背包"
-	await tap(T("lobby.backpack"), "點「背包」")
-	await screen("backpack", "背包：武器碎片與寶箱")
+	_section = "角色"
+	await tap(T("tab.character"), "點下方「角色」分頁")
+	var cp = lobby._page
+	var gc: int = pd.gold()
+	await tap_node(cp._stat_rows["crit"][2], "點「暴擊」的「升級」")
+	check(int(pd.character()["crit"]) == 1 and pd.gold() < gc, "暴擊升 1 級、扣金幣")
+	await tap_node(_find_with_label(lobby._page, T("skin.samurai.name")), "點「武士」皮膚")
+	await screen("character_skin", "角色：皮膚介紹與加成")
+	gm0 = pd.gems()
+	await tap(T("character.buy_gems", {"n": 300}), "點「用 300 寶石購買」")
+	check((pd.character()["skins"] as Array).has("samurai") and gm0 - pd.gems() == 300, "買到武士皮膚")
+	await tap(T("character.wear"), "點「換上」")
+	check(String(pd.character()["skin"]) == "samurai", "穿上武士皮膚")
+	await tap(T("character.tab_gear"), "切到「裝備」")
+	await screen("character_gear", "角色：裝備（4 個部位、背包、合成）")
+	var n_gear: int = (pd.profile["gear"]["bag"] as Array).size()
+	await tap(T("gear.merge"), "點「3 件合成 1 件更高稀有度」")
+	check((pd.profile["gear"]["bag"] as Array).size() == n_gear - 2, "3 件綠手套合成 1 件藍手套", "%d 件 → %d 件" % [n_gear, (pd.profile["gear"]["bag"] as Array).size()])
+	await tap(T("character.tab_bag"), "切到「背包」")
+	await screen("backpack", "角色：背包（寶箱、寵物蛋）")
 	var n0 := int(pd.items().get("chest_common", 0)) + int(pd.items().get("chest_rare", 0)) + int(pd.items().get("chest_epic", 0))
-	await tap(T("backpack.open"), "點寶箱「開啟」")
+	await tap(T("backpack.open"), "點寶箱「開啟」", false, true)
 	await _frames(5)
 	var n1 := int(pd.items().get("chest_common", 0)) + int(pd.items().get("chest_rare", 0)) + int(pd.items().get("chest_epic", 0))
 	check(n1 == n0 - 1 and not (acc.last_open.get("shards", {}) as Dictionary).is_empty(), "寶箱少 1 個、開出碎片", str(acc.last_open))
-	await screen("backpack_opened", "開寶箱結果")
-	await tap(T("common.close"), "關閉背包")
 
-	_section = "活動：每日挑戰"
-	await tap(T("lobby.events"), "點「活動」")
+	_section = "寵物"
+	await tap(T("tab.pets"), "點下方「寵物」分頁")
+	var eggs0 := int(pd.items().get("egg_common", 0))
+	await tap(T("pets.hatch"), "點寵物蛋「孵化」", false, true)
 	await _frames(5)
-	await screen("events", "活動：每日挑戰與團隊討伐")
-	pd.profile["turret_level"] = 60  # 挑戰關有特殊機制，砲台調高讓機器人穩定過關
+	var owned: Dictionary = pd.profile["pets"]["owned"]
+	check(int(pd.items().get("egg_common", 0)) == eggs0 - 1 and owned.size() >= 1, "孵出寵物、自動放進出戰位置", str(owned.keys()))
+	await screen("pet_detail", "寵物詳情（能力、升級、升星、出戰位置）")
+	var pid := String(owned.keys()[0])
+	var plv := int(owned[pid]["level"])
+	await tap(T("pets.level_up", {"cost": Art.format_number(Meta.pet_level_cost(plv))}), "點「升級」")
+	check(int(owned[pid]["level"]) == plv + 1, "寵物升 1 級")
+	await tap(T("common.close"), "關閉寵物詳情")
+	await screen("pets", "寵物：出戰位置、孵蛋、16 隻圖鑑")
+
+	_section = "活動：副本、挑戰大廳、每日挑戰"
+	await tap(T("tab.events"), "點下方「活動」分頁")
+	await screen("events_dungeons", "活動：副本（金幣、碎片、寵物蛋、裝備）")
+	pd.profile["turret_level"] = 70  # 副本、挑戰關有特殊機制，砲台調高讓機器人穩定過關
+	var gd0: int = pd.gold()
+	await tap(T("dungeon.start"), "點金幣副本「挑戰」", false, true)
+	var battle := await _wait_scene("Battle", null, 1200)
+	check(battle != null and flow.battle_mode == "dungeon", "進到金幣副本")
+	await play(battle)
+	await screen("dungeon_result", "副本結算（進度與獎勵）", overlay_text(battle).replace("\n", "／"))
+	check(pd.gold() > gd0 and Meta.dungeons_left(pd.profile, "gold", Rules.today()) == 1, "副本金幣入帳、今天剩 1 次", "金幣 +%d" % (pd.gold() - gd0))
+	await tap(T("battle.lobby"), "回大廳")
+	lobby = await _wait_scene("Lobby", null, 1200)
+	await tap(T("tab.events"), "點「活動」")
+	await tap(T("events.tab_hall"), "切到「挑戰大廳」")
+	await screen("events_hall", "挑戰大廳：4 個難度、本週最佳、20～100% 領獎")
+	await tap(T("hall.start"), "點「入門」的「挑戰」", false, true)
+	battle = await _wait_scene("Battle", null, 1200)
+	check(battle != null and flow.battle_mode == "hall", "進到挑戰大廳")
+	await play(battle)
+	var best := int(Meta.hall_state(pd.profile, Meta.week_of(Rules.today()))["best"].get("t1", 0))
+	check(best >= 20, "記錄本週最佳進度", "%d%%" % best)
+	await tap(T("battle.lobby"), "回大廳")
+	lobby = await _wait_scene("Lobby", null, 1200)
+	await tap(T("tab.events"), "點「活動」")
+	await tap(T("events.tab_hall"), "切到「挑戰大廳」")
+	var tk0: int = pd.tickets()
+	await tap("20%\n" + T("hall.ms_reward", {"n": 10}), "領 20% 獎勵")
+	check(pd.tickets() - tk0 == 10, "挑戰券 +10")
+	await tap(T("events.tab_daily"), "切到「每日挑戰」")
+	await screen("events", "活動：每日挑戰")
 	var info: Dictionary = pd.challenge_today()
 	var gems0: int = pd.gems()
 	await tap(T("challenge.start"), "點「開始挑戰」")
-	var battle := await _wait_scene("Battle", null, 1200)
+	battle = await _wait_scene("Battle", null, 1200)
 	check(battle != null and not flow.battle_challenge.is_empty(), "進到每日挑戰戰鬥")
 	for i in 60 * 5:
 		TestBot.steer(battle)
 		await physics_frame
 		if battle.picker.visible:
 			break
-	await screen("challenge_battle", "每日挑戰戰鬥（今天的特殊機制）")
+	await screen("challenge_battle", "每日挑戰戰鬥（今天的特殊機制、寵物一起打）")
 	await play(battle)
 	check(battle.is_cleared() and pd.gems() - gems0 == int(info["rewards"]["gems"]), "通過挑戰、寶石入帳", "寶石 +%d" % (pd.gems() - gems0))
 	await screen("challenge_result", "每日挑戰結算")
@@ -531,25 +657,27 @@ func _mid_game() -> void:
 	lobby = await _wait_scene("Lobby", null, 1200)
 
 	_section = "中期關卡戰鬥"
-	lobby._stage = 61
-	lobby._refresh_stage()
-	await screen("lobby_stage61", "第 61 關資訊（兩條長鏈、岩石）")
-	await tap(T("lobby.start"), "出擊第 61 關")
+	pd.profile["turret_level"] = 41
+	var e1 := Meta.energy_now(pd.profile, acc.now_unix())
+	lobby._page.stage = 61
+	lobby._page.refresh()
+	await screen("lobby_stage61", "第 61 關資訊（體力 5）")
+	await tap_node(lobby._page._start, "開始戰鬥第 61 關")
 	battle = await _wait_scene("Battle", null, 1200)
+	check(Meta.energy_now(pd.profile, acc.now_unix()) == e1 - 5, "開戰扣 5 體力", "%d → %d" % [e1, Meta.energy_now(pd.profile, acc.now_unix())])
 	for i in 60 * 12:
 		TestBot.steer(battle)
 		await physics_frame
 		if battle.picker.visible:
 			battle.picker.choose(TestBot.pick(battle.picker._options, battle.skill_levels))
-	await screen("battle_s61", "第 61 關戰鬥中（兩條長鏈夾擊、岩石、命中與傷害數字）")
-	await tap("II", "暫停")
-	await tap(T("battle.give_up"), "放棄回大廳", true)
+	await screen("battle_s61", "第 61 關戰鬥中（海邊背景、指揮官和寵物、命中與傷害數字）")
+	await _leave_battle(battle)
 	lobby = await _wait_scene("Lobby", null, 1200)
-	lobby._on_difficulty("hard")
-	lobby._stage = 20
-	lobby._refresh_stage()
 	pd.profile["turret_level"] = 70
-	await tap(T("lobby.start"), "出擊困難第 20 關（關主）")
+	lobby._page._on_difficulty("hard")
+	lobby._page.stage = 20
+	lobby._page.refresh()
+	await tap_node(lobby._page._start, "開始戰鬥困難第 20 關（關主）")
 	battle = await _wait_scene("Battle", null, 1200)
 	for i in 60 * 8:
 		TestBot.steer(battle)
@@ -557,16 +685,16 @@ func _mid_game() -> void:
 		if battle.picker.visible:
 			battle.picker.choose(TestBot.pick(battle.picker._options, battle.skill_levels))
 	await screen("battle_boss", "困難第 20 關：關主戰")
-	await tap("II", "暫停")
-	await tap(T("battle.give_up"), "放棄回大廳", true)
+	await _leave_battle(battle)
 	lobby = await _wait_scene("Lobby", null, 1200)
 	pd.profile["turret_level"] = 41
 
 	_section = "設定"
+	var s := root.get_node("Settings")
+	s.sfx_volume = 1.0  # 之前跑過的審查可能把音量存成 50%，先還原，「50%」按鈕才會是可以按的
 	await tap(T("lobby.settings"), "點右上「設定」")
 	await screen("settings", "設定")
-	var s := root.get_node("Settings")
-	await tap("50%", "音效點「50%」", false, true)
+	await tap_node(_find_in(lobby._sheet, "50%"), "音效點「50%」")
 	check(is_equal_approx(s.sfx_volume, 0.5), "音效音量變 50%")
 	var shake0: bool = s.screen_shake
 	var toggles: Array = []
@@ -588,6 +716,7 @@ func _mid_game() -> void:
 	await tap(T("common.close"), "關閉設定")
 
 	_section = "社交、信箱、排行榜（開發模式）"
+	await tap(T("tab.battle"), "點下方「戰鬥」分頁")
 	await tap(T("lobby.social"), "點「社交」")
 	await _frames(5)
 	check(_has_label(lobby, T("social.needs_server")), "沒連伺服器時顯示說明")
@@ -605,6 +734,7 @@ func _mid_game() -> void:
 	check(_find(T("lobby.quit_no")) != null, "返回鍵：問要不要離開遊戲")
 	await screen("quit_confirm", "返回鍵：離開確認")
 	await tap(T("lobby.quit_no"), "點「繼續玩」")
+	await tap(T("lobby.settings"), "點右上「設定」")
 	await tap(T("lobby.logout"), "點「登出」")
 	check(await _wait_scene("Login", null, 1200) != null, "回到登入畫面")
 	_parts_done += 1
@@ -675,17 +805,18 @@ func _online() -> void:
 	await tap(T("common.close"), "關閉社交")
 
 	_section = "團隊討伐"
-	await tap(T("lobby.events"), "點「活動」")
+	await tap(T("tab.events"), "點下方「活動」分頁")
+	await tap(T("events.tab_raid"), "切到「團隊討伐」")
 	await _wait_until(func() -> bool: return _find(T("raid.start_party", {"n": 2})) != null, 8000)
 	await screen("raid_start", "活動：可以開始隊伍討伐")
 	await tap(T("raid.start_party", {"n": 2}), "點「開始隊伍討伐」")
-	var got_card := await _wait_until(func() -> bool: return not lobby._busy and (acc.social.get("raids", []) as Array).size() > 0 \
-		and is_instance_valid(lobby._sheet) and _find_in(lobby._sheet, T("raid.fight")) != null, 10000)
+	var got_card := await _wait_until(func() -> bool: return not lobby.busy and (acc.social.get("raids", []) as Array).size() > 0 \
+		and _find(T("raid.fight")) != null, 10000)
 	await screen("raid_card", "討伐卡：巨獸血量、剩餘時間、次數")
 	if not check(got_card, "討伐開始，出現討伐卡"):
 		return
 	var raid0: Dictionary = acc.social["raids"][0]
-	await tap_node(_find_in(lobby._sheet, T("raid.fight")), "點討伐卡上的「出擊」")
+	await tap(T("raid.fight"), "點討伐卡上的「出擊」")
 	var battle := await _wait_scene("Battle", null, 1200)
 	check(battle != null and not battle.raid.is_empty(), "進到討伐戰鬥（最前面是巨獸）")
 	for i in 60 * 6:
@@ -705,6 +836,7 @@ func _online() -> void:
 	check(int(raid1["hp_left"]) == int(raid0["hp_left"]) - accepted, "巨獸血量扣掉這場傷害")
 
 	_section = "排行榜"
+	await tap(T("tab.battle"), "點下方「戰鬥」分頁")
 	await tap(T("lobby.ranking"), "點「排行榜」")
 	await _wait_until(func() -> bool: return is_instance_valid(lobby._sheet) and _has_label(lobby._sheet, "連線指揮官"), 8000)
 	await screen("ranking_global", "排行榜：普通、全服")

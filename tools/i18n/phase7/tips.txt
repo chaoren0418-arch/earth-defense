@@ -1,0 +1,5 @@
+tutorial.lobby_start|大廳新手提示|按下方「開始戰鬥」挑戰第 1 關！
+tutorial.lobby_upgrade|大廳新手提示|到下方「角色」用金幣升級攻擊，全部武器傷害都會變高。
+tutorial.lobby_missions|大廳新手提示|點左邊「任務」可以領每日任務和登入獎勵。
+tutorial.lobby_weapons|大廳新手提示|拿到新武器了！到下方「武器」就能換上。
+tutorial.lobby_events|大廳新手提示|每日挑戰開放了！點下方「活動」看看今天的關卡。

@@ -161,6 +161,26 @@ static func stage_hp_x(stage: int, difficulty := "normal", variant: Dictionary =
 	return x
 
 
+## 第七階段起玩家有角色能力、裝備、寵物、皮膚：照「正常養成」預期多出來的戰力，在血量上補回來。
+## stage.meta_hp_x 是 [[關卡, 倍率], ...]，中間線性內插。
+## 關主關（每 10 關）用 stage.meta_hp_x_boss：關主是一隻血很厚的怪，靠單體火力，補的比例比一般關少。
+static func meta_hp_x(stage: int) -> float:
+	var key := "meta_hp_x_boss" if is_checkpoint(stage) and config()["stage"].has("meta_hp_x_boss") else "meta_hp_x"
+	var pts: Array = config()["stage"].get(key, [])
+	if pts.is_empty():
+		return 1.0
+	if stage <= int(pts[0][0]):
+		return float(pts[0][1])
+	for i in range(1, pts.size()):
+		var s1 := int(pts[i][0])
+		if stage <= s1:
+			var s0 := int(pts[i - 1][0])
+			var x0 := float(pts[i - 1][1])
+			var x1 := float(pts[i][1])
+			return x0 + (x1 - x0) * float(stage - s0) / float(s1 - s0)
+	return float(pts[pts.size() - 1][1])
+
+
 ## 第 stage 關（1 起算）、某個難度的完整參數。
 ## variant 可換掉路線（layout）和機制（mechanics），每日挑戰用；血量倍率跟著換。
 static func stage_params(stage: int, difficulty := "normal", variant: Dictionary = {}) -> Dictionary:
@@ -181,6 +201,7 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	var early: Array = c.get("early_hp_x", [])
 	if s <= early.size():
 		hp_head *= float(early[s - 1])
+	hp_head *= meta_hp_x(s)
 	hp_head *= stage_hp_x(s, difficulty, variant)
 	hp_head *= float(variant.get("hp_x", 1.0))
 	var chests_n := mini(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) / int(c["chests_every_stages"]))
