@@ -33,13 +33,23 @@
 
 ## 目前狀態
 
-成型版 0.6：六個階段都完成，可以試玩。評估見 [docs/PHASE_REVIEW_06.md](docs/PHASE_REVIEW_06.md)
+成型版 0.6.2：六個階段都完成，可以試玩（Android APK 或瀏覽器）。評估見 [docs/PHASE_REVIEW_06.md](docs/PHASE_REVIEW_06.md)
 （各階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)、[04](docs/PHASE_REVIEW_04.md)、[05](docs/PHASE_REVIEW_05.md)）。
-前三階段已合併進 `main`；第四～六階段在 PR #6、#7、#8（依序疊在一起）。
+玩法與所有數字規則見 [docs/GAME_GUIDE.md](docs/GAME_GUIDE.md)；每個畫面的點擊審查見 [docs/FLOW_AUDIT.md](docs/FLOW_AUDIT.md)（截圖在 `docs/screenshots/audit/`）。
+第一～六階段都已合併進 `main`。
 目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
 部署見 [docs/DEPLOY.md](docs/DEPLOY.md)，活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩
+
+### 瀏覽器（網頁版）
+
+1. `GODOT=/path/to/godot tools/web/build_web.sh` 匯出到 `build/web/`（檔名帶版本號，`index.html` 是轉址頁，避免瀏覽器快取舊版），並打包成 `build/earth-defense-web-<版本>.zip`（需要 Godot 4.8 的網頁匯出範本）。
+2. 在 `build/web/`（或解壓後的資料夾）執行 `python3 serve.py`，瀏覽器開 `http://localhost:8060`。直接雙擊 `index.html` 不能玩。
+3. 直式畫面，電腦上置中顯示；滑鼠點按鈕、按住拖曳或用 ← → 移動砲台。手機瀏覽器用手指拖曳。
+4. 用的是不需要多執行緒的版本，放到任何靜態網站主機都能跑（不需要特別的伺服器標頭）。
+
+### Godot 編輯器
 
 1. 用 Godot 4.8 開啟專案資料夾（選 `project.godot`），第一次開啟會自動匯入。
 2. 按右上角的播放鍵（或 F5）執行，從登入畫面開始。

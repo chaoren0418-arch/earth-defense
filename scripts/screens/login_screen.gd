@@ -91,6 +91,8 @@ func _on_google() -> void:
 	GameFlow.goto_lobby()
 
 
-## Android 返回鍵：登入畫面直接離開遊戲。
+## Android 返回鍵：登入畫面直接離開遊戲（網頁版不做事，關分頁就是離開）。
 func handle_back() -> void:
+	if OS.has_feature("web"):
+		return
 	get_tree().quit()

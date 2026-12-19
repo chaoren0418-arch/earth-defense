@@ -38,7 +38,11 @@ func _ready() -> void:
 	pseudo = OS.get_environment("EARTH_DEFENSE_PSEUDO") == "1"
 	var saved := String(_load_settings().get("locale", ""))
 	var env := OS.get_environment("EARTH_DEFENSE_LOCALE")
-	var code: String = env if env != "" else (saved if saved != "" else detect_os_locale())
+	var code: String = saved if saved != "" else detect_os_locale()
+	if not enabled_codes().has(code):
+		code = default_code()  # 以前存的語言現在沒開放（例如英文）→ 回到預設的繁體中文
+	if env != "":
+		code = env  # 測試用：可以強制任何已建檔的語系
 	_apply_locale(code)
 
 
@@ -86,11 +90,22 @@ func _stringify(args: Dictionary) -> Dictionary:
 
 # --- 語系 ---
 
-func shipped_locales() -> Array:
+## 玩家看得到、可以切換的語系（i18n/locales.json 的 "enabled"）。
+## 目前只開放繁體中文：其他語言還沒翻完（第四階段之後的新字只有中文），開放了會變成中英混雜。
+## 翻譯完成後把語系加進 "enabled" 就會出現在語言選單。all=true 列出所有已建檔的語系（測試用）。
+func shipped_locales(all := false) -> Array:
 	var list := []
-	for code in data["shipped"]:
+	for code in (data["shipped"] if all else enabled_codes()):
 		list.append({"code": code, "native": String(data["locales"][code]["native"])})
 	return list
+
+
+func enabled_codes() -> Array:
+	return data.get("enabled", data["shipped"])
+
+
+func default_code() -> String:
+	return String(data.get("default", data["fallback"]))
 
 
 func locale_info(code := "") -> Dictionary:
@@ -107,11 +122,12 @@ func detect_os_locale() -> String:
 	if lang == "zh":
 		var traditional := os_locale.contains("Hant") or os_locale.contains("TW") \
 				or os_locale.contains("HK") or os_locale.contains("MO")
-		return "zh_TW" if traditional else "zh_CN"
-	for code in data["shipped"]:
+		var zh := "zh_TW" if traditional else "zh_CN"
+		return zh if enabled_codes().has(zh) else default_code()
+	for code in enabled_codes():
 		if String(code) == lang:
 			return code
-	return String(data["fallback"])
+	return default_code()
 
 
 func set_locale(code: String) -> void:
@@ -194,9 +210,18 @@ func pack_file(pack: String) -> String:
 
 
 ## 載入語言包（已在本機的話）。回傳是否成功。
+## 開放中的語系（目前是繁體中文）字型內建在遊戲裡（i18n/fonts/pack_<pack>.woff2），不用下載；
+## 網頁版沒有系統字型可以退回，字型沒載到中文就會變成方塊。
 func load_pack(pack: String) -> bool:
 	if has_pack(pack):
 		return true
+	var bundled := FONT_DIR.path_join("pack_%s.woff2" % pack)
+	if ResourceLoader.exists(bundled):
+		var bf := load(bundled) as FontFile
+		if bf:
+			_loaded_packs[pack] = bf
+			_rebuild_font()
+			return true
 	var path := pack_file(pack)
 	if path == "" or not ProjectSettings.load_resource_pack(path, false):
 		return false
@@ -270,6 +295,14 @@ func _rebuild_font() -> void:
 	fallbacks.append(SystemFont.new())
 	_font.fallbacks = fallbacks
 	ThemeDB.fallback_font = _font
+	# 介面元件用的是預設主題的字型（引擎內建的拉丁字型），不會看 fallback_font：
+	# 一定要把預設主題的字型也換成這套，否則沒有系統字型的平台（網頁版）中文會變成方塊。
+	var theme := ThemeDB.get_default_theme()
+	if theme:
+		theme.default_font = _font
+	var project_theme := ThemeDB.get_project_theme()
+	if project_theme:
+		project_theme.default_font = _font
 
 
 func font() -> Font:

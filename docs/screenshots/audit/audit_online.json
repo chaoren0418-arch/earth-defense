@@ -1,0 +1,405 @@
+{
+  "fails": 0,
+  "mode": "online",
+  "steps": [
+    {
+      "action": "點「開始遊戲」",
+      "detail": "",
+      "ok": true,
+      "section": "連線登入",
+      "shot": ""
+    },
+    {
+      "action": "連線登入成功",
+      "detail": "已連線",
+      "ok": true,
+      "section": "連線登入",
+      "shot": ""
+    },
+    {
+      "action": "連線大廳（信箱紅點）",
+      "detail": "",
+      "ok": true,
+      "section": "連線登入",
+      "shot": "online_01_lobby_online.png"
+    },
+    {
+      "action": "點「信箱」",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": ""
+    },
+    {
+      "action": "信箱：歡迎信",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": "online_02_mail.png"
+    },
+    {
+      "action": "點「打開」",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": ""
+    },
+    {
+      "action": "打開信件",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": "online_03_mail_open.png"
+    },
+    {
+      "action": "點信裡的「領取」",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": ""
+    },
+    {
+      "action": "歡迎信 30 寶石入帳",
+      "detail": "寶石 +30",
+      "ok": true,
+      "section": "信箱",
+      "shot": ""
+    },
+    {
+      "action": "關閉信箱",
+      "detail": "",
+      "ok": true,
+      "section": "信箱",
+      "shot": ""
+    },
+    {
+      "action": "點「社交」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：好友",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_04_social_friends.png"
+    },
+    {
+      "action": "切到「隊伍」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：隊伍（還沒有隊伍）",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_05_social_party.png"
+    },
+    {
+      "action": "點「建立隊伍」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "隊伍建立成功",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "切到「好友」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "關閉社交",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "重新打開「社交」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：收到好友邀請",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_06_social_request.png"
+    },
+    {
+      "action": "點「接受」好友",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "加好友成功",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：好友列表",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_07_social_friends2.png"
+    },
+    {
+      "action": "切到「公會」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：公會（建立／加入）",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_08_social_guild.png"
+    },
+    {
+      "action": "切到「隊伍」",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "社交：隊伍兩人",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": "online_09_social_party2.png"
+    },
+    {
+      "action": "關閉社交",
+      "detail": "",
+      "ok": true,
+      "section": "社交",
+      "shot": ""
+    },
+    {
+      "action": "點「活動」",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "活動：可以開始隊伍討伐",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": "online_10_raid_start.png"
+    },
+    {
+      "action": "點「開始隊伍討伐」",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "討伐卡：巨獸血量、剩餘時間、次數",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": "online_11_raid_card.png"
+    },
+    {
+      "action": "討伐開始，出現討伐卡",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "點討伐卡上的「出擊」",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "進到討伐戰鬥（最前面是巨獸）",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "討伐戰鬥中",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": "online_12_raid_battle.png"
+    },
+    {
+      "action": "討伐結算（伺服器承認的傷害）",
+      "detail": "這場打出 50,246 傷害／巨獸還剩 94.0% 血量／今天還能免費出擊 2 次",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": "online_13_raid_result.png"
+    },
+    {
+      "action": "伺服器承認的傷害 = 這場打出的傷害",
+      "detail": "50246",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "巨獸血量扣掉這場傷害",
+      "detail": "",
+      "ok": true,
+      "section": "團隊討伐",
+      "shot": ""
+    },
+    {
+      "action": "點「排行榜」",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": ""
+    },
+    {
+      "action": "排行榜：普通、全服",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": "online_14_ranking_global.png"
+    },
+    {
+      "action": "切到「好友」榜",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": ""
+    },
+    {
+      "action": "排行榜：好友",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": "online_15_ranking_friends.png"
+    },
+    {
+      "action": "切到「困難」榜",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": ""
+    },
+    {
+      "action": "切到「公會」榜",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": ""
+    },
+    {
+      "action": "關閉排行榜",
+      "detail": "",
+      "ok": true,
+      "section": "排行榜",
+      "shot": ""
+    },
+    {
+      "action": "點「任務」",
+      "detail": "",
+      "ok": true,
+      "section": "任務（連線）",
+      "shot": ""
+    },
+    {
+      "action": "連線任務（伺服器計算進度）",
+      "detail": "",
+      "ok": true,
+      "section": "任務（連線）",
+      "shot": "online_16_missions_online.png"
+    },
+    {
+      "action": "關閉任務",
+      "detail": "",
+      "ok": true,
+      "section": "任務（連線）",
+      "shot": ""
+    },
+    {
+      "action": "點「設定」",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    },
+    {
+      "action": "連線設定（可綁定 Google）",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": "online_17_settings_online.png"
+    },
+    {
+      "action": "點「刪除帳號」",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    },
+    {
+      "action": "第一次確認",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    },
+    {
+      "action": "第二次確認「永久刪除」",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    },
+    {
+      "action": "帳號刪除、回到登入畫面",
+      "detail": "",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    },
+    {
+      "action": "全部流程跑完",
+      "detail": "1／1 段",
+      "ok": true,
+      "section": "設定（連線）與刪除帳號",
+      "shot": ""
+    }
+  ]
+}

@@ -963,7 +963,8 @@ def r_raid_result(h: Handler, body):
     row = h.social._one("SELECT weapon FROM raid_sessions WHERE id = ? AND player_id = ?", (str(body.get("battle_id", "")), pid))
     weapon = row[0] if row else ""
     power = balance.power_level(int(profile.get("turret_level", 1)), int(profile["weapons"].get(weapon, {}).get("level", 1)))
-    out = h.social.finish_attempt(pid, str(body.get("battle_id", "")), damage, duration, _now(h), power)
+    out = h.social.finish_attempt(pid, str(body.get("battle_id", "")), damage, duration, _now(h), power,
+                                  bool(getattr(h.server, "trust_client_time", False)))
     out["profile"] = h.store.update_profile(pid, lambda p: progression.track(p, "raid_attempts", 1, day_of(_now(h))))
     return HTTPStatus.OK, out
 

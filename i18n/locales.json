@@ -1,5 +1,9 @@
 {
   "fallback": "en",
+  "default": "zh_TW",
+  "enabled": [
+    "zh_TW"
+  ],
   "shipped": [
     "zh_TW",
     "zh_CN",

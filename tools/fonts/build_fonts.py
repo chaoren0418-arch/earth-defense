@@ -10,6 +10,7 @@
 產出：
     i18n/fonts/core_latin.woff2   核心：拉丁字母（英、越南及歐美語言）＋常用符號
     i18n/fonts/names_<pack>.woff2 核心：語言選單上各語言自己的名稱（例如「日本語」「한국어」），每個約 1 KB
+    i18n/fonts/pack_<pack>.woff2  核心：目前開放的語系（locales.json 的 enabled）用的中日韓字型，內建不用下載
     dist/packs/<pack>.pck         語言包：中日韓字型，切換語言時才下載
     dist/packs/manifest.json      語言包清單：檔名、大小、SHA-256，伺服器照這份提供下載
 
@@ -219,6 +220,14 @@ def main() -> int:
                 if missing:
                     problems.append(f"{code}: 字型缺 {''.join(sorted(chr(c) for c in missing))}")
             manifest["packs"][pack] = {"file": f"{pack}.pck", "locales": cfg["locales"], "chars": len(have)}
+            # 開放中的語系（locales.json 的 enabled）字型直接跟遊戲本體一起出貨，不用下載：
+            # 網頁版沒有系統字型可以退回，沒內建就會變成方塊。
+            bundled = FONT_OUT / f"pack_{pack}.woff2"
+            if any(code in loc.get("enabled", []) for code in cfg["locales"]):
+                bundled.write_bytes(out.read_bytes())
+                report[bundled.name] = bundled.stat().st_size
+            elif bundled.exists():
+                bundled.unlink()
 
     if args.check:
         print("（--check 只在已產生字型後有意義，請先跑一次不加參數）")

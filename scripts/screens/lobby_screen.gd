@@ -853,6 +853,8 @@ func handle_back() -> void:
 			_sheet.emit_signal("closed")
 		_close_sheet()
 		return
+	if OS.has_feature("web"):
+		return  # 網頁版：關掉分頁就是離開，不顯示「離開遊戲」（按了也關不掉瀏覽器分頁）
 	_sheet = _make_sheet(I18n.t("lobby.quit_title"))
 	var quit := UiKit.button(_sheet, I18n.t("lobby.quit_yes"), Rect2(140, 760, 800, 120), 40, "secondary")
 	quit.pressed.connect(func() -> void: get_tree().quit())
