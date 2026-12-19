@@ -363,7 +363,7 @@
   "challenge": {
     "unlock_stage": 5,
     "mechanics": 2,
-    "gold_x": 2.0,
+    "gold_x": 1.0,
     "gems": 5,
     "shards": 4,
     "layouts": [
@@ -521,7 +521,7 @@
         "stat": "battles",
         "goal": 3,
         "reward": {
-          "gold_x": 1.0
+          "gold_x": 0.25
         }
       },
       {
@@ -529,7 +529,7 @@
         "stat": "clears",
         "goal": 2,
         "reward": {
-          "gold_x": 1.0,
+          "gold_x": 0.25,
           "gems": 2
         }
       },
@@ -538,7 +538,7 @@
         "stat": "kills",
         "goal": 150,
         "reward": {
-          "gold_x": 0.8,
+          "gold_x": 0.15,
           "gems": 2
         }
       },
@@ -547,7 +547,7 @@
         "stat": "upgrades",
         "goal": 1,
         "reward": {
-          "gold_x": 0.5,
+          "gold_x": 0.1,
           "gems": 2
         }
       },
@@ -590,7 +590,7 @@
     },
     "login": [
       {
-        "gold_x": 2.0
+        "gold_x": 0.5
       },
       {
         "gems": 10
@@ -601,7 +601,7 @@
         }
       },
       {
-        "gold_x": 3.0
+        "gold_x": 1.0
       },
       {
         "gems": 15

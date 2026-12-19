@@ -33,9 +33,9 @@
 
 ## 目前狀態
 
-第三階段完成：好友、公會、隊伍，非同步團隊討伐（共用血條，全部由伺服器計算），Google 登入的伺服器驗證與訪客帳號綁定，
-稀有度改成 綠＜藍＜紅＜紫＜金。目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
-評估見 [docs/PHASE_REVIEW_03.md](docs/PHASE_REVIEW_03.md)（前兩階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)），
+第四階段完成：每日任務、成就、七日登入獎勵、信箱、排行榜、刪除帳號、新手提示、背景音樂、手機震動回饋。
+前三階段（PR #1、#4、#5）已合併進 `main`。目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
+評估見 [docs/PHASE_REVIEW_04.md](docs/PHASE_REVIEW_04.md)（前幾階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)），
 活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩
@@ -76,11 +76,20 @@ python3 server/app.py --port 8787
 | `data/balance.json` | 所有數值，遊戲與伺服器共用，調難度改這裡 |
 | `server/` | 帳號存檔伺服器與測試 |
 | `i18n/` | 字串表、語系設定、產生的翻譯檔、核心字型 |
-| `tools/` | 字串、字型、平衡模擬、截圖的工具 |
+| `tools/` | 字串、字型、平衡與經濟模擬、截圖、音效與音樂合成、一鍵檢查的工具 |
+| `assets/music/` | 背景音樂（大廳、戰鬥、關主），同名 .ogg 覆蓋即可換成正式音樂 |
 | `assets/art/` | 美術素材，檔名對上就會自動換掉佔位圖形 |
 | `tests/` | 自動測試 |
 
 ## 自動測試
+
+一次跑完全部（匯入、伺服器、數值一致性、多語系、開發／連線／離線三種流程測試），輸出有 GDScript 錯誤也算失敗：
+
+```
+GODOT=<godot 執行檔> tools/testing/run_checks.sh
+```
+
+個別測試：
 
 ```
 godot --headless --fixed-fps 60 --script res://tests/flow_test.gd       # 登入→大廳→戰鬥→結算→升級
@@ -89,6 +98,9 @@ python3 -m unittest discover -s server/tests                            # 伺服
 GODOT=<godot> python3 tools/run_balance.py --stages 1-200/10 --offsets=0,-10 --difficulties normal,hard,hell   # 200 關平衡模擬
 xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/screenshots.gd   # 12 個畫面截圖
 xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/perf_probe.gd    # 效能與觸控
+xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/screenshots_phase4.gd  # 任務、設定、信箱、排行榜截圖
+python3 tools/balance/economy_report.py                                   # 任務與登入獎勵讓砲台超前多少（30 天經濟模擬）
+python3 tools/music/make_music.py                                         # 重新合成佔位背景音樂（需要 numpy、ffmpeg）
 ```
 
 ## Android

@@ -122,6 +122,8 @@ func _ready() -> void:
 	_start_button = UiKit.button(self, I18n.t("lobby.start"), Rect2(140, 1650, 800, 150), 70, "primary")
 	_start_button.pressed.connect(_on_start)
 	_message = UiKit.label(self, "", Rect2(40, 1806, 1000, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5))
+	_message.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
+	_message.add_theme_constant_override("outline_size", 10)
 
 	var logout := UiKit.button(self, I18n.t("lobby.logout"), Rect2(40, 1846, 220, 60), 26, "secondary")
 	logout.pressed.connect(_on_logout)
@@ -313,9 +315,15 @@ const LOBBY_TIPS := [
 
 func _show_tutorial_tip() -> void:
 	var highest := PlayerData.highest_cleared()
+	_message.text = ""
+	# 老玩家（例如換手機、刪掉重裝）不需要新手提示
+	if highest >= 10:
+		return
 	for tip in LOBBY_TIPS:
 		var id := String(tip[0])
 		if highest < int(tip[1]) or Settings.tutorial_seen(id):
+			continue
+		if id == "lobby_start" and highest > 0:
 			continue
 		if id == "lobby_weapons" and PlayerData.owned_weapons().size() < 2:
 			continue

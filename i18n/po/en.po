@@ -1555,9 +1555,9 @@ msgstr "每日挑戰開放了！點「活動」看看今天的關卡。"
 msgid "tutorial.lobby_missions"
 msgstr "點右上角「任務」可以領每日任務和登入獎勵。"
 
-#. 大廳下方的新手提示
+#. 大廳下方的新手提示；「出擊」是大廳的開始按鈕
 msgid "tutorial.lobby_start"
-msgstr "按「開始」挑戰第 1 關！"
+msgstr "按「出擊」挑戰第 1 關！"
 
 #. 大廳下方的新手提示
 msgid "tutorial.lobby_upgrade"
