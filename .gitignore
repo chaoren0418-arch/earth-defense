@@ -2,6 +2,9 @@
 .godot/
 *.translation
 export_presets.cfg
+# 網頁版和 Android 的匯出設定（沒有密碼或金鑰）要進版控，換電腦也能直接匯出
+!tools/web/export_presets.cfg
+!tools/android/export_presets.cfg
 
 # Android 匯出與簽章
 /android/

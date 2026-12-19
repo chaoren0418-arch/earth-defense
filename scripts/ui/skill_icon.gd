@@ -29,7 +29,12 @@ func _draw() -> void:
 	var info := SkillDB.info(skill_id)
 	var tex := Art.texture(String(info.get("icon", "")))
 	var font := ThemeDB.fallback_font
-	if tex:
+	if tex and SkillDB.is_signature(skill_id):
+		# 武器專屬卡借用武器圖示：墊一顆金色圓底，武器圖縮小放中間
+		draw_circle(center, r - 2.0, SkillDB.color(skill_id).darkened(0.35))
+		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 0.9, 0.5), 3.0)
+		draw_texture_rect(tex, rect.grow(-r * 0.22), false)
+	elif tex:
 		draw_texture_rect(tex, rect, false)
 	else:
 		draw_circle(center, r - 2.0, SkillDB.color(skill_id))

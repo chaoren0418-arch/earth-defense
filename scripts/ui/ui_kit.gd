@@ -168,14 +168,37 @@ static func _button_box(style: String, brightness: float) -> StyleBox:
 	return flat
 
 
+## 面板圖原檔 256×256、九宮格邊 32px：原尺寸畫出來外框太粗（約 20px），會壓到面板左上角的標題字。
+## 縮成一半再用（邊 16px、外框約 10px），和原本的扁平面板一樣細，版面不用重排。
+const PANEL_MARGIN := 16
+static var _panel_cache: Dictionary = {}
+
+
+static func _panel_texture(art_id: String) -> Texture2D:
+	if _panel_cache.has(art_id):
+		return _panel_cache[art_id]
+	var tex := Art.texture(art_id)
+	var out: Texture2D = null
+	if tex:
+		var img := tex.get_image()
+		if img:
+			img = img.duplicate()
+			if img.is_compressed():
+				img.decompress()
+			img.resize(img.get_width() / 2, img.get_height() / 2, Image.INTERPOLATE_LANCZOS)
+			out = ImageTexture.create_from_image(img)
+	_panel_cache[art_id] = out
+	return out
+
+
 static func panel(parent: Node, rect: Rect2, art_id := "ui_panel") -> Panel:
 	var p := Panel.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex := Art.texture(art_id)
+	var tex := _panel_texture(art_id)
 	if tex:
 		var t := StyleBoxTexture.new()
 		t.texture = tex
-		t.set_texture_margin_all(32)
+		t.set_texture_margin_all(PANEL_MARGIN)
 		p.add_theme_stylebox_override("panel", t)
 	else:
 		var flat := StyleBoxFlat.new()

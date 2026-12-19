@@ -143,8 +143,14 @@ class OpsApiTest(unittest.TestCase):
     def test_request_log(self):
         t, pid = self.guest("記錄")
         self.call("GET", "/api/v1/profile", token=t)
-        lines = [json.loads(x) for x in self.log.getvalue().splitlines() if x.strip()]
-        mine = [x for x in lines if x.get("path") == "/api/v1/profile" and x.get("player") == ops.short_hash(pid)]
+        # 伺服器是送出回應之後才寫紀錄（finally 區塊），測試端可能比它先讀到，所以最多等 2 秒
+        mine = []
+        deadline = time.monotonic() + 2.0
+        while not mine and time.monotonic() < deadline:
+            lines = [json.loads(x) for x in self.log.getvalue().splitlines() if x.strip()]
+            mine = [x for x in lines if x.get("path") == "/api/v1/profile" and x.get("player") == ops.short_hash(pid)]
+            if not mine:
+                time.sleep(0.02)
         self.assertTrue(mine)
         self.assertEqual(mine[-1]["status"], 200)
         self.assertNotIn(pid, self.log.getvalue())  # 只記雜湊
