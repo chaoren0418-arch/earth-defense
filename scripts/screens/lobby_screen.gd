@@ -136,6 +136,8 @@ func _ready() -> void:
 	PlayerData.changed.connect(_refresh)
 	AccountService.status_changed.connect(_refresh)
 	_refresh()
+	_show_tutorial_tip()
+	Music.play("lobby")
 	_load_badges()
 
 
@@ -298,6 +300,29 @@ static func _fmt_mult(m: float) -> String:
 
 func _show_error(code: String) -> void:
 	_message.text = "" if code == "" else I18n.t("error." + code)
+	_message.add_theme_color_override("font_color", Color(1.0, 0.7, 0.5))
+	if code == "":
+		_show_tutorial_tip()
+
+
+## 新手提示（大廳）：依進度提示下一件該做的事，做過一次就不再提示。存在本機設定。
+const LOBBY_TIPS := [
+	["lobby_start", 0], ["lobby_upgrade", 1], ["lobby_missions", 2], ["lobby_weapons", 3], ["lobby_events", 5],
+]
+
+
+func _show_tutorial_tip() -> void:
+	var highest := PlayerData.highest_cleared()
+	for tip in LOBBY_TIPS:
+		var id := String(tip[0])
+		if highest < int(tip[1]) or Settings.tutorial_seen(id):
+			continue
+		if id == "lobby_weapons" and PlayerData.owned_weapons().size() < 2:
+			continue
+		_message.text = I18n.t("tutorial." + id)
+		_message.add_theme_color_override("font_color", UiKit.COLOR_GEM)
+		return
+	_message.text = ""
 
 
 func _on_weapon(id: String) -> void:
@@ -305,6 +330,7 @@ func _on_weapon(id: String) -> void:
 		return
 	Sfx.play("ui_click")
 	_weapon_view = id
+	Settings.mark_tutorial("lobby_weapons")
 	if PlayerData.owns(id) and id != PlayerData.selected_weapon():
 		_busy = true
 		await AccountService.select_weapon(id)
@@ -332,6 +358,8 @@ func _on_upgrade() -> void:
 	_refresh()
 	var err: String = await AccountService.upgrade_turret()
 	_busy = false
+	if err == "":
+		Settings.mark_tutorial("lobby_upgrade")
 	_show_error(err)
 	if err == "":
 		Sfx.play("coin")
@@ -341,6 +369,7 @@ func _on_upgrade() -> void:
 func _on_start() -> void:
 	if _busy:
 		return
+	Settings.mark_tutorial("lobby_start")
 	_busy = true
 	_refresh()
 	var err: String = await GameFlow.request_battle(_stage, _difficulty)
@@ -361,6 +390,7 @@ func _on_logout() -> void:
 
 func _open_missions() -> void:
 	_close_sheet()
+	Settings.mark_tutorial("lobby_missions")
 	var sheet := MissionsSheet.new()
 	sheet.closed.connect(_refresh)
 	add_child(sheet)
@@ -434,6 +464,7 @@ func _open_shop() -> void:
 
 func _open_events() -> void:
 	_close_sheet()
+	Settings.mark_tutorial("lobby_events")
 	_sheet = _make_sheet(I18n.t("lobby.events"))
 	var box := UiKit.panel(_sheet, Rect2(40, 296, 1000, 604))
 	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 12, 940, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)

@@ -108,6 +108,39 @@ func _ready() -> void:
 		banner = I18n.t("battle.boss_incoming")
 	hud.show_banner(banner)
 	_refresh_hud()
+	if not GameFlow.simulation:
+		Music.play("boss" if bool(params["boss"]) or not raid.is_empty() else "battle")
+	if _wants_tutorial():
+		_run_tutorial()
+
+
+## 新手教學：第一次打普通第 1 關時，依序提示操作、輸的條件、寶箱怪。看過就不再出現（存在本機設定）。
+func _wants_tutorial() -> bool:
+	if GameFlow.simulation or not challenge.is_empty() or not raid.is_empty():
+		return false
+	return stage == 1 and difficulty == "normal" and PlayerData.highest_cleared() < 1 and not Settings.tutorial_seen("battle_basics")
+
+
+func _run_tutorial() -> void:
+	var start_x := player.position.x
+	hud.show_tip(I18n.t("tutorial.move"))
+	var t := 0.0
+	while t < 8.0 and absf(player.position.x - start_x) < 140.0 and is_inside_tree():
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	if not is_inside_tree() or state != State.PLAYING:
+		hud.show_tip("")
+		return
+	hud.show_tip(I18n.t("tutorial.defense_line"))
+	await get_tree().create_timer(4.5, false).timeout
+	if not is_inside_tree():
+		return
+	hud.show_tip(I18n.t("tutorial.chest"))
+	await get_tree().create_timer(4.5, false).timeout
+	if not is_inside_tree():
+		return
+	hud.show_tip("")
+	Settings.mark_tutorial("battle_basics")
 
 
 ## 平衡模擬的校準用：單獨改一個因素（路線、機制、血量、有無關主），其他維持原樣。
@@ -225,6 +258,7 @@ func _on_cell_died(cell: ChainCell) -> void:
 			fx.debris = 14
 			Sfx.play("kill_chest", -4.0)
 			shake(6.0)
+			Settings.vibrate(40)
 		"boss":
 			fx.max_radius = 220.0
 			fx.duration = 0.6
@@ -232,6 +266,7 @@ func _on_cell_died(cell: ChainCell) -> void:
 			fx.debris = 24
 			Sfx.play("boss_kill")
 			shake(16.0)
+			Settings.vibrate(150)
 			_hitstop(0.12)
 		"mini":
 			fx.max_radius = 50.0
@@ -316,6 +351,7 @@ func _on_reached_end() -> void:
 	_pending_picks = 0
 	picker.visible = false
 	shake(14.0)
+	Settings.vibrate(350)
 	_finish(false)
 
 
@@ -345,6 +381,8 @@ func _finish(cleared: bool) -> void:
 	if GameFlow.simulation:
 		return
 	Sfx.play("clear" if cleared else "defeat")
+	Music.play("")
+	hud.show_tip("")
 	hud.show_waiting(cleared)
 	if not raid.is_empty():
 		result = await AccountService.report_raid(damage_total, elapsed)

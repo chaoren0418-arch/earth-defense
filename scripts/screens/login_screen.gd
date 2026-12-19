@@ -12,6 +12,7 @@ var _status: Label
 
 
 func _ready() -> void:
+	Music.play("lobby")
 	size = GameConfig.SCREEN_SIZE
 	var bg := MenuBackground.new()
 	bg.art_id = "login_bg"

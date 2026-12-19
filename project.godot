@@ -24,6 +24,7 @@ AccountService="*res://scripts/core/account_service.gd"
 GameFlow="*res://scripts/core/game_flow.gd"
 Settings="*res://scripts/core/settings.gd"
 Sfx="*res://scripts/core/sfx.gd"
+Music="*res://scripts/core/music.gd"
 
 [display]
 

@@ -20,6 +20,10 @@ API（JSON）：
     POST /api/v1/items/open              開背包裡的寶箱 {item} → {profile, opened}
     GET  /api/v1/missions                每日任務、全勤獎、成就、七日登入 → {missions}
     POST /api/v1/missions/claim          領獎 {kind: daily|bonus|achievement|login, id} → {claimed, profile, missions}
+    GET  /api/v1/mail                    信箱 → {mails, unread}
+    POST /api/v1/mail/read|claim|delete  讀信 {id}、領獎 {ids}（不帶就全部領）、刪信 {id}
+    GET  /api/v1/ranking?board=&scope=   排行榜 board: normal|hard|hell|guild，scope: global|friends|guild
+    POST /api/v1/account/delete          刪除帳號 {confirm: "DELETE"}
     GET  /packs/manifest.json            語言包清單（檔名、大小、SHA-256）
     GET  /packs/<名稱>.pck               下載語言包（中日韓字型等，切換語言時才下載）
 
@@ -43,11 +47,13 @@ import secrets
 import sqlite3
 import threading
 import time
+import urllib.parse
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import balance
+import community
 import google_auth
 import progression
 import social
@@ -162,6 +168,16 @@ class Store:
                 player_id TEXT UNIQUE NOT NULL,
                 linked_at REAL NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS ranks (
+                player_id TEXT PRIMARY KEY,
+                nickname TEXT NOT NULL,
+                normal INTEGER NOT NULL DEFAULT 0, normal_at REAL NOT NULL DEFAULT 0,
+                hard INTEGER NOT NULL DEFAULT 0, hard_at REAL NOT NULL DEFAULT 0,
+                hell INTEGER NOT NULL DEFAULT 0, hell_at REAL NOT NULL DEFAULT 0
+            );
+            CREATE INDEX IF NOT EXISTS ranks_normal ON ranks (normal DESC, normal_at ASC);
+            CREATE INDEX IF NOT EXISTS ranks_hard ON ranks (hard DESC, hard_at ASC);
+            CREATE INDEX IF NOT EXISTS ranks_hell ON ranks (hell DESC, hell_at ASC);
             CREATE TABLE IF NOT EXISTS battles (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 player_id TEXT NOT NULL,
@@ -237,12 +253,27 @@ class Store:
             profile = upgrade_profile(json.loads(row[0]))
             result = change(profile)
             profile["revision"] = int(profile.get("revision", 0)) + 1
+            now = time.time()
             self._db.execute(
                 "UPDATE players SET profile = ?, updated_at = ? WHERE id = ?",
-                (json.dumps(profile, ensure_ascii=False), time.time(), player_id),
+                (json.dumps(profile, ensure_ascii=False), now, player_id),
             )
+            self._save_rank(player_id, profile, now)
             self._db.commit()
             return profile if result is None else result
+
+    def _save_rank(self, player_id: str, profile: dict, now: float) -> None:
+        """排行榜：各難度最高關。只有進度變高時才更新「到達時間」，同一關先到的人排前面。"""
+        row = self._db.execute("SELECT normal, hard, hell FROM ranks WHERE player_id = ?", (player_id,)).fetchone()
+        progress = profile.get("progress", {})
+        if row is None:
+            self._db.execute("INSERT INTO ranks (player_id, nickname) VALUES (?, ?)", (player_id, profile.get("nickname", "")))
+            row = (0, 0, 0)
+        self._db.execute("UPDATE ranks SET nickname = ? WHERE player_id = ?", (profile.get("nickname", ""), player_id))
+        for i, d in enumerate(("normal", "hard", "hell")):
+            v = int(progress.get(d, 0))
+            if v != int(row[i]):
+                self._db.execute(f"UPDATE ranks SET {d} = ?, {d}_at = ? WHERE player_id = ?", (v, now, player_id))
 
     def start_battle(self, player_id: str, stage: int, difficulty: str, weapon: str, now: float | None = None) -> str:
         bid = "b-" + secrets.token_hex(12)
@@ -574,7 +605,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _dispatch(self, method: str):
         try:
-            path = self.path.split("?")[0]
+            path, _, qs = self.path.partition("?")
+            self.query = {k: v[-1] for k, v in urllib.parse.parse_qs(qs).items()}
             if method == "GET" and path.startswith("/packs/"):
                 self._send_pack(path[len("/packs/"):])
                 return
@@ -586,7 +618,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(status, payload)
         except ApiError as e:
             self._send(e.status, {"error": e.code, "message": e.message})
-        except social.SocialError as e:
+        except (social.SocialError, community.CommunityError) as e:
             self._send(e.status, {"error": e.code, "message": e.message})
         except google_auth.GoogleAuthError as e:
             self._send(HTTPStatus.UNAUTHORIZED, {"error": e.code, "message": e.message})
@@ -888,6 +920,58 @@ def r_missions_claim(h: Handler, body):
     return HTTPStatus.OK, {"claimed": holder, "profile": profile, "missions": progression.view(profile, day, True)}
 
 
+def r_mail(h: Handler, _body):
+    return HTTPStatus.OK, h.community.mailbox(h.player_id(), _now(h))
+
+
+def _mail_id(body) -> int:
+    try:
+        return int(body.get("id"))
+    except (TypeError, ValueError):
+        raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
+
+
+def r_mail_read(h: Handler, body):
+    pid = h.player_id()
+    h.community.read(pid, _mail_id(body), _now(h))
+    return HTTPStatus.OK, h.community.mailbox(pid, _now(h))
+
+
+def r_mail_claim(h: Handler, body):
+    """領信件獎勵 {ids: [...]}，不帶 ids 就全部領。"""
+    pid = h.player_id()
+    ids = body.get("ids") or []
+    if not isinstance(ids, list):
+        raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
+    holder = {}
+
+    def grant(total):
+        holder["profile"] = h.store.update_profile(pid, lambda p: progression.grant(p, total))
+
+    out = h.community.claim(pid, ids, _now(h), grant)
+    box = h.community.mailbox(pid, _now(h))
+    return HTTPStatus.OK, dict(box, claimed=out, profile=holder["profile"])
+
+
+def r_mail_delete(h: Handler, body):
+    pid = h.player_id()
+    h.community.delete_mail(pid, _mail_id(body), _now(h))
+    return HTTPStatus.OK, h.community.mailbox(pid, _now(h))
+
+
+def r_ranking(h: Handler, _body):
+    q = getattr(h, "query", {})
+    return HTTPStatus.OK, h.community.ranking(h.player_id(), str(q.get("board", "normal")), str(q.get("scope", "global")))
+
+
+def r_account_delete(h: Handler, body):
+    """刪除帳號：要帶 {"confirm": "DELETE"}，避免誤觸。刪掉後這個登入就失效。"""
+    if body.get("confirm") != "DELETE":
+        raise ApiError(HTTPStatus.BAD_REQUEST, "confirm_needed", "需要確認")
+    h.community.delete_player(h.player_id())
+    return HTTPStatus.OK, {"deleted": True}
+
+
 ROUTES = {
     ("GET", "/api/v1/health"): r_health,
     ("POST", "/api/v1/auth/guest"): r_guest,
@@ -921,13 +1005,20 @@ ROUTES = {
     ("POST", "/api/v1/raids/claim"): r_raid_claim,
     ("GET", "/api/v1/missions"): r_missions,
     ("POST", "/api/v1/missions/claim"): r_missions_claim,
+    ("GET", "/api/v1/mail"): r_mail,
+    ("POST", "/api/v1/mail/read"): r_mail_read,
+    ("POST", "/api/v1/mail/claim"): r_mail_claim,
+    ("POST", "/api/v1/mail/delete"): r_mail_delete,
+    ("GET", "/api/v1/ranking"): r_ranking,
+    ("POST", "/api/v1/account/delete"): r_account_delete,
 }
 
 
 def make_server(host: str, port: int, db_path: str | Path, verbose: bool = False,
                 packs_dir: str | Path = DEFAULT_PACKS) -> ThreadingHTTPServer:
     store = Store(db_path)
-    handler = type("BoundHandler", (Handler,), {"store": store, "social": social.Social(store)})
+    soc = social.Social(store)
+    handler = type("BoundHandler", (Handler,), {"store": store, "social": soc, "community": community.Community(store, soc)})
     httpd = ThreadingHTTPServer((host, port), handler)
     # Google 登入：允許的 OAuth 用戶端 ID（REN 的 Google Cloud 專案建立後填入）；金鑰快取可在測試時替換
     httpd.google_client_ids = [x.strip() for x in os.environ.get("EARTH_DEFENSE_GOOGLE_CLIENT_IDS", "").split(",") if x.strip()]
