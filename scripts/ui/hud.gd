@@ -15,6 +15,7 @@ var _remain_label: Label
 var _danger_bar: ProgressBar
 var _danger_fill: StyleBoxFlat
 var _banner: Label
+var _mech_label: Label
 var _slots: Array[SkillIcon] = []
 var _banner_tween: Tween
 
@@ -83,6 +84,9 @@ func _ready() -> void:
 		UiKit.place(icon, root, Rect2(x0 + i * (slot_size + gap), 1790, slot_size, slot_size))
 		_slots.append(icon)
 
+	# 這關的特殊機制（例：狂暴、再生）
+	_mech_label = UiKit.label(root, "", Rect2(36, 1640, 1008, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
+
 	_banner = UiKit.label(root, "", Rect2(0, 820, 1080, 160), 96, HORIZONTAL_ALIGNMENT_CENTER)
 	_banner.visible = false
 
@@ -93,27 +97,39 @@ func _ready() -> void:
 	_overlay.size = GameConfig.SCREEN_SIZE
 	_overlay.visible = false
 	root.add_child(_overlay)
-	_overlay_panel = UiKit.panel(_overlay, Rect2(90, 560, 900, 800))
+	_overlay_panel = UiKit.panel(_overlay, Rect2(90, 460, 900, 1000))
 	_overlay_title = UiKit.label(_overlay_panel, "", Rect2(30, 50, 840, 130), 80, HORIZONTAL_ALIGNMENT_CENTER)
-	_overlay_lines = UiKit.label(_overlay_panel, "", Rect2(40, 200, 820, 260), 40, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
-	_btn_primary = UiKit.button(_overlay_panel, "", Rect2(150, 480, 600, 130), 52, "primary")
-	_btn_secondary = UiKit.button(_overlay_panel, "", Rect2(150, 640, 600, 110), 44, "secondary")
+	_overlay_lines = UiKit.label(_overlay_panel, "", Rect2(40, 190, 820, 460), 40, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
+	_btn_primary = UiKit.button(_overlay_panel, "", Rect2(150, 680, 600, 130), 52, "primary")
+	_btn_secondary = UiKit.button(_overlay_panel, "", Rect2(150, 840, 600, 110), 44, "secondary")
 	_btn_primary.pressed.connect(func() -> void: _emit_action(_primary_action))
 	_btn_secondary.pressed.connect(func() -> void: _emit_action(_secondary_action))
 
 
-func set_stage(number: int, checkpoint: bool, weapon_id: String, turret_level: int) -> void:
+func set_stage(number: int, difficulty: String, checkpoint: bool, weapon_id: String, turret_level: int, weapon_level: int) -> void:
 	var title := I18n.t("stage.title", {"n": number})
+	if difficulty != "normal":
+		title += "  " + I18n.t("difficulty." + difficulty)
 	if checkpoint:
 		title += "  " + I18n.t("stage.checkpoint")
 	_stage_label.text = title
-	var w := WeaponDB.info(weapon_id)
-	var tag := I18n.t("lobby.weapon_tag", {
-		"type": I18n.t("damage." + String(w["damage_type"])),
-		"pattern": I18n.t("pattern." + String(w["pattern"])),
-	})
-	_weapon_label.text = I18n.t("battle.weapon_line", {
-		"weapon": I18n.t(WeaponDB.name_key(weapon_id)), "tag": tag, "level": turret_level})
+	_stage_label.add_theme_color_override("font_color", UiKit.difficulty_color(difficulty))
+	_weapon_label.text = I18n.t("battle.weapon_line2", {
+		"weapon": I18n.t(WeaponDB.name_key(weapon_id)), "wlevel": weapon_level, "level": turret_level})
+	_weapon_label.add_theme_color_override("font_color", WeaponDB.rarity_color(weapon_id).lerp(Color.WHITE, 0.35))
+
+
+## 每日挑戰：標題換成「每日挑戰」。
+func set_challenge(stage_number: int) -> void:
+	_stage_label.text = I18n.t("challenge.title_stage", {"n": stage_number})
+	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GEM)
+
+
+func set_mechanics(mechs: Array) -> void:
+	var names: Array[String] = []
+	for m in mechs:
+		names.append(I18n.t("mechanic.%s.name" % m))
+	_mech_label.text = "" if names.is_empty() else I18n.t("battle.mechanics", {"list": I18n.t("common.list_separator").join(names)})
 
 
 func update_status(remaining: int, total: int, danger: float) -> void:
@@ -134,10 +150,11 @@ func set_skills(levels: Dictionary) -> void:
 			_slots[i].set_skill("", 0)
 
 
-func show_banner(text: String) -> void:
+func show_banner(text: String, color := Color.WHITE) -> void:
 	if _banner_tween:
 		_banner_tween.kill()
 	_banner.text = text
+	_banner.add_theme_color_override("font_color", color)
 	_banner.visible = true
 	_banner.modulate.a = 1.0
 	_banner_tween = create_tween()
@@ -155,25 +172,40 @@ func show_waiting(cleared: bool) -> void:
 
 
 ## result 來自 AccountService.report_battle()。
-func show_result(cleared: bool, stage: int, result: Dictionary, has_next: bool) -> void:
-	var lines := ""
+func show_result(cleared: bool, stage: int, difficulty: String, result: Dictionary, has_next: bool) -> void:
+	var lines: Array[String] = []
 	if result.get("rejected", false):
-		lines = I18n.t("battle.rejected")
+		lines.append(I18n.t("battle.rejected"))
+	elif result.get("lost", false):
+		lines.append(I18n.t("battle.connection_lost"))
+	elif result.get("practice", false):
+		lines.append(I18n.t("battle.practice_note"))
 	else:
-		lines = I18n.t("battle.gold_gained", {"gold": int(result.get("reward", 0))})
+		lines.append(I18n.t("battle.gold_gained", {"gold": Art.format_number(int(result.get("gold", 0)))}))
+		var shards: Dictionary = result.get("shards", {})
+		for w in shards:
+			lines.append(I18n.t("battle.shards_gained", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(shards[w])}))
+		if int(result.get("gems", 0)) > 0:
+			lines.append(I18n.t("battle.gems_gained", {"n": int(result["gems"])}))
+		for w in result.get("new_weapons", []):
+			lines.append(I18n.t("battle.weapon_obtained", {"weapon": I18n.t(WeaponDB.name_key(String(w)))}))
+		var is_challenge := bool(result.get("challenge", false))
 		if bool(result.get("first_clear", false)):
-			lines += "\n" + I18n.t("battle.first_clear")
+			lines.append(I18n.t("challenge.reward_claimed" if is_challenge else "battle.first_clear"))
 		elif cleared:
-			lines += "\n" + I18n.t("battle.replay_note")
+			lines.append(I18n.t("challenge.already_claimed" if is_challenge else "battle.replay_note"))
 		else:
-			lines += "\n" + I18n.t("battle.defeat_tip")
-	if cleared:
-		if has_next:
-			_show_overlay(I18n.t("battle.stage_clear", {"n": stage}), lines, I18n.t("battle.next"), "next", I18n.t("battle.lobby"), "lobby")
+			lines.append(I18n.t("battle.defeat_tip"))
+	var text := "\n".join(lines)
+	if cleared and bool(result.get("challenge", false)):
+		_show_overlay(I18n.t("challenge.clear"), text, I18n.t("battle.lobby"), "lobby", "", "")
+	elif cleared:
+		if has_next and PlayerData.can_play(stage + 1, difficulty) and AccountService.can_progress():
+			_show_overlay(I18n.t("battle.stage_clear", {"n": stage}), text, I18n.t("battle.next"), "next", I18n.t("battle.lobby"), "lobby")
 		else:
-			_show_overlay(I18n.t("battle.all_clear"), lines, I18n.t("battle.lobby"), "lobby", "", "")
+			_show_overlay(I18n.t("battle.stage_clear", {"n": stage}) if has_next else I18n.t("battle.all_clear"), text, I18n.t("battle.lobby"), "lobby", "", "")
 	else:
-		_show_overlay(I18n.t("battle.defeat"), lines, I18n.t("battle.retry"), "retry", I18n.t("battle.lobby"), "lobby")
+		_show_overlay(I18n.t("battle.defeat"), text, I18n.t("battle.retry"), "retry", I18n.t("battle.lobby"), "lobby")
 
 
 func hide_overlay() -> void:

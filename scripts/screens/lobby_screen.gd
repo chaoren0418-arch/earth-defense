@@ -1,22 +1,36 @@
 extends Control
-## 遊戲大廳：選關、選主武器、用金幣升級砲台、出擊。所有文字走 I18n。
+## 遊戲大廳：選難度與關卡、看關卡獎勵與機制、選武器與升級武器、升級砲台、商店、設定、出擊。
+## 所有文字走 I18n；稀有度、難度用顏色區分，圖片裡不放字。
 
 var _stage := 1
+var _difficulty := "normal"
 var _busy := false
+var _weapon_view := ""
 
 var _gold_label: Label
+var _gem_label: Label
 var _name_label: Label
 var _mode_label: Label
+var _diff_buttons: Dictionary = {}
 var _stage_label: Label
 var _stage_state: Label
 var _stage_info: Label
+var _stage_mech: Label
+var _stage_reward: Label
 var _stage_hint: Label
 var _prev_button: Button
 var _next_button: Button
 var _weapon_buttons: Dictionary = {}
+var _weapon_title: Label
+var _weapon_detail: Label
+var _wup_button: Button
+var _wgold_button: Button
 var _turret_label: Label
 var _upgrade_button: Button
 var _start_button: Button
+var _message: Label
+## 開著的子畫面（商店、設定）。
+var _sheet: Control
 
 
 func _ready() -> void:
@@ -24,62 +38,85 @@ func _ready() -> void:
 	var bg := MenuBackground.new()
 	bg.art_id = "lobby_bg"
 	add_child(bg)
-	_stage = PlayerData.max_playable_stage()
+	_stage = PlayerData.max_playable_stage("normal")
+	_weapon_view = PlayerData.selected_weapon()
 
 	# 上方資訊列
 	UiKit.panel(self, Rect2(20, 20, 1040, 140), "ui_topbar")
-	_name_label = UiKit.label(self, "", Rect2(60, 34, 440, 64), 44)
-	_mode_label = UiKit.label(self, "", Rect2(60, 94, 600, 44), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.6))
-	_gold_label = UiKit.label(self, "", Rect2(500, 40, 300, 90), 44, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_GOLD)
-	var lang := UiKit.button(self, I18n.locale_info()["native"], Rect2(820, 44, 220, 82), 30, "secondary")
+	_name_label = UiKit.label(self, "", Rect2(50, 30, 380, 60), 42)
+	_mode_label = UiKit.label(self, "", Rect2(50, 92, 520, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.6))
+	_gold_label = UiKit.label(self, "", Rect2(430, 30, 300, 56), 36, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_GOLD)
+	_gem_label = UiKit.label(self, "", Rect2(430, 88, 300, 50), 30, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_GEM)
+	var lang := UiKit.button(self, I18n.locale_info()["native"], Rect2(750, 36, 150, 108), 26, "secondary")
 	lang.pressed.connect(func() -> void: add_child(LanguagePicker.new()))
+	var settings := UiKit.button(self, I18n.t("lobby.settings"), Rect2(910, 36, 130, 108), 26, "secondary")
+	settings.pressed.connect(_open_settings)
 
-	# 選關
-	UiKit.panel(self, Rect2(40, 190, 1000, 470))
-	_prev_button = UiKit.button(self, "<", Rect2(70, 250, 150, 150), 80, "secondary")
-	_next_button = UiKit.button(self, ">", Rect2(860, 250, 150, 150), 80, "secondary")
+	# 難度與選關
+	UiKit.panel(self, Rect2(30, 176, 1020, 520))
+	var i := 0
+	for d in Balance.difficulties():
+		var b := UiKit.button(self, I18n.t("difficulty." + String(d)), Rect2(60 + i * 324, 192, 312, 76), 32, "secondary")
+		b.pressed.connect(_on_difficulty.bind(String(d)))
+		_diff_buttons[d] = b
+		i += 1
+	_prev_button = UiKit.button(self, "<", Rect2(56, 286, 120, 140), 70, "secondary")
+	_next_button = UiKit.button(self, ">", Rect2(904, 286, 120, 140), 70, "secondary")
 	if UiKit.is_rtl():
-		# 右到左時「上一關」在右邊，箭頭方向也跟著反過來。
 		UiKit.set_text(_prev_button, ">")
 		UiKit.set_text(_next_button, "<")
 	_prev_button.pressed.connect(func() -> void: _change_stage(-1))
 	_next_button.pressed.connect(func() -> void: _change_stage(1))
-	_stage_label = UiKit.label(self, "", Rect2(230, 240, 620, 130), 90, HORIZONTAL_ALIGNMENT_CENTER)
-	_stage_state = UiKit.label(self, "", Rect2(230, 368, 620, 50), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75))
-	_stage_info = UiKit.label(self, "", Rect2(70, 440, 940, 60), 32, HORIZONTAL_ALIGNMENT_CENTER)
-	_stage_hint = UiKit.label(self, "", Rect2(70, 520, 940, 100), 32, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
+	_stage_label = UiKit.label(self, "", Rect2(190, 278, 700, 104), 78, HORIZONTAL_ALIGNMENT_CENTER)
+	_stage_state = UiKit.label(self, "", Rect2(190, 380, 700, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75))
+	_stage_info = UiKit.label(self, "", Rect2(56, 436, 968, 48), 28, HORIZONTAL_ALIGNMENT_CENTER)
+	_stage_mech = UiKit.label(self, "", Rect2(56, 486, 968, 48), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
+	_stage_reward = UiKit.label(self, "", Rect2(56, 536, 968, 76), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	_stage_hint = UiKit.label(self, "", Rect2(56, 616, 968, 64), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
 
-	# 主武器
-	UiKit.panel(self, Rect2(40, 690, 1000, 640))
-	UiKit.label(self, I18n.t("lobby.weapons"), Rect2(80, 705, 300, 60), 40)
-	UiKit.label(self, I18n.t("lobby.weapons_hint"), Rect2(380, 705, 640, 60), 26, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1, 0.6), true)
-	var i := 0
+	# 武器（10 把，稀有度用顏色表示）
+	UiKit.panel(self, Rect2(30, 710, 1020, 760))
+	UiKit.label(self, I18n.t("lobby.weapons"), Rect2(60, 718, 400, 52), 36)
+	UiKit.label(self, I18n.t("lobby.weapons_hint2"), Rect2(420, 718, 600, 52), 24, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1, 0.6), true)
+	i = 0
 	for id in WeaponDB.ORDER:
 		var col := i % 2
 		var row := i / 2
-		var b := UiKit.button(self, "", Rect2(70 + col * 480, 780 + row * 270, 460, 250), 30, "secondary")
+		var b := UiKit.button(self, "", Rect2(56 + col * 488, 774 + row * 100, 476, 92), 26, "secondary")
 		b.pressed.connect(_on_weapon.bind(id))
-		var w := WeaponDB.info(id)
-		var title := UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(24, 18, 412, 64), 44)
+		var title := UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(18, 4, 300, 48), 32, HORIZONTAL_ALIGNMENT_LEFT, WeaponDB.rarity_color(id))
 		title.name = "Title"
-		var tag := UiKit.label(b, "", Rect2(24, 82, 412, 44), 28, HORIZONTAL_ALIGNMENT_LEFT, WeaponDB.damage_type_color(String(w["damage_type"])))
-		tag.name = "Tag"
-		var desc := UiKit.label(b, "", Rect2(24, 128, 412, 110), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
-		desc.name = "Desc"
-		desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		var lv := UiKit.label(b, "", Rect2(300, 4, 160, 48), 28, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 0.95, 0.6))
+		lv.name = "Level"
+		var sub := UiKit.label(b, "", Rect2(18, 48, 440, 38), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75))
+		sub.name = "Sub"
 		_weapon_buttons[id] = b
 		i += 1
+	_weapon_title = UiKit.label(self, "", Rect2(56, 1276, 968, 44), 30, HORIZONTAL_ALIGNMENT_LEFT)
+	_weapon_detail = UiKit.label(self, "", Rect2(56, 1318, 600, 140), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.85), true)
+	_weapon_detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_wup_button = UiKit.button(self, "", Rect2(670, 1320, 354, 66), 26, "primary")
+	_wup_button.pressed.connect(func() -> void: _on_weapon_upgrade(false))
+	_wgold_button = UiKit.button(self, "", Rect2(670, 1394, 354, 66), 24, "secondary")
+	_wgold_button.pressed.connect(func() -> void: _on_weapon_upgrade(true))
 
-	# 砲台升級
-	UiKit.panel(self, Rect2(40, 1360, 1000, 230))
-	_turret_label = UiKit.label(self, "", Rect2(80, 1380, 540, 190), 36, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	_upgrade_button = UiKit.button(self, "", Rect2(640, 1395, 370, 160), 38, "primary")
+	# 砲台升級與商店
+	UiKit.panel(self, Rect2(30, 1484, 1020, 150))
+	_turret_label = UiKit.label(self, "", Rect2(60, 1494, 330, 130), 28, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	_upgrade_button = UiKit.button(self, "", Rect2(398, 1500, 244, 118), 26, "primary")
+	var events := UiKit.button(self, I18n.t("lobby.events"), Rect2(654, 1500, 118, 118), 28, "secondary")
+	events.pressed.connect(_open_events)
 	_upgrade_button.pressed.connect(_on_upgrade)
+	var bag := UiKit.button(self, I18n.t("lobby.backpack"), Rect2(782, 1500, 118, 118), 28, "secondary")
+	bag.pressed.connect(_open_backpack)
+	var shop := UiKit.button(self, I18n.t("lobby.shop"), Rect2(910, 1500, 116, 118), 28, "secondary")
+	shop.pressed.connect(_open_shop)
 
-	_start_button = UiKit.button(self, I18n.t("lobby.start"), Rect2(140, 1630, 800, 170), 76, "primary")
+	_start_button = UiKit.button(self, I18n.t("lobby.start"), Rect2(140, 1650, 800, 150), 70, "primary")
 	_start_button.pressed.connect(_on_start)
+	_message = UiKit.label(self, "", Rect2(40, 1806, 1000, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5))
 
-	var logout := UiKit.button(self, I18n.t("lobby.logout"), Rect2(40, 1830, 240, 70), 30, "secondary")
+	var logout := UiKit.button(self, I18n.t("lobby.logout"), Rect2(40, 1846, 220, 60), 26, "secondary")
 	logout.pressed.connect(_on_logout)
 
 	PlayerData.changed.connect(_refresh)
@@ -87,8 +124,18 @@ func _ready() -> void:
 	_refresh()
 
 
+func _on_difficulty(d: String) -> void:
+	if d != "normal" and PlayerData.max_playable_stage(d) < 1:
+		_message.text = I18n.t("lobby.difficulty_locked", {"prev": I18n.t("difficulty." + Rules.previous_difficulty(d))})
+		return
+	_difficulty = d
+	_stage = PlayerData.max_playable_stage(d)
+	_message.text = ""
+	_refresh()
+
+
 func _change_stage(delta: int) -> void:
-	_stage = clampi(_stage + delta, 1, PlayerData.max_playable_stage())
+	_stage = clampi(_stage + delta, 1, maxi(1, PlayerData.max_playable_stage(_difficulty)))
 	_refresh()
 
 
@@ -96,58 +143,114 @@ func _refresh() -> void:
 	_name_label.text = PlayerData.nickname()
 	_mode_label.text = AccountService.status_text()
 	_gold_label.text = I18n.t("lobby.gold", {"gold": Art.format_number(PlayerData.gold())})
-	_stage = clampi(_stage, 1, PlayerData.max_playable_stage())
+	_gem_label.text = I18n.t("lobby.gems", {"gems": Art.format_number(PlayerData.gems())})
+	_stage = clampi(_stage, 1, maxi(1, PlayerData.max_playable_stage(_difficulty)))
+	for d in _diff_buttons:
+		var b: Button = _diff_buttons[d]
+		UiKit.set_button_style(b, "selected" if d == _difficulty else "secondary")
+		(b.get_node("Text") as Label).add_theme_color_override("font_color", UiKit.difficulty_color(d))
+	_refresh_stage()
+	_refresh_weapons()
+	_refresh_turret()
+	var offline_locked := not AccountService.can_progress() and not PlayerData.is_cleared(_stage, _difficulty)
+	_start_button.disabled = _busy or offline_locked
+	if offline_locked:
+		_message.text = I18n.t("lobby.offline_practice_only")
 
-	# 關卡資訊
-	var p := Balance.stage_params(_stage)
+
+func _refresh_stage() -> void:
+	var p := Balance.stage_params(_stage, _difficulty)
 	_stage_label.text = I18n.t("stage.title", {"n": _stage})
-	var state: String = I18n.t("lobby.stage_cleared") if _stage <= PlayerData.highest_cleared() else I18n.t("lobby.stage_new")
-	if bool(p["checkpoint"]):
+	_stage_label.add_theme_color_override("font_color", UiKit.difficulty_color(_difficulty))
+	var state: String = I18n.t("lobby.stage_cleared") if PlayerData.is_cleared(_stage, _difficulty) else I18n.t("lobby.stage_new")
+	if bool(p["boss"]):
+		state = I18n.t("stage.boss") + "  " + state
+	elif bool(p["checkpoint"]):
 		state = I18n.t("stage.checkpoint") + "  " + state
 	_stage_state.text = state
 	var counts := {"armored": 0, "shielded": 0}
 	for k in p["kinds"]:
 		if counts.has(k):
 			counts[k] += 1
-	var parts: Array[String] = [
-		I18n.tn("lobby.stage_cells", int(p["cells"])),
-		I18n.tn("lobby.stage_chests", (p["chests"] as Array).size()),
-	]
+	var tracks: int = (Balance.layouts()[p["layout"]]["tracks"] as Array).size()
+	var parts: Array[String] = [I18n.tn("lobby.stage_chains", tracks), I18n.tn("lobby.stage_cells", int(p["cells"])),
+		I18n.tn("lobby.stage_chests", (p["chests"] as Array).size())]
 	if counts["armored"] > 0:
 		parts.append(I18n.t("lobby.stage_armored", {"n": counts["armored"]}))
 	if counts["shielded"] > 0:
 		parts.append(I18n.t("lobby.stage_shielded", {"n": counts["shielded"]}))
+	if not (Balance.layouts()[p["layout"]]["rocks"] as Array).is_empty():
+		parts.append(I18n.t("lobby.stage_rocks"))
 	_stage_info.text = I18n.t("common.list_separator").join(parts)
-	var suggested: int = Balance.expected_turret_level(_stage)
-	var mine: int = PlayerData.turret_level()
-	_stage_hint.text = I18n.t("lobby.suggested", {"need": suggested, "mine": mine})
-	_stage_hint.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6) if mine >= suggested else Color(1.0, 0.6, 0.5))
+	var mechs: Array[String] = []
+	for m in p["mechanics"]:
+		mechs.append(I18n.t("mechanic.%s.name" % m))
+	_stage_mech.text = I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}) if not mechs.is_empty() else ""
+	# 獎勵：第一次過關的獎勵；已過的關顯示重打獎勵
+	var first := not PlayerData.is_cleared(_stage, _difficulty)
+	var r := Balance.stage_rewards(_stage, _difficulty, true, first, PlayerData.selected_weapon())
+	var rparts: Array[String] = [I18n.t("lobby.reward_gold", {"gold": Art.format_number(int(r["gold"]))})]
+	for w in r["shards"]:
+		rparts.append(I18n.t("lobby.reward_shards", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(r["shards"][w])}))
+	if int(r["gems"]) > 0:
+		rparts.append(I18n.t("lobby.reward_gems", {"n": int(r["gems"])}))
+	_stage_reward.text = I18n.t("lobby.reward_first" if first else "lobby.reward_replay", {"list": I18n.t("common.list_separator").join(rparts)})
+	var need := Balance.recommended_power(_stage, _difficulty)
+	var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
+	_stage_hint.text = I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)})
+	_stage_hint.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
 	_prev_button.disabled = _stage <= 1
-	_next_button.disabled = _stage >= PlayerData.max_playable_stage()
+	_next_button.disabled = _stage >= PlayerData.max_playable_stage(_difficulty)
 
-	# 武器
+
+func _refresh_weapons() -> void:
 	for id in _weapon_buttons:
 		var b: Button = _weapon_buttons[id]
-		var w := WeaponDB.info(id)
-		var unlocked: bool = Balance.weapon_unlocked(id, PlayerData.highest_cleared())
-		var selected: bool = PlayerData.selected_weapon() == id
-		var tag: Label = b.get_node("Tag")
-		var desc: Label = b.get_node("Desc")
-		if unlocked:
-			tag.text = I18n.t("lobby.weapon_tag", {
-				"type": I18n.t("damage." + String(w["damage_type"])),
-				"pattern": I18n.t("pattern." + String(w["pattern"])),
-			})
-			if selected:
-				tag.text += "  " + I18n.t("lobby.weapon_in_use")
-			desc.text = I18n.t(WeaponDB.desc_key(id))
+		var lv := b.get_node("Level") as Label
+		var sub := b.get_node("Sub") as Label
+		var level := PlayerData.weapon_level(id)
+		var shards := PlayerData.weapon_shards(id)
+		if level > 0:
+			lv.text = I18n.t("lobby.weapon_level", {"level": level})
+			if level >= Balance.weapon_level_max():
+				sub.text = I18n.t("lobby.weapon_max")
+			else:
+				sub.text = I18n.t("lobby.weapon_shards", {"have": shards, "need": Balance.weapon_upgrade_shards(id, level)})
 		else:
-			tag.text = I18n.t("lobby.weapon_locked")
-			desc.text = I18n.t("lobby.weapon_unlock_at", {"n": Balance.weapon_unlock_stage(id)})
-		b.disabled = not unlocked
-		UiKit.set_button_style(b, "selected" if selected else "secondary")
+			lv.text = I18n.t("lobby.weapon_locked_short")
+			sub.text = I18n.t("lobby.weapon_collect", {"have": shards, "need": Balance.weapon_unlock_shards(id)})
+		var style := "secondary"
+		if id == PlayerData.selected_weapon():
+			style = "selected"
+		UiKit.set_button_style(b, style)
+		b.modulate = Color.WHITE if level > 0 else Color(1, 1, 1, 0.6)
+	# 下方：目前看的這把武器的說明與升級
+	var w := _weapon_view
+	var info := WeaponDB.info(w)
+	_weapon_title.text = I18n.t("lobby.weapon_title", {
+		"weapon": I18n.t(WeaponDB.name_key(w)), "rarity": I18n.t("rarity." + WeaponDB.rarity(w)),
+		"type": I18n.t("damage." + String(info["damage_type"])), "pattern": I18n.t("pattern." + String(info["pattern"]))})
+	_weapon_title.add_theme_color_override("font_color", WeaponDB.rarity_color(w))
+	_weapon_detail.text = I18n.t(WeaponDB.desc_key(w)) + "\n" + I18n.t("lobby.weapon_special", {"special": I18n.t(WeaponDB.special_key(w))})
+	var level := PlayerData.weapon_level(w)
+	if level <= 0:
+		UiKit.set_text(_wup_button, I18n.t("lobby.weapon_get_at", {"n": Balance.weapon_unlock_stage(w)}))
+		_wup_button.disabled = true
+		_wgold_button.visible = false
+	elif level >= Balance.weapon_level_max():
+		UiKit.set_text(_wup_button, I18n.t("lobby.upgrade_max"))
+		_wup_button.disabled = true
+		_wgold_button.visible = false
+	else:
+		var price := Rules.weapon_upgrade_price(PlayerData.profile, w)
+		UiKit.set_text(_wup_button, I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}))
+		_wup_button.disabled = _busy or int(price["missing"]) > 0 or not AccountService.can_progress()
+		_wgold_button.visible = int(price["missing"]) > 0
+		UiKit.set_text(_wgold_button, I18n.t("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}))
+		_wgold_button.disabled = _busy or PlayerData.gold() < int(price["gold"]) or not AccountService.can_progress()
 
-	# 砲台
+
+func _refresh_turret() -> void:
 	var level: int = PlayerData.turret_level()
 	var mult: float = Balance.turret_multiplier(level)
 	if level >= Balance.turret_level_max():
@@ -159,8 +262,7 @@ func _refresh() -> void:
 		_turret_label.text = I18n.t("lobby.turret_level", {"level": level}) + "\n" + I18n.t("lobby.turret_power", {
 			"from": _fmt_mult(mult), "to": _fmt_mult(Balance.turret_multiplier(level + 1))})
 		UiKit.set_text(_upgrade_button, I18n.t("lobby.upgrade") + "\n" + I18n.t("lobby.upgrade_cost", {"cost": Art.format_number(cost)}))
-		_upgrade_button.disabled = _busy or PlayerData.gold() < cost
-	_start_button.disabled = _busy
+		_upgrade_button.disabled = _busy or PlayerData.gold() < cost or not AccountService.can_progress()
 
 
 static func _fmt_mult(m: float) -> String:
@@ -170,12 +272,32 @@ static func _fmt_mult(m: float) -> String:
 	return i18n.format_decimal(m, 2) if i18n else "%.2f" % m
 
 
+func _show_error(code: String) -> void:
+	_message.text = "" if code == "" else I18n.t("error." + code)
+
+
 func _on_weapon(id: String) -> void:
 	if _busy:
 		return
+	Sfx.play("ui_click")
+	_weapon_view = id
+	if PlayerData.owns(id) and id != PlayerData.selected_weapon():
+		_busy = true
+		await AccountService.select_weapon(id)
+		_busy = false
+	_refresh()
+
+
+func _on_weapon_upgrade(use_gold: bool) -> void:
+	if _busy:
+		return
 	_busy = true
-	await AccountService.select_weapon(id)
+	_refresh()
+	var err: String = await AccountService.upgrade_weapon(_weapon_view, use_gold)
 	_busy = false
+	_show_error(err)
+	if err == "":
+		Sfx.play("coin")
 	_refresh()
 
 
@@ -184,15 +306,248 @@ func _on_upgrade() -> void:
 		return
 	_busy = true
 	_refresh()
-	await AccountService.upgrade_turret()
+	var err: String = await AccountService.upgrade_turret()
 	_busy = false
+	_show_error(err)
+	if err == "":
+		Sfx.play("coin")
 	_refresh()
 
 
 func _on_start() -> void:
-	GameFlow.start_battle(_stage)
+	if _busy:
+		return
+	_busy = true
+	_refresh()
+	var err: String = await GameFlow.request_battle(_stage, _difficulty)
+	_busy = false
+	if err != "":
+		_show_error(err)
+		_refresh()
 
 
 func _on_logout() -> void:
 	AccountService.logout()
 	GameFlow.goto_login()
+
+
+# --- 商店 -----------------------------------------------------------------
+
+func _open_shop() -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("lobby.shop"))
+	UiKit.label(_sheet, I18n.t("lobby.gold", {"gold": Art.format_number(PlayerData.gold())}) + "    " + I18n.t("lobby.gems", {"gems": Art.format_number(PlayerData.gems())}),
+		Rect2(60, 290, 960, 50), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD)
+	var offers := PlayerData.shop_today()
+	var y := 350.0
+	for o in offers:
+		var row := UiKit.panel(_sheet, Rect2(40, y, 1000, 118))
+		var item := String(o.get("item", ""))
+		var title := ""
+		var color := Color.WHITE
+		var note := ""
+		if item == "gold":
+			title = I18n.t("shop.gold_pack", {"gold": Art.format_number(int(o["gold"]))})
+			color = UiKit.COLOR_GOLD
+		elif item != "":
+			title = I18n.t("item.%s.name" % item)
+			color = SkillDB.rarity_color(String(Balance.item_info(item).get("rarity", "green")))
+			note = I18n.t("item.%s.desc" % item)
+		else:
+			var w := String(o["weapon"])
+			title = I18n.t(WeaponDB.name_key(w)) + "  " + I18n.t("shop.shards", {"n": int(o["shards"])})
+			color = WeaponDB.rarity_color(w)
+			note = I18n.t("shop.upcoming") if not PlayerData.owns(w) else ""
+		UiKit.label(row, title, Rect2(20, 6, 600, 52), 34, HORIZONTAL_ALIGNMENT_LEFT, color)
+		var limit := I18n.t("shop.limit", {"left": int(o["limit"]) - int(o["bought"]), "limit": int(o["limit"])})
+		UiKit.label(row, limit if note == "" else note + "  " + limit, Rect2(20, 60, 640, 48), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.7), true)
+		var price_key := "shop.price_gems" if o["currency"] == "gems" else "shop.price_gold"
+		var b := UiKit.button(row, I18n.t(price_key, {"price": Art.format_number(int(o["price"]))}), Rect2(680, 14, 300, 90), 28,
+			"primary" if o["currency"] == "gold" else "selected")
+		var wallet := PlayerData.gems() if o["currency"] == "gems" else PlayerData.gold()
+		b.disabled = int(o["bought"]) >= int(o["limit"]) or wallet < int(o["price"]) or not AccountService.can_progress()
+		b.pressed.connect(_on_buy.bind(String(o["slot"])))
+		y += 128.0
+	UiKit.label(_sheet, I18n.t("shop.refresh_note"), Rect2(60, y + 6, 960, 44), 24, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6), true)
+	var topup := UiKit.button(_sheet, I18n.t("shop.topup"), Rect2(240, y + 56, 600, 90), 32, "secondary")
+	topup.disabled = true
+	UiKit.label(_sheet, I18n.t("shop.gems_note"), Rect2(60, y + 150, 960, 80), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
+
+
+# --- 活動：每日挑戰（單人）、團隊討伐（之後） --------------------------------
+
+func _open_events() -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("lobby.events"))
+	var box := UiKit.panel(_sheet, Rect2(40, 310, 1000, 760))
+	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
+	UiKit.label(box, I18n.t("challenge.desc"), Rect2(30, 84, 940, 110), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	var info := PlayerData.challenge_today()
+	var start := UiKit.button(box, I18n.t("challenge.start"), Rect2(200, 610, 600, 120), 44, "primary")
+	start.pressed.connect(_on_challenge)
+	if info.is_empty():
+		UiKit.label(box, I18n.t("challenge.locked", {"n": int(Balance.challenge_config()["unlock_stage"])}), Rect2(30, 220, 940, 80), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
+		start.disabled = true
+	else:
+		var lay: Dictionary = Balance.layouts()[String(info["layout"])]
+		var parts: Array[String] = [I18n.t("stage.title", {"n": int(info["stage"])}), I18n.tn("lobby.stage_chains", (lay["tracks"] as Array).size())]
+		if not (lay["rocks"] as Array).is_empty():
+			parts.append(I18n.t("lobby.stage_rocks"))
+		UiKit.label(box, I18n.t("common.list_separator").join(parts), Rect2(30, 210, 940, 56), 34, HORIZONTAL_ALIGNMENT_LEFT)
+		var mechs: Array[String] = []
+		for m in info["mechanics"]:
+			mechs.append(I18n.t("mechanic.%s.name" % m))
+		UiKit.label(box, I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}), Rect2(30, 270, 940, 56), 30, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
+		var r: Dictionary = info["rewards"]
+		var rparts: Array[String] = [I18n.t("lobby.reward_gold", {"gold": Art.format_number(int(r["gold"]))}), I18n.t("lobby.reward_gems", {"n": int(r["gems"])})]
+		for w in r["shards"]:
+			rparts.append(I18n.t("lobby.reward_shards", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(r["shards"][w])}))
+		UiKit.label(box, I18n.t("challenge.rewards", {"list": I18n.t("common.list_separator").join(rparts)}), Rect2(30, 332, 940, 90), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD, true)
+		var need := Balance.recommended_power(int(info["stage"]), "normal")
+		var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
+		UiKit.label(box, I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)}), Rect2(30, 428, 940, 50), 28, HORIZONTAL_ALIGNMENT_LEFT,
+			Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
+		var state := I18n.t("challenge.done_today") if PlayerData.challenge_done_today() else I18n.t("challenge.reset_note")
+		if not AccountService.can_progress():
+			state = I18n.t("error.offline_challenge")
+		UiKit.label(box, state, Rect2(30, 490, 940, 100), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
+		start.disabled = _busy or PlayerData.challenge_done_today() or not AccountService.can_progress()
+	# 團隊討伐：多人一起打的特殊怪物，需要伺服器上線（第 3 階段）
+	var raid := UiKit.panel(_sheet, Rect2(40, 1090, 1000, 420))
+	UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 84, 940, 180), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	var soon := UiKit.button(raid, I18n.t("raid.soon"), Rect2(200, 280, 600, 110), 40, "secondary")
+	soon.disabled = true
+
+
+func _on_challenge() -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await GameFlow.request_challenge()
+	_busy = false
+	if err != "":
+		_close_sheet()
+		_show_error(err)
+		_refresh()
+
+
+# --- 背包 -----------------------------------------------------------------
+
+func _open_backpack(opened_text := "") -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("lobby.backpack"))
+	UiKit.label(_sheet, I18n.t("lobby.gold", {"gold": Art.format_number(PlayerData.gold())}) + "    " + I18n.t("lobby.gems", {"gems": Art.format_number(PlayerData.gems())}),
+		Rect2(60, 290, 960, 50), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD)
+	# 武器欄：全部武器的等級、碎片（未擁有的顯示收集進度）
+	UiKit.label(_sheet, I18n.t("backpack.weapons"), Rect2(60, 350, 960, 48), 32)
+	var i := 0
+	for id in WeaponDB.ORDER:
+		var col := i % 2
+		var row := i / 2
+		var cell := UiKit.panel(_sheet, Rect2(40 + col * 506, 404 + row * 96, 494, 88))
+		UiKit.label(cell, I18n.t(WeaponDB.name_key(id)) + "  " + I18n.t("rarity." + WeaponDB.rarity(id)), Rect2(16, 2, 470, 44), 28, HORIZONTAL_ALIGNMENT_LEFT, WeaponDB.rarity_color(id))
+		var level := PlayerData.weapon_level(id)
+		var sub := I18n.t("backpack.weapon_owned", {"level": level, "shards": PlayerData.weapon_shards(id)}) if level > 0 \
+			else I18n.t("lobby.weapon_collect", {"have": PlayerData.weapon_shards(id), "need": Balance.weapon_unlock_shards(id)})
+		UiKit.label(cell, sub, Rect2(16, 44, 470, 40), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75))
+		i += 1
+	# 道具（寶箱等）
+	var y := 404.0 + 5 * 96 + 14
+	UiKit.label(_sheet, I18n.t("backpack.items"), Rect2(60, y, 960, 48), 32)
+	y += 54
+	var items := PlayerData.items()
+	if items.is_empty():
+		UiKit.label(_sheet, I18n.t("backpack.empty"), Rect2(60, y, 960, 60), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6))
+		y += 70
+	for item in items:
+		var row := UiKit.panel(_sheet, Rect2(40, y, 1000, 100))
+		var c := SkillDB.rarity_color(String(Balance.item_info(String(item)).get("rarity", "green")))
+		UiKit.label(row, I18n.t("item.%s.name" % item) + "  ×" + str(int(items[item])), Rect2(20, 4, 640, 50), 32, HORIZONTAL_ALIGNMENT_LEFT, c)
+		UiKit.label(row, I18n.t("item.%s.desc" % item), Rect2(20, 54, 640, 40), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.7), true)
+		var b := UiKit.button(row, I18n.t("backpack.open"), Rect2(700, 10, 280, 80), 32, "primary")
+		b.disabled = not AccountService.can_progress()
+		b.pressed.connect(_on_open_item.bind(String(item)))
+		y += 110
+	if opened_text != "":
+		UiKit.label(_sheet, opened_text, Rect2(60, y + 10, 960, 160), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+
+
+func _on_open_item(item: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await AccountService.open_item(item)
+	_busy = false
+	_show_error(err)
+	var text := ""
+	if err == "":
+		Sfx.play("kill_chest")
+		var r: Dictionary = AccountService.last_open
+		var parts: Array[String] = [I18n.t("lobby.reward_gold", {"gold": Art.format_number(int(r.get("gold", 0)))})]
+		var shards: Dictionary = r.get("shards", {})
+		for w in shards:
+			parts.append(I18n.t("lobby.reward_shards", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(shards[w])}))
+		for w in r.get("new_weapons", []):
+			parts.append(I18n.t("battle.weapon_obtained", {"weapon": I18n.t(WeaponDB.name_key(String(w)))}))
+		text = I18n.t("backpack.opened", {"list": I18n.t("common.list_separator").join(parts)})
+	_open_backpack(text)
+	_refresh()
+
+
+func _on_buy(slot: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await AccountService.buy(slot)
+	_busy = false
+	_show_error(err)
+	if err == "":
+		Sfx.play("coin")
+	_open_shop()
+	_refresh()
+
+
+# --- 設定 -----------------------------------------------------------------
+
+func _open_settings() -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("lobby.settings"))
+	UiKit.label(_sheet, I18n.t("settings.sfx"), Rect2(80, 360, 920, 56), 36)
+	var levels := [0.0, 0.25, 0.5, 0.75, 1.0]
+	for i in levels.size():
+		var b := UiKit.button(_sheet, str(int(levels[i] * 100)) + "%", Rect2(80 + i * 186, 430, 170, 100), 32,
+			"selected" if is_equal_approx(Settings.sfx_volume, levels[i]) else "secondary")
+		b.pressed.connect(func() -> void:
+			Settings.set_value("sfx_volume", levels[i])
+			Sfx.play("ui_click")
+			_open_settings())
+	_toggle_row(560, "settings.shake", "screen_shake", Settings.screen_shake)
+	_toggle_row(720, "settings.numbers", "damage_numbers", Settings.damage_numbers)
+
+
+func _toggle_row(y: float, key: String, setting: String, value: bool) -> void:
+	UiKit.label(_sheet, I18n.t(key), Rect2(80, y, 600, 120), 36, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	var b := UiKit.button(_sheet, I18n.t("settings.on") if value else I18n.t("settings.off"), Rect2(700, y + 10, 300, 100), 34,
+		"primary" if value else "secondary")
+	b.pressed.connect(func() -> void:
+		Settings.set_value(setting, not value)
+		_open_settings())
+
+
+func _make_sheet(title: String) -> Control:
+	var sheet := ColorRect.new()
+	sheet.color = Color(0.02, 0.03, 0.08, 0.96)
+	sheet.position = Vector2.ZERO
+	sheet.size = GameConfig.SCREEN_SIZE
+	add_child(sheet)
+	UiKit.label(sheet, title, Rect2(40, 180, 1000, 110), 72, HORIZONTAL_ALIGNMENT_CENTER)
+	var close := UiKit.button(sheet, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
+	close.pressed.connect(_close_sheet)
+	return sheet
+
+
+func _close_sheet() -> void:
+	if _sheet and is_instance_valid(_sheet):
+		_sheet.queue_free()
+	_sheet = null

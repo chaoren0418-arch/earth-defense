@@ -1,13 +1,19 @@
 class_name Battle
 extends Node2D
-## 戰鬥畫面：打一關。關卡、武器、砲台等級由 GameFlow 帶進來。
-## 流程：怪物鏈進場 → 打寶箱怪抽卡（遊戲暫停）→ 全部打光過關／鏈頭到防線失敗
-##       → 回報結果（線上由伺服器算獎勵，離線在本機算）→ 結算畫面。
+## 戰鬥畫面：打一關。關卡、難度、武器、砲台與武器等級由 GameFlow 帶進來。
+## 流程：怪物鏈進場 → 打寶箱怪抽卡（遊戲暫停）→ 全部打光過關／任一條鏈的鏈頭到防線失敗
+##       → 回報結果（線上由伺服器算獎勵；開發模式在本機算；離線練習沒有獎勵）→ 結算畫面。
 ## 卡牌只在這一場有效，下一場重新開始。
+##
+## 打擊感：命中火花、受擊閃白與放大、傷害數字（暴擊黃色大字）、死亡爆散、畫面震動、音效，
+## 擊倒關主時短暫停格。震動與傷害數字可以在設定關掉。
 
 signal finished(cleared: bool)
 
 enum State { PLAYING, CLEARED, GAME_OVER }
+
+## 目前正在進行的戰鬥（給特效呼叫畫面震動用）。
+static var current: Battle = null
 
 @onready var chain: Chain = $Chain
 @onready var player: Player = $Player
@@ -17,40 +23,101 @@ enum State { PLAYING, CLEARED, GAME_OVER }
 @onready var picker: CardPicker = $CardPicker
 
 var stage := 1
+var difficulty := "normal"
 var params: Dictionary = {}
 var skill_levels: Dictionary = {}
+var skill_values: Dictionary = {}
 var state := State.PLAYING
 var cards_drawn := 0
 var elapsed := 0.0
 ## 自動測試：抽卡時呼叫這個 Callable(options) 回傳要選第幾張；沒設就等玩家點。
 var auto_pick: Callable
+## 這場的結算結果（AccountService.report_battle 的回傳值），結算後才有。
+var result: Dictionary = {}
+## 每日挑戰時是挑戰內容，一般關卡是空字典。
+var challenge: Dictionary = {}
 
+var numbers: DamageNumbers
+var _camera: Camera2D
+var _trauma := 0.0
 var _pending_picks := 0
 var _user_paused := false
+var _spark_budget := 0.0
 
 
 func _ready() -> void:
+	current = self
 	stage = GameFlow.battle_stage
-	params = Balance.stage_params(stage)
+	difficulty = GameFlow.battle_difficulty
+	challenge = GameFlow.battle_challenge
+	if challenge.is_empty():
+		params = Balance.stage_params(stage, difficulty)
+	else:
+		params = Balance.challenge_params(challenge)
+	if GameFlow.simulation and not GameFlow.sim_overrides.is_empty():
+		_apply_sim_overrides(GameFlow.sim_overrides)
+	_camera = Camera2D.new()
+	_camera.position = GameConfig.SCREEN_SIZE * 0.5
+	add_child(_camera)
+	_camera.make_current()
+	numbers = DamageNumbers.new()
+	numbers.enabled = Settings.damage_numbers
+	numbers.z_index = 10
+	effects.add_child(numbers)
+
 	player.projectile_parent = projectiles
 	player.effects_parent = effects
 	player.chain = chain
-	player.setup(GameFlow.battle_weapon, GameFlow.battle_turret_level)
+	player.setup(GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level, stage)
 	chain.cell_died.connect(_on_cell_died)
+	chain.cell_damaged.connect(_on_cell_damaged)
 	chain.chest_opened.connect(_on_chest_opened)
 	chain.reached_end.connect(_on_reached_end)
 	chain.cleared.connect(_on_cleared)
+	chain.mechanic_triggered.connect(_on_mechanic)
 	picker.card_chosen.connect(_on_card_chosen)
 	hud.lobby_requested.connect(GameFlow.goto_lobby)
-	hud.next_requested.connect(func() -> void: GameFlow.start_battle(stage + 1))
-	hud.retry_requested.connect(func() -> void: GameFlow.start_battle(stage))
+	hud.next_requested.connect(_on_next)
+	hud.retry_requested.connect(_on_retry)
 	hud.pause_requested.connect(_on_pause)
 	hud.resume_requested.connect(_on_resume)
-	hud.set_stage(stage, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level)
-	hud.set_skills(skill_levels)
 	chain.start(params)
-	hud.show_banner(I18n.t("stage.title", {"n": stage}))
+	# 武器等級夠高：開場就自帶 1 級專屬卡（啟用專長加成）
+	if player.starts_with_signature():
+		skill_levels[SkillDB.signature_for(player.weapon_id)] = 1
+		player.apply_cards(skill_levels, skill_values)
+	hud.set_stage(stage, difficulty, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level)
+	if not challenge.is_empty():
+		hud.set_challenge(stage)
+	hud.set_mechanics(params["mechanics"])
+	hud.set_skills(skill_levels)
+	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
+	if bool(params["boss"]):
+		banner = I18n.t("battle.boss_incoming")
+	hud.show_banner(banner)
 	_refresh_hud()
+
+
+## 平衡模擬的校準用：單獨改一個因素（路線、機制、血量、有無關主），其他維持原樣。
+func _apply_sim_overrides(o: Dictionary) -> void:
+	if o.has("layout"):
+		params["layout"] = String(o["layout"])
+	if o.has("mechanics"):
+		params["mechanics"] = Array(o["mechanics"])
+	var hps: Array = params["hps"]
+	var kinds: Array = params["kinds"]
+	if bool(o.get("no_boss", false)) and kinds.size() > 1 and kinds[0] == "boss":
+		kinds[0] = "normal"
+		hps[0] = hps[1]
+		params["boss"] = false
+	var x := float(o.get("hp_x", 1.0))
+	for i in hps.size():
+		hps[i] = maxi(1, roundi(hps[i] * x))
+
+
+func _exit_tree() -> void:
+	if current == self:
+		current = null
 
 
 func is_cleared() -> bool:
@@ -61,13 +128,32 @@ func is_game_over() -> bool:
 	return state == State.GAME_OVER
 
 
+## 畫面震動（trauma 模型：疊加、快速衰減，震幅 = trauma²）。設定可關閉。
+func shake(amount: float) -> void:
+	if not Settings.screen_shake:
+		return
+	_trauma = minf(1.0, _trauma + amount / 20.0)
+
+
+static func shake_current(amount: float) -> void:
+	if current and is_instance_valid(current):
+		current.shake(amount)
+
+
 func _physics_process(delta: float) -> void:
 	if state == State.PLAYING:
 		elapsed += delta
+	_spark_budget = minf(40.0, _spark_budget + delta * 40.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_refresh_hud()
+	if _trauma > 0.0:
+		_trauma = maxf(0.0, _trauma - delta * 1.8)
+		var mag := _trauma * _trauma * 26.0
+		_camera.offset = Vector2(randf_range(-mag, mag), randf_range(-mag, mag))
+	elif _camera.offset != Vector2.ZERO:
+		_camera.offset = Vector2.ZERO
 
 
 func _refresh_hud() -> void:
@@ -87,14 +173,63 @@ func _on_resume() -> void:
 	get_tree().paused = false
 
 
+func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
+	numbers.add(cell.position, amount, crit, cell.get_instance_id())
+	if _spark_budget >= 1.0:
+		_spark_budget -= 1.0
+		var fx := HitSpark.new()
+		fx.position = cell.position + Vector2(0, cell.radius * 0.5)
+		fx.color = Color(1.0, 0.85, 0.3) if crit else WeaponDB.info(player.weapon_id)["color"]
+		effects.add_child.call_deferred(fx)
+	Sfx.play("hit_crit" if crit else "hit", -14.0, 0.15)
+
+
 func _on_cell_died(cell: ChainCell) -> void:
 	_refresh_hud()
 	var fx := Explosion.new()
 	fx.position = cell.global_position
-	if cell.is_chest:
-		fx.max_radius = 110.0
-		fx.color = Color(1.0, 0.85, 0.3)
+	fx.debris = 8
+	fx.max_radius = cell.radius * 1.4
+	fx.color = Color(0.95, 0.4, 0.65)
+	match cell.kind:
+		"chest":
+			fx.max_radius = 110.0
+			fx.color = Color(1.0, 0.85, 0.3)
+			fx.debris = 14
+			Sfx.play("kill_chest", -4.0)
+			shake(6.0)
+		"boss":
+			fx.max_radius = 220.0
+			fx.duration = 0.6
+			fx.color = Color(1.0, 0.45, 0.2)
+			fx.debris = 24
+			Sfx.play("boss_kill")
+			shake(16.0)
+			_hitstop(0.12)
+		"mini":
+			fx.max_radius = 50.0
+			fx.debris = 4
+			Sfx.play("kill", -12.0, 0.2)
+		_:
+			Sfx.play("kill", -8.0, 0.2)
+			shake(1.2)
 	effects.add_child.call_deferred(fx)
+
+
+## 停格：極短時間把遊戲時間放慢，強調重擊。自動測試與模擬時不做。
+func _hitstop(seconds: float) -> void:
+	if GameFlow.simulation:
+		return
+	Engine.time_scale = 0.08
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	Engine.time_scale = 1.0
+
+
+func _on_mechanic(id: String) -> void:
+	hud.show_banner(I18n.t("mechanic.%s.banner" % id), Color(1.0, 0.45, 0.35))
+	Sfx.play(id)
+	if id == "enrage":
+		shake(8.0)
 
 
 func _on_chest_opened(_cell: ChainCell) -> void:
@@ -105,24 +240,27 @@ func _on_chest_opened(_cell: ChainCell) -> void:
 func _open_next_pick() -> void:
 	if state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
 		return
-	var options := SkillDB.offer(skill_levels, 3)
+	var options := SkillDB.offer(skill_levels, 3, player.weapon_id, stage, bool(params["boss"]))
 	if options.is_empty():
-		# 技能都滿級了，沒卡可抽。
+		# 卡都滿級了，沒卡可抽。
 		_pending_picks = 0
 		_show_clear_if_ready()
 		return
 	_pending_picks -= 1
 	get_tree().paused = true
-	picker.open(options, skill_levels)
+	Sfx.play("card_open")
+	picker.open(options, skill_levels, skill_values)
 	if auto_pick.is_valid():
 		picker.choose(int(auto_pick.call(options)))
 
 
-func _on_card_chosen(skill_id: String) -> void:
+func _on_card_chosen(skill_id: String, rarity: String) -> void:
 	skill_levels[skill_id] = int(skill_levels.get(skill_id, 0)) + 1
+	skill_values[skill_id] = float(skill_values.get(skill_id, 0.0)) + SkillDB.value_of(skill_id, rarity)
 	cards_drawn += 1
-	player.apply_skills(skill_levels)
+	player.apply_cards(skill_levels, skill_values)
 	hud.set_skills(skill_levels)
+	Sfx.play("card_pick")
 	if _pending_picks > 0:
 		_open_next_pick.call_deferred()
 		return
@@ -150,14 +288,36 @@ func _on_reached_end() -> void:
 	state = State.GAME_OVER
 	_pending_picks = 0
 	picker.visible = false
+	shake(14.0)
 	_finish(false)
+
+
+## 下一關、再打一次都要先跟伺服器拿開戰憑證；拿不到（例如離線打新關）就回大廳。
+func _on_next() -> void:
+	if await GameFlow.request_battle(stage + 1, difficulty) != "":
+		GameFlow.goto_lobby()
+
+
+func _on_retry() -> void:
+	var err: String
+	if challenge.is_empty():
+		err = await GameFlow.request_battle(stage, difficulty)
+	else:
+		err = await GameFlow.request_challenge()
+	if err != "":
+		push_warning("Retry failed: %s" % err)
+		GameFlow.goto_lobby()
 
 
 func _finish(cleared: bool) -> void:
 	get_tree().paused = true
+	Engine.time_scale = 1.0
 	finished.emit(cleared)
 	if GameFlow.simulation:
 		return
+	Sfx.play("clear" if cleared else "defeat")
 	hud.show_waiting(cleared)
-	var result := await AccountService.report_battle(stage, cleared, elapsed)
-	hud.show_result(cleared, stage, result, cleared and stage < Balance.max_stage())
+	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id)
+	if not (result.get("new_weapons", []) as Array).is_empty():
+		Sfx.play("weapon_get")
+	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())

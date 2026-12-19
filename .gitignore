@@ -4,7 +4,7 @@
 export_presets.cfg
 
 # Android 匯出與簽章
-android/
+/android/
 *.apk
 *.aab
 *.keystore
@@ -20,3 +20,6 @@ Thumbs.db
 # 本機伺服器資料與 Python 快取
 server/data/
 __pycache__/
+
+# 匯出結果
+build/

@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "draw_calls": {
+        "avg": 188.34,
+        "max": 204.0,
+        "p95": 198.0
+      },
+      "frame_ms": {
+        "avg": 16.66,
+        "max": 24.23,
+        "p95": 17.13
+      },
+      "frames": 2402,
+      "layout": "rocks_a",
+      "mechanics": [],
+      "nodes_max": 155,
+      "physics_ms": {
+        "avg": 3.88,
+        "max": 120.91,
+        "p95": 5.87
+      },
+      "result": "running",
+      "script_ms": {
+        "avg": 14.99,
+        "max": 98.89,
+        "p95": 15.22
+      },
+      "seconds": 40.016,
+      "stage": 12,
+      "static_mem_mb": 89.7,
+      "touch": {
+        "ok": true,
+        "x_after": 740.0,
+        "x_before": 540.0,
+        "x_expected": 740.0
+      },
+      "weapon": "cannon"
+    },
+    {
+      "draw_calls": {
+        "avg": 251.57,
+        "max": 304.0,
+        "p95": 283.0
+      },
+      "frame_ms": {
+        "avg": 16.66,
+        "max": 29.51,
+        "p95": 17.6
+      },
+      "frames": 1564,
+      "layout": "pincer",
+      "mechanics": [
+        "enrage"
+      ],
+      "nodes_max": 194,
+      "physics_ms": {
+        "avg": 3.1,
+        "max": 13.14,
+        "p95": 10.92
+      },
+      "result": "cleared",
+      "script_ms": {
+        "avg": 18.27,
+        "max": 25.83,
+        "p95": 22.86
+      },
+      "seconds": 26.06,
+      "stage": 100,
+      "static_mem_mb": 120.7,
+      "touch": {
+        "ok": true,
+        "x_after": 740.0,
+        "x_before": 540.0,
+        "x_expected": 740.0
+      },
+      "weapon": "mortar"
+    },
+    {
+      "draw_calls": {
+        "avg": 218.47,
+        "max": 269.0,
+        "p95": 248.0
+      },
+      "frame_ms": {
+        "avg": 16.66,
+        "max": 24.72,
+        "p95": 17.61
+      },
+      "frames": 1843,
+      "layout": "twin",
+      "mechanics": [
+        "enrage",
+        "evolve"
+      ],
+      "nodes_max": 200,
+      "physics_ms": {
+        "avg": 3.06,
+        "max": 11.03,
+        "p95": 9.02
+      },
+      "result": "cleared",
+      "script_ms": {
+        "avg": 17.77,
+        "max": 23.58,
+        "p95": 22.65
+      },
+      "seconds": 30.701,
+      "stage": 150,
+      "static_mem_mb": 121.0,
+      "touch": {
+        "ok": true,
+        "x_after": 740.0,
+        "x_before": 540.0,
+        "x_expected": 740.0
+      },
+      "weapon": "arc"
+    },
+    {
+      "draw_calls": {
+        "avg": 269.06,
+        "max": 345.0,
+        "p95": 306.0
+      },
+      "frame_ms": {
+        "avg": 16.87,
+        "max": 35.35,
+        "p95": 19.88
+      },
+      "frames": 2371,
+      "layout": "triple",
+      "mechanics": [
+        "enrage",
+        "splitter"
+      ],
+      "nodes_max": 199,
+      "physics_ms": {
+        "avg": 2.04,
+        "max": 8.24,
+        "p95": 6.29
+      },
+      "result": "running",
+      "script_ms": {
+        "avg": 20.77,
+        "max": 33.38,
+        "p95": 24.7
+      },
+      "seconds": 40.006,
+      "stage": 170,
+      "static_mem_mb": 123.4,
+      "touch": {
+        "ok": true,
+        "x_after": 740.0,
+        "x_before": 540.0,
+        "x_expected": 740.0
+      },
+      "weapon": "singularity"
+    },
+    {
+      "draw_calls": {
+        "avg": 207.24,
+        "max": 239.0,
+        "p95": 228.0
+      },
+      "frame_ms": {
+        "avg": 16.66,
+        "max": 24.67,
+        "p95": 17.31
+      },
+      "frames": 1852,
+      "layout": "pincer",
+      "mechanics": [
+        "enrage",
+        "evolve"
+      ],
+      "nodes_max": 204,
+      "physics_ms": {
+        "avg": 2.62,
+        "max": 8.53,
+        "p95": 7.94
+      },
+      "result": "cleared",
+      "script_ms": {
+        "avg": 17.12,
+        "max": 24.34,
+        "p95": 22.87
+      },
+      "seconds": 30.852,
+      "stage": 190,
+      "static_mem_mb": 124.3,
+      "touch": {
+        "ok": true,
+        "x_after": 740.0,
+        "x_before": 540.0,
+        "x_expected": 740.0
+      },
+      "weapon": "orbital"
+    }
+  ],
+  "cores": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)"
+}

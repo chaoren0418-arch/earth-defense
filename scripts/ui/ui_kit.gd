@@ -14,6 +14,16 @@ const COLOR_SECONDARY := Color(0.2, 0.24, 0.36)
 const COLOR_DANGER := Color(0.85, 0.3, 0.3)
 const COLOR_PANEL := Color(0.07, 0.09, 0.18, 0.92)
 const COLOR_GOLD := Color(1.0, 0.85, 0.35)
+const COLOR_GEM := Color(0.55, 0.9, 1.0)
+const DIFFICULTY_COLORS := {
+	"normal": Color(1, 1, 1),
+	"hard": Color(1.0, 0.7, 0.3),
+	"hell": Color(1.0, 0.35, 0.35),
+}
+
+
+static func difficulty_color(difficulty: String) -> Color:
+	return DIFFICULTY_COLORS.get(difficulty, Color.WHITE)
 
 
 ## I18n 單例（測試腳本在單例註冊前就編譯，所以用節點路徑動態取得）。

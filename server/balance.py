@@ -1,7 +1,8 @@
 """關卡與經濟公式（伺服器端）。
 
-數值來源是 data/balance.json，和遊戲端 scripts/data/balance.gd 用同一份資料、同一套公式。
-tests/test_balance_parity.py 會比對兩邊算出來的 200 關數值是否一致。
+數值來源是 data/balance.json 與 data/layouts.json，和遊戲端 scripts/data/balance.gd 用同一份資料、同一套公式。
+tests/test_balance_parity.py 會比對兩邊算出來的 200 關 × 3 種難度數值、獎勵、商店是否一致。
+路線長度（防作弊用的最短過關時間）讀 data/layouts_baked.json，由 tools/bake_layouts.gd 產生。
 """
 from __future__ import annotations
 
@@ -10,7 +11,10 @@ import math
 from functools import lru_cache
 from pathlib import Path
 
-BALANCE_PATH = Path(__file__).resolve().parent.parent / "data" / "balance.json"
+DATA = Path(__file__).resolve().parent.parent / "data"
+BALANCE_PATH = DATA / "balance.json"
+LAYOUTS_PATH = DATA / "layouts.json"
+BAKED_PATH = DATA / "layouts_baked.json"
 
 
 @lru_cache(maxsize=1)
@@ -19,9 +23,31 @@ def config() -> dict:
         return json.load(f)
 
 
+@lru_cache(maxsize=1)
+def layouts() -> dict:
+    with LAYOUTS_PATH.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+@lru_cache(maxsize=1)
+def baked() -> dict:
+    if not BAKED_PATH.exists():
+        return {}
+    with BAKED_PATH.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def max_stage() -> int:
+    return int(config()["stage"]["max_stage"])
+
+
 def is_checkpoint(stage: int) -> bool:
     every = int(config()["stage"]["checkpoint_every"])
     return every > 0 and stage % every == 0
+
+
+def has_boss(stage: int) -> bool:
+    return is_checkpoint(stage) and stage >= int(config()["stage"].get("boss_from", 10))
 
 
 def special_ratio(stage: int) -> float:
@@ -32,57 +58,171 @@ def special_ratio(stage: int) -> float:
     return min(float(c["special_ratio_max"]), ratio)
 
 
-def cell_kind(stage: int, index: int, chest_indices: list[int]) -> str:
-    """回傳 normal / armored / shielded / chest。用固定公式決定，兩端結果一致。"""
+def rows_for(stage: int) -> int:
+    return 6 if stage >= int(config()["stage"]["rows_6_from"]) else 5
+
+
+# --- 路線與機制 -----------------------------------------------------------------
+
+def _pick_from_schedule(schedule: list, stage: int) -> str:
+    pool: list = []
+    for entry in schedule:
+        if stage >= int(entry["from"]):
+            pool = entry["pool"]
+    if not pool:
+        return "snake_l"
+    return str(pool[(stage * 7 + 3) % len(pool)])
+
+
+def layout_id(stage: int) -> str:
+    lay = config()["layouts"]
+    if has_boss(stage):
+        return _pick_from_schedule(lay["boss_schedule"], stage)
+    return _pick_from_schedule(lay["schedule"], stage)
+
+
+def layout(stage: int) -> dict:
+    return layouts().get(layout_id(stage), layouts()["snake_l"])
+
+
+def difficulties() -> list:
+    return list(config()["difficulties"]["order"])
+
+
+def difficulty_info(difficulty: str) -> dict:
+    d = config()["difficulties"]
+    return d.get(difficulty, d["normal"])
+
+
+def mechanic(mid: str) -> dict:
+    return config()["mechanics"].get(mid, {})
+
+
+def mechanics(stage: int, difficulty: str = "normal") -> list:
+    m = config()["mechanics"]
+    unlocked = [str(i) for i in m["order"] if stage >= int(m[i]["from"])]
+    out: list = []
+    if has_boss(stage):
+        if stage >= int(m["boss_enrage_from"]):
+            out.append("enrage")
+        if stage >= int(m["boss_second_from"]):
+            others = [x for x in unlocked if x != "enrage"]
+            if others:
+                out.append(others[(stage // 10) % len(others)])
+    elif unlocked:
+        k = fnv1a32(f"mech|{stage}") % (len(unlocked) + 2)
+        if k < len(unlocked):
+            out.append(unlocked[k])
+    extra = int(difficulty_info(difficulty)["extra_mechanics"])
+    if extra > 0:
+        pool = list(unlocked) if unlocked else ["enrage"]
+        first = (stage * 3) % len(pool)
+        for i in range(len(pool)):
+            if extra <= 0:
+                break
+            mid = pool[(first + i) % len(pool)]
+            if mid not in out:
+                out.append(mid)
+                extra -= 1
+    return out
+
+
+def cell_kind(stage: int, index: int, chest_indices: list, mechs: list | None = None) -> str:
+    """回傳 normal / armored / shielded / chest / boss / splitter。用固定公式決定，兩端結果一致。"""
+    if index == 0 and has_boss(stage):
+        return "boss"
     if index in chest_indices:
         return "chest"
     c = config()["stage"]
     ratio = special_ratio(stage)
-    if ratio <= 0.0:
-        return "normal"
-    roll = (index * 37 + stage * 61) % 100
-    if roll >= ratio * 100.0:
-        return "normal"
-    if stage < int(c["shielded_from"]):
-        return "armored"
-    return "armored" if (index + stage) % 2 == 0 else "shielded"
+    if ratio > 0.0:
+        roll = (index * 37 + stage * 61) % 100
+        if roll < ratio * 100.0:
+            if stage < int(c["shielded_from"]):
+                return "armored"
+            return "armored" if (index + stage) % 2 == 0 else "shielded"
+    if mechs and "splitter" in mechs:
+        roll2 = (index * 53 + stage * 29) % 100
+        if roll2 < float(mechanic("splitter")["ratio"]) * 100.0:
+            return "splitter"
+    return "normal"
 
 
-def stage_params(stage: int) -> dict:
+def stage_hp_x(stage: int, difficulty: str = "normal", variant: dict | None = None) -> float:
+    variant = variant or {}
+    x = float(layouts().get(str(variant.get("layout", layout_id(stage))), layout(stage)).get("hp_x", 1.0))
+    for mid in variant.get("mechanics", mechanics(stage, difficulty)):
+        x *= float(mechanic(mid).get("hp_x", 1.0))
+    x *= weapon_multiplier(expected_weapon_level(stage))
+    x *= float(difficulty_info(difficulty)["hp_x"])
+    return x
+
+
+def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = None) -> dict:
+    """variant 可換掉路線（layout）和機制（mechanics），每日挑戰用；血量倍率跟著換。"""
+    variant = variant or {}
     c = config()["stage"]
     s = max(1, int(stage))
     cells = min(int(c["cells_max"]), int(c["cells_base"]) + int(math.floor(float(c["cells_per_stage"]) * (s - 1))))
-    rows = 6 if s >= int(c["rows_6_from"]) else 5
     speed = min(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
+    speed *= float(difficulty_info(difficulty)["speed_x"])
     hp_head = float(c["hp_base"]) * float(c["hp_growth_per_stage"]) ** (s - 1)
     if is_checkpoint(s):
-        hp_head *= float(c["checkpoint_hp_x"])
+        hp_head *= float(c["checkpoint_hp_x"]) + float(c.get("checkpoint_hp_x_per_stage", 0.0)) * s
+        # 多條龍的關主關路線短、同時要顧好幾條，另外再降血；第二種機制加入後再降一點。
+        hp_head *= float(c.get("checkpoint_layout_hp_x", {}).get(layout_id(s), 1.0))
+        if s >= int(config()["mechanics"]["boss_second_from"]):
+            hp_head *= float(c.get("checkpoint_second_hp_x", 1.0))
     early = c.get("early_hp_x", [])
     if s <= len(early):
         hp_head *= float(early[s - 1])
+    hp_head *= stage_hp_x(s, difficulty, variant)
     chests_n = min(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) // int(c["chests_every_stages"]))
     chests = [int(round((k + 0.5) * cells * 0.85 / chests_n)) for k in range(chests_n)]
-    hps = []
-    kinds = []
+    mechs = list(variant.get("mechanics", mechanics(s, difficulty)))
+    hps, kinds = [], []
     for i in range(cells):
-        kind = cell_kind(s, i, chests)
+        kind = cell_kind(s, i, chests, mechs)
         hp = hp_head * (1.0 + float(c["hp_growth_along_chain"]) * i)
         if kind == "chest":
             hp *= float(c["chest_hp_x"])
+        elif kind == "boss":
+            hp = hp_head * (float(c["boss_hp_x"]) + float(c.get("boss_hp_x_per_stage", 0.0)) * s)
         hps.append(max(1, int(round(hp))))
         kinds.append(kind)
     return {
         "stage": s,
+        "difficulty": difficulty,
         "cells": cells,
-        "rows": rows,
+        "rows": rows_for(s),
         "speed": speed,
         "rush_ratio": float(c["rush_ratio"]),
         "chests": chests,
         "hps": hps,
         "kinds": kinds,
         "checkpoint": is_checkpoint(s),
+        "boss": has_boss(s),
+        "layout": str(variant.get("layout", layout_id(s))),
+        "mechanics": mechs,
+        "spacing": float(config()["layouts"]["spacing"]),
     }
 
+
+def assign_tracks(cells: int, shares: list) -> list:
+    counts = [0] * len(shares)
+    out = []
+    for _ in range(cells):
+        best, best_v = 0, math.inf
+        for t, share in enumerate(shares):
+            v = (counts[t] + 0.5) / max(0.0001, float(share))
+            if v < best_v - 1e-9:
+                best_v, best = v, t
+        out.append([best, counts[best]])
+        counts[best] += 1
+    return out
+
+
+# --- 經濟：關卡獎勵 ---------------------------------------------------------------
 
 def first_clear_gold(stage: int) -> int:
     e = config()["economy"]
@@ -92,35 +232,320 @@ def first_clear_gold(stage: int) -> int:
     return int(round(gold))
 
 
-def battle_reward(stage: int, cleared: bool, first_clear: bool) -> int:
+def first_clear_shards(stage: int) -> int:
+    sh = config()["shards"]
+    n = int(sh["first_clear_base"]) + (stage - 1) // int(sh["first_clear_every"])
+    if is_checkpoint(stage):
+        n *= int(sh["boss_x"])
+    return n
+
+
+def reward_weapon(stage: int) -> str:
+    window = int(config()["shards"]["window"])
+    for wid in weapon_ids():
+        m = weapon_unlock_stage(wid)
+        if m > 0 and m - window < stage <= m:
+            return wid
+    owned = [w for w in weapon_ids() if weapon_unlock_stage(w) < stage]
+    return owned[(stage * 3) % len(owned)]
+
+
+def stage_rewards(stage: int, difficulty: str, cleared: bool, first_clear: bool, used_weapon: str) -> dict:
     e = config()["economy"]
-    full = first_clear_gold(stage)
+    d = difficulty_info(difficulty)
+    full = first_clear_gold(stage) * float(d["gold_x"])
+    out = {"gold": 0, "shards": {}, "gems": 0, "items": {}}
     if cleared and first_clear:
-        return full
-    if cleared:
-        return int(round(full * float(e["replay_ratio"])))
-    return int(round(full * float(e["fail_ratio"])))
+        out["gold"] = int(round(full))
+        out["shards"] = {reward_weapon(stage): first_clear_shards(stage) * int(d["shards_x"])}
+        out["gems"] = int(d["gems"]) + (int(d["boss_gems"]) if is_checkpoint(stage) else 0)
+        if has_boss(stage):
+            out["items"] = {str(config()["boss_chest"][difficulty]): 1}
+    elif cleared:
+        out["gold"] = int(round(full * float(e["replay_ratio"])))
+        if used_weapon:
+            out["shards"] = {used_weapon: int(config()["shards"]["replay"]) * int(d["shards_x"])}
+    else:
+        out["gold"] = int(round(full * float(e["fail_ratio"])))
+    return out
 
 
 def upgrade_cost(level: int) -> int:
-    """從 level 升到 level+1 要花的金幣。"""
+    """砲台從 level 升到 level+1 要花的金幣。"""
     e = config()["economy"]
     return int(round(float(e["upgrade_cost_base"]) * float(e["upgrade_cost_growth"]) ** (level - 1)))
 
 
 def turret_multiplier(level: int) -> float:
-    e = config()["economy"]
-    return float(e["turret_damage_per_level"]) ** (level - 1)
+    return float(config()["economy"]["turret_damage_per_level"]) ** (level - 1)
 
 
 def turret_level_max() -> int:
     return int(config()["economy"]["turret_level_max"])
 
 
-def weapon_unlocked(weapon: str, highest_cleared: int) -> bool:
-    w = config()["weapons"].get(weapon)
-    return w is not None and highest_cleared >= int(w["unlock_stage"])
+# --- 武器 ----------------------------------------------------------------------
+
+def weapon_ids() -> list:
+    return list(config()["weapons"].keys())
 
 
-def max_stage() -> int:
-    return int(config()["stage"]["max_stage"])
+def weapon_rarity(wid: str) -> str:
+    return str(config()["weapons"].get(wid, {}).get("rarity", "green"))
+
+
+def weapon_unlock_stage(wid: str) -> int:
+    return int(config()["weapons"].get(wid, {}).get("unlock_stage", 999999))
+
+
+def weapon_unlock_shards(wid: str) -> int:
+    if weapon_unlock_stage(wid) <= 0:
+        return 0
+    return int(config()["shards"]["unlock"][weapon_rarity(wid)])
+
+
+def weapon_level_max() -> int:
+    return int(config()["weapon_levels"]["max"])
+
+
+def weapon_multiplier(level: int) -> float:
+    return 1.0 + float(config()["weapon_levels"]["damage_per_level"]) * (max(1, level) - 1)
+
+
+def weapon_upgrade_shards(wid: str, level: int) -> int:
+    wl = config()["weapon_levels"]
+    costs = wl["shards"]
+    if level < 1 or level > len(costs):
+        return 0
+    return max(1, int(round(float(costs[level - 1]) * float(wl["rarity_shards_x"][weapon_rarity(wid)]))))
+
+
+def gold_per_missing_shard(highest_cleared: int) -> int:
+    return max(1, int(round(shard_gold_value(highest_cleared) * float(config()["weapon_levels"]["gold_per_missing_shard_x"]))))
+
+
+def new_weapons_state() -> dict:
+    return {w: {"level": 1 if weapon_unlock_shards(w) == 0 else 0, "shards": 0} for w in weapon_ids()}
+
+
+def add_shards(weapons: dict, wid: str, amount: int) -> list:
+    """收到碎片：還沒擁有且碎片集滿 → 得到武器（1 級）。回傳新得到的武器。"""
+    got = []
+    if wid not in config()["weapons"] or amount <= 0:
+        return got
+    w = weapons.get(wid, {"level": 0, "shards": 0})
+    w["shards"] = int(w.get("shards", 0)) + amount
+    need = weapon_unlock_shards(wid)
+    if int(w.get("level", 0)) <= 0 and int(w["shards"]) >= need:
+        w["shards"] = int(w["shards"]) - need
+        w["level"] = 1
+        got.append(wid)
+    weapons[wid] = w
+    return got
+
+
+def _spend_shards(weapons: dict) -> None:
+    while True:
+        best = ""
+        for wid, w in weapons.items():
+            lv = int(w["level"])
+            if lv <= 0 or lv >= weapon_level_max():
+                continue
+            if int(w["shards"]) < weapon_upgrade_shards(wid, lv):
+                continue
+            if best == "" or lv < int(weapons[best]["level"]):
+                best = wid
+        if best == "":
+            return
+        bw = weapons[best]
+        bw["shards"] = int(bw["shards"]) - weapon_upgrade_shards(best, int(bw["level"]))
+        bw["level"] = int(bw["level"]) + 1
+
+
+@lru_cache(maxsize=1)
+def _progress() -> dict:
+    weapons = new_weapons_state()
+    cache = {}
+    for s in range(1, max_stage() + 2):
+        cache[s] = {w: int(v["level"]) for w, v in weapons.items()}
+        add_shards(weapons, reward_weapon(s), first_clear_shards(s))
+        _spend_shards(weapons)
+    return cache
+
+
+def expected_weapons(stage: int) -> dict:
+    return dict(_progress()[min(max(1, stage), max_stage() + 1)])
+
+
+def expected_weapon_level(stage: int) -> int:
+    levels = [lv for lv in expected_weapons(stage).values() if lv > 0]
+    return max(1, int(round(sum(levels) / max(1, len(levels)))))
+
+
+def power_level(turret_level: int, weapon_level: int) -> float:
+    per = float(config()["economy"]["turret_damage_per_level"])
+    return turret_level + math.log(weapon_multiplier(weapon_level)) / math.log(per)
+
+
+def recommended_power(stage: int, difficulty: str = "normal") -> float:
+    per = float(config()["economy"]["turret_damage_per_level"])
+    p = power_level(expected_turret_level(stage), expected_weapon_level(stage))
+    # power_extra：怪物變快、多出來的機制，血量倍率算不到的部分（由模擬校準）
+    info = difficulty_info(difficulty)
+    return p + math.log(float(info["hp_x"])) / math.log(per) + float(info.get("power_extra", 0))
+
+
+@lru_cache(maxsize=512)
+def expected_turret_level(stage: int) -> int:
+    level, gold = 1, 0
+    for s in range(1, stage):
+        gold += first_clear_gold(s)
+        while level < turret_level_max() and gold >= upgrade_cost(level):
+            gold -= upgrade_cost(level)
+            level += 1
+    return level
+
+
+# --- 防作弊 --------------------------------------------------------------------
+
+def track_lengths(layout_name: str, rows: int) -> list:
+    entry = baked().get(layout_name, {})
+    return entry.get(str(rows), entry.get("*", [7000.0]))
+
+
+def min_clear_seconds(stage: int, difficulty: str = "normal", variant: dict | None = None) -> float:
+    """最後一隻怪物進場的最快時間 × 寬限比例。再強也不可能比這個快。"""
+    p = stage_params(stage, difficulty, variant)
+    tracks = layouts()[p["layout"]]["tracks"]
+    assign = assign_tracks(int(p["cells"]), [float(t["share"]) for t in tracks])
+    last_index = [-1] * len(tracks)
+    for t, k in assign:
+        last_index[t] = max(last_index[t], k)
+    lengths = track_lengths(p["layout"], int(p["rows"]))
+    ac = config()["anti_cheat"]
+    fast = float(p["speed"]) * float(ac["max_speed_x"])
+    rush_speed = 900.0
+    worst = 0.0
+    for t, tdef in enumerate(tracks):
+        off = float(p["spacing"]) * max(0, last_index[t]) + float(tdef.get("delay", 0.0))
+        rush_len = float(p["rush_ratio"]) * float(lengths[min(t, len(lengths) - 1)])
+        secs = min(off, rush_len) / rush_speed + max(0.0, off - rush_len) / fast
+        worst = max(worst, secs)
+    return worst * float(ac["min_time_ratio"])
+
+
+# --- 每日商店 ------------------------------------------------------------------
+
+def shard_gold_value(highest_cleared: int) -> float:
+    return float(config()["shop"]["shard_price_x"]) * first_clear_gold(max(1, highest_cleared))
+
+
+def fnv1a32(text: str) -> int:
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def upcoming_weapon(owned: list) -> str:
+    best = ""
+    for wid in weapon_ids():
+        if wid in owned:
+            continue
+        if best == "" or weapon_unlock_stage(wid) < weapon_unlock_stage(best):
+            best = wid
+    return best
+
+
+def shop_offers(player_id: str, day: str, highest_cleared: int, owned: list) -> list:
+    sh = config()["shop"]
+    mine = [w for w in weapon_ids() if w in owned] or ["cannon"]
+    nxt = upcoming_weapon(owned)
+    unit = shard_gold_value(highest_cleared)
+    out = []
+    for slot in sh["slots"]:
+        sid = str(slot["id"])
+        if slot.get("upcoming"):
+            if not nxt:
+                continue
+            weapon = nxt
+        else:
+            weapon = mine[fnv1a32(f"{player_id}|{day}|{sid}") % len(mine)]
+        offer = {
+            "slot": sid,
+            "weapon": weapon,
+            "shards": int(slot["shards"]),
+            "currency": str(slot["currency"]),
+            "limit": int(slot["limit"]),
+        }
+        if offer["currency"] == "gems":
+            offer["price"] = int(slot["gems"])
+        else:
+            rx = float(config()["rarities"]["shop_price_x"][weapon_rarity(weapon)])
+            offer["price"] = max(1, int(round(int(slot["shards"]) * unit * float(slot["price_x"]) * rx)))
+        out.append(offer)
+    for slot in sh.get("item_slots", []):
+        item = str(slot["item"])
+        offer = {"slot": str(slot["id"]), "item": item, "weapon": "", "shards": 0,
+                 "currency": str(slot["currency"]), "limit": int(slot["limit"])}
+        if offer["currency"] == "gems":
+            offer["price"] = int(slot["gems"])
+        else:
+            offer["price"] = max(1, int(round(unit * float(slot["price_x"]))))
+        if item == "gold":
+            offer["gold"] = int(round(first_clear_gold(max(1, highest_cleared)) * float(slot["gold_x"])))
+        out.append(offer)
+    return out
+
+
+def item_info(item_id: str) -> dict:
+    return config()["items"].get(item_id, {})
+
+
+# --- 每日挑戰 -------------------------------------------------------------
+# 每天（UTC）一關：用玩家普通難度打到的進度當關卡、換成當天的路線和 2 種機制，
+# 一天只領一次獎勵（寶石、金幣、碎片）。沒解鎖回傳空字典。
+
+def challenge_config() -> dict:
+    return config()["challenge"]
+
+
+def challenge_info(day: str, highest: int) -> dict:
+    c = challenge_config()
+    if highest < int(c["unlock_stage"]):
+        return {}
+    stage = max(1, min(int(highest), max_stage()))
+    if is_checkpoint(stage):
+        stage -= 1
+    pool = c["layouts"]
+    lay = str(pool[fnv1a32("chal-l|" + day) % len(pool)])
+    unlocked = [str(m) for m in config()["mechanics"]["order"] if stage >= int(mechanic(m)["from"])]
+    if not unlocked:
+        unlocked = [str(config()["mechanics"]["order"][0])]
+    mechs = []
+    h = fnv1a32("chal-m|" + day)
+    for k in range(min(int(c["mechanics"]), len(unlocked))):
+        left = [x for x in unlocked if x not in mechs]
+        mechs.append(left[(h >> (k * 5)) % len(left)])
+    weapon = reward_weapon(stage)
+    return {
+        "day": day,
+        "stage": stage,
+        "layout": lay,
+        "mechanics": mechs,
+        "rewards": {
+            "gold": int(round(first_clear_gold(stage) * float(c["gold_x"]))),
+            "gems": int(c["gems"]),
+            "shards": {weapon: int(c["shards"])},
+        },
+    }
+
+
+def challenge_params(info: dict) -> dict:
+    p = stage_params(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+    p["challenge"] = True
+    return p
+
+
+def challenge_min_seconds(info: dict) -> float:
+    return min_clear_seconds(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})

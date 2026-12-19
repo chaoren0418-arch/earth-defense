@@ -10,21 +10,22 @@ msgstr ""
 msgid "account.connecting"
 msgstr "Connecting…"
 
+#. 沒設定伺服器時
+msgid "account.dev_mode"
+msgstr "Dev mode (progress saved on this device)"
+
 msgid "account.not_logged_in"
 msgstr "Not signed in"
 
 msgid "account.offline_lost"
-msgstr "Offline (connection lost, progress saved locally)"
-
-msgid "account.offline_no_server"
-msgstr "Offline (no server set)"
+msgstr "Offline practice (connection lost; new progress needs the server)"
 
 #. {code} 是 HTTP 狀態碼
 msgid "account.offline_server_error"
-msgstr "Offline (server error {code})"
+msgstr "Offline practice (server error {code})"
 
 msgid "account.offline_unreachable"
-msgstr "Offline (server unreachable)"
+msgstr "Offline practice (server unreachable; replay cleared stages only)"
 
 msgid "account.online"
 msgstr "Online"
@@ -41,11 +42,35 @@ msgstr "Earth Defense"
 msgid "app.version"
 msgstr "v{version} prototype"
 
+msgid "backpack.empty"
+msgstr "No items yet. First boss clears give chests"
+
+msgid "backpack.items"
+msgstr "Items"
+
+msgid "backpack.open"
+msgstr "Open"
+
+msgid "backpack.opened"
+msgstr "You got: {list}"
+
+msgid "backpack.weapon_owned"
+msgstr "Lv {level} · {shards} shards"
+
+msgid "backpack.weapons"
+msgstr "Weapons"
+
 msgid "battle.all_clear"
 msgstr "All stages cleared!"
 
+msgid "battle.boss_incoming"
+msgstr "Boss incoming!"
+
 msgid "battle.cleared"
 msgstr "Cleared!"
+
+msgid "battle.connection_lost"
+msgstr "Connection lost: this battle doesn't count"
 
 msgid "battle.danger"
 msgstr "Defense line danger"
@@ -59,6 +84,9 @@ msgstr "Upgrade your turret or try another weapon"
 msgid "battle.first_clear"
 msgstr "First clear bonus!"
 
+msgid "battle.gems_gained"
+msgstr "Gems +{n}"
+
 msgid "battle.give_up"
 msgstr "Give up and return"
 
@@ -69,11 +97,17 @@ msgstr "Gold earned: {gold}"
 msgid "battle.lobby"
 msgstr "Back to lobby"
 
+msgid "battle.mechanics"
+msgstr "Rules: {list}"
+
 msgid "battle.next"
 msgstr "Next stage"
 
 msgid "battle.paused"
 msgstr "Paused"
+
+msgid "battle.practice_note"
+msgstr "Offline practice: no rewards for this battle"
 
 msgid "battle.rejected"
 msgstr "The server rejected this result, so no rewards"
@@ -94,13 +128,56 @@ msgstr "Resume"
 msgid "battle.retry"
 msgstr "Try again"
 
+msgid "battle.shards_gained"
+msgstr "{weapon} shards +{n}"
+
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
 msgstr "Stage {n} cleared!"
 
-#. {weapon} 武器名
-msgid "battle.weapon_line"
-msgstr "{weapon} ({tag})  Turret Lv {level}"
+msgid "battle.weapon_line2"
+msgstr "{weapon} Lv {wlevel}  Turret Lv {level}"
+
+msgid "battle.weapon_obtained"
+msgstr "New weapon: {weapon}!"
+
+msgid "challenge.already_claimed"
+msgstr "Already claimed today; this one was practice"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "Challenge cleared!"
+
+msgid "challenge.desc"
+msgstr "A new route and 2 special rules every day, at your Normal progress. Clear it once a day for rewards."
+
+msgid "challenge.done_today"
+msgstr "Today's challenge is done. A new one starts at 00:00 UTC"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "Unlocks after clearing Stage {n} on Normal"
+
+msgid "challenge.reset_note"
+msgstr "Changes daily at 00:00 UTC; retry as often as you like"
+
+msgid "challenge.reward_claimed"
+msgstr "Today's challenge reward claimed"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "Clear reward: {list}"
+
+msgid "challenge.start"
+msgstr "Start challenge"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "Daily Challenge"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "Daily Challenge · Stage {n}"
 
 msgid "common.close"
 msgstr "Close"
@@ -125,6 +202,128 @@ msgstr "Explosive"
 msgid "damage.kinetic"
 msgstr "Kinetic"
 
+#. 難度
+msgid "difficulty.hard"
+msgstr "Hard"
+
+#. 難度
+msgid "difficulty.hell"
+msgstr "Hell"
+
+#. 難度
+msgid "difficulty.normal"
+msgstr "Normal"
+
+#. 錯誤訊息
+msgid "error.bad_battle"
+msgstr "This battle was already reported"
+
+#. 錯誤訊息
+msgid "error.bad_difficulty"
+msgstr "Unknown difficulty"
+
+#. 錯誤訊息
+msgid "error.bad_item"
+msgstr "That item can't be opened"
+
+#. 錯誤訊息
+msgid "error.bad_slot"
+msgstr "That item isn't in today's shop"
+
+#. 錯誤訊息
+msgid "error.bad_stage"
+msgstr "Invalid stage"
+
+#. 錯誤訊息
+msgid "error.bad_weapon"
+msgstr "Unknown weapon"
+
+#. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "The challenge changed; this run doesn't count"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "Today's challenge is already done"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "Daily Challenge isn't unlocked yet"
+
+#. 錯誤訊息
+msgid "error.implausible"
+msgstr "Your power is far below this stage; it doesn't count"
+
+#. 錯誤訊息
+msgid "error.max_level"
+msgstr "Already at max level"
+
+#. 錯誤訊息
+msgid "error.no_item"
+msgstr "You don't have that item"
+
+#. 錯誤訊息
+msgid "error.not_enough_gems"
+msgstr "Not enough gems"
+
+#. 錯誤訊息
+msgid "error.not_enough_gold"
+msgstr "Not enough gold"
+
+#. 錯誤訊息
+msgid "error.not_enough_shards"
+msgstr "Not enough shards"
+
+#. 錯誤訊息
+msgid "error.offline"
+msgstr "Not available offline; connect to the server"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "Daily Challenge needs the server"
+
+#. 錯誤訊息
+msgid "error.offline_new_stage"
+msgstr "Offline you can only replay cleared stages"
+
+#. 錯誤訊息
+msgid "error.server"
+msgstr "Server problem, please try again later"
+
+#. 錯誤訊息
+msgid "error.sold_out"
+msgstr "Sold out for today"
+
+#. 錯誤訊息
+msgid "error.stage_locked"
+msgstr "This stage is locked"
+
+#. 錯誤訊息
+msgid "error.too_fast"
+msgstr "The clear time isn't plausible; it doesn't count"
+
+#. 錯誤訊息
+msgid "error.weapon_locked"
+msgstr "You don't have this weapon yet"
+
+msgid "item.chest_common.desc"
+msgstr "2 random weapon shard bundles and some gold"
+
+msgid "item.chest_common.name"
+msgstr "Common Chest"
+
+msgid "item.chest_epic.desc"
+msgstr "Lots of shards, always including the next new weapon"
+
+msgid "item.chest_epic.name"
+msgstr "Epic Chest"
+
+msgid "item.chest_rare.desc"
+msgstr "3 bigger random shard bundles and gold"
+
+msgid "item.chest_rare.name"
+msgstr "Rare Chest"
+
 msgid "language.download_failed"
 msgstr "Couldn't download the language pack; using system fonts for now"
 
@@ -135,12 +334,58 @@ msgstr "Downloading language pack…"
 msgid "language.title"
 msgstr "Choose language"
 
+msgid "lobby.backpack"
+msgstr "Bag"
+
+#. {prev} 是前一個難度名稱
+msgid "lobby.difficulty_locked"
+msgstr "Clear Stage 1 on {prev} first"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "Events"
+
+#. {gems} 是寶石數量
+msgid "lobby.gems"
+msgstr "Gems {gems}"
+
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "Gold {gold}"
 
 msgid "lobby.logout"
 msgstr "Sign out"
+
+msgid "lobby.offline_practice_only"
+msgstr "Offline you can only replay cleared stages; new stages need the server"
+
+#. 戰力 = 砲台等級加上武器等級換算
+msgid "lobby.power"
+msgstr "Suggested power {need} (yours: {mine})"
+
+#. 第一次過關的獎勵
+msgid "lobby.reward_first"
+msgstr "First clear: {list}"
+
+msgid "lobby.reward_gems"
+msgstr "Gems ×{n}"
+
+msgid "lobby.reward_gold"
+msgstr "{gold} gold"
+
+#. 重打的獎勵
+msgid "lobby.reward_replay"
+msgstr "Replay: {list}"
+
+#. {weapon} 武器名
+msgid "lobby.reward_shards"
+msgstr "{weapon} shards ×{n}"
+
+msgid "lobby.settings"
+msgstr "Settings"
+
+msgid "lobby.shop"
+msgstr "Shop"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -152,6 +397,12 @@ msgid_plural "lobby.stage_cells.plural"
 msgstr[0] "{n} enemy"
 msgstr[1] "{n} enemies"
 
+#. 怪物鏈條數
+msgid "lobby.stage_chains"
+msgid_plural "lobby.stage_chains.plural"
+msgstr[0] "{n} chain"
+msgstr[1] "{n} chains"
+
 #. 複數：{n} 個寶箱
 msgid "lobby.stage_chests"
 msgid_plural "lobby.stage_chests.plural"
@@ -161,8 +412,16 @@ msgstr[1] "{n} chests"
 msgid "lobby.stage_cleared"
 msgstr "Cleared (replays give 40% rewards)"
 
+#. {list} 是機制名稱清單
+msgid "lobby.stage_mechanics"
+msgstr "Special rules: {list}"
+
 msgid "lobby.stage_new"
 msgstr "Not cleared yet"
+
+#. 有擋子彈的岩石
+msgid "lobby.stage_rocks"
+msgstr "Rocks"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -170,10 +429,6 @@ msgstr "{n} shielded"
 
 msgid "lobby.start"
 msgstr "Launch"
-
-#. {need} 建議等級，{mine} 目前等級
-msgid "lobby.suggested"
-msgstr "Suggested turret Lv {need} (yours: Lv {mine})"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -197,25 +452,43 @@ msgstr "{cost} gold"
 msgid "lobby.upgrade_max"
 msgstr "Max level"
 
-msgid "lobby.weapon_in_use"
-msgstr "Equipped"
+msgid "lobby.weapon_collect"
+msgstr "Collect shards {have}/{need} to get it"
 
-msgid "lobby.weapon_locked"
+msgid "lobby.weapon_get_at"
+msgstr "Shards complete around Stage {n}"
+
+msgid "lobby.weapon_level"
+msgstr "Lv {level}"
+
+msgid "lobby.weapon_locked_short"
 msgstr "Locked"
 
-#. {type} 傷害屬性、{pattern} 攻擊型態
-msgid "lobby.weapon_tag"
-msgstr "{type} · {pattern}"
+msgid "lobby.weapon_max"
+msgstr "Max level"
 
-#. {n} 是關卡編號
-msgid "lobby.weapon_unlock_at"
-msgstr "Unlocks after Stage {n}"
+msgid "lobby.weapon_shards"
+msgstr "Shards {have}/{need}"
+
+msgid "lobby.weapon_special"
+msgstr "Specialty: {special}"
+
+#. 武器名・稀有度・屬性・型態
+msgid "lobby.weapon_title"
+msgstr "{weapon} ({rarity} · {type} · {pattern})"
+
+msgid "lobby.weapon_upgrade"
+msgstr "Upgrade ({need} shards)"
+
+#. 碎片不夠時用金幣補
+msgid "lobby.weapon_upgrade_gold"
+msgstr "Upgrade, paying {gold} gold for {n} missing shards"
 
 msgid "lobby.weapons"
 msgstr "Main weapon"
 
-msgid "lobby.weapons_hint"
-msgstr "Armor resists kinetic, shields resist energy; explosives hit all"
+msgid "lobby.weapons_hint2"
+msgstr "Collect shards to get a weapon, then use shards to upgrade it"
 
 msgid "login.name_label"
 msgstr "Commander name"
@@ -236,17 +509,84 @@ msgstr "Signing in…"
 msgid "login.start"
 msgstr "Start"
 
+#. 機制觸發時的提示
+msgid "mechanic.enrage.banner"
+msgstr "Enraged! Enemies speed up"
+
+msgid "mechanic.enrage.desc"
+msgstr "After half the enemies fall, the rest speed up"
+
+#. 關卡機制
+msgid "mechanic.enrage.name"
+msgstr "Enrage"
+
+#. 機制觸發時的提示
+msgid "mechanic.evolve.banner"
+msgstr "Evolved! Enemy HP up"
+
+#. 關卡機制
+msgid "mechanic.evolve.name"
+msgstr "Evolution"
+
+#. 機制觸發時的提示
+msgid "mechanic.regen.banner"
+msgstr "Enemies regenerate"
+
+#. 關卡機制
+msgid "mechanic.regen.name"
+msgstr "Regeneration"
+
+#. 機制觸發時的提示
+msgid "mechanic.splitter.banner"
+msgstr "Splitters appear"
+
+#. 關卡機制
+msgid "mechanic.splitter.name"
+msgstr "Splitting"
+
+#. 機制觸發時的提示
+msgid "mechanic.surge.banner"
+msgstr "Surge!"
+
+#. 關卡機制
+msgid "mechanic.surge.name"
+msgstr "Surge"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "Area"
+
+#. 攻擊型態
+msgid "pattern.chain"
+msgstr "Chain"
 
 #. 攻擊型態
 msgid "pattern.direct"
 msgstr "Direct"
 
 #. 攻擊型態
+msgid "pattern.frost"
+msgstr "Frost"
+
+#. 攻擊型態
+msgid "pattern.gravity"
+msgstr "Gravity"
+
+#. 攻擊型態
+msgid "pattern.lob"
+msgstr "Lob"
+
+#. 攻擊型態
+msgid "pattern.orbital"
+msgstr "Orbital"
+
+#. 攻擊型態
 msgid "pattern.pierce"
 msgstr "Piercing"
+
+#. 攻擊型態
+msgid "pattern.rail"
+msgstr "Rail"
 
 #. 攻擊型態
 msgid "pattern.spread"
@@ -265,65 +605,218 @@ msgstr "New skill"
 msgid "picker.title"
 msgstr "Chest opened! Pick a card"
 
+msgid "raid.desc"
+msgstr "Fight one giant monster with teammates: everyone's damage goes into one shared HP bar, and rewards follow contribution. Opens once the live server is up."
+
+msgid "raid.soon"
+msgstr "Coming soon"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "Team Raid"
+
+#. 稀有度（藍）
+msgid "rarity.blue"
+msgstr "Rare"
+
+#. 稀有度（金）
+msgid "rarity.gold"
+msgstr "Legendary"
+
+#. 稀有度（綠）
+msgid "rarity.green"
+msgstr "Uncommon"
+
+#. 稀有度（紫）
+msgid "rarity.purple"
+msgstr "Epic"
+
+#. 稀有度（紅）
+msgid "rarity.red"
+msgstr "Heroic"
+
+msgid "settings.numbers"
+msgstr "Damage numbers"
+
+msgid "settings.off"
+msgstr "Off"
+
+msgid "settings.on"
+msgstr "On"
+
+msgid "settings.sfx"
+msgstr "Sound effects"
+
+msgid "settings.shake"
+msgstr "Screen shake"
+
+msgid "shop.gems_note"
+msgstr "Gems currently come only from boss stages and Hard/Hell; purchases aren't open yet"
+
+msgid "shop.gold_pack"
+msgstr "{gold} gold"
+
+msgid "shop.limit"
+msgstr "{left}/{limit} left today"
+
+msgid "shop.price_gems"
+msgstr "{price} gems"
+
+msgid "shop.price_gold"
+msgstr "{price} gold"
+
+msgid "shop.refresh_note"
+msgstr "Items change daily at 00:00 UTC"
+
+msgid "shop.shards"
+msgstr "{n} shards"
+
+#. 真錢購買寶石的按鈕（未開放）
+msgid "shop.topup"
+msgstr "Buy gems (not available yet)"
+
+#. 還沒擁有的武器
+msgid "shop.upcoming"
+msgstr "(next new weapon)"
+
+msgid "skill.area.desc"
+msgstr "All areas, blasts and chain ranges +{value}%"
+
+msgid "skill.area.name"
+msgstr "Area Field"
+
 msgid "skill.blade.desc"
-msgstr "Periodically launches a spinning blade that pierces everything (kinetic)"
+msgstr "Launches piercing spinning blades (level +1, damage +{value}%)"
 
 msgid "skill.blade.name"
 msgstr "Whirl Blade"
 
 msgid "skill.burst.desc"
-msgstr "Main weapon hits cause a small explosion that splashes nearby enemies (explosive)"
+msgstr "Main weapon hits explode (level +1, damage +{value}%)"
 
 msgid "skill.burst.name"
 msgstr "Burst Warhead"
 
 msgid "skill.crit.desc"
-msgstr "Main weapon: 12% chance for 2.5× damage (+12% per level)"
+msgstr "Crit chance +{value}% (total {total}%)"
 
 msgid "skill.crit.name"
 msgstr "Crit Chip"
 
+msgid "skill.critdmg.desc"
+msgstr "Crit damage +{value}% (base 200%)"
+
+msgid "skill.critdmg.name"
+msgstr "Crit Amplifier"
+
 msgid "skill.drone.desc"
-msgstr "A drone auto-targets the front enemy (energy); a second drone joins at Lv 3"
+msgstr "A drone auto-targets the most dangerous enemy (level +1, damage +{value}%)"
 
 msgid "skill.drone.name"
 msgstr "Satellite Drone"
 
+msgid "skill.elite.desc"
+msgstr "+{value}% damage to bosses and chests"
+
+msgid "skill.elite.name"
+msgstr "Elite Hunter"
+
 msgid "skill.frost.desc"
-msgstr "Enemy chain speed -10%"
+msgstr "All chains move {value}% slower (total -{total}%)"
 
 msgid "skill.frost.name"
 msgstr "Frost Field"
 
 msgid "skill.lightning.desc"
-msgstr "Periodically strikes the front enemy and chains to 2 more (+1 per level, energy)"
+msgstr "Periodically strikes the most dangerous enemies (level +1, damage +{value}%)"
 
 msgid "skill.lightning.name"
 msgstr "Chain Lightning"
 
 msgid "skill.pierce.desc"
-msgstr "Main weapon shots pierce 1 more enemy"
+msgstr "Main weapon shots pierce {value} more"
 
 msgid "skill.pierce.name"
 msgstr "Piercing Rounds"
 
+#. {value} 是這張卡的百分比、{total} 是累積
 msgid "skill.power.desc"
-msgstr "All damage +30%"
+msgstr "Attack +{value}% (total +{total}%)"
 
 msgid "skill.power.name"
 msgstr "Power Rounds"
 
 msgid "skill.rapid.desc"
-msgstr "Main weapon fire rate +25%"
+msgstr "Fire rate +{value}% (total +{total}%)"
 
 msgid "skill.rapid.name"
 msgstr "Rapid Fire"
 
+#. 第 3 級專屬卡
+msgid "skill.sig.awaken"
+msgstr "Awaken! {weapon}'s specialty at full power: {special}"
+
+#. {weapon} 武器名、{special} 專長說明
+msgid "skill.sig.desc"
+msgstr "Strengthens {weapon}'s specialty: {special}"
+
+#. 武器專屬卡
+msgid "skill.sig_arc.name"
+msgstr "Shock Coil"
+
+#. 武器專屬卡
+msgid "skill.sig_beam.name"
+msgstr "Overcharge Prism"
+
+#. 武器專屬卡
+msgid "skill.sig_cannon.name"
+msgstr "Focus Core"
+
+#. 武器專屬卡
+msgid "skill.sig_cryo.name"
+msgstr "Frost Core"
+
+#. 武器專屬卡
+msgid "skill.sig_missile.name"
+msgstr "Detonation Fuse"
+
+#. 武器專屬卡
+msgid "skill.sig_mortar.name"
+msgstr "Plasma Loader"
+
+#. 武器專屬卡
+msgid "skill.sig_orbital.name"
+msgstr "Lock-on Satellite"
+
+#. 武器專屬卡
+msgid "skill.sig_railgun.name"
+msgstr "Breach Accelerator"
+
+#. 武器專屬卡
+msgid "skill.sig_scatter.name"
+msgstr "Impact Shells"
+
+#. 武器專屬卡
+msgid "skill.sig_singularity.name"
+msgstr "Gravity Lens"
+
 msgid "skill.spread.desc"
-msgstr "Main weapon fires 1 more shot"
+msgstr "Main weapon fires {value} more"
 
 msgid "skill.spread.name"
 msgstr "Spread Module"
+
+msgid "skill.velocity.desc"
+msgstr "Projectile speed +{value}%"
+
+msgid "skill.velocity.name"
+msgstr "Velocity Coil"
+
+msgid "skill.warp.desc"
+msgstr "Enrage and surge speed-ups -{value}%"
+
+msgid "skill.warp.name"
+msgstr "Time Warp"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -338,12 +831,20 @@ msgid "skillcat.control"
 msgstr "Control"
 
 #. 卡牌分類
+msgid "skillcat.signature"
+msgstr "Signature"
+
+#. 卡牌分類
 msgid "skillcat.stat"
 msgstr "Boost"
 
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "Summon"
+
+#. 關主關
+msgid "stage.boss"
+msgstr "Boss stage"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"
@@ -353,11 +854,25 @@ msgstr "Checkpoint"
 msgid "stage.title"
 msgstr "Stage {n}"
 
+msgid "weapon.arc.desc"
+msgstr "Strikes the nearest enemy ahead, then jumps to 3 more nearby (energy)"
+
+msgid "weapon.arc.name"
+msgstr "Arc Coil"
+
+#. 武器專長
+msgid "weapon.arc.special"
+msgstr "Shock: shocked enemies take +12% damage from everything; awakened: also slows them"
+
 msgid "weapon.beam.desc"
 msgstr "Energy bolts pierce 2 enemies, great vs. armor"
 
 msgid "weapon.beam.name"
 msgstr "Beam Cannon"
+
+#. 武器專長
+msgid "weapon.beam.special"
+msgstr "Overcharge: +15% damage for each enemy pierced; awakened: unlimited pierce"
 
 msgid "weapon.cannon.desc"
 msgstr "Fast single shots, steady and reliable"
@@ -365,15 +880,77 @@ msgstr "Fast single shots, steady and reliable"
 msgid "weapon.cannon.name"
 msgstr "Autocannon"
 
+#. 武器專長
+msgid "weapon.cannon.special"
+msgstr "Focus: consecutive hits on one enemy stack damage (up to +50%); awakened: +50% vs bosses and chests"
+
+msgid "weapon.cryo.desc"
+msgstr "Rapid ice shards that slow the chain they hit (kinetic)"
+
+msgid "weapon.cryo.name"
+msgstr "Cryo Cannon"
+
+#. 武器專長
+msgid "weapon.cryo.special"
+msgstr "Chill: slows up to 25%; awakened: a fully chilled chain freezes for 1 second"
+
 msgid "weapon.missile.desc"
 msgstr "Slow, but hits explode and splash nearby enemies; ignores armor and shields"
 
 msgid "weapon.missile.name"
 msgstr "Missile Pod"
 
+#. 武器專長
+msgid "weapon.missile.special"
+msgstr "Detonation: enemies killed by missiles explode again and can chain; awakened: bigger blasts"
+
+msgid "weapon.mortar.desc"
+msgstr "Lobs shells over rocks onto the most dangerous enemy (explosive)"
+
+msgid "weapon.mortar.name"
+msgstr "Plasma Mortar"
+
+#. 武器專長
+msgid "weapon.mortar.special"
+msgstr "Burn zone: impacts leave plasma pools that burn passing enemies; awakened: two shells at once"
+
+msgid "weapon.orbital.desc"
+msgstr "Calls a laser pillar from orbit that hits every enemy in its column, ignoring rocks (energy)"
+
+msgid "weapon.orbital.name"
+msgstr "Orbital Laser"
+
+#. 武器專長
+msgid "weapon.orbital.special"
+msgstr "Lock-on: the pillar follows the most dangerous enemy; awakened: a second pillar"
+
+msgid "weapon.railgun.desc"
+msgstr "Slow, heavy shots that pierce everything and pass through rocks (kinetic)"
+
+msgid "weapon.railgun.name"
+msgstr "Railgun"
+
+#. 武器專長
+msgid "weapon.railgun.special"
+msgstr "Breach: ignores armor and deals +30% to armored enemies; awakened: fires a follow-up shot"
+
 msgid "weapon.scatter.desc"
 msgstr "Fires 4 shots in a fan, good against crowds"
 
 msgid "weapon.scatter.name"
 msgstr "Scatter Gun"
+
+#. 武器專長
+msgid "weapon.scatter.special"
+msgstr "Impact: pellets push the hit chain back; awakened: kills burst into shrapnel"
+
+msgid "weapon.singularity.desc"
+msgstr "Hits collapse into a black hole that damages nearby enemies (explosive)"
+
+msgid "weapon.singularity.name"
+msgstr "Singularity Cannon"
+
+#. 武器專長
+msgid "weapon.singularity.special"
+msgstr "Gravity well: the black hole drags chains backward; awakened: bigger and longer"
 

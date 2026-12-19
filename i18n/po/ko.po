@@ -10,21 +10,22 @@ msgstr ""
 msgid "account.connecting"
 msgstr "연결 중…"
 
+#. 沒設定伺服器時
+msgid "account.dev_mode"
+msgstr "개발 모드 (진행 상황은 이 기기에 저장)"
+
 msgid "account.not_logged_in"
 msgstr "로그인하지 않음"
 
 msgid "account.offline_lost"
-msgstr "오프라인 (연결 끊김, 진행 상황은 기기에 저장)"
-
-msgid "account.offline_no_server"
-msgstr "오프라인 (서버 미설정)"
+msgstr "오프라인 연습 (연결 끊김, 새 진행은 서버 연결 필요)"
 
 #. {code} 是 HTTP 狀態碼
 msgid "account.offline_server_error"
-msgstr "오프라인 (서버 오류 {code})"
+msgstr "오프라인 연습 (서버 오류 {code})"
 
 msgid "account.offline_unreachable"
-msgstr "오프라인 (서버에 연결할 수 없음)"
+msgstr "오프라인 연습 (서버 연결 불가, 클리어한 스테이지만)"
 
 msgid "account.online"
 msgstr "온라인"
@@ -41,11 +42,35 @@ msgstr "어스 디펜스"
 msgid "app.version"
 msgstr "v{version} 프로토타입"
 
+msgid "backpack.empty"
+msgstr "아직 아이템이 없습니다. 보스 첫 클리어 시 상자 획득"
+
+msgid "backpack.items"
+msgstr "아이템"
+
+msgid "backpack.open"
+msgstr "열기"
+
+msgid "backpack.opened"
+msgstr "획득: {list}"
+
+msgid "backpack.weapon_owned"
+msgstr "Lv {level} · 조각 {shards}"
+
+msgid "backpack.weapons"
+msgstr "무기"
+
 msgid "battle.all_clear"
 msgstr "모든 스테이지 클리어!"
 
+msgid "battle.boss_incoming"
+msgstr "보스 출현!"
+
 msgid "battle.cleared"
 msgstr "클리어!"
+
+msgid "battle.connection_lost"
+msgstr "연결이 끊겨 이 전투는 기록되지 않습니다"
 
 msgid "battle.danger"
 msgstr "방어선 위험도"
@@ -59,6 +84,9 @@ msgstr "포대를 강화하거나 다른 무기로 도전하세요"
 msgid "battle.first_clear"
 msgstr "첫 클리어 보상!"
 
+msgid "battle.gems_gained"
+msgstr "보석 +{n}"
+
 msgid "battle.give_up"
 msgstr "포기하고 로비로"
 
@@ -69,11 +97,17 @@ msgstr "획득 골드 {gold}"
 msgid "battle.lobby"
 msgstr "로비로"
 
+msgid "battle.mechanics"
+msgstr "규칙: {list}"
+
 msgid "battle.next"
 msgstr "다음 스테이지"
 
 msgid "battle.paused"
 msgstr "일시정지"
+
+msgid "battle.practice_note"
+msgstr "오프라인 연습이라 보상 없음"
 
 msgid "battle.rejected"
 msgstr "서버가 이 결과를 거부했습니다 (보상 없음)"
@@ -94,13 +128,56 @@ msgstr "계속"
 msgid "battle.retry"
 msgstr "다시 도전"
 
+msgid "battle.shards_gained"
+msgstr "{weapon} 조각 +{n}"
+
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
 msgstr "스테이지 {n} 클리어!"
 
-#. {weapon} 武器名
-msgid "battle.weapon_line"
-msgstr "{weapon} ({tag})  포대 Lv {level}"
+msgid "battle.weapon_line2"
+msgstr "{weapon} Lv {wlevel}  포탑 Lv {level}"
+
+msgid "battle.weapon_obtained"
+msgstr "새 무기: {weapon}!"
+
+msgid "challenge.already_claimed"
+msgstr "오늘 이미 받았습니다. 이번은 연습입니다"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "도전 성공!"
+
+msgid "challenge.desc"
+msgstr "매일 경로와 특수 규칙 2개가 바뀝니다. 스테이지는 노멀 진행도를 따릅니다. 하루 한 번 클리어 보상을 받습니다."
+
+msgid "challenge.done_today"
+msgstr "오늘 도전 완료. UTC 0시에 새 도전이 열립니다"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "노멀 {n}스테이지 클리어 후 개방"
+
+msgid "challenge.reset_note"
+msgstr "매일 UTC 0시에 바뀝니다. 몇 번이든 재도전 가능"
+
+msgid "challenge.reward_claimed"
+msgstr "오늘의 도전 보상을 받았습니다"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "클리어 보상: {list}"
+
+msgid "challenge.start"
+msgstr "도전 시작"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "일일 도전"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "일일 도전 · {n}스테이지"
 
 msgid "common.close"
 msgstr "닫기"
@@ -125,6 +202,128 @@ msgstr "폭발"
 msgid "damage.kinetic"
 msgstr "운동"
 
+#. 難度
+msgid "difficulty.hard"
+msgstr "하드"
+
+#. 難度
+msgid "difficulty.hell"
+msgstr "헬"
+
+#. 難度
+msgid "difficulty.normal"
+msgstr "노멀"
+
+#. 錯誤訊息
+msgid "error.bad_battle"
+msgstr "이미 보고된 전투입니다"
+
+#. 錯誤訊息
+msgid "error.bad_difficulty"
+msgstr "알 수 없는 난이도입니다"
+
+#. 錯誤訊息
+msgid "error.bad_item"
+msgstr "열 수 없는 아이템입니다"
+
+#. 錯誤訊息
+msgid "error.bad_slot"
+msgstr "오늘 상점에 없는 상품입니다"
+
+#. 錯誤訊息
+msgid "error.bad_stage"
+msgstr "잘못된 스테이지입니다"
+
+#. 錯誤訊息
+msgid "error.bad_weapon"
+msgstr "알 수 없는 무기입니다"
+
+#. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "도전이 바뀌어 이번 판은 무효입니다"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "오늘 도전은 이미 완료했습니다"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "일일 도전이 아직 열리지 않았습니다"
+
+#. 錯誤訊息
+msgid "error.implausible"
+msgstr "전투력이 너무 낮아 무효입니다"
+
+#. 錯誤訊息
+msgid "error.max_level"
+msgstr "이미 최대 레벨입니다"
+
+#. 錯誤訊息
+msgid "error.no_item"
+msgstr "그 아이템이 없습니다"
+
+#. 錯誤訊息
+msgid "error.not_enough_gems"
+msgstr "보석이 부족합니다"
+
+#. 錯誤訊息
+msgid "error.not_enough_gold"
+msgstr "골드가 부족합니다"
+
+#. 錯誤訊息
+msgid "error.not_enough_shards"
+msgstr "조각이 부족합니다"
+
+#. 錯誤訊息
+msgid "error.offline"
+msgstr "오프라인에서는 사용할 수 없습니다"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "일일 도전은 서버 연결이 필요합니다"
+
+#. 錯誤訊息
+msgid "error.offline_new_stage"
+msgstr "오프라인에서는 클리어한 스테이지만 가능"
+
+#. 錯誤訊息
+msgid "error.server"
+msgstr "서버 문제가 발생했습니다"
+
+#. 錯誤訊息
+msgid "error.sold_out"
+msgstr "오늘은 품절입니다"
+
+#. 錯誤訊息
+msgid "error.stage_locked"
+msgstr "아직 잠긴 스테이지입니다"
+
+#. 錯誤訊息
+msgid "error.too_fast"
+msgstr "클리어 시간이 비정상이라 무효입니다"
+
+#. 錯誤訊息
+msgid "error.weapon_locked"
+msgstr "아직 없는 무기입니다"
+
+msgid "item.chest_common.desc"
+msgstr "무작위 무기 조각 2묶음과 골드"
+
+msgid "item.chest_common.name"
+msgstr "일반 상자"
+
+msgid "item.chest_epic.desc"
+msgstr "대량의 조각, 다음 새 무기 조각 확정"
+
+msgid "item.chest_epic.name"
+msgstr "에픽 상자"
+
+msgid "item.chest_rare.desc"
+msgstr "더 많은 무기 조각 3묶음과 골드"
+
+msgid "item.chest_rare.name"
+msgstr "희귀 상자"
+
 msgid "language.download_failed"
 msgstr "언어 팩을 받을 수 없어 시스템 글꼴로 표시합니다"
 
@@ -135,12 +334,58 @@ msgstr "언어 팩 다운로드 중…"
 msgid "language.title"
 msgstr "언어 선택"
 
+msgid "lobby.backpack"
+msgstr "가방"
+
+#. {prev} 是前一個難度名稱
+msgid "lobby.difficulty_locked"
+msgstr "먼저 {prev} 1스테이지를 클리어하세요"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "이벤트"
+
+#. {gems} 是寶石數量
+msgid "lobby.gems"
+msgstr "보석 {gems}"
+
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "골드 {gold}"
 
 msgid "lobby.logout"
 msgstr "로그아웃"
+
+msgid "lobby.offline_practice_only"
+msgstr "오프라인에서는 클리어한 스테이지만 가능, 새 스테이지는 서버 연결 필요"
+
+#. 戰力 = 砲台等級加上武器等級換算
+msgid "lobby.power"
+msgstr "권장 전투력 {need} (현재 {mine})"
+
+#. 第一次過關的獎勵
+msgid "lobby.reward_first"
+msgstr "첫 클리어: {list}"
+
+msgid "lobby.reward_gems"
+msgstr "보석 ×{n}"
+
+msgid "lobby.reward_gold"
+msgstr "{gold} 골드"
+
+#. 重打的獎勵
+msgid "lobby.reward_replay"
+msgstr "재도전: {list}"
+
+#. {weapon} 武器名
+msgid "lobby.reward_shards"
+msgstr "{weapon} 조각 ×{n}"
+
+msgid "lobby.settings"
+msgstr "설정"
+
+msgid "lobby.shop"
+msgstr "상점"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -151,6 +396,11 @@ msgid "lobby.stage_cells"
 msgid_plural "lobby.stage_cells.plural"
 msgstr[0] "적 {n}마리"
 
+#. 怪物鏈條數
+msgid "lobby.stage_chains"
+msgid_plural "lobby.stage_chains.plural"
+msgstr[0] "{n}줄"
+
 #. 複數：{n} 個寶箱
 msgid "lobby.stage_chests"
 msgid_plural "lobby.stage_chests.plural"
@@ -159,8 +409,16 @@ msgstr[0] "보물상자 {n}"
 msgid "lobby.stage_cleared"
 msgstr "클리어함 (재도전 보상 40%)"
 
+#. {list} 是機制名稱清單
+msgid "lobby.stage_mechanics"
+msgstr "특수 규칙: {list}"
+
 msgid "lobby.stage_new"
 msgstr "미클리어"
+
+#. 有擋子彈的岩石
+msgid "lobby.stage_rocks"
+msgstr "암석 지형"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -168,10 +426,6 @@ msgstr "보호막 {n}"
 
 msgid "lobby.start"
 msgstr "출격"
-
-#. {need} 建議等級，{mine} 目前等級
-msgid "lobby.suggested"
-msgstr "권장 포대 Lv {need} (현재 Lv {mine})"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -195,25 +449,43 @@ msgstr "{cost} 골드"
 msgid "lobby.upgrade_max"
 msgstr "최대"
 
-msgid "lobby.weapon_in_use"
-msgstr "장착 중"
+msgid "lobby.weapon_collect"
+msgstr "조각 {have}/{need} 모으면 획득"
 
-msgid "lobby.weapon_locked"
-msgstr "잠김"
+msgid "lobby.weapon_get_at"
+msgstr "약 {n}스테이지에 획득"
 
-#. {type} 傷害屬性、{pattern} 攻擊型態
-msgid "lobby.weapon_tag"
-msgstr "{type} · {pattern}"
+msgid "lobby.weapon_level"
+msgstr "Lv {level}"
 
-#. {n} 是關卡編號
-msgid "lobby.weapon_unlock_at"
-msgstr "스테이지 {n} 클리어 후 해제"
+msgid "lobby.weapon_locked_short"
+msgstr "미보유"
+
+msgid "lobby.weapon_max"
+msgstr "최대 레벨"
+
+msgid "lobby.weapon_shards"
+msgstr "조각 {have}/{need}"
+
+msgid "lobby.weapon_special"
+msgstr "특기: {special}"
+
+#. 武器名・稀有度・屬性・型態
+msgid "lobby.weapon_title"
+msgstr "{weapon} ({rarity} · {type} · {pattern})"
+
+msgid "lobby.weapon_upgrade"
+msgstr "강화 (조각 {need})"
+
+#. 碎片不夠時用金幣補
+msgid "lobby.weapon_upgrade_gold"
+msgstr "{gold} 골드로 부족한 조각 {n}개 보충"
 
 msgid "lobby.weapons"
 msgstr "주무기"
 
-msgid "lobby.weapons_hint"
-msgstr "장갑은 운동, 보호막은 에너지에 강함. 폭발은 모두에 유효"
+msgid "lobby.weapons_hint2"
+msgstr "조각을 모으면 무기 획득, 조각으로 강화"
 
 msgid "login.name_label"
 msgstr "사령관 이름"
@@ -234,17 +506,84 @@ msgstr "로그인 중…"
 msgid "login.start"
 msgstr "시작"
 
+#. 機制觸發時的提示
+msgid "mechanic.enrage.banner"
+msgstr "광폭화! 적이 빨라집니다"
+
+msgid "mechanic.enrage.desc"
+msgstr "절반을 처치하면 나머지가 가속"
+
+#. 關卡機制
+msgid "mechanic.enrage.name"
+msgstr "광폭"
+
+#. 機制觸發時的提示
+msgid "mechanic.evolve.banner"
+msgstr "진화! 적 체력 증가"
+
+#. 關卡機制
+msgid "mechanic.evolve.name"
+msgstr "진화"
+
+#. 機制觸發時的提示
+msgid "mechanic.regen.banner"
+msgstr "적이 재생합니다"
+
+#. 關卡機制
+msgid "mechanic.regen.name"
+msgstr "재생"
+
+#. 機制觸發時的提示
+msgid "mechanic.splitter.banner"
+msgstr "분열하는 적 출현"
+
+#. 關卡機制
+msgid "mechanic.splitter.name"
+msgstr "분열"
+
+#. 機制觸發時的提示
+msgid "mechanic.surge.banner"
+msgstr "돌진!"
+
+#. 關卡機制
+msgid "mechanic.surge.name"
+msgstr "돌진"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "범위"
+
+#. 攻擊型態
+msgid "pattern.chain"
+msgstr "연쇄"
 
 #. 攻擊型態
 msgid "pattern.direct"
 msgstr "직사"
 
 #. 攻擊型態
+msgid "pattern.frost"
+msgstr "냉동"
+
+#. 攻擊型態
+msgid "pattern.gravity"
+msgstr "중력"
+
+#. 攻擊型態
+msgid "pattern.lob"
+msgstr "곡사"
+
+#. 攻擊型態
+msgid "pattern.orbital"
+msgstr "궤도"
+
+#. 攻擊型態
 msgid "pattern.pierce"
 msgstr "관통"
+
+#. 攻擊型態
+msgid "pattern.rail"
+msgstr "레일"
 
 #. 攻擊型態
 msgid "pattern.spread"
@@ -263,65 +602,218 @@ msgstr "새 스킬"
 msgid "picker.title"
 msgstr "보물상자 오픈! 카드를 한 장 고르세요"
 
+msgid "raid.desc"
+msgstr "팀원과 함께 거대 몬스터 한 마리를 잡습니다. 모두의 피해가 하나의 체력 바에 쌓이고 기여도에 따라 보상을 받습니다. 정식 서버 오픈 후 개방."
+
+msgid "raid.soon"
+msgstr "곧 공개"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "팀 레이드"
+
+#. 稀有度（藍）
+msgid "rarity.blue"
+msgstr "희귀"
+
+#. 稀有度（金）
+msgid "rarity.gold"
+msgstr "전설"
+
+#. 稀有度（綠）
+msgid "rarity.green"
+msgstr "고급"
+
+#. 稀有度（紫）
+msgid "rarity.purple"
+msgstr "에픽"
+
+#. 稀有度（紅）
+msgid "rarity.red"
+msgstr "영웅"
+
+msgid "settings.numbers"
+msgstr "피해 숫자"
+
+msgid "settings.off"
+msgstr "끄기"
+
+msgid "settings.on"
+msgstr "켜기"
+
+msgid "settings.sfx"
+msgstr "효과음 음량"
+
+msgid "settings.shake"
+msgstr "화면 흔들림"
+
+msgid "shop.gems_note"
+msgstr "보석은 현재 보스 스테이지와 하드·헬에서만 획득, 결제는 미개방"
+
+msgid "shop.gold_pack"
+msgstr "골드 {gold}"
+
+msgid "shop.limit"
+msgstr "오늘 {left}/{limit}회 남음"
+
+msgid "shop.price_gems"
+msgstr "{price} 보석"
+
+msgid "shop.price_gold"
+msgstr "{price} 골드"
+
+msgid "shop.refresh_note"
+msgstr "매일 UTC 0시(한국 시간 9시)에 교체"
+
+msgid "shop.shards"
+msgstr "조각 ×{n}"
+
+#. 真錢購買寶石的按鈕（未開放）
+msgid "shop.topup"
+msgstr "보석 충전 (준비 중)"
+
+#. 還沒擁有的武器
+msgid "shop.upcoming"
+msgstr "(다음 새 무기)"
+
+msgid "skill.area.desc"
+msgstr "모든 범위·폭발·연쇄 거리 +{value}%"
+
+msgid "skill.area.name"
+msgstr "확산장"
+
 msgid "skill.blade.desc"
-msgstr "모든 것을 관통하는 회전 칼날을 주기적으로 발사 (운동)"
+msgstr "관통 회전 칼날 발사 (레벨 +1, 피해 +{value}%)"
 
 msgid "skill.blade.name"
 msgstr "회전 칼날"
 
 msgid "skill.burst.desc"
-msgstr "주무기 명중 시 작은 폭발로 주변 적에 피해 (폭발)"
+msgstr "명중 시 작은 폭발 (레벨 +1, 피해 +{value}%)"
 
 msgid "skill.burst.name"
 msgstr "폭렬 탄두"
 
 msgid "skill.crit.desc"
-msgstr "주무기 12% 확률로 2.5배 피해 (레벨당 +12%)"
+msgstr "치명타 확률 +{value}% (누적 {total}%)"
 
 msgid "skill.crit.name"
 msgstr "치명타 칩"
 
+msgid "skill.critdmg.desc"
+msgstr "치명타 피해 +{value}% (기본 200%)"
+
+msgid "skill.critdmg.name"
+msgstr "치명타 증폭기"
+
 msgid "skill.drone.desc"
-msgstr "드론이 맨 앞의 적을 자동 추적 사격 (에너지), Lv3부터 2대"
+msgstr "드론이 가장 위험한 적 자동 공격 (레벨 +1, 피해 +{value}%)"
 
 msgid "skill.drone.name"
 msgstr "위성 드론"
 
+msgid "skill.elite.desc"
+msgstr "보스·상자에 피해 +{value}%"
+
+msgid "skill.elite.name"
+msgstr "엘리트 사냥꾼"
+
 msgid "skill.frost.desc"
-msgstr "적 행렬 이동 속도 -10%"
+msgstr "모든 행렬 이동 속도 -{value}% (누적 -{total}%)"
 
 msgid "skill.frost.name"
 msgstr "냉동 역장"
 
 msgid "skill.lightning.desc"
-msgstr "주기적으로 맨 앞의 적을 때리고 2마리에 연쇄 (레벨당 +1, 에너지)"
+msgstr "주기적으로 가장 위험한 적에게 낙뢰 (레벨 +1, 피해 +{value}%)"
 
 msgid "skill.lightning.name"
 msgstr "연쇄 번개"
 
 msgid "skill.pierce.desc"
-msgstr "주무기 탄환이 적 1마리 더 관통"
+msgstr "주무기 관통 +{value}"
 
 msgid "skill.pierce.name"
 msgstr "철갑탄"
 
+#. {value} 是這張卡的百分比、{total} 是累積
 msgid "skill.power.desc"
-msgstr "모든 피해 +30%"
+msgstr "공격력 +{value}% (누적 +{total}%)"
 
 msgid "skill.power.name"
 msgstr "강화 탄두"
 
 msgid "skill.rapid.desc"
-msgstr "주무기 연사 속도 +25%"
+msgstr "연사 속도 +{value}% (누적 +{total}%)"
 
 msgid "skill.rapid.name"
 msgstr "연사 모듈"
 
+#. 第 3 級專屬卡
+msgid "skill.sig.awaken"
+msgstr "각성! {weapon} 특기 완전 해방: {special}"
+
+#. {weapon} 武器名、{special} 專長說明
+msgid "skill.sig.desc"
+msgstr "{weapon} 특기 강화: {special}"
+
+#. 武器專屬卡
+msgid "skill.sig_arc.name"
+msgstr "감전 코일"
+
+#. 武器專屬卡
+msgid "skill.sig_beam.name"
+msgstr "과부하 프리즘"
+
+#. 武器專屬卡
+msgid "skill.sig_cannon.name"
+msgstr "집중 코어"
+
+#. 武器專屬卡
+msgid "skill.sig_cryo.name"
+msgstr "빙결 코어"
+
+#. 武器專屬卡
+msgid "skill.sig_missile.name"
+msgstr "유폭 신관"
+
+#. 武器專屬卡
+msgid "skill.sig_mortar.name"
+msgstr "플라스마 장전기"
+
+#. 武器專屬卡
+msgid "skill.sig_orbital.name"
+msgstr "록온 위성"
+
+#. 武器專屬卡
+msgid "skill.sig_railgun.name"
+msgstr "파갑 가속기"
+
+#. 武器專屬卡
+msgid "skill.sig_scatter.name"
+msgstr "충격 탄피"
+
+#. 武器專屬卡
+msgid "skill.sig_singularity.name"
+msgstr "중력 렌즈"
+
 msgid "skill.spread.desc"
-msgstr "주무기 발사 수 +1"
+msgstr "주무기 발사 수 +{value}"
 
 msgid "skill.spread.name"
 msgstr "확산 모듈"
+
+msgid "skill.velocity.desc"
+msgstr "탄속 +{value}%"
+
+msgid "skill.velocity.name"
+msgstr "가속 코일"
+
+msgid "skill.warp.desc"
+msgstr "광폭·돌진 가속 효과 -{value}%"
+
+msgid "skill.warp.name"
+msgstr "시간 왜곡"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -336,12 +828,20 @@ msgid "skillcat.control"
 msgstr "제어"
 
 #. 卡牌分類
+msgid "skillcat.signature"
+msgstr "전용"
+
+#. 卡牌分類
 msgid "skillcat.stat"
 msgstr "강화"
 
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "소환"
+
+#. 關主關
+msgid "stage.boss"
+msgstr "보스 스테이지"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"
@@ -351,11 +851,25 @@ msgstr "시험 스테이지"
 msgid "stage.title"
 msgstr "스테이지 {n}"
 
+msgid "weapon.arc.desc"
+msgstr "정면의 가장 가까운 적을 맞힌 뒤 근처 3마리로 연쇄(에너지)"
+
+msgid "weapon.arc.name"
+msgstr "아크 코일"
+
+#. 武器專長
+msgid "weapon.arc.special"
+msgstr "감전: 감전된 적은 모든 피해 +12%, 각성 시 감속"
+
 msgid "weapon.beam.desc"
 msgstr "에너지탄이 적 2마리 관통, 장갑에 강함"
 
 msgid "weapon.beam.name"
 msgstr "빔 캐논"
+
+#. 武器專長
+msgid "weapon.beam.special"
+msgstr "과부하: 관통할 때마다 피해 +15%, 각성 시 무한 관통"
 
 msgid "weapon.cannon.desc"
 msgstr "빠른 단발 사격, 안정적"
@@ -363,15 +877,77 @@ msgstr "빠른 단발 사격, 안정적"
 msgid "weapon.cannon.name"
 msgstr "기관포"
 
+#. 武器專長
+msgid "weapon.cannon.special"
+msgstr "집중: 같은 적을 연속으로 맞히면 피해 누적(최대 +50%), 각성 시 보스·상자 +50%"
+
+msgid "weapon.cryo.desc"
+msgstr "빠른 얼음 탄, 맞은 행렬을 느리게(운동)"
+
+msgid "weapon.cryo.name"
+msgstr "냉각포"
+
+#. 武器專長
+msgid "weapon.cryo.special"
+msgstr "빙결: 최대 25% 감속, 각성 시 최대치가 되면 1초간 얼림"
+
 msgid "weapon.missile.desc"
 msgstr "느리지만 명중 시 폭발해 주변 적에 피해, 장갑과 보호막 무시"
 
 msgid "weapon.missile.name"
 msgstr "미사일 포드"
 
+#. 武器專長
+msgid "weapon.missile.special"
+msgstr "유폭: 미사일로 처치한 적이 다시 폭발해 연쇄, 각성 시 범위 확대"
+
+msgid "weapon.mortar.desc"
+msgstr "암석 너머 가장 위험한 적에게 포탄 투하(폭발)"
+
+msgid "weapon.mortar.name"
+msgstr "플라스마 박격포"
+
+#. 武器專長
+msgid "weapon.mortar.special"
+msgstr "화염 지대: 착탄 지점에 플라스마 웅덩이, 각성 시 2발 동시"
+
+msgid "weapon.orbital.desc"
+msgstr "하늘에서 광선 기둥, 세로 줄의 모든 적에게 피해·암석 무시(에너지)"
+
+msgid "weapon.orbital.name"
+msgstr "궤도 레이저"
+
+#. 武器專長
+msgid "weapon.orbital.special"
+msgstr "록온: 광선이 가장 위험한 적을 추적, 각성 시 광선 추가"
+
+msgid "weapon.railgun.desc"
+msgstr "느리지만 강력한 한 발, 무한 관통·암석 통과(운동)"
+
+msgid "weapon.railgun.name"
+msgstr "레일건"
+
+#. 武器專長
+msgid "weapon.railgun.special"
+msgstr "파갑: 장갑 무시, 장갑 적에게 +30%, 각성 시 추가 사격"
+
 msgid "weapon.scatter.desc"
 msgstr "부채꼴로 4발 발사, 적이 많을 때 유리"
 
 msgid "weapon.scatter.name"
 msgstr "산탄포"
+
+#. 武器專長
+msgid "weapon.scatter.special"
+msgstr "충격: 맞은 행렬을 뒤로 밀어냄, 각성 시 처치하면 파편 발사"
+
+msgid "weapon.singularity.desc"
+msgstr "명중 지점에 블랙홀 생성, 주변에 지속 피해(폭발)"
+
+msgid "weapon.singularity.name"
+msgstr "특이점포"
+
+#. 武器專長
+msgid "weapon.singularity.special"
+msgstr "중력장: 블랙홀이 행렬을 뒤로 끌어당김, 각성 시 더 크고 오래"
 

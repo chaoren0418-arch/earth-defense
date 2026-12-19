@@ -10,21 +10,22 @@ msgstr ""
 msgid "account.connecting"
 msgstr "连接中…"
 
+#. 沒設定伺服器時
+msgid "account.dev_mode"
+msgstr "开发模式（进度保存在这台设备）"
+
 msgid "account.not_logged_in"
 msgstr "尚未登录"
 
 msgid "account.offline_lost"
-msgstr "离线模式（连接中断，进度保存在本机）"
-
-msgid "account.offline_no_server"
-msgstr "离线模式（未设置服务器）"
+msgstr "离线练习（连接中断，新进度要连上服务器才算）"
 
 #. {code} 是 HTTP 狀態碼
 msgid "account.offline_server_error"
-msgstr "离线模式（服务器错误 {code}）"
+msgstr "离线练习（服务器错误 {code}）"
 
 msgid "account.offline_unreachable"
-msgstr "离线模式（连不上服务器）"
+msgstr "离线练习（连不上服务器，只能重打已过的关）"
 
 msgid "account.online"
 msgstr "已连接"
@@ -41,11 +42,35 @@ msgstr "地球保卫战"
 msgid "app.version"
 msgstr "v{version} 原型"
 
+msgid "backpack.empty"
+msgstr "还没有道具。关主关第一次过关可以拿到宝箱"
+
+msgid "backpack.items"
+msgstr "道具"
+
+msgid "backpack.open"
+msgstr "开启"
+
+msgid "backpack.opened"
+msgstr "开到：{list}"
+
+msgid "backpack.weapon_owned"
+msgstr "Lv {level}・碎片 {shards}"
+
+msgid "backpack.weapons"
+msgstr "武器栏"
+
 msgid "battle.all_clear"
 msgstr "全部通关！"
 
+msgid "battle.boss_incoming"
+msgstr "关主来袭！"
+
 msgid "battle.cleared"
 msgstr "过关！"
+
+msgid "battle.connection_lost"
+msgstr "连接中断，这场不计入进度"
 
 msgid "battle.danger"
 msgstr "防线危险度"
@@ -59,6 +84,9 @@ msgstr "升级炮台或换把武器再试试"
 msgid "battle.first_clear"
 msgstr "首次通关奖励！"
 
+msgid "battle.gems_gained"
+msgstr "宝石 +{n}"
+
 msgid "battle.give_up"
 msgstr "放弃，回大厅"
 
@@ -69,11 +97,17 @@ msgstr "获得金币 {gold}"
 msgid "battle.lobby"
 msgstr "回大厅"
 
+msgid "battle.mechanics"
+msgstr "机制：{list}"
+
 msgid "battle.next"
 msgstr "下一关"
 
 msgid "battle.paused"
 msgstr "暂停"
+
+msgid "battle.practice_note"
+msgstr "离线练习，这场没有奖励"
 
 msgid "battle.rejected"
 msgstr "服务器没有接受这场结果，这场不计奖励"
@@ -94,13 +128,56 @@ msgstr "继续"
 msgid "battle.retry"
 msgstr "再试一次"
 
+msgid "battle.shards_gained"
+msgstr "{weapon}碎片 +{n}"
+
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
 msgstr "第 {n} 关 通过！"
 
-#. {weapon} 武器名
-msgid "battle.weapon_line"
-msgstr "{weapon}（{tag}）　炮台 Lv {level}"
+msgid "battle.weapon_line2"
+msgstr "{weapon} Lv {wlevel}　炮台 Lv {level}"
+
+msgid "battle.weapon_obtained"
+msgstr "得到新武器：{weapon}！"
+
+msgid "challenge.already_claimed"
+msgstr "今天已经领过奖励了，这次只算练习"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "挑战成功！"
+
+msgid "challenge.desc"
+msgstr "每天换一次路线和 2 种特殊机制，关卡跟着你的普通难度进度。过关每天可以领一次奖励。"
+
+msgid "challenge.done_today"
+msgstr "今天的挑战已完成，明天北京时间早上 8 点换新"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "普通难度通过第 {n} 关后开放"
+
+msgid "challenge.reset_note"
+msgstr "每天北京时间早上 8 点（UTC 0 点）换新，输了可以一直重打"
+
+msgid "challenge.reward_claimed"
+msgstr "今天的挑战奖励已领取"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "过关奖励：{list}"
+
+msgid "challenge.start"
+msgstr "开始挑战"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "每日挑战"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "每日挑战・第 {n} 关"
 
 msgid "common.close"
 msgstr "关闭"
@@ -125,6 +202,128 @@ msgstr "爆炸"
 msgid "damage.kinetic"
 msgstr "动能"
 
+#. 難度
+msgid "difficulty.hard"
+msgstr "困难"
+
+#. 難度
+msgid "difficulty.hell"
+msgstr "地狱"
+
+#. 難度
+msgid "difficulty.normal"
+msgstr "普通"
+
+#. 錯誤訊息
+msgid "error.bad_battle"
+msgstr "这场战斗已经回报过了"
+
+#. 錯誤訊息
+msgid "error.bad_difficulty"
+msgstr "没有这个难度"
+
+#. 錯誤訊息
+msgid "error.bad_item"
+msgstr "这个道具不能开"
+
+#. 錯誤訊息
+msgid "error.bad_slot"
+msgstr "这个品项不在今天的商店里"
+
+#. 錯誤訊息
+msgid "error.bad_stage"
+msgstr "关卡编号不正确"
+
+#. 錯誤訊息
+msgid "error.bad_weapon"
+msgstr "没有这把武器"
+
+#. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "挑战内容已经换新，这场不算"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "今天的挑战已经完成了"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "每日挑战还没开放"
+
+#. 錯誤訊息
+msgid "error.implausible"
+msgstr "战力和关卡差太多，这场不算"
+
+#. 錯誤訊息
+msgid "error.max_level"
+msgstr "已经满级了"
+
+#. 錯誤訊息
+msgid "error.no_item"
+msgstr "背包里没有这个道具"
+
+#. 錯誤訊息
+msgid "error.not_enough_gems"
+msgstr "宝石不够"
+
+#. 錯誤訊息
+msgid "error.not_enough_gold"
+msgstr "金币不够"
+
+#. 錯誤訊息
+msgid "error.not_enough_shards"
+msgstr "碎片不够"
+
+#. 錯誤訊息
+msgid "error.offline"
+msgstr "离线时不能做这件事，请连上服务器"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "每日挑战要连上服务器才能打"
+
+#. 錯誤訊息
+msgid "error.offline_new_stage"
+msgstr "离线时只能重打已经过的关"
+
+#. 錯誤訊息
+msgid "error.server"
+msgstr "服务器发生问题，请稍后再试"
+
+#. 錯誤訊息
+msgid "error.sold_out"
+msgstr "今天已经买完了"
+
+#. 錯誤訊息
+msgid "error.stage_locked"
+msgstr "这一关还没解锁"
+
+#. 錯誤訊息
+msgid "error.too_fast"
+msgstr "过关时间不合理，这场不算"
+
+#. 錯誤訊息
+msgid "error.weapon_locked"
+msgstr "还没有这把武器"
+
+msgid "item.chest_common.desc"
+msgstr "随机 2 份武器碎片和一些金币"
+
+msgid "item.chest_common.name"
+msgstr "一般宝箱"
+
+msgid "item.chest_epic.desc"
+msgstr "大量碎片，必含下一把新武器的碎片"
+
+msgid "item.chest_epic.name"
+msgstr "史诗宝箱"
+
+msgid "item.chest_rare.desc"
+msgstr "随机 3 份较多的武器碎片和金币"
+
+msgid "item.chest_rare.name"
+msgstr "稀有宝箱"
+
 msgid "language.download_failed"
 msgstr "无法下载语言包，先用系统字体显示"
 
@@ -135,12 +334,58 @@ msgstr "下载语言包中…"
 msgid "language.title"
 msgstr "选择语言"
 
+msgid "lobby.backpack"
+msgstr "背包"
+
+#. {prev} 是前一個難度名稱
+msgid "lobby.difficulty_locked"
+msgstr "先通过{prev}难度的第 1 关"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "活动"
+
+#. {gems} 是寶石數量
+msgid "lobby.gems"
+msgstr "宝石 {gems}"
+
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "金币 {gold}"
 
 msgid "lobby.logout"
 msgstr "退出登录"
+
+msgid "lobby.offline_practice_only"
+msgstr "离线时只能重打已经过的关，新关卡要连上服务器"
+
+#. 戰力 = 砲台等級加上武器等級換算
+msgid "lobby.power"
+msgstr "建议战力 {need}（目前 {mine}）"
+
+#. 第一次過關的獎勵
+msgid "lobby.reward_first"
+msgstr "首通奖励：{list}"
+
+msgid "lobby.reward_gems"
+msgstr "宝石 ×{n}"
+
+msgid "lobby.reward_gold"
+msgstr "{gold} 金币"
+
+#. 重打的獎勵
+msgid "lobby.reward_replay"
+msgstr "重打奖励：{list}"
+
+#. {weapon} 武器名
+msgid "lobby.reward_shards"
+msgstr "{weapon}碎片 ×{n}"
+
+msgid "lobby.settings"
+msgstr "设置"
+
+msgid "lobby.shop"
+msgstr "商店"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -151,6 +396,11 @@ msgid "lobby.stage_cells"
 msgid_plural "lobby.stage_cells.plural"
 msgstr[0] "怪物 {n} 只"
 
+#. 怪物鏈條數
+msgid "lobby.stage_chains"
+msgid_plural "lobby.stage_chains.plural"
+msgstr[0] "{n} 条长龙"
+
 #. 複數：{n} 個寶箱
 msgid "lobby.stage_chests"
 msgid_plural "lobby.stage_chests.plural"
@@ -159,8 +409,16 @@ msgstr[0] "宝箱 {n}"
 msgid "lobby.stage_cleared"
 msgstr "已通关（重复挑战奖励 40%）"
 
+#. {list} 是機制名稱清單
+msgid "lobby.stage_mechanics"
+msgstr "特殊机制：{list}"
+
 msgid "lobby.stage_new"
 msgstr "尚未通关"
+
+#. 有擋子彈的岩石
+msgid "lobby.stage_rocks"
+msgstr "岩石地形"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -168,10 +426,6 @@ msgstr "护盾 {n}"
 
 msgid "lobby.start"
 msgstr "出击"
-
-#. {need} 建議等級，{mine} 目前等級
-msgid "lobby.suggested"
-msgstr "建议炮台 Lv {need}（目前 Lv {mine}）"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -195,25 +449,43 @@ msgstr "{cost} 金币"
 msgid "lobby.upgrade_max"
 msgstr "已满级"
 
-msgid "lobby.weapon_in_use"
-msgstr "使用中"
+msgid "lobby.weapon_collect"
+msgstr "集满碎片 {have}/{need} 可得到"
 
-msgid "lobby.weapon_locked"
-msgstr "未解锁"
+msgid "lobby.weapon_get_at"
+msgstr "约第 {n} 关集满碎片"
 
-#. {type} 傷害屬性、{pattern} 攻擊型態
-msgid "lobby.weapon_tag"
-msgstr "{type}・{pattern}"
+msgid "lobby.weapon_level"
+msgstr "Lv {level}"
 
-#. {n} 是關卡編號
-msgid "lobby.weapon_unlock_at"
-msgstr "通过第 {n} 关后解锁"
+msgid "lobby.weapon_locked_short"
+msgstr "未拥有"
+
+msgid "lobby.weapon_max"
+msgstr "已满级"
+
+msgid "lobby.weapon_shards"
+msgstr "碎片 {have}/{need}"
+
+msgid "lobby.weapon_special"
+msgstr "专长：{special}"
+
+#. 武器名・稀有度・屬性・型態
+msgid "lobby.weapon_title"
+msgstr "{weapon}（{rarity}・{type}・{pattern}）"
+
+msgid "lobby.weapon_upgrade"
+msgstr "升级（碎片 {need}）"
+
+#. 碎片不夠時用金幣補
+msgid "lobby.weapon_upgrade_gold"
+msgstr "用 {gold} 金币补 {n} 个碎片升级"
 
 msgid "lobby.weapons"
 msgstr "主武器"
 
-msgid "lobby.weapons_hint"
-msgstr "装甲怪抗动能、护盾怪抗能量；爆炸都有效"
+msgid "lobby.weapons_hint2"
+msgstr "碎片集满得到武器，再用碎片升级"
 
 msgid "login.name_label"
 msgstr "指挥官名称"
@@ -234,17 +506,84 @@ msgstr "登录中…"
 msgid "login.start"
 msgstr "开始游戏"
 
+#. 機制觸發時的提示
+msgid "mechanic.enrage.banner"
+msgstr "怪物狂暴了！加速前进"
+
+msgid "mechanic.enrage.desc"
+msgstr "打掉一半的怪之后，剩下的加速"
+
+#. 關卡機制
+msgid "mechanic.enrage.name"
+msgstr "狂暴"
+
+#. 機制觸發時的提示
+msgid "mechanic.evolve.banner"
+msgstr "怪物进化了！血量提高"
+
+#. 關卡機制
+msgid "mechanic.evolve.name"
+msgstr "进化"
+
+#. 機制觸發時的提示
+msgid "mechanic.regen.banner"
+msgstr "怪物会再生"
+
+#. 關卡機制
+msgid "mechanic.regen.name"
+msgstr "再生"
+
+#. 機制觸發時的提示
+msgid "mechanic.splitter.banner"
+msgstr "分裂怪出现"
+
+#. 關卡機制
+msgid "mechanic.splitter.name"
+msgstr "分裂"
+
+#. 機制觸發時的提示
+msgid "mechanic.surge.banner"
+msgstr "怪物突进！"
+
+#. 關卡機制
+msgid "mechanic.surge.name"
+msgstr "突进"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "范围"
+
+#. 攻擊型態
+msgid "pattern.chain"
+msgstr "连锁"
 
 #. 攻擊型態
 msgid "pattern.direct"
 msgstr "直射"
 
 #. 攻擊型態
+msgid "pattern.frost"
+msgstr "冰冻"
+
+#. 攻擊型態
+msgid "pattern.gravity"
+msgstr "重力"
+
+#. 攻擊型態
+msgid "pattern.lob"
+msgstr "抛射"
+
+#. 攻擊型態
+msgid "pattern.orbital"
+msgstr "轨道"
+
+#. 攻擊型態
 msgid "pattern.pierce"
 msgstr "贯穿"
+
+#. 攻擊型態
+msgid "pattern.rail"
+msgstr "磁轨"
 
 #. 攻擊型態
 msgid "pattern.spread"
@@ -263,65 +602,218 @@ msgstr "新技能"
 msgid "picker.title"
 msgstr "宝箱开启！选一张卡"
 
+msgid "raid.desc"
+msgstr "和队友一起打一只超大型怪物：大家的伤害加在同一条血条上，依贡献分奖励。需要正式服务器上线后开放。"
+
+msgid "raid.soon"
+msgstr "即将推出"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "团队讨伐"
+
+#. 稀有度（藍）
+msgid "rarity.blue"
+msgstr "稀有"
+
+#. 稀有度（金）
+msgid "rarity.gold"
+msgstr "传说"
+
+#. 稀有度（綠）
+msgid "rarity.green"
+msgstr "高级"
+
+#. 稀有度（紫）
+msgid "rarity.purple"
+msgstr "史诗"
+
+#. 稀有度（紅）
+msgid "rarity.red"
+msgstr "英雄"
+
+msgid "settings.numbers"
+msgstr "伤害数字"
+
+msgid "settings.off"
+msgstr "关"
+
+msgid "settings.on"
+msgstr "开"
+
+msgid "settings.sfx"
+msgstr "音效音量"
+
+msgid "settings.shake"
+msgstr "画面震动"
+
+msgid "shop.gems_note"
+msgstr "宝石目前只能从关主关和困难、地狱难度拿到；充值还没开放"
+
+msgid "shop.gold_pack"
+msgstr "金币 {gold}"
+
+msgid "shop.limit"
+msgstr "今天还能买 {left}/{limit} 次"
+
+msgid "shop.price_gems"
+msgstr "{price} 宝石"
+
+msgid "shop.price_gold"
+msgstr "{price} 金币"
+
+msgid "shop.refresh_note"
+msgstr "每天北京时间早上 8 点（UTC 0 点）换新品项"
+
+msgid "shop.shards"
+msgstr "碎片 ×{n}"
+
+#. 真錢購買寶石的按鈕（未開放）
+msgid "shop.topup"
+msgstr "充值宝石（尚未开放）"
+
+#. 還沒擁有的武器
+msgid "shop.upcoming"
+msgstr "（下一把新武器）"
+
+msgid "skill.area.desc"
+msgstr "所有范围、爆炸、连锁距离 +{value}%"
+
+msgid "skill.area.name"
+msgstr "扩散场"
+
 msgid "skill.blade.desc"
-msgstr "定时射出穿透一切的旋转刀刃（动能）"
+msgstr "定时射出穿透一切的旋转刀刃（等级 +1，伤害 +{value}%）"
 
 msgid "skill.blade.name"
 msgstr "回旋刃"
 
 msgid "skill.burst.desc"
-msgstr "主武器命中时小爆炸，波及周围的怪（爆炸）"
+msgstr "主武器命中时小爆炸（等级 +1，伤害 +{value}%）"
 
 msgid "skill.burst.name"
 msgstr "爆裂弹头"
 
 msgid "skill.crit.desc"
-msgstr "主武器 12% 概率造成 2.5 倍伤害（每级 +12%）"
+msgstr "暴击率 +{value}%（累积 {total}%）"
 
 msgid "skill.crit.name"
 msgstr "暴击芯片"
 
+msgid "skill.critdmg.desc"
+msgstr "暴击伤害 +{value}%（基本 200%）"
+
+msgid "skill.critdmg.name"
+msgstr "暴伤芯片"
+
 msgid "skill.drone.desc"
-msgstr "僚机自动追踪射击最前面的怪（能量）；3 级起多一架"
+msgstr "僚机自动追踪射击最危险的怪（等级 +1，伤害 +{value}%）"
 
 msgid "skill.drone.name"
 msgstr "卫星僚机"
 
+msgid "skill.elite.desc"
+msgstr "对关主和宝箱怪伤害 +{value}%"
+
+msgid "skill.elite.name"
+msgstr "猎王弹"
+
 msgid "skill.frost.desc"
-msgstr "怪物链移动速度 -10%"
+msgstr "所有长龙移动速度 -{value}%（累积 -{total}%）"
 
 msgid "skill.frost.name"
 msgstr "冰冻力场"
 
 msgid "skill.lightning.desc"
-msgstr "定时打中最前面的怪，再往后连锁跳 2 只（每级多跳 1 只，能量）"
+msgstr "定时打中最危险的几只怪（等级 +1，伤害 +{value}%）"
 
 msgid "skill.lightning.name"
 msgstr "连锁闪电"
 
 msgid "skill.pierce.desc"
-msgstr "主武器子弹多穿透 1 只怪"
+msgstr "主武器子弹多穿透 {value} 只怪"
 
 msgid "skill.pierce.name"
 msgstr "穿甲弹"
 
+#. {value} 是這張卡的百分比、{total} 是累積
 msgid "skill.power.desc"
-msgstr "所有攻击伤害 +30%"
+msgstr "攻击力 +{value}%（累积 +{total}%）"
 
 msgid "skill.power.name"
 msgstr "强化弹头"
 
 msgid "skill.rapid.desc"
-msgstr "主武器射速 +25%"
+msgstr "射速 +{value}%（累积 +{total}%）"
 
 msgid "skill.rapid.name"
 msgstr "连射模组"
 
+#. 第 3 級專屬卡
+msgid "skill.sig.awaken"
+msgstr "觉醒！{weapon}的专长完全解放：{special}"
+
+#. {weapon} 武器名、{special} 專長說明
+msgid "skill.sig.desc"
+msgstr "强化{weapon}的专长：{special}"
+
+#. 武器專屬卡
+msgid "skill.sig_arc.name"
+msgstr "感电线圈"
+
+#. 武器專屬卡
+msgid "skill.sig_beam.name"
+msgstr "过载棱镜"
+
+#. 武器專屬卡
+msgid "skill.sig_cannon.name"
+msgstr "集火核心"
+
+#. 武器專屬卡
+msgid "skill.sig_cryo.name"
+msgstr "冻结核心"
+
+#. 武器專屬卡
+msgid "skill.sig_missile.name"
+msgstr "诱爆引信"
+
+#. 武器專屬卡
+msgid "skill.sig_mortar.name"
+msgstr "电浆装填器"
+
+#. 武器專屬卡
+msgid "skill.sig_orbital.name"
+msgstr "锁定卫星"
+
+#. 武器專屬卡
+msgid "skill.sig_railgun.name"
+msgstr "破甲加速器"
+
+#. 武器專屬卡
+msgid "skill.sig_scatter.name"
+msgstr "冲击弹壳"
+
+#. 武器專屬卡
+msgid "skill.sig_singularity.name"
+msgstr "重力透镜"
+
 msgid "skill.spread.desc"
-msgstr "主武器每次多射 1 发"
+msgstr "主武器每次多射 {value} 发"
 
 msgid "skill.spread.name"
 msgstr "散射模组"
+
+msgid "skill.velocity.desc"
+msgstr "子弹与炮弹飞行速度 +{value}%"
+
+msgid "skill.velocity.name"
+msgstr "加速线圈"
+
+msgid "skill.warp.desc"
+msgstr "狂暴、突进的加速效果 -{value}%"
+
+msgid "skill.warp.name"
+msgstr "时间扭曲"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -336,12 +828,20 @@ msgid "skillcat.control"
 msgstr "控制类"
 
 #. 卡牌分類
+msgid "skillcat.signature"
+msgstr "专属类"
+
+#. 卡牌分類
 msgid "skillcat.stat"
 msgstr "强化类"
 
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "召唤类"
+
+#. 關主關
+msgid "stage.boss"
+msgstr "关主关"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"
@@ -351,11 +851,25 @@ msgstr "检定关"
 msgid "stage.title"
 msgstr "第 {n} 关"
 
+msgid "weapon.arc.desc"
+msgstr "打中正前方最近的怪，再往附近连锁跳 3 只（能量）"
+
+msgid "weapon.arc.name"
+msgstr "电弧炮"
+
+#. 武器專長
+msgid "weapon.arc.special"
+msgstr "感电：被电到的怪短时间受到所有伤害 +12%；觉醒后也会减速"
+
 msgid "weapon.beam.desc"
 msgstr "能量光弹可贯穿 2 只怪，专打装甲"
 
 msgid "weapon.beam.name"
 msgstr "光束炮"
+
+#. 武器專長
+msgid "weapon.beam.special"
+msgstr "过载：每穿过一只，后面的伤害 +15%；觉醒后无限贯穿"
 
 msgid "weapon.cannon.desc"
 msgstr "单发高射速，稳定好用"
@@ -363,15 +877,77 @@ msgstr "单发高射速，稳定好用"
 msgid "weapon.cannon.name"
 msgstr "机炮"
 
+#. 武器專長
+msgid "weapon.cannon.special"
+msgstr "集火：连续打同一只，每发伤害累加（最多 +50%）；觉醒后对关主与宝箱怪 +50%"
+
+msgid "weapon.cryo.desc"
+msgstr "高射速冰锥，打中会让那条长龙变慢（动能）"
+
+msgid "weapon.cryo.name"
+msgstr "冰晶炮"
+
+#. 武器專長
+msgid "weapon.cryo.special"
+msgstr "冻结：减速最多 25%；觉醒后减速满了会把整条冻住 1 秒"
+
 msgid "weapon.missile.desc"
 msgstr "射速慢但命中会爆炸，波及周围的怪，不怕装甲和护盾"
 
 msgid "weapon.missile.name"
 msgstr "飞弹荚舱"
 
+#. 武器專長
+msgid "weapon.missile.special"
+msgstr "诱爆：被飞弹打死的怪会再爆炸，可以连锁；觉醒后范围更大"
+
+msgid "weapon.mortar.desc"
+msgstr "把炮弹抛过岩石，落在最危险的怪身上爆炸（爆炸）"
+
+msgid "weapon.mortar.name"
+msgstr "电浆迫击炮"
+
+#. 武器專長
+msgid "weapon.mortar.special"
+msgstr "灼烧地带：落点留下电浆池，持续烧经过的怪；觉醒后一次抛两发"
+
+msgid "weapon.orbital.desc"
+msgstr "从天上打下光柱，整条直线上的怪都吃伤害、无视岩石（能量）"
+
+msgid "weapon.orbital.name"
+msgstr "轨道激光"
+
+#. 武器專長
+msgid "weapon.orbital.special"
+msgstr "锁定：光柱会跟着最危险的怪移动；觉醒后多一道光柱"
+
+msgid "weapon.railgun.desc"
+msgstr "很慢但很重的一发，无限贯穿、穿过岩石（动能）"
+
+msgid "weapon.railgun.name"
+msgstr "磁轨炮"
+
+#. 武器專長
+msgid "weapon.railgun.special"
+msgstr "破甲：无视装甲，对装甲怪 +30%；觉醒后每次多补一发"
+
 msgid "weapon.scatter.desc"
 msgstr "一次射出 4 发扇形子弹，适合怪多的时候"
 
 msgid "weapon.scatter.name"
 msgstr "散射炮"
+
+#. 武器專長
+msgid "weapon.scatter.special"
+msgstr "冲击：弹丸把打中的那条长龙往后推；觉醒后打死怪会炸出弹片"
+
+msgid "weapon.singularity.desc"
+msgstr "打中后原地形成黑洞，持续伤害周围的怪（爆炸）"
+
+msgid "weapon.singularity.name"
+msgstr "奇点炮"
+
+#. 武器專長
+msgid "weapon.singularity.special"
+msgstr "重力井：黑洞把经过的长龙往回拉；觉醒后黑洞更大、更久"
 
