@@ -13,3 +13,10 @@ android/
 # 系統檔
 .DS_Store
 Thumbs.db
+
+# 字型建置快取（tools/fonts/build_fonts.py）
+.cache/
+
+# 本機伺服器資料與 Python 快取
+server/data/
+__pycache__/

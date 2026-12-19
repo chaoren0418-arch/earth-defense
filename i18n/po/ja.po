@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Quality: machine\n"
+"X-Generator: tools/i18n/build_i18n.py (do not edit; edit i18n/strings.csv)\n"
+
+msgid "account.connecting"
+msgstr "接続中…"
+
+msgid "account.not_logged_in"
+msgstr "未ログイン"
+
+msgid "account.offline_lost"
+msgstr "オフライン（接続が切れました。進行状況は端末に保存）"
+
+msgid "account.offline_no_server"
+msgstr "オフライン（サーバー未設定）"
+
+#. {code} 是 HTTP 狀態碼
+msgid "account.offline_server_error"
+msgstr "オフライン（サーバーエラー {code}）"
+
+msgid "account.offline_unreachable"
+msgstr "オフライン（サーバーに接続できません）"
+
+msgid "account.online"
+msgstr "オンライン"
+
+#. 標誌下的副標
+msgid "app.subtitle"
+msgstr "EARTH DEFENSE"
+
+#. 遊戲名稱
+msgid "app.title"
+msgstr "アースディフェンス"
+
+#. 版本，{version} 是版本號
+msgid "app.version"
+msgstr "v{version} プロトタイプ"
+
+msgid "battle.all_clear"
+msgstr "全ステージクリア！"
+
+msgid "battle.cleared"
+msgstr "クリア！"
+
+msgid "battle.danger"
+msgstr "防衛線の危険度"
+
+msgid "battle.defeat"
+msgstr "防衛線突破"
+
+msgid "battle.defeat_tip"
+msgstr "砲台を強化するか、武器を変えて再挑戦"
+
+msgid "battle.first_clear"
+msgstr "初回クリア報酬！"
+
+msgid "battle.give_up"
+msgstr "あきらめてロビーへ"
+
+#. {gold} 是金幣
+msgid "battle.gold_gained"
+msgstr "獲得ゴールド {gold}"
+
+msgid "battle.lobby"
+msgstr "ロビーへ"
+
+msgid "battle.next"
+msgstr "次のステージ"
+
+msgid "battle.paused"
+msgstr "一時停止"
+
+msgid "battle.rejected"
+msgstr "サーバーがこの結果を受け付けませんでした（報酬なし）"
+
+#. {left} 剩餘，{total} 總數
+msgid "battle.remaining"
+msgstr "残り {left} / {total}"
+
+msgid "battle.replay_note"
+msgstr "再クリア：報酬40%"
+
+msgid "battle.result_wait"
+msgstr "集計中…"
+
+msgid "battle.resume"
+msgstr "再開"
+
+msgid "battle.retry"
+msgstr "もう一度"
+
+#. {n} 是關卡編號
+msgid "battle.stage_clear"
+msgstr "ステージ {n} クリア！"
+
+#. {weapon} 武器名
+msgid "battle.weapon_line"
+msgstr "{weapon}（{tag}）　砲台 Lv {level}"
+
+msgid "common.close"
+msgstr "閉じる"
+
+#. 沒輸入名稱時的預設暱稱
+msgid "common.default_nickname"
+msgstr "司令官"
+
+#. 清單項目之間的分隔符號
+msgid "common.list_separator"
+msgstr "・"
+
+#. 傷害屬性
+msgid "damage.energy"
+msgstr "エネルギー"
+
+#. 傷害屬性
+msgid "damage.explosive"
+msgstr "爆発"
+
+#. 傷害屬性
+msgid "damage.kinetic"
+msgstr "物理"
+
+msgid "language.download_failed"
+msgstr "言語パックをダウンロードできません。システムフォントで表示します"
+
+msgid "language.downloading"
+msgstr "言語パックをダウンロード中…"
+
+#. 語言選單標題
+msgid "language.title"
+msgstr "言語を選択"
+
+#. {gold} 是金幣數量
+msgid "lobby.gold"
+msgstr "ゴールド {gold}"
+
+msgid "lobby.logout"
+msgstr "ログアウト"
+
+#. {n} 是數量
+msgid "lobby.stage_armored"
+msgstr "装甲 {n}"
+
+#. 複數：{n} 隻怪物
+msgid "lobby.stage_cells"
+msgid_plural "lobby.stage_cells.plural"
+msgstr[0] "敵 {n} 体"
+
+#. 複數：{n} 個寶箱
+msgid "lobby.stage_chests"
+msgid_plural "lobby.stage_chests.plural"
+msgstr[0] "宝箱 {n}"
+
+msgid "lobby.stage_cleared"
+msgstr "クリア済み（再挑戦の報酬は40%）"
+
+msgid "lobby.stage_new"
+msgstr "未クリア"
+
+#. {n} 是數量
+msgid "lobby.stage_shielded"
+msgstr "シールド {n}"
+
+msgid "lobby.start"
+msgstr "出撃"
+
+#. {need} 建議等級，{mine} 目前等級
+msgid "lobby.suggested"
+msgstr "推奨砲台 Lv {need}（現在 Lv {mine}）"
+
+#. {level} 是等級
+msgid "lobby.turret_level"
+msgstr "砲台 Lv {level}"
+
+#. {from} 目前倍率，{to} 升級後倍率
+msgid "lobby.turret_power"
+msgstr "火力 ×{from} → ×{to}"
+
+#. {mult} 是倍率
+msgid "lobby.turret_power_max"
+msgstr "火力 ×{mult}（最大レベル）"
+
+msgid "lobby.upgrade"
+msgstr "強化"
+
+#. {cost} 是金幣
+msgid "lobby.upgrade_cost"
+msgstr "{cost} ゴールド"
+
+msgid "lobby.upgrade_max"
+msgstr "最大"
+
+msgid "lobby.weapon_in_use"
+msgstr "装備中"
+
+msgid "lobby.weapon_locked"
+msgstr "未解放"
+
+#. {type} 傷害屬性、{pattern} 攻擊型態
+msgid "lobby.weapon_tag"
+msgstr "{type}・{pattern}"
+
+#. {n} 是關卡編號
+msgid "lobby.weapon_unlock_at"
+msgstr "ステージ {n} クリアで解放"
+
+msgid "lobby.weapons"
+msgstr "メイン武器"
+
+msgid "lobby.weapons_hint"
+msgstr "装甲は物理、シールドはエネルギーに強い。爆発は全てに有効"
+
+msgid "login.name_label"
+msgstr "司令官名"
+
+msgid "login.name_placeholder"
+msgstr "12文字まで"
+
+msgid "login.server_none"
+msgstr "サーバー未設定：進行状況はこの端末に保存されます"
+
+#. {url} 是伺服器網址
+msgid "login.server_url"
+msgstr "サーバー：{url}"
+
+msgid "login.signing_in"
+msgstr "ログイン中…"
+
+msgid "login.start"
+msgstr "スタート"
+
+#. 攻擊型態
+msgid "pattern.area"
+msgstr "範囲"
+
+#. 攻擊型態
+msgid "pattern.direct"
+msgstr "直射"
+
+#. 攻擊型態
+msgid "pattern.pierce"
+msgstr "貫通"
+
+#. 攻擊型態
+msgid "pattern.spread"
+msgstr "拡散"
+
+msgid "picker.held"
+msgstr "所持スキル"
+
+#. {from} → {to} 等級
+msgid "picker.level_up"
+msgstr "Lv {from} → {to}"
+
+msgid "picker.new"
+msgstr "新スキル"
+
+msgid "picker.title"
+msgstr "宝箱オープン！カードを1枚選択"
+
+msgid "skill.blade.desc"
+msgstr "全てを貫く回転刃を定期的に発射（物理）"
+
+msgid "skill.blade.name"
+msgstr "旋回ブレード"
+
+msgid "skill.burst.desc"
+msgstr "メイン武器の命中時に小爆発し周囲を巻き込む（爆発）"
+
+msgid "skill.burst.name"
+msgstr "炸裂弾頭"
+
+msgid "skill.crit.desc"
+msgstr "メイン武器が12%の確率で2.5倍ダメージ（1レベルごとに+12%）"
+
+msgid "skill.crit.name"
+msgstr "クリティカルチップ"
+
+msgid "skill.drone.desc"
+msgstr "ドローンが先頭の敵を自動追尾射撃（エネルギー）。Lv3で2機に"
+
+msgid "skill.drone.name"
+msgstr "衛星ドローン"
+
+msgid "skill.frost.desc"
+msgstr "敵の列の移動速度 -10%"
+
+msgid "skill.frost.name"
+msgstr "フロストフィールド"
+
+msgid "skill.lightning.desc"
+msgstr "定期的に先頭の敵を撃ち、後ろの2体へ連鎖（レベルごとに+1、エネルギー）"
+
+msgid "skill.lightning.name"
+msgstr "チェインライトニング"
+
+msgid "skill.pierce.desc"
+msgstr "メイン武器の弾が1体多く貫通"
+
+msgid "skill.pierce.name"
+msgstr "徹甲弾"
+
+msgid "skill.power.desc"
+msgstr "全ダメージ +30%"
+
+msgid "skill.power.name"
+msgstr "強化弾頭"
+
+msgid "skill.rapid.desc"
+msgstr "メイン武器の連射速度 +25%"
+
+msgid "skill.rapid.name"
+msgstr "連射モジュール"
+
+msgid "skill.spread.desc"
+msgstr "メイン武器の弾数 +1"
+
+msgid "skill.spread.name"
+msgstr "拡散モジュール"
+
+#. 卡牌分類
+msgid "skillcat.area"
+msgstr "範囲"
+
+#. 卡牌分類
+msgid "skillcat.ballistic"
+msgstr "弾道"
+
+#. 卡牌分類
+msgid "skillcat.control"
+msgstr "制御"
+
+#. 卡牌分類
+msgid "skillcat.stat"
+msgstr "強化"
+
+#. 卡牌分類
+msgid "skillcat.summon"
+msgstr "召喚"
+
+#. 每 10 關一次的檢定關
+msgid "stage.checkpoint"
+msgstr "試練ステージ"
+
+#. {n} 是關卡編號
+msgid "stage.title"
+msgstr "ステージ {n}"
+
+msgid "weapon.beam.desc"
+msgstr "エネルギー弾が2体を貫通。装甲に強い"
+
+msgid "weapon.beam.name"
+msgstr "ビーム砲"
+
+msgid "weapon.cannon.desc"
+msgstr "高速連射の単発弾。扱いやすい"
+
+msgid "weapon.cannon.name"
+msgstr "機関砲"
+
+msgid "weapon.missile.desc"
+msgstr "連射は遅いが命中時に爆発し周囲を巻き込む。装甲もシールドも無視"
+
+msgid "weapon.missile.name"
+msgstr "ミサイルポッド"
+
+msgid "weapon.scatter.desc"
+msgstr "扇状に4発発射。敵が多いときに"
+
+msgid "weapon.scatter.name"
+msgstr "拡散砲"
+

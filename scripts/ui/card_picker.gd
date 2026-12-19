@@ -17,34 +17,20 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_root = ColorRect.new()
 	_root.color = Color(0.02, 0.03, 0.1, 0.85)
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.position = Vector2.ZERO
+	_root.size = GameConfig.SCREEN_SIZE
 	add_child(_root)
 
-	var title := Label.new()
-	title.text = "寶箱開啟！選一張卡"
-	title.position = Vector2(0, 330)
-	title.size = Vector2(1080, 120)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 72)
-	_root.add_child(title)
-
-	var held_caption := Label.new()
-	held_caption.text = "已持有技能"
-	held_caption.position = Vector2(0, 460)
-	held_caption.size = Vector2(1080, 50)
-	held_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	held_caption.add_theme_font_size_override("font_size", 30)
-	held_caption.modulate = Color(1, 1, 1, 0.7)
-	_root.add_child(held_caption)
+	UiKit.label(_root, I18n.t("picker.title"), Rect2(40, 330, 1000, 120), 68, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.label(_root, I18n.t("picker.held"), Rect2(40, 460, 1000, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7))
 
 	var slot := 96.0
 	var gap := 24.0
 	var total := GameConfig.MAX_SKILLS * slot + (GameConfig.MAX_SKILLS - 1) * gap
 	for i in GameConfig.MAX_SKILLS:
 		var icon := SkillIcon.new()
-		icon.position = Vector2((1080 - total) * 0.5 + i * (slot + gap), 520)
-		icon.size = Vector2(slot, slot)
 		_root.add_child(icon)
+		UiKit.place(icon, _root, Rect2((1080 - total) * 0.5 + i * (slot + gap), 520, slot, slot))
 		_held.append(icon)
 
 	_cards_box = Control.new()
@@ -73,9 +59,9 @@ func open(options: Array[String], levels: Dictionary) -> void:
 	var gap := 30.0
 	var total := options.size() * CARD_SIZE.x + (options.size() - 1) * gap
 	for i in options.size():
-		var card := _make_card(options[i], int(levels.get(options[i], 0)))
-		card.position = Vector2((1080 - total) * 0.5 + i * (CARD_SIZE.x + gap), 0)
+		var card := _make_card(options[i], int(levels.get(options[i], 0)), i)
 		_cards_box.add_child(card)
+		UiKit.place(card, _cards_box, Rect2(Vector2((1080 - total) * 0.5 + i * (CARD_SIZE.x + gap), 0), CARD_SIZE))
 	visible = true
 
 
@@ -88,12 +74,11 @@ func choose(index: int) -> void:
 	card_chosen.emit(id)
 
 
-func _make_card(id: String, current_level: int) -> Button:
-	var info := SkillDB.info(id)
-	var color: Color = info.get("color", Color.GRAY)
+func _make_card(id: String, current_level: int, index: int) -> Button:
+	var color := SkillDB.color(id)
 	var card := Button.new()
-	card.size = CARD_SIZE
 	card.focus_mode = Control.FOCUS_NONE
+	card.size = CARD_SIZE
 	var frame_tex := Art.texture("card_frame")
 	var normal: StyleBox
 	if frame_tex:
@@ -110,36 +95,20 @@ func _make_card(id: String, current_level: int) -> Button:
 	card.add_theme_stylebox_override("normal", normal)
 	card.add_theme_stylebox_override("hover", normal)
 	card.add_theme_stylebox_override("pressed", normal)
-	card.pressed.connect(choose.bind(_options.find(id)))
+	card.pressed.connect(choose.bind(index))
 
 	var icon := SkillIcon.new()
 	icon.show_level = false
-	icon.position = Vector2((CARD_SIZE.x - 170) * 0.5, 40)
-	icon.size = Vector2(170, 170)
+	icon.position = Vector2((CARD_SIZE.x - 150) * 0.5, 30)
+	icon.size = Vector2(150, 150)
 	icon.set_skill(id, current_level)
 	card.add_child(icon)
 
-	_add_card_label(card, String(info.get("name", id)), Rect2(10, 230, CARD_SIZE.x - 20, 70), 46, Color.WHITE)
-	var level_text := "新技能" if current_level == 0 else "Lv %d → %d" % [current_level, current_level + 1]
-	_add_card_label(card, level_text, Rect2(10, 300, CARD_SIZE.x - 20, 50), 32, Color(1, 0.92, 0.5))
-	var desc := _add_card_label(card, String(info.get("desc", "")), Rect2(24, 360, CARD_SIZE.x - 48, 180), 30, Color(1, 1, 1, 0.9), true)
+	var w := CARD_SIZE.x - 20
+	UiKit.label(card, I18n.t(SkillDB.category_key(id)), Rect2(10, 188, w, 34), 26, HORIZONTAL_ALIGNMENT_CENTER, color.lightened(0.3))
+	UiKit.label(card, I18n.t(SkillDB.name_key(id)), Rect2(10, 222, w, 64), 44, HORIZONTAL_ALIGNMENT_CENTER)
+	var level_text := I18n.t("picker.new") if current_level == 0 else I18n.t("picker.level_up", {"from": current_level, "to": current_level + 1})
+	UiKit.label(card, level_text, Rect2(10, 296, w, 50), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 0.92, 0.5))
+	var desc := UiKit.label(card, I18n.t(SkillDB.desc_key(id)), Rect2(20, 356, CARD_SIZE.x - 40, 190), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.9), true)
 	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	return card
-
-
-func _add_card_label(parent: Control, text: String, rect: Rect2, font_size: int, color: Color, wrap := false) -> Label:
-	var label := Label.new()
-	if wrap:
-		# 先設定自動換行再給尺寸，否則 Label 會被文字撐寬。
-		label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-		label.custom_minimum_size = Vector2(rect.size.x, 0)
-	label.text = text
-	label.position = rect.position
-	label.size = rect.size
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(label)
-	return label

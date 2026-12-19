@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Quality: reviewed\n"
+"X-Generator: tools/i18n/build_i18n.py (do not edit; edit i18n/strings.csv)\n"
+
+msgid "account.connecting"
+msgstr "連線中…"
+
+msgid "account.not_logged_in"
+msgstr "尚未登入"
+
+msgid "account.offline_lost"
+msgstr "離線模式（連線中斷，進度存在本機）"
+
+msgid "account.offline_no_server"
+msgstr "離線模式（未設定伺服器）"
+
+#. {code} 是 HTTP 狀態碼
+msgid "account.offline_server_error"
+msgstr "離線模式（伺服器錯誤 {code}）"
+
+msgid "account.offline_unreachable"
+msgstr "離線模式（連不上伺服器）"
+
+msgid "account.online"
+msgstr "已連線"
+
+#. 標誌下的副標
+msgid "app.subtitle"
+msgstr "EARTH DEFENSE"
+
+#. 遊戲名稱
+msgid "app.title"
+msgstr "地球保衛戰"
+
+#. 版本，{version} 是版本號
+msgid "app.version"
+msgstr "v{version} 原型"
+
+msgid "battle.all_clear"
+msgstr "全部通關！"
+
+msgid "battle.cleared"
+msgstr "過關！"
+
+msgid "battle.danger"
+msgstr "防線危險度"
+
+msgid "battle.defeat"
+msgstr "防線失守"
+
+msgid "battle.defeat_tip"
+msgstr "升級砲台或換把武器再試試"
+
+msgid "battle.first_clear"
+msgstr "首次通關獎勵！"
+
+msgid "battle.give_up"
+msgstr "放棄，回大廳"
+
+#. {gold} 是金幣
+msgid "battle.gold_gained"
+msgstr "獲得金幣 {gold}"
+
+msgid "battle.lobby"
+msgstr "回大廳"
+
+msgid "battle.next"
+msgstr "下一關"
+
+msgid "battle.paused"
+msgstr "暫停"
+
+msgid "battle.rejected"
+msgstr "伺服器沒有接受這場結果，這場不計獎勵"
+
+#. {left} 剩餘，{total} 總數
+msgid "battle.remaining"
+msgstr "剩餘 {left} / {total}"
+
+msgid "battle.replay_note"
+msgstr "重複通關，獎勵 40%"
+
+msgid "battle.result_wait"
+msgstr "結算中…"
+
+msgid "battle.resume"
+msgstr "繼續"
+
+msgid "battle.retry"
+msgstr "再試一次"
+
+#. {n} 是關卡編號
+msgid "battle.stage_clear"
+msgstr "第 {n} 關 通過！"
+
+#. {weapon} 武器名
+msgid "battle.weapon_line"
+msgstr "{weapon}（{tag}）　砲台 Lv {level}"
+
+msgid "common.close"
+msgstr "關閉"
+
+#. 沒輸入名稱時的預設暱稱
+msgid "common.default_nickname"
+msgstr "指揮官"
+
+#. 清單項目之間的分隔符號
+msgid "common.list_separator"
+msgstr "・"
+
+#. 傷害屬性
+msgid "damage.energy"
+msgstr "能量"
+
+#. 傷害屬性
+msgid "damage.explosive"
+msgstr "爆炸"
+
+#. 傷害屬性
+msgid "damage.kinetic"
+msgstr "動能"
+
+msgid "language.download_failed"
+msgstr "無法下載語言包，先用系統字型顯示"
+
+msgid "language.downloading"
+msgstr "下載語言包中…"
+
+#. 語言選單標題
+msgid "language.title"
+msgstr "選擇語言"
+
+#. {gold} 是金幣數量
+msgid "lobby.gold"
+msgstr "金幣 {gold}"
+
+msgid "lobby.logout"
+msgstr "登出"
+
+#. {n} 是數量
+msgid "lobby.stage_armored"
+msgstr "裝甲 {n}"
+
+#. 複數：{n} 隻怪物
+msgid "lobby.stage_cells"
+msgid_plural "lobby.stage_cells.plural"
+msgstr[0] "怪物 {n} 隻"
+
+#. 複數：{n} 個寶箱
+msgid "lobby.stage_chests"
+msgid_plural "lobby.stage_chests.plural"
+msgstr[0] "寶箱 {n}"
+
+msgid "lobby.stage_cleared"
+msgstr "已通關（重複挑戰獎勵 40%）"
+
+msgid "lobby.stage_new"
+msgstr "尚未通關"
+
+#. {n} 是數量
+msgid "lobby.stage_shielded"
+msgstr "護盾 {n}"
+
+msgid "lobby.start"
+msgstr "出擊"
+
+#. {need} 建議等級，{mine} 目前等級
+msgid "lobby.suggested"
+msgstr "建議砲台 Lv {need}（目前 Lv {mine}）"
+
+#. {level} 是等級
+msgid "lobby.turret_level"
+msgstr "砲台 Lv {level}"
+
+#. {from} 目前倍率，{to} 升級後倍率
+msgid "lobby.turret_power"
+msgstr "火力 ×{from} → ×{to}"
+
+#. {mult} 是倍率
+msgid "lobby.turret_power_max"
+msgstr "火力 ×{mult}（已滿級）"
+
+msgid "lobby.upgrade"
+msgstr "升級"
+
+#. {cost} 是金幣
+msgid "lobby.upgrade_cost"
+msgstr "{cost} 金幣"
+
+msgid "lobby.upgrade_max"
+msgstr "已滿級"
+
+msgid "lobby.weapon_in_use"
+msgstr "使用中"
+
+msgid "lobby.weapon_locked"
+msgstr "未解鎖"
+
+#. {type} 傷害屬性、{pattern} 攻擊型態
+msgid "lobby.weapon_tag"
+msgstr "{type}・{pattern}"
+
+#. {n} 是關卡編號
+msgid "lobby.weapon_unlock_at"
+msgstr "通過第 {n} 關後解鎖"
+
+msgid "lobby.weapons"
+msgstr "主武器"
+
+msgid "lobby.weapons_hint"
+msgstr "裝甲怪抗動能、護盾怪抗能量；爆炸都有效"
+
+msgid "login.name_label"
+msgstr "指揮官名稱"
+
+msgid "login.name_placeholder"
+msgstr "最多 12 個字"
+
+msgid "login.server_none"
+msgstr "未設定伺服器：進度會存在這台裝置"
+
+#. {url} 是伺服器網址
+msgid "login.server_url"
+msgstr "伺服器：{url}"
+
+msgid "login.signing_in"
+msgstr "登入中…"
+
+msgid "login.start"
+msgstr "開始遊戲"
+
+#. 攻擊型態
+msgid "pattern.area"
+msgstr "範圍"
+
+#. 攻擊型態
+msgid "pattern.direct"
+msgstr "直射"
+
+#. 攻擊型態
+msgid "pattern.pierce"
+msgstr "貫穿"
+
+#. 攻擊型態
+msgid "pattern.spread"
+msgstr "散射"
+
+msgid "picker.held"
+msgstr "已持有技能"
+
+#. {from} → {to} 等級
+msgid "picker.level_up"
+msgstr "Lv {from} → {to}"
+
+msgid "picker.new"
+msgstr "新技能"
+
+msgid "picker.title"
+msgstr "寶箱開啟！選一張卡"
+
+msgid "skill.blade.desc"
+msgstr "定時射出穿透一切的旋轉刀刃（動能）"
+
+msgid "skill.blade.name"
+msgstr "迴旋刃"
+
+msgid "skill.burst.desc"
+msgstr "主武器命中時小爆炸，波及周圍的怪（爆炸）"
+
+msgid "skill.burst.name"
+msgstr "爆裂彈頭"
+
+msgid "skill.crit.desc"
+msgstr "主武器 12% 機率造成 2.5 倍傷害（每級 +12%）"
+
+msgid "skill.crit.name"
+msgstr "爆擊晶片"
+
+msgid "skill.drone.desc"
+msgstr "僚機自動追蹤射擊最前面的怪（能量）；3 級起多一架"
+
+msgid "skill.drone.name"
+msgstr "衛星僚機"
+
+msgid "skill.frost.desc"
+msgstr "怪物鏈移動速度 -10%"
+
+msgid "skill.frost.name"
+msgstr "冰凍力場"
+
+msgid "skill.lightning.desc"
+msgstr "定時打中最前面的怪，再往後連鎖跳 2 隻（每級多跳 1 隻，能量）"
+
+msgid "skill.lightning.name"
+msgstr "連鎖閃電"
+
+msgid "skill.pierce.desc"
+msgstr "主武器子彈多穿透 1 隻怪"
+
+msgid "skill.pierce.name"
+msgstr "穿甲彈"
+
+msgid "skill.power.desc"
+msgstr "所有攻擊傷害 +30%"
+
+msgid "skill.power.name"
+msgstr "強化彈頭"
+
+msgid "skill.rapid.desc"
+msgstr "主武器射速 +25%"
+
+msgid "skill.rapid.name"
+msgstr "連射模組"
+
+msgid "skill.spread.desc"
+msgstr "主武器每次多射 1 發"
+
+msgid "skill.spread.name"
+msgstr "散射模組"
+
+#. 卡牌分類
+msgid "skillcat.area"
+msgstr "範圍類"
+
+#. 卡牌分類
+msgid "skillcat.ballistic"
+msgstr "彈道類"
+
+#. 卡牌分類
+msgid "skillcat.control"
+msgstr "控制類"
+
+#. 卡牌分類
+msgid "skillcat.stat"
+msgstr "強化類"
+
+#. 卡牌分類
+msgid "skillcat.summon"
+msgstr "召喚類"
+
+#. 每 10 關一次的檢定關
+msgid "stage.checkpoint"
+msgstr "檢定關"
+
+#. {n} 是關卡編號
+msgid "stage.title"
+msgstr "第 {n} 關"
+
+msgid "weapon.beam.desc"
+msgstr "能量光彈可貫穿 2 隻怪，專打裝甲"
+
+msgid "weapon.beam.name"
+msgstr "光束砲"
+
+msgid "weapon.cannon.desc"
+msgstr "單發高射速，穩定好用"
+
+msgid "weapon.cannon.name"
+msgstr "機砲"
+
+msgid "weapon.missile.desc"
+msgstr "射速慢但命中會爆炸，波及周圍的怪，不怕裝甲和護盾"
+
+msgid "weapon.missile.name"
+msgstr "飛彈莢艙"
+
+msgid "weapon.scatter.desc"
+msgstr "一次射出 4 發扇形子彈，適合怪多的時候"
+
+msgid "weapon.scatter.name"
+msgstr "散射砲"
+

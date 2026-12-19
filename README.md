@@ -33,27 +33,58 @@
 
 ## 目前狀態
 
-第一階段核心原型已實作,可在 Godot 4.8 開啟試玩;美術先用幾何圖形佔位,正式素材由美術負責(見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md))。
+第一階段完成：登入、遊戲大廳、戰鬥畫面串成完整流程，4 種主武器、10 種卡牌、200 關的數值曲線、帳號存檔後端、多語系基礎（6 種語言）。
+評估與測試結果見 [docs/PHASE_REVIEW_01.md](docs/PHASE_REVIEW_01.md)。美術素材的規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)，還沒交的圖會用幾何圖形代替。
 
 ## 如何試玩
 
-1. 用 Godot 4.8 開啟專案資料夾(選 `project.godot`),第一次開啟會自動匯入。
-2. 按右上角的播放鍵(或 F5)執行。
-3. 操作:滑鼠按住左右拖曳,或用方向鍵、A/D 鍵移動砲台。手機上是單指左右拖曳。
+1. 用 Godot 4.8 開啟專案資料夾（選 `project.godot`），第一次開啟會自動匯入。
+2. 按右上角的播放鍵（或 F5）執行，從登入畫面開始。
+3. 操作：滑鼠按住左右拖曳，或用方向鍵、A/D 鍵移動砲台。手機上是單指左右拖曳。
+4. 沒有設定伺服器時，進度存在本機；要連伺服器見下方。
+
+## 伺服器（帳號與存檔）
+
+只用 Python 標準函式庫，不用安裝套件：
+
+```
+python3 server/app.py --port 8787
+```
+
+遊戲端在 `project.godot` 的 `earth_defense/server_url` 填網址，或執行時設環境變數 `EARTH_DEFENSE_SERVER=http://127.0.0.1:8787`。
+伺服器決定金幣與進度（防作弊），斷線時遊戲會改成離線模式，連回來後再同步。語言包也由伺服器的 `/packs/` 提供下載。
+
+## 多語系
+
+- 所有介面文字只寫在 `i18n/strings.csv`，程式與場景裡只用 key，圖片裡不放字。
+- 改完字串表執行 `python3 tools/i18n/build_i18n.py`（產生 `i18n/po/`），`--check` 會檢查缺翻譯、參數不一致、程式用到但表裡沒有的 key、以及寫死在程式裡的中文。
+- 語系設定在 `i18n/locales.json`（數字格式、複數規則、字型包、右到左）。
+- 中日韓字型不放進主程式，各自做成語言包：`GODOT=<godot 執行檔> python3 tools/fonts/build_fonts.py`，產生到 `dist/packs/`。
+- 新增一種語言：字串表加一欄、`locales.json` 加一筆、需要新文字系統時在 `tools/fonts/sources.json` 加字型來源。
 
 ## 專案結構
 
 | 路徑 | 內容 |
 |---|---|
-| `scenes/` | 場景:主畫面、砲台、子彈、迴旋刃、鏈上的敵人 |
-| `scripts/` | 遊戲邏輯;`scripts/data/` 是關卡與卡牌數值,調難度改這裡 |
-| `scripts/ui/` | 戰鬥介面與抽卡畫面 |
-| `assets/art/` | 美術素材放這裡,檔名對上就會自動換掉佔位圖形 |
-| `tests/smoke_test.gd` | 無畫面的自動測試(見下方) |
+| `scenes/` | 場景：登入、大廳、戰鬥、砲台、子彈、迴旋刃、鏈上的敵人 |
+| `scripts/screens/` | 登入與大廳畫面 |
+| `scripts/core/` | 多語系、存檔、帳號連線、畫面切換 |
+| `scripts/data/` | 武器、卡牌、關卡數值公式（讀 `data/balance.json`） |
+| `scripts/ui/` | 戰鬥介面、抽卡、語言選單、共用介面元件 |
+| `data/balance.json` | 所有數值，遊戲與伺服器共用，調難度改這裡 |
+| `server/` | 帳號存檔伺服器與測試 |
+| `i18n/` | 字串表、語系設定、產生的翻譯檔、核心字型 |
+| `tools/` | 字串、字型、平衡模擬、截圖的工具 |
+| `assets/art/` | 美術素材，檔名對上就會自動換掉佔位圖形 |
+| `tests/` | 自動測試 |
 
-自動測試(不開視窗,確認遊戲能跑、能過關也會輸):
+## 自動測試
 
 ```
-godot --headless --fixed-fps 60 --script res://tests/smoke_test.gd -- bot
-godot --headless --fixed-fps 60 --script res://tests/smoke_test.gd -- idle
+godot --headless --fixed-fps 60 --script res://tests/flow_test.gd       # 登入→大廳→戰鬥→結算→升級
+godot --headless --script res://tests/i18n_test.gd                      # 翻譯齊全、數字格式、語言包
+python3 -m unittest discover -s server/tests                            # 伺服器（設 GODOT 會一起比對兩邊的數值公式）
+GODOT=<godot> python3 tools/run_balance.py --stages 1-200/10 --offsets=0,-10   # 200 關平衡模擬
 ```
+
+連伺服器測試：先啟動伺服器，再加上環境變數 `EARTH_DEFENSE_SERVER=http://127.0.0.1:8787`。

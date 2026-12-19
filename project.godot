@@ -11,10 +11,17 @@ config_version=5
 [application]
 
 config/name="地球保衛戰 Earth Defense"
-config/description="直向 2D 休閒波次射擊：第一階段核心原型"
-run/main_scene="res://scenes/main.tscn"
+config/description="直向 2D 休閒射擊防守：蛇行敵人鏈、寶箱怪抽卡"
+run/main_scene="res://scenes/login.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+I18n="*res://scripts/core/i18n.gd"
+PlayerData="*res://scripts/core/player_data.gd"
+AccountService="*res://scripts/core/account_service.gd"
+GameFlow="*res://scripts/core/game_flow.gd"
 
 [display]
 
@@ -25,6 +32,16 @@ window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 window/handheld/orientation=1
+
+[earth_defense]
+
+server_url=""
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/po/en.po", "res://i18n/po/zh_TW.po", "res://i18n/po/zh_CN.po", "res://i18n/po/ja.po", "res://i18n/po/ko.po", "res://i18n/po/vi.po")
+locale/fallback="en"
+rendering/root_node_auto_translate=false
 
 [input_devices]
 

@@ -20,7 +20,9 @@ const CELL_SCENE := preload("res://scenes/chain_cell.tscn")
 var curve: Curve2D
 var path_length := 0.0
 var head_progress := 0.0
-var speed := 45.0
+var speed := 55.0
+## 冰凍力場等效果會調低這個倍率。
+var speed_multiplier := 1.0
 var rush_until := 0.0
 var total_cells := 0
 
@@ -28,26 +30,26 @@ var _cells: Array[ChainCell] = []
 var _running := false
 
 
-func start(stage: Dictionary) -> void:
+## params 來自 Balance.stage_params()。
+func start(params: Dictionary) -> void:
 	for cell in _cells:
 		if is_instance_valid(cell):
 			cell.queue_free()
 	_cells.clear()
 
-	curve = ChainPath.build(int(stage["rows"]))
+	curve = ChainPath.build(int(params["rows"]))
 	path_length = curve.get_baked_length()
-	speed = float(stage["speed"])
-	rush_until = path_length * float(stage["rush_ratio"])
+	speed = float(params["speed"])
+	speed_multiplier = 1.0
+	rush_until = path_length * float(params["rush_ratio"])
 	head_progress = 0.0
-	total_cells = int(stage["cells"])
-	var chests: Array = stage["chests"]
+	var hps: Array = params["hps"]
+	var kinds: Array = params["kinds"]
+	var resist := float(params.get("resist_multiplier", 0.5))
+	total_cells = hps.size()
 	for i in total_cells:
-		var hp := float(stage["hp_base"]) + float(stage["hp_growth"]) * i
-		var chest := chests.has(i)
-		if chest:
-			hp *= float(stage["chest_hp_x"])
 		var cell := CELL_SCENE.instantiate() as ChainCell
-		cell.setup(roundi(hp), chest, spacing * i)
+		cell.setup(int(hps[i]), String(kinds[i]), spacing * i, resist)
 		cell.position = curve.sample_baked(0.0)
 		cell.died.connect(_on_cell_died)
 		add_child(cell)
@@ -79,25 +81,44 @@ func danger_ratio() -> float:
 	return clampf(front_progress() / path_length, 0.0, 1.0)
 
 
-## 最前面那隻還活著、已進場的怪物（自動測試用）。
+## 已進場的怪，從最前面排到最後面。
+func cells_from_front() -> Array[ChainCell]:
+	var list: Array[ChainCell] = []
+	for cell in _cells:
+		if cell.is_targetable():
+			list.append(cell)
+	list.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.progress > b.progress)
+	return list
+
+
+## 最前面那隻還活著、已進場的怪物。
 func front_cell() -> ChainCell:
 	var best: ChainCell = null
-	var best_d := -INF
 	for cell in _cells:
-		var d := head_progress - cell.offset
-		if cell.on_path and d > best_d:
-			best_d = d
+		if cell.is_targetable() and (best == null or cell.progress > best.progress):
 			best = cell
 	return best
+
+
+## 範圍內所有可被攻擊的怪。
+func cells_near(center: Vector2, radius: float) -> Array[ChainCell]:
+	var list: Array[ChainCell] = []
+	var r2 := (radius + ChainCell.RADIUS) * (radius + ChainCell.RADIUS)
+	for cell in _cells:
+		if cell.is_targetable() and cell.position.distance_squared_to(center) <= r2:
+			list.append(cell)
+	return list
 
 
 func _physics_process(delta: float) -> void:
 	if not _running or curve == null:
 		return
-	head_progress += (rush_speed if head_progress < rush_until else speed) * delta
+	var v := rush_speed if head_progress < rush_until else speed * speed_multiplier
+	head_progress += v * delta
 	var front := -INF
 	for cell in _cells:
 		var d := head_progress - cell.offset
+		cell.progress = d
 		if d < 0.0:
 			cell.set_on_path(false)
 			continue
@@ -122,7 +143,6 @@ func _on_cell_died(cell: ChainCell) -> void:
 func _draw() -> void:
 	if curve == null:
 		return
-	# 路線軌道（佔位；之後可換成美術的地形）
 	# 用不透明色畫，轉角重疊處才不會出現深淺不一的接縫；轉角補圓讓接頭變圓。
 	var pts := curve.get_baked_points()
 	var track := Color(0.08, 0.11, 0.22)

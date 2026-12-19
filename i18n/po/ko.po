@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Quality: machine\n"
+"X-Generator: tools/i18n/build_i18n.py (do not edit; edit i18n/strings.csv)\n"
+
+msgid "account.connecting"
+msgstr "연결 중…"
+
+msgid "account.not_logged_in"
+msgstr "로그인하지 않음"
+
+msgid "account.offline_lost"
+msgstr "오프라인 (연결 끊김, 진행 상황은 기기에 저장)"
+
+msgid "account.offline_no_server"
+msgstr "오프라인 (서버 미설정)"
+
+#. {code} 是 HTTP 狀態碼
+msgid "account.offline_server_error"
+msgstr "오프라인 (서버 오류 {code})"
+
+msgid "account.offline_unreachable"
+msgstr "오프라인 (서버에 연결할 수 없음)"
+
+msgid "account.online"
+msgstr "온라인"
+
+#. 標誌下的副標
+msgid "app.subtitle"
+msgstr "EARTH DEFENSE"
+
+#. 遊戲名稱
+msgid "app.title"
+msgstr "어스 디펜스"
+
+#. 版本，{version} 是版本號
+msgid "app.version"
+msgstr "v{version} 프로토타입"
+
+msgid "battle.all_clear"
+msgstr "모든 스테이지 클리어!"
+
+msgid "battle.cleared"
+msgstr "클리어!"
+
+msgid "battle.danger"
+msgstr "방어선 위험도"
+
+msgid "battle.defeat"
+msgstr "방어선 붕괴"
+
+msgid "battle.defeat_tip"
+msgstr "포대를 강화하거나 다른 무기로 도전하세요"
+
+msgid "battle.first_clear"
+msgstr "첫 클리어 보상!"
+
+msgid "battle.give_up"
+msgstr "포기하고 로비로"
+
+#. {gold} 是金幣
+msgid "battle.gold_gained"
+msgstr "획득 골드 {gold}"
+
+msgid "battle.lobby"
+msgstr "로비로"
+
+msgid "battle.next"
+msgstr "다음 스테이지"
+
+msgid "battle.paused"
+msgstr "일시정지"
+
+msgid "battle.rejected"
+msgstr "서버가 이 결과를 거부했습니다 (보상 없음)"
+
+#. {left} 剩餘，{total} 總數
+msgid "battle.remaining"
+msgstr "남은 적 {left} / {total}"
+
+msgid "battle.replay_note"
+msgstr "재클리어: 보상 40%"
+
+msgid "battle.result_wait"
+msgstr "정산 중…"
+
+msgid "battle.resume"
+msgstr "계속"
+
+msgid "battle.retry"
+msgstr "다시 도전"
+
+#. {n} 是關卡編號
+msgid "battle.stage_clear"
+msgstr "스테이지 {n} 클리어!"
+
+#. {weapon} 武器名
+msgid "battle.weapon_line"
+msgstr "{weapon} ({tag})  포대 Lv {level}"
+
+msgid "common.close"
+msgstr "닫기"
+
+#. 沒輸入名稱時的預設暱稱
+msgid "common.default_nickname"
+msgstr "사령관"
+
+#. 清單項目之間的分隔符號
+msgid "common.list_separator"
+msgstr ", "
+
+#. 傷害屬性
+msgid "damage.energy"
+msgstr "에너지"
+
+#. 傷害屬性
+msgid "damage.explosive"
+msgstr "폭발"
+
+#. 傷害屬性
+msgid "damage.kinetic"
+msgstr "운동"
+
+msgid "language.download_failed"
+msgstr "언어 팩을 받을 수 없어 시스템 글꼴로 표시합니다"
+
+msgid "language.downloading"
+msgstr "언어 팩 다운로드 중…"
+
+#. 語言選單標題
+msgid "language.title"
+msgstr "언어 선택"
+
+#. {gold} 是金幣數量
+msgid "lobby.gold"
+msgstr "골드 {gold}"
+
+msgid "lobby.logout"
+msgstr "로그아웃"
+
+#. {n} 是數量
+msgid "lobby.stage_armored"
+msgstr "장갑 {n}"
+
+#. 複數：{n} 隻怪物
+msgid "lobby.stage_cells"
+msgid_plural "lobby.stage_cells.plural"
+msgstr[0] "적 {n}마리"
+
+#. 複數：{n} 個寶箱
+msgid "lobby.stage_chests"
+msgid_plural "lobby.stage_chests.plural"
+msgstr[0] "보물상자 {n}"
+
+msgid "lobby.stage_cleared"
+msgstr "클리어함 (재도전 보상 40%)"
+
+msgid "lobby.stage_new"
+msgstr "미클리어"
+
+#. {n} 是數量
+msgid "lobby.stage_shielded"
+msgstr "보호막 {n}"
+
+msgid "lobby.start"
+msgstr "출격"
+
+#. {need} 建議等級，{mine} 目前等級
+msgid "lobby.suggested"
+msgstr "권장 포대 Lv {need} (현재 Lv {mine})"
+
+#. {level} 是等級
+msgid "lobby.turret_level"
+msgstr "포대 Lv {level}"
+
+#. {from} 目前倍率，{to} 升級後倍率
+msgid "lobby.turret_power"
+msgstr "화력 ×{from} → ×{to}"
+
+#. {mult} 是倍率
+msgid "lobby.turret_power_max"
+msgstr "화력 ×{mult} (최대 레벨)"
+
+msgid "lobby.upgrade"
+msgstr "강화"
+
+#. {cost} 是金幣
+msgid "lobby.upgrade_cost"
+msgstr "{cost} 골드"
+
+msgid "lobby.upgrade_max"
+msgstr "최대"
+
+msgid "lobby.weapon_in_use"
+msgstr "장착 중"
+
+msgid "lobby.weapon_locked"
+msgstr "잠김"
+
+#. {type} 傷害屬性、{pattern} 攻擊型態
+msgid "lobby.weapon_tag"
+msgstr "{type} · {pattern}"
+
+#. {n} 是關卡編號
+msgid "lobby.weapon_unlock_at"
+msgstr "스테이지 {n} 클리어 후 해제"
+
+msgid "lobby.weapons"
+msgstr "주무기"
+
+msgid "lobby.weapons_hint"
+msgstr "장갑은 운동, 보호막은 에너지에 강함. 폭발은 모두에 유효"
+
+msgid "login.name_label"
+msgstr "사령관 이름"
+
+msgid "login.name_placeholder"
+msgstr "최대 12자"
+
+msgid "login.server_none"
+msgstr "서버 미설정: 진행 상황은 이 기기에 저장됩니다"
+
+#. {url} 是伺服器網址
+msgid "login.server_url"
+msgstr "서버: {url}"
+
+msgid "login.signing_in"
+msgstr "로그인 중…"
+
+msgid "login.start"
+msgstr "시작"
+
+#. 攻擊型態
+msgid "pattern.area"
+msgstr "범위"
+
+#. 攻擊型態
+msgid "pattern.direct"
+msgstr "직사"
+
+#. 攻擊型態
+msgid "pattern.pierce"
+msgstr "관통"
+
+#. 攻擊型態
+msgid "pattern.spread"
+msgstr "확산"
+
+msgid "picker.held"
+msgstr "보유 스킬"
+
+#. {from} → {to} 等級
+msgid "picker.level_up"
+msgstr "Lv {from} → {to}"
+
+msgid "picker.new"
+msgstr "새 스킬"
+
+msgid "picker.title"
+msgstr "보물상자 오픈! 카드를 한 장 고르세요"
+
+msgid "skill.blade.desc"
+msgstr "모든 것을 관통하는 회전 칼날을 주기적으로 발사 (운동)"
+
+msgid "skill.blade.name"
+msgstr "회전 칼날"
+
+msgid "skill.burst.desc"
+msgstr "주무기 명중 시 작은 폭발로 주변 적에 피해 (폭발)"
+
+msgid "skill.burst.name"
+msgstr "폭렬 탄두"
+
+msgid "skill.crit.desc"
+msgstr "주무기 12% 확률로 2.5배 피해 (레벨당 +12%)"
+
+msgid "skill.crit.name"
+msgstr "치명타 칩"
+
+msgid "skill.drone.desc"
+msgstr "드론이 맨 앞의 적을 자동 추적 사격 (에너지), Lv3부터 2대"
+
+msgid "skill.drone.name"
+msgstr "위성 드론"
+
+msgid "skill.frost.desc"
+msgstr "적 행렬 이동 속도 -10%"
+
+msgid "skill.frost.name"
+msgstr "냉동 역장"
+
+msgid "skill.lightning.desc"
+msgstr "주기적으로 맨 앞의 적을 때리고 2마리에 연쇄 (레벨당 +1, 에너지)"
+
+msgid "skill.lightning.name"
+msgstr "연쇄 번개"
+
+msgid "skill.pierce.desc"
+msgstr "주무기 탄환이 적 1마리 더 관통"
+
+msgid "skill.pierce.name"
+msgstr "철갑탄"
+
+msgid "skill.power.desc"
+msgstr "모든 피해 +30%"
+
+msgid "skill.power.name"
+msgstr "강화 탄두"
+
+msgid "skill.rapid.desc"
+msgstr "주무기 연사 속도 +25%"
+
+msgid "skill.rapid.name"
+msgstr "연사 모듈"
+
+msgid "skill.spread.desc"
+msgstr "주무기 발사 수 +1"
+
+msgid "skill.spread.name"
+msgstr "확산 모듈"
+
+#. 卡牌分類
+msgid "skillcat.area"
+msgstr "범위"
+
+#. 卡牌分類
+msgid "skillcat.ballistic"
+msgstr "탄도"
+
+#. 卡牌分類
+msgid "skillcat.control"
+msgstr "제어"
+
+#. 卡牌分類
+msgid "skillcat.stat"
+msgstr "강화"
+
+#. 卡牌分類
+msgid "skillcat.summon"
+msgstr "소환"
+
+#. 每 10 關一次的檢定關
+msgid "stage.checkpoint"
+msgstr "시험 스테이지"
+
+#. {n} 是關卡編號
+msgid "stage.title"
+msgstr "스테이지 {n}"
+
+msgid "weapon.beam.desc"
+msgstr "에너지탄이 적 2마리 관통, 장갑에 강함"
+
+msgid "weapon.beam.name"
+msgstr "빔 캐논"
+
+msgid "weapon.cannon.desc"
+msgstr "빠른 단발 사격, 안정적"
+
+msgid "weapon.cannon.name"
+msgstr "기관포"
+
+msgid "weapon.missile.desc"
+msgstr "느리지만 명중 시 폭발해 주변 적에 피해, 장갑과 보호막 무시"
+
+msgid "weapon.missile.name"
+msgstr "미사일 포드"
+
+msgid "weapon.scatter.desc"
+msgstr "부채꼴로 4발 발사, 적이 많을 때 유리"
+
+msgid "weapon.scatter.name"
+msgstr "산탄포"
+

@@ -24,18 +24,16 @@ static func texture(id: String) -> Texture2D:
 
 
 ## 把貼圖置中畫在 size 大小的方框內；沒有貼圖時回傳 false。
-static func draw_centered(canvas: CanvasItem, id: String, size: Vector2, modulate := Color.WHITE) -> bool:
+static func draw_centered(canvas: CanvasItem, id: String, size: Vector2, modulate := Color.WHITE, center := Vector2.ZERO) -> bool:
 	var tex := texture(id)
 	if tex == null:
 		return false
-	canvas.draw_texture_rect(tex, Rect2(-size * 0.5, size), false, modulate)
+	canvas.draw_texture_rect(tex, Rect2(center - size * 0.5, size), false, modulate)
 	return true
 
 
-## 大數字縮寫：1234 -> 1.2K，2500000 -> 2.5M。
+## 大數字縮寫，依目前語系：英文 12.3K、中文 12.3萬、韓文 12.3만（見 I18n.format_compact）。
 static func format_number(value: int) -> String:
-	if value >= 1_000_000:
-		return "%.1fM" % (value / 1_000_000.0)
-	if value >= 10_000:
-		return "%.1fK" % (value / 1000.0)
-	return str(value)
+	var tree := Engine.get_main_loop() as SceneTree
+	var i18n: Node = tree.root.get_node_or_null("I18n") if tree else null
+	return i18n.format_compact(value) if i18n else str(value)
