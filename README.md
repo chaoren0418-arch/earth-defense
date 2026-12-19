@@ -33,7 +33,7 @@
 
 ## 目前狀態
 
-成型版 0.6.1：六個階段都完成，可以試玩（Android APK 或瀏覽器）。評估見 [docs/PHASE_REVIEW_06.md](docs/PHASE_REVIEW_06.md)
+成型版 0.6.2：六個階段都完成，可以試玩（Android APK 或瀏覽器）。評估見 [docs/PHASE_REVIEW_06.md](docs/PHASE_REVIEW_06.md)
 （各階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)、[04](docs/PHASE_REVIEW_04.md)、[05](docs/PHASE_REVIEW_05.md)）。
 玩法與所有數字規則見 [docs/GAME_GUIDE.md](docs/GAME_GUIDE.md)；每個畫面的點擊審查見 [docs/FLOW_AUDIT.md](docs/FLOW_AUDIT.md)（截圖在 `docs/screenshots/audit/`）。
 第一～六階段都已合併進 `main`。

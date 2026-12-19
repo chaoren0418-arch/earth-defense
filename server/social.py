@@ -373,7 +373,8 @@ class Social:
             info = balance.raid_info(raid["seed"], raid["level"], phase)
             return {"battle_id": sid, "raid": info}
 
-    def finish_attempt(self, pid: str, sid: str, damage: int, duration: float, now: float, power: float) -> dict:
+    def finish_attempt(self, pid: str, sid: str, damage: int, duration: float, now: float, power: float,
+                       trust_client_time: bool = False) -> dict:
         with self.lock:
             row = self._one("SELECT raid_id, started_at, used FROM raid_sessions WHERE id = ? AND player_id = ?", (sid, pid))
             if row is None or row[2]:
@@ -382,6 +383,9 @@ class Social:
             rid, started = row[0], float(row[1])
             raid = self._raid_row(rid)
             elapsed = min(now - started, max(0.0, float(duration)))
+            if trust_client_time:
+                # 只有測試用旗標 --trust-client-time 會走這裡：自動測試用固定影格跑，真實時間比遊戲時間短很多
+                elapsed = max(0.0, float(duration))
             cap = balance.raid_damage_cap(raid["level"], power, elapsed)
             accepted = max(0, min(int(damage), cap))
             killed = False

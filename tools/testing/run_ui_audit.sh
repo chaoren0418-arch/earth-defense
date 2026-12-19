@@ -9,6 +9,10 @@ OUT="${1:-$ROOT/build/audit}"
 mkdir -p "$OUT"
 cd "$ROOT"
 "$GODOT" --headless --import >/dev/null 2>&1
+# 拿掉系統字型：網頁版沒有系統字型可以退回，審查要在同樣的條件下看得出中文有沒有變方塊
+FC="$(mktemp -d)"
+printf '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>/nonexistent-fonts</dir><cachedir>%s/cache</cachedir></fontconfig>\n' "$FC" >"$FC/fonts.conf"
+export FONTCONFIG_FILE="$FC/fonts.conf"
 RUN=(xvfb-run -a -s "-screen 0 1080x1920x24" "$GODOT" --path . --rendering-driver opengl3 --fixed-fps 60 --script res://tools/testing/ui_audit.gd)
 SHOT_DIR="$OUT" "${RUN[@]}" >"$OUT/run_dev.log" 2>&1
 DEV=$?

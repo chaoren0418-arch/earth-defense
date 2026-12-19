@@ -6,9 +6,9 @@
       "locales": [
         "zh_TW"
       ],
-      "chars": 6009,
-      "size": 923684,
-      "sha256": "ced67e0d8cc4af0f7df7024f88c674336e5f4376884ea69015ada713e6d3009e"
+      "chars": 6010,
+      "size": 923748,
+      "sha256": "c7d73346a4611ac27a4f0457476dae197d755e5d240b398a6562cf11fc27f4d1"
     },
     "hans": {
       "file": "hans.pck",
@@ -16,8 +16,8 @@
         "zh_CN"
       ],
       "chars": 4494,
-      "size": 619300,
-      "sha256": "5565b7e66cc46d77968b1764433fe5396925c7cec7e8c4ed469ba7064906ae90"
+      "size": 619844,
+      "sha256": "07d276197074a3ed75e4c7143aae9862a483bb75b5244e1de21589694b3a1612"
     },
     "ja": {
       "file": "ja.pck",
@@ -25,8 +25,8 @@
         "ja"
       ],
       "chars": 3682,
-      "size": 499360,
-      "sha256": "2fd1783d18761ac97f84d784d2c06ac14590b083c79af8a551048016d9062c67"
+      "size": 499136,
+      "sha256": "3a4e3ab5368e106af8032befb9ee90dbe68da28f2dbe7bb1cbb424248c3f5a12"
     },
     "ko": {
       "file": "ko.pck",
@@ -34,8 +34,8 @@
         "ko"
       ],
       "chars": 3359,
-      "size": 240448,
-      "sha256": "b49067c02e7c459ee03a691226f0b8b409cff02f8b9aaf232138fbef37ce893d"
+      "size": 240320,
+      "sha256": "7b181d9a123d6f626387f8cc6ee28009be6aa1ef3c03480a70f19e8af4ff1b5a"
     }
   }
 }

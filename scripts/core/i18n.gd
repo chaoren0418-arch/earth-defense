@@ -210,9 +210,18 @@ func pack_file(pack: String) -> String:
 
 
 ## 載入語言包（已在本機的話）。回傳是否成功。
+## 開放中的語系（目前是繁體中文）字型內建在遊戲裡（i18n/fonts/pack_<pack>.woff2），不用下載；
+## 網頁版沒有系統字型可以退回，字型沒載到中文就會變成方塊。
 func load_pack(pack: String) -> bool:
 	if has_pack(pack):
 		return true
+	var bundled := FONT_DIR.path_join("pack_%s.woff2" % pack)
+	if ResourceLoader.exists(bundled):
+		var bf := load(bundled) as FontFile
+		if bf:
+			_loaded_packs[pack] = bf
+			_rebuild_font()
+			return true
 	var path := pack_file(pack)
 	if path == "" or not ProjectSettings.load_resource_pack(path, false):
 		return false
@@ -286,6 +295,14 @@ func _rebuild_font() -> void:
 	fallbacks.append(SystemFont.new())
 	_font.fallbacks = fallbacks
 	ThemeDB.fallback_font = _font
+	# 介面元件用的是預設主題的字型（引擎內建的拉丁字型），不會看 fallback_font：
+	# 一定要把預設主題的字型也換成這套，否則沒有系統字型的平台（網頁版）中文會變成方塊。
+	var theme := ThemeDB.get_default_theme()
+	if theme:
+		theme.default_font = _font
+	var project_theme := ThemeDB.get_project_theme()
+	if project_theme:
+		project_theme.default_font = _font
 
 
 func font() -> Font:
