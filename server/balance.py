@@ -148,16 +148,19 @@ def cell_kind(stage: int, index: int, chest_indices: list, mechs: list | None = 
     return "normal"
 
 
-def stage_hp_x(stage: int, difficulty: str = "normal") -> float:
-    x = float(layout(stage).get("hp_x", 1.0))
-    for mid in mechanics(stage, difficulty):
+def stage_hp_x(stage: int, difficulty: str = "normal", variant: dict | None = None) -> float:
+    variant = variant or {}
+    x = float(layouts().get(str(variant.get("layout", layout_id(stage))), layout(stage)).get("hp_x", 1.0))
+    for mid in variant.get("mechanics", mechanics(stage, difficulty)):
         x *= float(mechanic(mid).get("hp_x", 1.0))
     x *= weapon_multiplier(expected_weapon_level(stage))
     x *= float(difficulty_info(difficulty)["hp_x"])
     return x
 
 
-def stage_params(stage: int, difficulty: str = "normal") -> dict:
+def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = None) -> dict:
+    """variant 可換掉路線（layout）和機制（mechanics），每日挑戰用；血量倍率跟著換。"""
+    variant = variant or {}
     c = config()["stage"]
     s = max(1, int(stage))
     cells = min(int(c["cells_max"]), int(c["cells_base"]) + int(math.floor(float(c["cells_per_stage"]) * (s - 1))))
@@ -165,14 +168,18 @@ def stage_params(stage: int, difficulty: str = "normal") -> dict:
     speed *= float(difficulty_info(difficulty)["speed_x"])
     hp_head = float(c["hp_base"]) * float(c["hp_growth_per_stage"]) ** (s - 1)
     if is_checkpoint(s):
-        hp_head *= float(c["checkpoint_hp_x"])
+        hp_head *= float(c["checkpoint_hp_x"]) + float(c.get("checkpoint_hp_x_per_stage", 0.0)) * s
+        # 多條龍的關主關路線短、同時要顧好幾條，另外再降血；第二種機制加入後再降一點。
+        hp_head *= float(c.get("checkpoint_layout_hp_x", {}).get(layout_id(s), 1.0))
+        if s >= int(config()["mechanics"]["boss_second_from"]):
+            hp_head *= float(c.get("checkpoint_second_hp_x", 1.0))
     early = c.get("early_hp_x", [])
     if s <= len(early):
         hp_head *= float(early[s - 1])
-    hp_head *= stage_hp_x(s, difficulty)
+    hp_head *= stage_hp_x(s, difficulty, variant)
     chests_n = min(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) // int(c["chests_every_stages"]))
     chests = [int(round((k + 0.5) * cells * 0.85 / chests_n)) for k in range(chests_n)]
-    mechs = mechanics(s, difficulty)
+    mechs = list(variant.get("mechanics", mechanics(s, difficulty)))
     hps, kinds = [], []
     for i in range(cells):
         kind = cell_kind(s, i, chests, mechs)
@@ -180,7 +187,7 @@ def stage_params(stage: int, difficulty: str = "normal") -> dict:
         if kind == "chest":
             hp *= float(c["chest_hp_x"])
         elif kind == "boss":
-            hp = hp_head * float(c["boss_hp_x"])
+            hp = hp_head * (float(c["boss_hp_x"]) + float(c.get("boss_hp_x_per_stage", 0.0)) * s)
         hps.append(max(1, int(round(hp))))
         kinds.append(kind)
     return {
@@ -195,7 +202,7 @@ def stage_params(stage: int, difficulty: str = "normal") -> dict:
         "kinds": kinds,
         "checkpoint": is_checkpoint(s),
         "boss": has_boss(s),
-        "layout": layout_id(s),
+        "layout": str(variant.get("layout", layout_id(s))),
         "mechanics": mechs,
         "spacing": float(config()["layouts"]["spacing"]),
     }
@@ -383,7 +390,9 @@ def power_level(turret_level: int, weapon_level: int) -> float:
 def recommended_power(stage: int, difficulty: str = "normal") -> float:
     per = float(config()["economy"]["turret_damage_per_level"])
     p = power_level(expected_turret_level(stage), expected_weapon_level(stage))
-    return p + math.log(float(difficulty_info(difficulty)["hp_x"])) / math.log(per)
+    # power_extra：怪物變快、多出來的機制，血量倍率算不到的部分（由模擬校準）
+    info = difficulty_info(difficulty)
+    return p + math.log(float(info["hp_x"])) / math.log(per) + float(info.get("power_extra", 0))
 
 
 @lru_cache(maxsize=512)
@@ -404,10 +413,10 @@ def track_lengths(layout_name: str, rows: int) -> list:
     return entry.get(str(rows), entry.get("*", [7000.0]))
 
 
-def min_clear_seconds(stage: int, difficulty: str = "normal") -> float:
+def min_clear_seconds(stage: int, difficulty: str = "normal", variant: dict | None = None) -> float:
     """最後一隻怪物進場的最快時間 × 寬限比例。再強也不可能比這個快。"""
-    p = stage_params(stage, difficulty)
-    tracks = layout(stage)["tracks"]
+    p = stage_params(stage, difficulty, variant)
+    tracks = layouts()[p["layout"]]["tracks"]
     assign = assign_tracks(int(p["cells"]), [float(t["share"]) for t in tracks])
     last_index = [-1] * len(tracks)
     for t, k in assign:
@@ -491,3 +500,52 @@ def shop_offers(player_id: str, day: str, highest_cleared: int, owned: list) -> 
 
 def item_info(item_id: str) -> dict:
     return config()["items"].get(item_id, {})
+
+
+# --- 每日挑戰 -------------------------------------------------------------
+# 每天（UTC）一關：用玩家普通難度打到的進度當關卡、換成當天的路線和 2 種機制，
+# 一天只領一次獎勵（寶石、金幣、碎片）。沒解鎖回傳空字典。
+
+def challenge_config() -> dict:
+    return config()["challenge"]
+
+
+def challenge_info(day: str, highest: int) -> dict:
+    c = challenge_config()
+    if highest < int(c["unlock_stage"]):
+        return {}
+    stage = max(1, min(int(highest), max_stage()))
+    if is_checkpoint(stage):
+        stage -= 1
+    pool = c["layouts"]
+    lay = str(pool[fnv1a32("chal-l|" + day) % len(pool)])
+    unlocked = [str(m) for m in config()["mechanics"]["order"] if stage >= int(mechanic(m)["from"])]
+    if not unlocked:
+        unlocked = [str(config()["mechanics"]["order"][0])]
+    mechs = []
+    h = fnv1a32("chal-m|" + day)
+    for k in range(min(int(c["mechanics"]), len(unlocked))):
+        left = [x for x in unlocked if x not in mechs]
+        mechs.append(left[(h >> (k * 5)) % len(left)])
+    weapon = reward_weapon(stage)
+    return {
+        "day": day,
+        "stage": stage,
+        "layout": lay,
+        "mechanics": mechs,
+        "rewards": {
+            "gold": int(round(first_clear_gold(stage) * float(c["gold_x"]))),
+            "gems": int(c["gems"]),
+            "shards": {weapon: int(c["shards"])},
+        },
+    }
+
+
+def challenge_params(info: dict) -> dict:
+    p = stage_params(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+    p["challenge"] = True
+    return p
+
+
+def challenge_min_seconds(info: dict) -> float:
+    return min_clear_seconds(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})

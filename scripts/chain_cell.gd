@@ -26,6 +26,8 @@ const ART_IDS := {
 }
 const SIZES := {"boss": 68.0, "mini": 30.0}
 
+## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
+var labels_by_chain := false
 var max_hp := 1
 var hp := 1
 var kind := "normal"
@@ -173,6 +175,13 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius + 6, 0.0, TAU, 24, Color(0.55, 0.9, 1.0, 0.8), 4.0)
 	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp:
 		draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
+	if not labels_by_chain:
+		draw_label(self, Vector2.ZERO)
+
+
+## 血量數字。平常由 Chain 的文字層一次畫完所有怪物的數字（同一張字型貼圖可以合併成少數幾次繪圖呼叫，
+## 手機上比每隻怪物各畫一次省很多）；單獨使用時畫在自己身上。
+func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	var font := ThemeDB.fallback_font
 	var text := Art.format_number(hp)
 	var base := 34
@@ -181,9 +190,9 @@ func _draw() -> void:
 	elif kind == "boss":
 		base = 46
 	var size := base if text.length() <= 3 else (base - 6 if text.length() <= 5 else base - 10)
-	var pos := Vector2(-radius, size * 0.35)
-	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
-	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
+	var pos := at + Vector2(-radius, size * 0.35)
+	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
+	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
 
 
 func _draw_placeholder() -> void:

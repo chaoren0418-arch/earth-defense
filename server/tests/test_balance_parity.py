@@ -65,6 +65,17 @@ class BalanceParityTest(unittest.TestCase):
             with self.subTest(args=g["args"]):
                 self.assertEqual(g["offers"], balance.shop_offers(*g["args"]))
 
+    def test_challenges_match(self):
+        for g in self.dump["challenges"]:
+            with self.subTest(day=g["day"], highest=g["highest"]):
+                info = balance.challenge_info(g["day"], g["highest"])
+                self.assertEqual(g["info"], info)
+                if info:
+                    p = balance.challenge_params(info)
+                    self.assertEqual(g["hps"], p["hps"])
+                    self.assertEqual(g["kinds"], p["kinds"])
+                    self.assertAlmostEqual(g["min_seconds"], balance.challenge_min_seconds(info), places=6)
+
 
 if __name__ == "__main__":
     unittest.main()

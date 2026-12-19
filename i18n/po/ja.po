@@ -141,6 +141,44 @@ msgstr "{weapon} Lv {wlevel}　砲台 Lv {level}"
 msgid "battle.weapon_obtained"
 msgstr "新しい武器：{weapon}！"
 
+msgid "challenge.already_claimed"
+msgstr "本日は受け取り済み。今回は練習扱いです"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "チャレンジ成功！"
+
+msgid "challenge.desc"
+msgstr "毎日ルートと特殊ルール 2 つが変わります。ステージはノーマルの進行度に合わせます。1 日 1 回クリア報酬がもらえます。"
+
+msgid "challenge.done_today"
+msgstr "本日のチャレンジは完了。UTC 0 時に新しくなります"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "ノーマルでステージ {n} をクリアすると開放"
+
+msgid "challenge.reset_note"
+msgstr "毎日 UTC 0 時に更新。何度でも再挑戦できます"
+
+msgid "challenge.reward_claimed"
+msgstr "本日のチャレンジ報酬を受け取りました"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "クリア報酬：{list}"
+
+msgid "challenge.start"
+msgstr "挑戦する"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "デイリーチャレンジ"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "デイリーチャレンジ・ステージ {n}"
+
 msgid "common.close"
 msgstr "閉じる"
 
@@ -201,6 +239,18 @@ msgid "error.bad_weapon"
 msgstr "不明な武器です"
 
 #. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "チャレンジが更新されたため無効です"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "本日のチャレンジは完了しています"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "デイリーチャレンジはまだ開放されていません"
+
+#. 錯誤訊息
 msgid "error.implausible"
 msgstr "戦力がステージに比べ低すぎるため無効です"
 
@@ -227,6 +277,10 @@ msgstr "かけらが足りません"
 #. 錯誤訊息
 msgid "error.offline"
 msgstr "オフラインでは使えません"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "デイリーチャレンジはサーバー接続が必要です"
 
 #. 錯誤訊息
 msgid "error.offline_new_stage"
@@ -286,6 +340,10 @@ msgstr "バッグ"
 #. {prev} 是前一個難度名稱
 msgid "lobby.difficulty_locked"
 msgstr "先に{prev}のステージ 1 をクリアしてください"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "イベント"
 
 #. {gems} 是寶石數量
 msgid "lobby.gems"
@@ -543,6 +601,16 @@ msgstr "新スキル"
 
 msgid "picker.title"
 msgstr "宝箱オープン！カードを1枚選択"
+
+msgid "raid.desc"
+msgstr "仲間と 1 体の巨大モンスターを倒します。全員のダメージが共通の HP に入り、貢献度で報酬が決まります。本番サーバー開始後に開放。"
+
+msgid "raid.soon"
+msgstr "近日公開"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "チームレイド"
 
 #. 稀有度（藍）
 msgid "rarity.blue"

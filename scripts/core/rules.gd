@@ -57,6 +57,41 @@ static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cl
 	}
 
 
+## 每日挑戰（對應 server/app.py 的 challenge_today、challenge_done、apply_challenge）。
+static func challenge_today(profile: Dictionary, day: String) -> Dictionary:
+	return Balance.challenge_info(day, int(profile.get("progress", {}).get("normal", 0)))
+
+
+static func challenge_done(profile: Dictionary, day: String) -> bool:
+	var c: Dictionary = profile.get("challenge", {})
+	return String(c.get("day", "")) == day and bool(c.get("cleared", false))
+
+
+static func apply_challenge(profile: Dictionary, day: String, cleared: bool) -> Dictionary:
+	var info := challenge_today(profile, day)
+	var out := {"reward": 0, "gold": 0, "gems": 0, "shards": {}, "items": {}, "first_clear": false, "new_weapons": [], "challenge": true}
+	var stats: Dictionary = profile.get("stats", {})
+	stats["battles"] = int(stats.get("battles", 0)) + 1
+	profile["stats"] = stats
+	if not cleared or info.is_empty() or challenge_done(profile, day):
+		return out
+	stats["clears"] = int(stats.get("clears", 0)) + 1
+	var r: Dictionary = info["rewards"]
+	profile["gold"] = int(profile.get("gold", 0)) + int(r["gold"])
+	profile["gems"] = int(profile.get("gems", 0)) + int(r["gems"])
+	var new_weapons: Array = []
+	for w in r["shards"]:
+		new_weapons.append_array(Balance.add_shards(profile["weapons"], String(w), int(r["shards"][w])))
+	profile["challenge"] = {"day": day, "cleared": true}
+	out["reward"] = int(r["gold"])
+	out["gold"] = int(r["gold"])
+	out["gems"] = int(r["gems"])
+	out["shards"] = r["shards"].duplicate()
+	out["first_clear"] = true
+	out["new_weapons"] = new_weapons
+	return out
+
+
 static func upgrade_turret(profile: Dictionary) -> String:
 	var level := int(profile.get("turret_level", 1))
 	if level >= Balance.turret_level_max():

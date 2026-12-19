@@ -102,8 +102,10 @@ func _ready() -> void:
 
 	# 砲台升級與商店
 	UiKit.panel(self, Rect2(30, 1484, 1020, 150))
-	_turret_label = UiKit.label(self, "", Rect2(60, 1494, 430, 130), 30, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	_upgrade_button = UiKit.button(self, "", Rect2(500, 1500, 270, 118), 28, "primary")
+	_turret_label = UiKit.label(self, "", Rect2(60, 1494, 330, 130), 28, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	_upgrade_button = UiKit.button(self, "", Rect2(398, 1500, 244, 118), 26, "primary")
+	var events := UiKit.button(self, I18n.t("lobby.events"), Rect2(654, 1500, 118, 118), 28, "secondary")
+	events.pressed.connect(_open_events)
 	_upgrade_button.pressed.connect(_on_upgrade)
 	var bag := UiKit.button(self, I18n.t("lobby.backpack"), Rect2(782, 1500, 118, 118), 28, "secondary")
 	bag.pressed.connect(_open_backpack)
@@ -317,13 +319,11 @@ func _on_start() -> void:
 		return
 	_busy = true
 	_refresh()
-	var res: Dictionary = await AccountService.begin_battle(_stage, _difficulty, PlayerData.selected_weapon())
+	var err: String = await GameFlow.request_battle(_stage, _difficulty)
 	_busy = false
-	if not bool(res.get("ok", false)):
-		_show_error(String(res.get("error", "server")))
+	if err != "":
+		_show_error(err)
 		_refresh()
-		return
-	GameFlow.start_battle(_stage, _difficulty)
 
 
 func _on_logout() -> void:
@@ -372,6 +372,64 @@ func _open_shop() -> void:
 	var topup := UiKit.button(_sheet, I18n.t("shop.topup"), Rect2(240, y + 56, 600, 90), 32, "secondary")
 	topup.disabled = true
 	UiKit.label(_sheet, I18n.t("shop.gems_note"), Rect2(60, y + 150, 960, 80), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
+
+
+# --- 活動：每日挑戰（單人）、團隊討伐（之後） --------------------------------
+
+func _open_events() -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("lobby.events"))
+	var box := UiKit.panel(_sheet, Rect2(40, 310, 1000, 760))
+	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
+	UiKit.label(box, I18n.t("challenge.desc"), Rect2(30, 84, 940, 110), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	var info := PlayerData.challenge_today()
+	var start := UiKit.button(box, I18n.t("challenge.start"), Rect2(200, 610, 600, 120), 44, "primary")
+	start.pressed.connect(_on_challenge)
+	if info.is_empty():
+		UiKit.label(box, I18n.t("challenge.locked", {"n": int(Balance.challenge_config()["unlock_stage"])}), Rect2(30, 220, 940, 80), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
+		start.disabled = true
+	else:
+		var lay: Dictionary = Balance.layouts()[String(info["layout"])]
+		var parts: Array[String] = [I18n.t("stage.title", {"n": int(info["stage"])}), I18n.tn("lobby.stage_chains", (lay["tracks"] as Array).size())]
+		if not (lay["rocks"] as Array).is_empty():
+			parts.append(I18n.t("lobby.stage_rocks"))
+		UiKit.label(box, I18n.t("common.list_separator").join(parts), Rect2(30, 210, 940, 56), 34, HORIZONTAL_ALIGNMENT_LEFT)
+		var mechs: Array[String] = []
+		for m in info["mechanics"]:
+			mechs.append(I18n.t("mechanic.%s.name" % m))
+		UiKit.label(box, I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}), Rect2(30, 270, 940, 56), 30, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
+		var r: Dictionary = info["rewards"]
+		var rparts: Array[String] = [I18n.t("lobby.reward_gold", {"gold": Art.format_number(int(r["gold"]))}), I18n.t("lobby.reward_gems", {"n": int(r["gems"])})]
+		for w in r["shards"]:
+			rparts.append(I18n.t("lobby.reward_shards", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(r["shards"][w])}))
+		UiKit.label(box, I18n.t("challenge.rewards", {"list": I18n.t("common.list_separator").join(rparts)}), Rect2(30, 332, 940, 90), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD, true)
+		var need := Balance.recommended_power(int(info["stage"]), "normal")
+		var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
+		UiKit.label(box, I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)}), Rect2(30, 428, 940, 50), 28, HORIZONTAL_ALIGNMENT_LEFT,
+			Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
+		var state := I18n.t("challenge.done_today") if PlayerData.challenge_done_today() else I18n.t("challenge.reset_note")
+		if not AccountService.can_progress():
+			state = I18n.t("error.offline_challenge")
+		UiKit.label(box, state, Rect2(30, 490, 940, 100), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
+		start.disabled = _busy or PlayerData.challenge_done_today() or not AccountService.can_progress()
+	# 團隊討伐：多人一起打的特殊怪物，需要伺服器上線（第 3 階段）
+	var raid := UiKit.panel(_sheet, Rect2(40, 1090, 1000, 420))
+	UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 84, 940, 180), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	var soon := UiKit.button(raid, I18n.t("raid.soon"), Rect2(200, 280, 600, 110), 40, "secondary")
+	soon.disabled = true
+
+
+func _on_challenge() -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await GameFlow.request_challenge()
+	_busy = false
+	if err != "":
+		_close_sheet()
+		_show_error(err)
+		_refresh()
 
 
 # --- 背包 -----------------------------------------------------------------

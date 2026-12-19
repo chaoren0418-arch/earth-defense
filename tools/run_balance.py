@@ -46,7 +46,8 @@ def run_chunk(godot: str, stages: list[int], args) -> list[dict]:
         "offsets=" + args.offsets,
         "seeds=" + str(args.seeds),
         "bot=" + args.bot,
-    ]
+        "difficulties=" + args.difficulties,
+    ] + [x for x in args.extra]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
     rows = []
     for line in out.stdout.splitlines():
@@ -60,14 +61,14 @@ def run_chunk(godot: str, stages: list[int], args) -> list[dict]:
 def summarize(rows: list[dict]) -> str:
     groups = defaultdict(list)
     for r in rows:
-        groups[(r["stage"], r["weapon"], r["offset"])].append(r)
-    lines = ["關卡 武器 等級差 場數 過關率 平均時間 平均最大危險度"]
+        groups[(r["stage"], r.get("difficulty", "normal"), r["weapon"], r["offset"])].append(r)
+    lines = ["關卡 難度 武器 等級差 場數 過關率 平均時間 平均最大危險度"]
     for key in sorted(groups):
         g = groups[key]
         win = sum(r["cleared"] for r in g) / len(g)
         t = sum(r["time"] for r in g) / len(g)
         d = sum(r["max_danger"] for r in g) / len(g)
-        lines.append(f"{key[0]:>4} {key[1]:<8} {key[2]:>4} {len(g):>3} {win:6.0%} {t:7.1f} {d:7.2f}")
+        lines.append(f"{key[0]:>4} {key[1]:<6} {key[2]:<11} {key[3]:>4} {len(g):>3} {win:6.0%} {t:7.1f} {d:7.2f}")
     return "\n".join(lines)
 
 
@@ -78,6 +79,8 @@ def main():
     ap.add_argument("--offsets", default="0")
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--bot", default="chase")
+    ap.add_argument("--difficulties", default="normal")
+    ap.add_argument("--extra", nargs="*", default=[], help="額外傳給模擬的參數，例：layout=twin hp_x=0.8（校準用）")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--out", default="")
     ap.add_argument("--quiet", action="store_true")
@@ -94,7 +97,7 @@ def main():
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
-            for r in sorted(rows, key=lambda r: (r["stage"], r["weapon"], r["offset"], r["seed"])):
+            for r in sorted(rows, key=lambda r: (r["stage"], r.get("difficulty", ""), r["weapon"], r["offset"], r["seed"])):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     if not args.quiet:
         print(summarize(rows))

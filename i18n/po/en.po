@@ -141,6 +141,44 @@ msgstr "{weapon} Lv {wlevel}  Turret Lv {level}"
 msgid "battle.weapon_obtained"
 msgstr "New weapon: {weapon}!"
 
+msgid "challenge.already_claimed"
+msgstr "Already claimed today; this one was practice"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "Challenge cleared!"
+
+msgid "challenge.desc"
+msgstr "A new route and 2 special rules every day, at your Normal progress. Clear it once a day for rewards."
+
+msgid "challenge.done_today"
+msgstr "Today's challenge is done. A new one starts at 00:00 UTC"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "Unlocks after clearing Stage {n} on Normal"
+
+msgid "challenge.reset_note"
+msgstr "Changes daily at 00:00 UTC; retry as often as you like"
+
+msgid "challenge.reward_claimed"
+msgstr "Today's challenge reward claimed"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "Clear reward: {list}"
+
+msgid "challenge.start"
+msgstr "Start challenge"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "Daily Challenge"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "Daily Challenge · Stage {n}"
+
 msgid "common.close"
 msgstr "Close"
 
@@ -201,6 +239,18 @@ msgid "error.bad_weapon"
 msgstr "Unknown weapon"
 
 #. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "The challenge changed; this run doesn't count"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "Today's challenge is already done"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "Daily Challenge isn't unlocked yet"
+
+#. 錯誤訊息
 msgid "error.implausible"
 msgstr "Your power is far below this stage; it doesn't count"
 
@@ -227,6 +277,10 @@ msgstr "Not enough shards"
 #. 錯誤訊息
 msgid "error.offline"
 msgstr "Not available offline; connect to the server"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "Daily Challenge needs the server"
 
 #. 錯誤訊息
 msgid "error.offline_new_stage"
@@ -286,6 +340,10 @@ msgstr "Bag"
 #. {prev} 是前一個難度名稱
 msgid "lobby.difficulty_locked"
 msgstr "Clear Stage 1 on {prev} first"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "Events"
 
 #. {gems} 是寶石數量
 msgid "lobby.gems"
@@ -546,6 +604,16 @@ msgstr "New skill"
 
 msgid "picker.title"
 msgstr "Chest opened! Pick a card"
+
+msgid "raid.desc"
+msgstr "Fight one giant monster with teammates: everyone's damage goes into one shared HP bar, and rewards follow contribution. Opens once the live server is up."
+
+msgid "raid.soon"
+msgstr "Coming soon"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "Team Raid"
 
 #. 稀有度（藍）
 msgid "rarity.blue"

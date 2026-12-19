@@ -141,6 +141,44 @@ msgstr "{weapon} Lv {wlevel}  Tháp pháo Lv {level}"
 msgid "battle.weapon_obtained"
 msgstr "Vũ khí mới: {weapon}!"
 
+msgid "challenge.already_claimed"
+msgstr "Hôm nay đã nhận rồi; lần này chỉ là luyện tập"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "Thử thách hoàn thành!"
+
+msgid "challenge.desc"
+msgstr "Mỗi ngày đổi đường đi và 2 luật đặc biệt, theo tiến độ độ khó Thường. Qua màn mỗi ngày nhận thưởng một lần."
+
+msgid "challenge.done_today"
+msgstr "Đã xong thử thách hôm nay. Thử thách mới lúc 00:00 UTC"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "Mở sau khi qua Màn {n} độ khó Thường"
+
+msgid "challenge.reset_note"
+msgstr "Đổi mỗi ngày lúc 00:00 UTC; thua thì chơi lại thoải mái"
+
+msgid "challenge.reward_claimed"
+msgstr "Đã nhận thưởng thử thách hôm nay"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "Thưởng khi qua: {list}"
+
+msgid "challenge.start"
+msgstr "Bắt đầu"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "Thử thách ngày"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "Thử thách ngày · Màn {n}"
+
 msgid "common.close"
 msgstr "Đóng"
 
@@ -201,6 +239,18 @@ msgid "error.bad_weapon"
 msgstr "Vũ khí không tồn tại"
 
 #. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "Thử thách đã đổi; lượt này không tính"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "Đã hoàn thành thử thách hôm nay"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "Thử thách ngày chưa mở"
+
+#. 錯誤訊息
 msgid "error.implausible"
 msgstr "Sức mạnh quá thấp so với màn, không được tính"
 
@@ -227,6 +277,10 @@ msgstr "Không đủ mảnh"
 #. 錯誤訊息
 msgid "error.offline"
 msgstr "Không dùng được khi ngoại tuyến"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "Thử thách ngày cần kết nối máy chủ"
 
 #. 錯誤訊息
 msgid "error.offline_new_stage"
@@ -286,6 +340,10 @@ msgstr "Túi đồ"
 #. {prev} 是前一個難度名稱
 msgid "lobby.difficulty_locked"
 msgstr "Hãy qua Màn 1 độ khó {prev} trước"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "Sự kiện"
 
 #. {gems} 是寶石數量
 msgid "lobby.gems"
@@ -543,6 +601,16 @@ msgstr "Kỹ năng mới"
 
 msgid "picker.title"
 msgstr "Mở rương! Chọn một thẻ"
+
+msgid "raid.desc"
+msgstr "Cùng đồng đội đánh một quái khổng lồ: sát thương của mọi người dồn vào một thanh máu chung, thưởng theo đóng góp. Mở khi máy chủ chính thức hoạt động."
+
+msgid "raid.soon"
+msgstr "Sắp ra mắt"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "Đột kích nhóm"
 
 #. 稀有度（藍）
 msgid "rarity.blue"

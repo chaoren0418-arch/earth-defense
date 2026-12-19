@@ -92,6 +92,7 @@ func start(params: Dictionary) -> void:
 		shares.append(float(tdef["share"]))
 	curve = tracks[0].curve
 	path_length = tracks[0].length
+	_build_track_lines()
 	speed = float(params["speed"])
 	speed_multiplier = 1.0
 	mechanics = params.get("mechanics", [])
@@ -126,6 +127,7 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 		var m := Balance.mechanic("regen")
 		cell.regen_per_sec = float(m["per_sec"])
 		cell.regen_delay = float(m["delay"])
+	cell.labels_by_chain = true
 	cell.died.connect(_on_cell_died)
 	cell.damaged.connect(func(c: ChainCell, amount: int, crit: bool) -> void: cell_damaged.emit(c, amount, crit))
 	add_child(cell)
@@ -266,6 +268,65 @@ func is_surging() -> bool:
 	return time < _surge_until
 
 
+## 路線用 Line2D 畫：圓角接頭一次畫成一整塊。原本每個轉角點各畫一個圓補接縫，
+## 一條路線有好幾百個點，手機上會變成好幾百次繪圖呼叫。
+var _track_lines: Array[Line2D] = []
+var _deco: Node2D
+
+
+func _build_track_lines() -> void:
+	for l in _track_lines:
+		l.queue_free()
+	_track_lines.clear()
+	for t in tracks:
+		var pts := t.curve.tessellate_even_length(5, 24.0)
+		for spec in [[104.0, Color(0.08, 0.11, 0.22), false], [3.0, Color(0.3, 0.42, 0.7), true]]:
+			var line := Line2D.new()
+			line.points = pts
+			line.width = spec[0]
+			line.default_color = spec[1]
+			line.antialiased = spec[2]
+			line.joint_mode = Line2D.LINE_JOINT_ROUND
+			line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+			line.end_cap_mode = Line2D.LINE_CAP_ROUND
+			add_child(line)
+			_track_lines.append(line)
+	if _deco:
+		_deco.queue_free()
+	_deco = Node2D.new()
+	_deco.name = "Deco"
+	_deco.draw.connect(_draw_deco)
+	add_child(_deco)
+
+
+## 所有怪物的血量數字畫在這一層（在怪物上面），合併繪圖呼叫。
+var _label_layer: Node2D
+
+
+func _ensure_label_layer() -> void:
+	if _label_layer:
+		return
+	_label_layer = Node2D.new()
+	_label_layer.name = "CellLabels"
+	_label_layer.z_index = 1
+	_label_layer.draw.connect(_draw_labels)
+	add_child(_label_layer)
+
+
+func _draw_labels() -> void:
+	for t in tracks:
+		for c in t.cells:
+			if is_instance_valid(c) and c.visible:
+				_label_layer.draw_set_transform(c.position, 0.0, c.scale)
+				c.draw_label(_label_layer, Vector2.ZERO)
+	_label_layer.draw_set_transform(Vector2.ZERO)
+
+
+func _process(_delta: float) -> void:
+	_ensure_label_layer()
+	_label_layer.queue_redraw()
+
+
 func _physics_process(delta: float) -> void:
 	if not _running or tracks.is_empty():
 		return
@@ -347,20 +408,17 @@ func _spawn_pending(track_index: int, hp: int, offset: float, resist: float) -> 
 
 
 func _draw() -> void:
+	pass  # 路線、終點、岩石都畫在子節點（見 _build_track_lines），怪物才會蓋在上面
+
+
+## 終點防線和岩石：畫在路線線條上面、怪物下面。
+func _draw_deco() -> void:
 	if tracks.is_empty():
 		return
-	# 用不透明色畫，轉角重疊處才不會出現深淺不一的接縫。
-	var track_color := Color(0.08, 0.11, 0.22)
 	for t in tracks:
-		var pts := t.curve.get_baked_points()
-		draw_polyline(pts, track_color, 104.0)
-		for i in t.curve.point_count:
-			draw_circle(t.curve.get_point_position(i), 52.0, track_color)
-	for t in tracks:
-		draw_polyline(t.curve.get_baked_points(), Color(0.3, 0.42, 0.7), 3.0, true)
 		# 終點：防線
-		draw_circle(t.end_point, 60.0, Color(1.0, 0.25, 0.25, 0.25))
-		draw_arc(t.end_point, 60.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.35, 0.8), 4.0)
+		_deco.draw_circle(t.end_point, 60.0, Color(1.0, 0.25, 0.25, 0.25))
+		_deco.draw_arc(t.end_point, 60.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.35, 0.8), 4.0)
 	# 岩石（佔位圖形，現階段不請美術畫）
 	for r in rocks:
 		var c := Vector2(r.x, r.y)
@@ -368,6 +426,6 @@ func _draw() -> void:
 		for i in 9:
 			var rr := r.z * (0.88 + 0.12 * sin(i * 2.3 + r.x))
 			pts.append(c + Vector2.RIGHT.rotated(TAU * i / 9.0) * rr)
-		draw_colored_polygon(pts, Color(0.32, 0.3, 0.36))
-		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.55, 0.52, 0.6), 3.0, true)
-		draw_circle(c + Vector2(-r.z * 0.25, -r.z * 0.3), r.z * 0.22, Color(0.45, 0.43, 0.5))
+		_deco.draw_colored_polygon(pts, Color(0.32, 0.3, 0.36))
+		_deco.draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.55, 0.52, 0.6), 3.0, true)
+		_deco.draw_circle(c + Vector2(-r.z * 0.25, -r.z * 0.3), r.z * 0.22, Color(0.45, 0.43, 0.5))

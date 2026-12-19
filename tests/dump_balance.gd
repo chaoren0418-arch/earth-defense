@@ -37,9 +37,20 @@ func _initialize() -> void:
 	for case in [["p-abc", "20261219", 0, ["cannon"]], ["p-xyz", "20270101", 57, ["cannon", "scatter", "beam"]],
 			["local-1", "20261231", 199, Balance.weapon_ids()]]:
 		shops.append({"args": case, "offers": Balance.shop_offers(case[0], case[1], case[2], case[3])})
+	var challenges: Array = []
+	for day in ["20261219", "20261220", "20270101", "20270315", "20271231"]:
+		for highest in [4, 5, 10, 37, 120, 200]:
+			var info := Balance.challenge_info(day, highest)
+			var row := {"day": day, "highest": highest, "info": info}
+			if not info.is_empty():
+				var cp := Balance.challenge_params(info)
+				row["hps"] = cp["hps"]
+				row["kinds"] = cp["kinds"]
+				row["min_seconds"] = Balance.challenge_min_seconds(info)
+			challenges.append(row)
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"stages": stages, "levels": levels, "progress": progress,
-		"weapon_costs": weapon_costs, "shops": shops, "fnv": Balance.fnv1a32("地球|earth|42")}))
+		"weapon_costs": weapon_costs, "shops": shops, "challenges": challenges, "fnv": Balance.fnv1a32("地球|earth|42")}))
 	f.close()
 	print("dumped ", stages.size(), " stage/difficulty rows to ", out_path)
 	quit(0)

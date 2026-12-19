@@ -33,7 +33,7 @@
     "rocks": []
   },
   "side_r": {
-    "hp_x": 1.0,
+    "hp_x": 0.98,
     "tracks": [
       {
         "share": 1.0,
@@ -49,7 +49,7 @@
     "rocks": []
   },
   "rocks_a": {
-    "hp_x": 1.0,
+    "hp_x": 0.84,
     "tracks": [
       {
         "share": 1.0,
@@ -126,7 +126,7 @@
     ]
   },
   "rocks_b": {
-    "hp_x": 1.0,
+    "hp_x": 0.82,
     "tracks": [
       {
         "share": 1.0,
@@ -213,7 +213,7 @@
     ]
   },
   "canyon": {
-    "hp_x": 1.0,
+    "hp_x": 0.96,
     "tracks": [
       {
         "share": 1.0,
@@ -275,7 +275,7 @@
     ]
   },
   "twin": {
-    "hp_x": 1.0,
+    "hp_x": 0.48,
     "tracks": [
       {
         "share": 0.5,
@@ -302,7 +302,7 @@
     "rocks": []
   },
   "pincer": {
-    "hp_x": 1.0,
+    "hp_x": 0.44,
     "tracks": [
       {
         "share": 0.5,
@@ -475,7 +475,7 @@
     ]
   },
   "triple": {
-    "hp_x": 1.0,
+    "hp_x": 0.32,
     "tracks": [
       {
         "share": 0.4,

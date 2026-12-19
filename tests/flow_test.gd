@@ -67,6 +67,8 @@ func _run() -> void:
 		_check(not r["ok"] and r["error"] == "offline_new_stage", "離線時不能打新關卡")
 		_check(await acc.upgrade_turret() == "offline", "離線時不能升級")
 		_check(not acc.can_progress(), "離線時不能改變進度")
+		var ch: Dictionary = await acc.begin_challenge("cannon")
+		_check(not ch["ok"] and ch["error"] == "offline_challenge", "離線時不能打每日挑戰")
 		_finish()
 		return
 
@@ -116,6 +118,17 @@ func _run() -> void:
 	_check(battle.hud.primary_action() == "retry", "失敗畫面有「再試一次」")
 	_check(pd.gold() - gold_now == int(Balance.stage_rewards(1, "normal", false, false, "cannon")["gold"]), "失敗安慰獎正確")
 	_check(pd.highest("normal") == 1, "失敗不影響最高通關")
+	# 「再試一次」要重新拿開戰憑證，才會算獎勵
+	var old_battle = battle
+	battle.hud.retry_requested.emit()
+	var retry_deadline := Time.get_ticks_msec() + 15000  # 連線版要等伺服器發憑證，用真實時間計時
+	while Time.get_ticks_msec() < retry_deadline:
+		await process_frame
+		if current_scene and current_scene.name == "Battle" and current_scene != old_battle:
+			break
+	battle = current_scene
+	_check(battle != old_battle and battle.name == "Battle", "「再試一次」重新開戰")
+	_check(acc.battle_mode == "stage" and (acc.mode == "dev" or acc._battle_id != ""), "再試一次有開戰憑證")
 	battle.hud.lobby_requested.emit()
 	await _wait_scene("Lobby")
 
@@ -133,6 +146,29 @@ func _run() -> void:
 		_check(await acc.upgrade_weapon("cannon", false) == "" and pd.weapon_level("cannon") == 2, "用碎片升級機砲")
 		_check(await acc.upgrade_weapon("cannon", false) == "not_enough_shards", "碎片不夠時不能升級")
 		_check(await acc.upgrade_weapon("cannon", true) == "" and pd.weapon_level("cannon") == 3, "碎片不夠時可以用金幣補")
+
+		# 每日挑戰：普通第 5 關後開放，一天領一次
+		var locked_ch: Dictionary = await acc.begin_challenge("cannon")
+		_check(not locked_ch["ok"] and locked_ch["error"] == "challenge_locked", "第 5 關前每日挑戰沒開放")
+		pd.profile["progress"]["normal"] = 6
+		pd.profile["turret_level"] = 40
+		var info: Dictionary = pd.challenge_today()
+		_check(int(info.get("stage", 0)) == 6 and (info["mechanics"] as Array).size() >= 1, "今天的挑戰：第 6 關、有特殊機制（%s）" % str(info))
+		_check(await flow.request_challenge() == "", "開始每日挑戰")
+		_check(await _wait_scene("Battle"), "挑戰戰鬥畫面載入")
+		battle = current_scene
+		_check(battle.params["layout"] == info["layout"] and battle.params["mechanics"] == info["mechanics"], "戰鬥用的是今天的路線和機制")
+		battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, battle.skill_levels)
+		var gems_before: int = pd.gems()
+		await _play(battle)
+		_check(battle.is_cleared(), "機器人通過每日挑戰")
+		_check(pd.gems() - gems_before == int(info["rewards"]["gems"]) and pd.challenge_done_today(), "挑戰獎勵寶石 +%d、今天已完成" % int(info["rewards"]["gems"]))
+		_check(pd.highest("normal") == 6, "挑戰不影響關卡進度")
+		_check(battle.hud.primary_action() == "lobby", "挑戰結算只有回大廳")
+		var again: Dictionary = await acc.begin_challenge("cannon")
+		_check(not again["ok"] and again["error"] == "challenge_done", "同一天不能再領一次")
+		battle.hud.lobby_requested.emit()
+		await _wait_scene("Lobby")
 
 	# 8. 登出
 	acc.logout()

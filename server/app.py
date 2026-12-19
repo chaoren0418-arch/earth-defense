@@ -67,6 +67,7 @@ def default_profile(player_id: str, nickname: str) -> dict:
         "items": {},
         "selected_weapon": "cannon",
         "shop": {"day": "", "bought": {}},
+        "challenge": {"day": "", "cleared": False},
         "stats": {"battles": 0, "clears": 0},
         "revision": 0,
     }
@@ -81,6 +82,7 @@ def upgrade_profile(profile: dict) -> dict:
             profile.setdefault("weapons", {}).setdefault(w, v)
         profile.setdefault("items", {})
         profile.setdefault("gems", 0)
+        profile.setdefault("challenge", {"day": "", "cleared": False})
         return profile
     highest = int(profile.pop("highest_cleared", 0))
     new = default_profile(profile.get("player_id", ""), profile.get("nickname", ""))
@@ -98,6 +100,18 @@ def upgrade_profile(profile: dict) -> dict:
 
 def today() -> str:
     return time.strftime("%Y%m%d", time.gmtime())
+
+
+# 每日挑戰的開戰憑證用這個當「難度」存起來；挑戰的日期以開戰時間（UTC）為準。
+CHALLENGE = "challenge"
+
+
+def day_of(ts: float) -> str:
+    return time.strftime("%Y%m%d", time.gmtime(ts))
+
+
+def session_day(session: dict) -> str:
+    return day_of(float(session["started_at"]))
 
 
 def clean_nickname(name) -> str:
@@ -267,12 +281,40 @@ def check_battle_start(profile: dict, stage: int, difficulty: str, weapon: str) 
         raise ApiError(HTTPStatus.CONFLICT, "weapon_locked", "還沒有這把武器")
 
 
+def challenge_today(profile: dict, day: str) -> dict:
+    """今天的每日挑戰（沒解鎖回傳空字典）。"""
+    return balance.challenge_info(day, int(profile.get("progress", {}).get("normal", 0)))
+
+
+def challenge_done(profile: dict, day: str) -> bool:
+    c = profile.get("challenge", {})
+    return c.get("day") == day and bool(c.get("cleared"))
+
+
+def check_challenge_start(profile: dict, day: str, weapon: str) -> dict:
+    info = challenge_today(profile, day)
+    if not info:
+        raise ApiError(HTTPStatus.CONFLICT, "challenge_locked", "每日挑戰還沒解鎖")
+    if challenge_done(profile, day):
+        raise ApiError(HTTPStatus.CONFLICT, "challenge_done", "今天的挑戰已經完成")
+    if weapon not in owned(profile):
+        raise ApiError(HTTPStatus.CONFLICT, "weapon_locked", "還沒有這把武器")
+    return info
+
+
 def check_battle_result(profile: dict, session: dict, cleared: bool, duration: float, elapsed: float) -> None:
     """過關的合理性檢查：時間夠長、戰力不能低太多。"""
     if not cleared:
         return
     stage, difficulty = int(session["stage"]), str(session["difficulty"])
-    min_secs = balance.min_clear_seconds(stage, difficulty)
+    if difficulty == CHALLENGE:
+        info = challenge_today(profile, session_day(session))
+        if not info or int(info["stage"]) != stage:
+            raise ApiError(HTTPStatus.CONFLICT, "challenge_changed", "挑戰內容已經換了")
+        min_secs = balance.challenge_min_seconds(info)
+        difficulty = "normal"
+    else:
+        min_secs = balance.min_clear_seconds(stage, difficulty)
     # 伺服器自己量的時間（含網路延遲，只會比實際長）和遊戲回報的秒數都不能短於理論最快
     if elapsed < min_secs or duration < min_secs:
         raise ApiError(HTTPStatus.UNPROCESSABLE_ENTITY, "too_fast", "過關時間不合理")
@@ -309,6 +351,25 @@ def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weap
         "first_clear": first_clear,
         "new_weapons": new_weapons,
     }
+
+
+def apply_challenge(profile: dict, day: str, cleared: bool) -> dict:
+    """每日挑戰：過關且今天還沒領過才給獎勵；不影響關卡進度。"""
+    info = challenge_today(profile, day)
+    out = {"reward": 0, "gold": 0, "gems": 0, "shards": {}, "items": {}, "first_clear": False, "new_weapons": [], "challenge": True}
+    stats = profile.setdefault("stats", {"battles": 0, "clears": 0})
+    stats["battles"] = int(stats.get("battles", 0)) + 1
+    if not cleared or not info or challenge_done(profile, day):
+        return out
+    stats["clears"] = int(stats.get("clears", 0)) + 1
+    r = info["rewards"]
+    profile["gold"] = int(profile.get("gold", 0)) + int(r["gold"])
+    profile["gems"] = int(profile.get("gems", 0)) + int(r["gems"])
+    for w, n in r["shards"].items():
+        out["new_weapons"] += balance.add_shards(profile["weapons"], w, int(n))
+    profile["challenge"] = {"day": day, "cleared": True}
+    out.update({"reward": int(r["gold"]), "gold": int(r["gold"]), "gems": int(r["gems"]), "shards": dict(r["shards"]), "first_clear": True})
+    return out
 
 
 def apply_upgrade(profile: dict) -> None:
@@ -551,15 +612,23 @@ def r_put_profile(h: Handler, body):
 
 
 def r_battle_start(h: Handler, body):
+    pid = h.player_id()
+    now = getattr(h.server, "clock", time.time)()
+    if str(body.get("mode", "stage")) == CHALLENGE:
+        # 每日挑戰：關卡、路線、機制都由伺服器依今天的日期和玩家進度決定
+        weapon = str(body.get("weapon", ""))
+        day = day_of(now)
+        info = check_challenge_start(h.store.get_profile(pid), day, weapon)
+        bid = h.store.start_battle(pid, int(info["stage"]), CHALLENGE, weapon, now)
+        return HTTPStatus.OK, {"battle_id": bid, "challenge": info, "min_seconds": round(balance.challenge_min_seconds(info), 1)}
     try:
         stage = int(body.get("stage"))
         difficulty = str(body.get("difficulty", "normal"))
         weapon = str(body.get("weapon", ""))
     except (TypeError, ValueError):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
-    pid = h.player_id()
     check_battle_start(h.store.get_profile(pid), stage, difficulty, weapon)
-    bid = h.store.start_battle(pid, stage, difficulty, weapon, getattr(h.server, "clock", time.time)())
+    bid = h.store.start_battle(pid, stage, difficulty, weapon, now)
     return HTTPStatus.OK, {"battle_id": bid, "min_seconds": round(balance.min_clear_seconds(stage, difficulty), 1)}
 
 
@@ -582,7 +651,10 @@ def r_battle(h: Handler, body):
 
     def change(p):
         check_battle_result(p, session, cleared, duration, elapsed)
-        holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"])))
+        if str(session["difficulty"]) == CHALLENGE:
+            holder.update(apply_challenge(p, session_day(session), cleared))
+        else:
+            holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"])))
 
     profile = h.store.update_profile(pid, change)
     h.store.log_battle(pid, int(session["stage"]), cleared, duration, holder["gold"])

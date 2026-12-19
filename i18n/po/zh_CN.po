@@ -141,6 +141,44 @@ msgstr "{weapon} Lv {wlevel}　炮台 Lv {level}"
 msgid "battle.weapon_obtained"
 msgstr "得到新武器：{weapon}！"
 
+msgid "challenge.already_claimed"
+msgstr "今天已经领过奖励了，这次只算练习"
+
+#. 結算標題
+msgid "challenge.clear"
+msgstr "挑战成功！"
+
+msgid "challenge.desc"
+msgstr "每天换一次路线和 2 种特殊机制，关卡跟着你的普通难度进度。过关每天可以领一次奖励。"
+
+msgid "challenge.done_today"
+msgstr "今天的挑战已完成，明天北京时间早上 8 点换新"
+
+#. {n} 是關卡
+msgid "challenge.locked"
+msgstr "普通难度通过第 {n} 关后开放"
+
+msgid "challenge.reset_note"
+msgstr "每天北京时间早上 8 点（UTC 0 点）换新，输了可以一直重打"
+
+msgid "challenge.reward_claimed"
+msgstr "今天的挑战奖励已领取"
+
+#. {list} 是獎勵清單
+msgid "challenge.rewards"
+msgstr "过关奖励：{list}"
+
+msgid "challenge.start"
+msgstr "开始挑战"
+
+#. 每日挑戰（單人）
+msgid "challenge.title"
+msgstr "每日挑战"
+
+#. 戰鬥畫面標題，{n} 是關卡
+msgid "challenge.title_stage"
+msgstr "每日挑战・第 {n} 关"
+
 msgid "common.close"
 msgstr "关闭"
 
@@ -201,6 +239,18 @@ msgid "error.bad_weapon"
 msgstr "没有这把武器"
 
 #. 錯誤訊息
+msgid "error.challenge_changed"
+msgstr "挑战内容已经换新，这场不算"
+
+#. 錯誤訊息
+msgid "error.challenge_done"
+msgstr "今天的挑战已经完成了"
+
+#. 錯誤訊息
+msgid "error.challenge_locked"
+msgstr "每日挑战还没开放"
+
+#. 錯誤訊息
 msgid "error.implausible"
 msgstr "战力和关卡差太多，这场不算"
 
@@ -227,6 +277,10 @@ msgstr "碎片不够"
 #. 錯誤訊息
 msgid "error.offline"
 msgstr "离线时不能做这件事，请连上服务器"
+
+#. 錯誤訊息
+msgid "error.offline_challenge"
+msgstr "每日挑战要连上服务器才能打"
 
 #. 錯誤訊息
 msgid "error.offline_new_stage"
@@ -286,6 +340,10 @@ msgstr "背包"
 #. {prev} 是前一個難度名稱
 msgid "lobby.difficulty_locked"
 msgstr "先通过{prev}难度的第 1 关"
+
+#. 大廳的活動按鈕
+msgid "lobby.events"
+msgstr "活动"
 
 #. {gems} 是寶石數量
 msgid "lobby.gems"
@@ -543,6 +601,16 @@ msgstr "新技能"
 
 msgid "picker.title"
 msgstr "宝箱开启！选一张卡"
+
+msgid "raid.desc"
+msgstr "和队友一起打一只超大型怪物：大家的伤害加在同一条血条上，依贡献分奖励。需要正式服务器上线后开放。"
+
+msgid "raid.soon"
+msgstr "即将推出"
+
+#. 團隊討伐（多人）
+msgid "raid.title"
+msgstr "团队讨伐"
 
 #. 稀有度（藍）
 msgid "rarity.blue"

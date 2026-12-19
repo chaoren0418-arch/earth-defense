@@ -34,6 +34,8 @@ var elapsed := 0.0
 var auto_pick: Callable
 ## 這場的結算結果（AccountService.report_battle 的回傳值），結算後才有。
 var result: Dictionary = {}
+## 每日挑戰時是挑戰內容，一般關卡是空字典。
+var challenge: Dictionary = {}
 
 var numbers: DamageNumbers
 var _camera: Camera2D
@@ -47,7 +49,13 @@ func _ready() -> void:
 	current = self
 	stage = GameFlow.battle_stage
 	difficulty = GameFlow.battle_difficulty
-	params = Balance.stage_params(stage, difficulty)
+	challenge = GameFlow.battle_challenge
+	if challenge.is_empty():
+		params = Balance.stage_params(stage, difficulty)
+	else:
+		params = Balance.challenge_params(challenge)
+	if GameFlow.simulation and not GameFlow.sim_overrides.is_empty():
+		_apply_sim_overrides(GameFlow.sim_overrides)
 	_camera = Camera2D.new()
 	_camera.position = GameConfig.SCREEN_SIZE * 0.5
 	add_child(_camera)
@@ -69,8 +77,8 @@ func _ready() -> void:
 	chain.mechanic_triggered.connect(_on_mechanic)
 	picker.card_chosen.connect(_on_card_chosen)
 	hud.lobby_requested.connect(GameFlow.goto_lobby)
-	hud.next_requested.connect(func() -> void: GameFlow.start_battle(stage + 1, difficulty))
-	hud.retry_requested.connect(func() -> void: GameFlow.start_battle(stage, difficulty))
+	hud.next_requested.connect(_on_next)
+	hud.retry_requested.connect(_on_retry)
 	hud.pause_requested.connect(_on_pause)
 	hud.resume_requested.connect(_on_resume)
 	chain.start(params)
@@ -79,13 +87,32 @@ func _ready() -> void:
 		skill_levels[SkillDB.signature_for(player.weapon_id)] = 1
 		player.apply_cards(skill_levels, skill_values)
 	hud.set_stage(stage, difficulty, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level)
+	if not challenge.is_empty():
+		hud.set_challenge(stage)
 	hud.set_mechanics(params["mechanics"])
 	hud.set_skills(skill_levels)
-	var banner := I18n.t("stage.title", {"n": stage})
+	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
 	if bool(params["boss"]):
 		banner = I18n.t("battle.boss_incoming")
 	hud.show_banner(banner)
 	_refresh_hud()
+
+
+## 平衡模擬的校準用：單獨改一個因素（路線、機制、血量、有無關主），其他維持原樣。
+func _apply_sim_overrides(o: Dictionary) -> void:
+	if o.has("layout"):
+		params["layout"] = String(o["layout"])
+	if o.has("mechanics"):
+		params["mechanics"] = Array(o["mechanics"])
+	var hps: Array = params["hps"]
+	var kinds: Array = params["kinds"]
+	if bool(o.get("no_boss", false)) and kinds.size() > 1 and kinds[0] == "boss":
+		kinds[0] = "normal"
+		hps[0] = hps[1]
+		params["boss"] = false
+	var x := float(o.get("hp_x", 1.0))
+	for i in hps.size():
+		hps[i] = maxi(1, roundi(hps[i] * x))
 
 
 func _exit_tree() -> void:
@@ -265,6 +292,23 @@ func _on_reached_end() -> void:
 	_finish(false)
 
 
+## 下一關、再打一次都要先跟伺服器拿開戰憑證；拿不到（例如離線打新關）就回大廳。
+func _on_next() -> void:
+	if await GameFlow.request_battle(stage + 1, difficulty) != "":
+		GameFlow.goto_lobby()
+
+
+func _on_retry() -> void:
+	var err: String
+	if challenge.is_empty():
+		err = await GameFlow.request_battle(stage, difficulty)
+	else:
+		err = await GameFlow.request_challenge()
+	if err != "":
+		push_warning("Retry failed: %s" % err)
+		GameFlow.goto_lobby()
+
+
 func _finish(cleared: bool) -> void:
 	get_tree().paused = true
 	Engine.time_scale = 1.0
@@ -276,4 +320,4 @@ func _finish(cleared: bool) -> void:
 	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id)
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")
-	hud.show_result(cleared, stage, difficulty, result, cleared and stage < Balance.max_stage())
+	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())

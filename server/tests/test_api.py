@@ -175,6 +175,46 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(data["profile"]["weapons"]["cannon"]["level"], lv + 1)
         self.assertEqual(data["profile"]["gold"], 0)
 
+    def test_daily_challenge(self):
+        token, profile = self.login("device-challenge-01")
+        pid = profile["player_id"]
+        store = self.httpd.RequestHandlerClass.store
+        start = {"mode": "challenge", "weapon": "cannon"}
+        status, data = self.call("POST", "/api/v1/battles/start", start, token)
+        self.assertEqual((status, data["error"]), (409, "challenge_locked"))
+        store.update_profile(pid, lambda q: (q["progress"].update(normal=37), q.update(turret_level=balance.expected_turret_level(37))))
+        day = app.day_of(self.clock[0])
+        info = balance.challenge_info(day, 37)
+        status, data = self.call("POST", "/api/v1/battles/start", start, token)
+        self.assertEqual(status, 200, data)
+        # 關卡、路線、機制都由伺服器決定，不看遊戲端傳什麼
+        self.assertEqual(data["challenge"], info)
+        # 太快不算
+        self.clock[0] += 0.5
+        status, bad = self.call("POST", "/api/v1/battles/result", {"battle_id": data["battle_id"], "cleared": True, "duration_sec": 0.5}, token)
+        self.assertEqual((status, bad["error"]), (422, "too_fast"))
+        # 正常過關：拿寶石、金幣、碎片，關卡進度不變
+        before = store.get_profile(pid)
+        status, data = self.call("POST", "/api/v1/battles/start", start, token)
+        secs = balance.challenge_min_seconds(info) + 30
+        self.clock[0] += secs
+        status, data = self.call("POST", "/api/v1/battles/result", {"battle_id": data["battle_id"], "cleared": True, "duration_sec": secs}, token)
+        self.assertEqual(status, 200, data)
+        r = data["result"]
+        self.assertTrue(r["challenge"] and r["first_clear"])
+        self.assertEqual(data["profile"]["gems"] - before["gems"], info["rewards"]["gems"])
+        self.assertEqual(data["profile"]["gold"] - before["gold"], info["rewards"]["gold"])
+        self.assertEqual(data["profile"]["progress"]["normal"], 37)
+        self.assertEqual(data["profile"]["challenge"], {"day": day, "cleared": True})
+        # 同一天不能再打
+        status, data = self.call("POST", "/api/v1/battles/start", start, token)
+        self.assertEqual((status, data["error"]), (409, "challenge_done"))
+        # 隔天（UTC）換新挑戰，又可以打
+        self.clock[0] += 86400
+        status, data = self.call("POST", "/api/v1/battles/start", start, token)
+        self.assertEqual(status, 200)
+        self.assertEqual(data["challenge"]["day"], app.day_of(self.clock[0]))
+
     def test_upgrade_needs_gold(self):
         token, _ = self.login("device-upgrade-01")
         status, data = self.call("POST", "/api/v1/turret/upgrade", {}, token)

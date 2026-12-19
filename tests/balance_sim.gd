@@ -32,6 +32,17 @@ func _initialize() -> void:
 			_cfg[kv[0]] = kv[1]
 	var flow = root.get_node("GameFlow")
 	flow.simulation = true
+	# 校準用的覆寫：layout=twin mechanics=enrage|regen（none = 沒有機制） hp_x=0.8 no_boss=1
+	var ov := {}
+	if _cfg.has("layout"):
+		ov["layout"] = _cfg["layout"]
+	if _cfg.has("mechanics"):
+		ov["mechanics"] = [] if _cfg["mechanics"] == "none" else Array(String(_cfg["mechanics"]).split("|"))
+	if _cfg.has("hp_x"):
+		ov["hp_x"] = float(_cfg["hp_x"])
+	if _cfg.has("no_boss"):
+		ov["no_boss"] = true
+	flow.sim_overrides = ov
 	root.get_node("PlayerData").persist = false
 	for s_text in String(_cfg["stages"]).split(","):
 		var stage := int(s_text)

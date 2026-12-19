@@ -42,6 +42,7 @@ static func default_profile() -> Dictionary:
 		"items": {},
 		"selected_weapon": "cannon",
 		"shop": {"day": "", "bought": {}},
+		"challenge": {"day": "", "cleared": false},
 		"stats": {"battles": 0, "clears": 0},
 		"revision": 0,
 	}
@@ -211,6 +212,21 @@ func shop_today() -> Array:
 
 # --- 開發模式（本機）計算，規則和伺服器相同 ---
 
+## 今天的每日挑戰（沒解鎖回傳空字典）。
+func challenge_today() -> Dictionary:
+	return Rules.challenge_today(profile, Rules.today())
+
+
+func challenge_done_today() -> bool:
+	return Rules.challenge_done(profile, Rules.today())
+
+
+func apply_challenge_local(day: String, cleared: bool) -> Dictionary:
+	var result := Rules.apply_challenge(profile, day, cleared)
+	_touch()
+	return result
+
+
 func apply_battle_result_local(stage: int, difficulty: String, cleared: bool, weapon_id: String) -> Dictionary:
 	var result := Rules.apply_battle(profile, stage, difficulty, cleared, weapon_id)
 	_touch()
@@ -256,6 +272,8 @@ func _sanitize() -> void:
 	profile["gems"] = maxi(0, int(profile.get("gems", 0)))
 	if typeof(profile.get("items")) != TYPE_DICTIONARY:
 		profile["items"] = {}
+	if typeof(profile.get("challenge")) != TYPE_DICTIONARY:
+		profile["challenge"] = {"day": "", "cleared": false}
 	profile["turret_level"] = clampi(int(profile.get("turret_level", 1)), 1, Balance.turret_level_max())
 	var progress: Dictionary = profile["progress"]
 	for d in progress:

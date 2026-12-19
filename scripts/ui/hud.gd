@@ -119,6 +119,12 @@ func set_stage(number: int, difficulty: String, checkpoint: bool, weapon_id: Str
 	_weapon_label.add_theme_color_override("font_color", WeaponDB.rarity_color(weapon_id).lerp(Color.WHITE, 0.35))
 
 
+## 每日挑戰：標題換成「每日挑戰」。
+func set_challenge(stage_number: int) -> void:
+	_stage_label.text = I18n.t("challenge.title_stage", {"n": stage_number})
+	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GEM)
+
+
 func set_mechanics(mechs: Array) -> void:
 	var names: Array[String] = []
 	for m in mechs:
@@ -183,14 +189,17 @@ func show_result(cleared: bool, stage: int, difficulty: String, result: Dictiona
 			lines.append(I18n.t("battle.gems_gained", {"n": int(result["gems"])}))
 		for w in result.get("new_weapons", []):
 			lines.append(I18n.t("battle.weapon_obtained", {"weapon": I18n.t(WeaponDB.name_key(String(w)))}))
+		var is_challenge := bool(result.get("challenge", false))
 		if bool(result.get("first_clear", false)):
-			lines.append(I18n.t("battle.first_clear"))
+			lines.append(I18n.t("challenge.reward_claimed" if is_challenge else "battle.first_clear"))
 		elif cleared:
-			lines.append(I18n.t("battle.replay_note"))
+			lines.append(I18n.t("challenge.already_claimed" if is_challenge else "battle.replay_note"))
 		else:
 			lines.append(I18n.t("battle.defeat_tip"))
 	var text := "\n".join(lines)
-	if cleared:
+	if cleared and bool(result.get("challenge", false)):
+		_show_overlay(I18n.t("challenge.clear"), text, I18n.t("battle.lobby"), "lobby", "", "")
+	elif cleared:
 		if has_next and PlayerData.can_play(stage + 1, difficulty) and AccountService.can_progress():
 			_show_overlay(I18n.t("battle.stage_clear", {"n": stage}), text, I18n.t("battle.next"), "next", I18n.t("battle.lobby"), "lobby")
 		else:

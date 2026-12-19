@@ -90,6 +90,7 @@ func logout() -> void:
 ## 開戰前呼叫。回傳 {"ok": bool, "error": 錯誤代碼, "practice": 是否為離線練習}。
 func begin_battle(stage: int, difficulty: String, weapon_id: String) -> Dictionary:
 	_battle_id = ""
+	battle_mode = "stage"
 	if mode == "offline":
 		if PlayerData.is_cleared(stage, difficulty):
 			return {"ok": true, "practice": true}
@@ -106,6 +107,38 @@ func begin_battle(stage: int, difficulty: String, weapon_id: String) -> Dictiona
 			return await begin_battle(stage, difficulty, weapon_id)
 		return {"ok": false, "error": String(res["data"].get("error", "server"))}
 	return {"ok": true}
+
+
+## 這場是一般關卡（stage）還是每日挑戰（challenge）。
+var battle_mode := "stage"
+## 這場每日挑戰的內容（Balance.challenge_info），連線時以伺服器給的為準。
+var challenge: Dictionary = {}
+
+
+## 每日挑戰開戰前呼叫。回傳 {"ok", "error", "challenge": 內容}。離線不能打（獎勵要伺服器發）。
+func begin_challenge(weapon_id: String) -> Dictionary:
+	_battle_id = ""
+	battle_mode = "challenge"
+	challenge = {}
+	if mode == "offline":
+		return {"ok": false, "error": "offline_challenge"}
+	var info := PlayerData.challenge_today()
+	if info.is_empty():
+		return {"ok": false, "error": "challenge_locked"}
+	if PlayerData.challenge_done_today():
+		return {"ok": false, "error": "challenge_done"}
+	if mode == "online":
+		var res := await api.post_json("/api/v1/battles/start", {"mode": "challenge", "weapon": weapon_id})
+		if res["ok"]:
+			_battle_id = String(res["data"].get("battle_id", ""))
+			info = res["data"].get("challenge", info)
+		elif res["network_error"]:
+			_go_offline_after_failure()
+			return {"ok": false, "error": "offline_challenge"}
+		else:
+			return {"ok": false, "error": String(res["data"].get("error", "server"))}
+	challenge = info
+	return {"ok": true, "challenge": info}
 
 
 ## 回報戰鬥結果。回傳 {"gold", "gems", "shards": {武器: 數量}, "first_clear", "new_weapons", "practice"}。
@@ -129,6 +162,8 @@ func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: 
 		push_warning("Server rejected battle result: %s" % str(res["data"]))
 		return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "rejected": true}
 	if mode == "dev":
+		if battle_mode == "challenge":
+			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared)
 		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id)
 	return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "practice": true}
 

@@ -11,8 +11,12 @@ var battle_weapon := "cannon"
 var battle_turret_level := 1
 var battle_weapon_level := 1
 var battle_difficulty := "normal"
+## 每日挑戰時是挑戰內容（Balance.challenge_info），一般關卡是空字典。
+var battle_challenge: Dictionary = {}
 ## 模擬／自動測試時設成 true：戰鬥結束不回報伺服器、不改存檔。
 var simulation := false
+## 只給平衡模擬用：強制換路線（layout）、換機制（mechanics）、血量倍率（hp_x）、去掉關主（no_boss），用來單獨校準每個因素。
+var sim_overrides: Dictionary = {}
 
 
 func goto_login() -> void:
@@ -30,8 +34,32 @@ func start_battle(stage: int, difficulty := "normal") -> void:
 	battle_weapon = PlayerData.selected_weapon()
 	battle_turret_level = PlayerData.turret_level()
 	battle_weapon_level = PlayerData.weapon_level(battle_weapon)
+	battle_challenge = {}
 	simulation = false
 	_change(BATTLE_SCENE)
+
+
+## 每日挑戰：info 來自 AccountService.begin_challenge()。
+func start_challenge(info: Dictionary) -> void:
+	start_battle(int(info["stage"]), "normal")
+	battle_challenge = info
+
+
+## 先跟帳號服務要開戰（連線時拿伺服器的開戰憑證），成功才換到戰鬥畫面。回傳錯誤代碼，成功是空字串。
+func request_battle(stage: int, difficulty := "normal") -> String:
+	var res: Dictionary = await AccountService.begin_battle(stage, difficulty, PlayerData.selected_weapon())
+	if not bool(res.get("ok", false)):
+		return String(res.get("error", "server"))
+	start_battle(stage, difficulty)
+	return ""
+
+
+func request_challenge() -> String:
+	var res: Dictionary = await AccountService.begin_challenge(PlayerData.selected_weapon())
+	if not bool(res.get("ok", false)):
+		return String(res.get("error", "server"))
+	start_challenge(res["challenge"])
+	return ""
 
 
 func _change(path: String) -> void:

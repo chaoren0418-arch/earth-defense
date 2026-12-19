@@ -152,9 +152,9 @@ static func cell_kind(stage: int, index: int, chest_indices: Array, mechs: Array
 
 
 ## 這一關所有血量要乘的倍率：路線 × 機制 × 預期武器等級。
-static func stage_hp_x(stage: int, difficulty := "normal") -> float:
-	var x := float(layout(stage).get("hp_x", 1.0))
-	for id in mechanics(stage, difficulty):
+static func stage_hp_x(stage: int, difficulty := "normal", variant: Dictionary = {}) -> float:
+	var x := float(layouts().get(String(variant.get("layout", layout_id(stage))), layout(stage)).get("hp_x", 1.0))
+	for id in variant.get("mechanics", mechanics(stage, difficulty)):
 		x *= float(mechanic(id).get("hp_x", 1.0))
 	x *= weapon_multiplier(expected_weapon_level(stage))
 	x *= float(difficulty_info(difficulty)["hp_x"])
@@ -162,7 +162,8 @@ static func stage_hp_x(stage: int, difficulty := "normal") -> float:
 
 
 ## 第 stage 關（1 起算）、某個難度的完整參數。
-static func stage_params(stage: int, difficulty := "normal") -> Dictionary:
+## variant 可換掉路線（layout）和機制（mechanics），每日挑戰用；血量倍率跟著換。
+static func stage_params(stage: int, difficulty := "normal", variant: Dictionary = {}) -> Dictionary:
 	var c: Dictionary = config()["stage"]
 	var s := maxi(1, stage)
 	var cells := mini(int(c["cells_max"]), int(c["cells_base"]) + int(floor(float(c["cells_per_stage"]) * (s - 1))))
@@ -170,16 +171,20 @@ static func stage_params(stage: int, difficulty := "normal") -> Dictionary:
 	speed *= float(difficulty_info(difficulty)["speed_x"])
 	var hp_head := float(c["hp_base"]) * pow(float(c["hp_growth_per_stage"]), s - 1)
 	if is_checkpoint(s):
-		hp_head *= float(c["checkpoint_hp_x"])
+		hp_head *= float(c["checkpoint_hp_x"]) + float(c.get("checkpoint_hp_x_per_stage", 0.0)) * s
+		## 多條龍的關主關路線短、同時要顧好幾條，另外再降血；第二種機制加入後再降一點。
+		hp_head *= float(c.get("checkpoint_layout_hp_x", {}).get(layout_id(s), 1.0))
+		if s >= int(config()["mechanics"]["boss_second_from"]):
+			hp_head *= float(c.get("checkpoint_second_hp_x", 1.0))
 	var early: Array = c.get("early_hp_x", [])
 	if s <= early.size():
 		hp_head *= float(early[s - 1])
-	hp_head *= stage_hp_x(s, difficulty)
+	hp_head *= stage_hp_x(s, difficulty, variant)
 	var chests_n := mini(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) / int(c["chests_every_stages"]))
 	var chests: Array = []
 	for k in chests_n:
 		chests.append(_round_half_even((k + 0.5) * cells * 0.85 / chests_n))
-	var mechs := mechanics(s, difficulty)
+	var mechs: Array = variant.get("mechanics", mechanics(s, difficulty))
 	var hps: Array = []
 	var kinds: Array = []
 	for i in cells:
@@ -188,7 +193,7 @@ static func stage_params(stage: int, difficulty := "normal") -> Dictionary:
 		if kind == "chest":
 			hp *= float(c["chest_hp_x"])
 		elif kind == "boss":
-			hp = hp_head * float(c["boss_hp_x"])
+			hp = hp_head * (float(c["boss_hp_x"]) + float(c.get("boss_hp_x_per_stage", 0.0)) * s)
 		hps.append(maxi(1, _round_half_even(hp)))
 		kinds.append(kind)
 	return {
@@ -204,7 +209,7 @@ static func stage_params(stage: int, difficulty := "normal") -> Dictionary:
 		"checkpoint": is_checkpoint(s),
 		"boss": has_boss(s),
 		"resist_multiplier": float(c["resist_multiplier"]),
-		"layout": layout_id(s),
+		"layout": String(variant.get("layout", layout_id(s))),
 		"mechanics": mechs,
 		"spacing": float(config()["layouts"]["spacing"]),
 	}
@@ -438,11 +443,13 @@ static func power_level(turret_level: int, weapon_level: int) -> float:
 	return turret_level + log(weapon_multiplier(weapon_level)) / log(per)
 
 
-## 建議戰力：預期砲台等級 + 預期武器等級，困難、地獄再加上血量倍率換算的等級。
+## 建議戰力：預期砲台等級 + 預期武器等級，困難、地獄再加上血量倍率換算的等級和額外等級。
 static func recommended_power(stage: int, difficulty := "normal") -> float:
 	var per := float(config()["economy"]["turret_damage_per_level"])
 	var p := power_level(expected_turret_level(stage), expected_weapon_level(stage))
-	return p + log(float(difficulty_info(difficulty)["hp_x"])) / log(per)
+	## power_extra：怪物變快、多出來的機制，血量倍率算不到的部分（由模擬校準）
+	var info := difficulty_info(difficulty)
+	return p + log(float(info["hp_x"])) / log(per) + float(info.get("power_extra", 0))
 
 
 ## 只靠每關第一次過關的金幣、全部拿去升砲台時，打到第 stage 關時的砲台等級。
@@ -459,9 +466,9 @@ static func expected_turret_level(stage: int) -> int:
 
 ## 理論上最快的過關秒數（最後一隻怪物進場的時間 × 寬限比例）。
 ## 怪物要走進路線才能被打，所以再強也不可能比這個快。伺服器用它擋掉假的過關回報。
-static func min_clear_seconds(stage: int, difficulty := "normal") -> float:
-	var p := stage_params(stage, difficulty)
-	var lay := layout(stage)
+static func min_clear_seconds(stage: int, difficulty := "normal", variant: Dictionary = {}) -> float:
+	var p := stage_params(stage, difficulty, variant)
+	var lay: Dictionary = layouts()[String(p["layout"])]
 	var tracks: Array = lay["tracks"]
 	var shares: Array = []
 	for t in tracks:
@@ -578,3 +585,55 @@ static func _round_half_even(x: float) -> int:
 	if diff < 0.5:
 		return int(f)
 	return int(f) if int(f) % 2 == 0 else int(f) + 1
+
+
+# --- 每日挑戰 -------------------------------------------------------------
+## 每天（UTC）一關：用玩家普通難度打到的進度當關卡、換成當天的路線和 2 種機制，
+## 一天只領一次獎勵（寶石、金幣、碎片）。沒解鎖回傳空字典。
+
+static func challenge_config() -> Dictionary:
+	return config()["challenge"]
+
+
+static func challenge_info(day: String, highest: int) -> Dictionary:
+	var c := challenge_config()
+	if highest < int(c["unlock_stage"]):
+		return {}
+	var stage := clampi(highest, 1, max_stage())
+	if is_checkpoint(stage):
+		stage -= 1
+	var pool: Array = c["layouts"]
+	var lay := String(pool[fnv1a32("chal-l|" + day) % pool.size()])
+	var unlocked: Array = []
+	for id in config()["mechanics"]["order"]:
+		if stage >= int(mechanic(String(id))["from"]):
+			unlocked.append(String(id))
+	if unlocked.is_empty():
+		unlocked = [String(config()["mechanics"]["order"][0])]
+	var mechs: Array = []
+	var h := fnv1a32("chal-m|" + day)
+	for k in mini(int(c["mechanics"]), unlocked.size()):
+		var left: Array = unlocked.filter(func(x: String) -> bool: return not mechs.has(x))
+		mechs.append(String(left[(h >> (k * 5)) % left.size()]))
+	var weapon := reward_weapon(stage)
+	return {
+		"day": day,
+		"stage": stage,
+		"layout": lay,
+		"mechanics": mechs,
+		"rewards": {
+			"gold": _round_half_even(first_clear_gold(stage) * float(c["gold_x"])),
+			"gems": int(c["gems"]),
+			"shards": {weapon: int(c["shards"])},
+		},
+	}
+
+
+static func challenge_params(info: Dictionary) -> Dictionary:
+	var p := stage_params(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+	p["challenge"] = true
+	return p
+
+
+static func challenge_min_seconds(info: Dictionary) -> float:
+	return min_clear_seconds(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
