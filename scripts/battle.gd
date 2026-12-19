@@ -58,6 +58,10 @@ func _ready() -> void:
 	if not raid.is_empty():
 		params = Balance.raid_params(raid)
 		raid_seconds = float(Balance.raid_config()["attempt_seconds"])
+	elif GameFlow.battle_mode == "dungeon":
+		params = Meta.dungeon_params(PlayerData.profile, GameFlow.battle_key)
+	elif GameFlow.battle_mode == "hall":
+		params = Meta.hall_params(PlayerData.profile, GameFlow.battle_key, Meta.week_of(Rules.today()))
 	elif challenge.is_empty():
 		params = Balance.stage_params(stage, difficulty)
 	else:
@@ -76,7 +80,15 @@ func _ready() -> void:
 	player.projectile_parent = projectiles
 	player.effects_parent = effects
 	player.chain = chain
+	if not GameFlow.battle_bonus.is_empty():
+		player.meta = GameFlow.battle_bonus.duplicate()
+	player.skin = GameFlow.battle_skin
 	player.setup(GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level, stage)
+	_spawn_pets()
+	var bg := get_node_or_null("Background")
+	if bg and "biome" in bg:
+		bg.biome = Meta.biome(stage)
+		bg.queue_redraw()
 	chain.cell_died.connect(_on_cell_died)
 	chain.cell_damaged.connect(_on_cell_damaged)
 	chain.chest_opened.connect(_on_chest_opened)
@@ -102,6 +114,10 @@ func _ready() -> void:
 	hud.set_mechanics(params["mechanics"])
 	hud.set_skills(skill_levels)
 	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
+	if GameFlow.battle_mode == "dungeon":
+		banner = I18n.t("dungeon.%s.name" % GameFlow.battle_key)
+	elif GameFlow.battle_mode == "hall":
+		banner = I18n.t("hall.title") + " " + I18n.t("hall.tier_%s" % GameFlow.battle_key)
 	if not raid.is_empty():
 		banner = I18n.t("raid.title")
 	if bool(params["boss"]):
@@ -112,6 +128,23 @@ func _ready() -> void:
 		Music.play("boss" if bool(params["boss"]) or not raid.is_empty() else "battle")
 	if _wants_tutorial():
 		_run_tutorial()
+
+
+## 出戰寵物：左邊第 1 隻、右邊第 2 隻，跟著指揮官移動。
+func _spawn_pets() -> void:
+	var sides := [-1.0, 1.0]
+	for i in mini(2, GameFlow.battle_pets.size()):
+		var pet := PetUnit.new()
+		pet.setup(GameFlow.battle_pets[i], sides[i])
+		pet.player = player
+		pet.chain = chain
+		pet.projectile_parent = projectiles
+		pet.effects_parent = effects
+		add_child(pet)
+
+
+func is_mode() -> bool:
+	return GameFlow.battle_mode == "dungeon" or GameFlow.battle_mode == "hall"
 
 
 ## 新手教學：第一次打普通第 1 關時，依序提示操作、輸的條件、寶箱怪。看過就不再出現（存在本機設定）。
@@ -381,7 +414,9 @@ func _on_next() -> void:
 
 func _on_retry() -> void:
 	var err: String
-	if not raid.is_empty():
+	if is_mode():
+		err = await GameFlow.request_mode(GameFlow.battle_mode, GameFlow.battle_key)
+	elif not raid.is_empty():
 		err = await GameFlow.request_raid(String(raid.get("raid_id", "")))
 	elif challenge.is_empty():
 		err = await GameFlow.request_battle(stage, difficulty)
@@ -407,6 +442,9 @@ func _finish(cleared: bool) -> void:
 		hud.show_raid_result(damage_total, result)
 		return
 	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id, chain.killed)
+	if is_mode():
+		hud.show_mode_result(GameFlow.battle_mode, GameFlow.battle_key, result)
+		return
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")
 	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())

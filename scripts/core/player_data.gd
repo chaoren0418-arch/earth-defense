@@ -184,9 +184,10 @@ func is_cleared(stage: int, difficulty := "normal") -> bool:
 ## 商店今天的品項（用玩家 ID + 今天日期決定）與已買次數。
 func shop_today() -> Array:
 	var day := Rules.today()
-	var offers := Balance.shop_offers(String(profile.get("player_id", "")), day, highest(), owned_weapons())
+	var key := Meta.shop_key(profile, day)
+	var offers := Balance.shop_offers(String(profile.get("player_id", "")), key, highest(), owned_weapons())
 	var shop: Dictionary = profile.get("shop", {})
-	var bought: Dictionary = shop.get("bought", {}) if String(shop.get("day", "")) == day else {}
+	var bought: Dictionary = shop.get("bought", {}) if String(shop.get("day", "")) == key else {}
 	for o in offers:
 		o["bought"] = int(bought.get(o["slot"], 0))
 	return offers
@@ -210,7 +211,7 @@ func apply_challenge_local(day: String, cleared: bool, kills := 0) -> Dictionary
 
 
 func apply_battle_result_local(stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0) -> Dictionary:
-	var result := Rules.apply_battle(profile, stage, difficulty, cleared, weapon_id, kills)
+	var result := Rules.apply_battle(profile, stage, difficulty, cleared, weapon_id, kills, "", AccountService.now_unix())
 	_touch()
 	return result
 
@@ -244,6 +245,20 @@ func select_weapon_local(weapon_id: String) -> bool:
 	return true
 
 
+## 第七階段：體力、挑戰券、指揮官。
+func energy() -> int:
+	return Meta.energy_now(profile, AccountService.now_unix())
+
+
+func tickets() -> int:
+	return int(profile.get("tickets", 0))
+
+
+func character() -> Dictionary:
+	Meta.ensure(profile)
+	return profile["character"]
+
+
 func _touch() -> void:
 	save_local()
 	changed.emit()
@@ -262,6 +277,7 @@ func _sanitize() -> void:
 		progress[d] = clampi(int(progress[d]), 0, Balance.max_stage())
 	if not owns(selected_weapon()):
 		profile["selected_weapon"] = "cannon"
+	Meta.ensure(profile)
 
 
 static func _clean_nickname(nickname: String) -> String:

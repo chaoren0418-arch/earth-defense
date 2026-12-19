@@ -536,9 +536,10 @@ def apply_weapon(profile: dict, weapon: str) -> None:
 
 
 def shop_today(profile: dict, day: str) -> list:
-    offers = balance.shop_offers(profile["player_id"], day, int(profile["progress"].get("normal", 0)), owned(profile))
+    key = meta.shop_key(profile, day)
+    offers = balance.shop_offers(profile["player_id"], key, int(profile["progress"].get("normal", 0)), owned(profile))
     shop = profile.get("shop", {})
-    bought = shop.get("bought", {}) if shop.get("day") == day else {}
+    bought = shop.get("bought", {}) if shop.get("day") == key else {}
     for o in offers:
         o["bought"] = int(bought.get(o["slot"], 0))
     return offers
@@ -556,8 +557,9 @@ def apply_buy(profile: dict, slot: str, day: str) -> dict:
         raise ApiError(HTTPStatus.CONFLICT, "not_enough_" + wallet, "金幣或寶石不足")
     profile[wallet] = int(profile[wallet]) - offer["price"]
     shop = profile.get("shop", {})
-    if shop.get("day") != day:
-        shop = {"day": day, "bought": {}}
+    key = meta.shop_key(profile, day)
+    if shop.get("day") != key:
+        shop = {"day": key, "bought": {}}
     shop["bought"][slot] = int(shop["bought"].get(slot, 0)) + 1
     profile["shop"] = shop
     progression.track(profile, "shop_buys", 1, day)

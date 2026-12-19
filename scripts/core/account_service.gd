@@ -152,16 +152,91 @@ func begin_battle(stage: int, difficulty: String, weapon_id: String) -> Dictiona
 		return {"ok": false, "error": "offline_new_stage"}
 	if not PlayerData.can_play(stage, difficulty):
 		return {"ok": false, "error": "stage_locked"}
+	if PlayerData.energy() < Meta.stage_energy_cost(stage, difficulty):
+		return {"ok": false, "error": "not_enough_energy"}
 	if mode == "online":
 		var res := await api.post_json("/api/v1/battles/start", {"stage": stage, "difficulty": difficulty, "weapon": weapon_id})
 		if res["ok"]:
 			_battle_id = String(res["data"].get("battle_id", ""))
+			if res["data"].has("profile"):
+				PlayerData.replace(res["data"]["profile"])
 			return {"ok": true}
 		if res["network_error"]:
 			_go_offline_after_failure()
 			return await begin_battle(stage, difficulty, weapon_id)
 		return {"ok": false, "error": String(res["data"].get("error", "server"))}
+	var err := Meta.energy_spend(PlayerData.profile, now_unix(), Meta.stage_energy_cost(stage, difficulty))
+	if err != "":
+		return {"ok": false, "error": err}
+	PlayerData.save_local()
+	PlayerData.changed.emit()
 	return {"ok": true}
+
+
+## 現在的 Unix 秒數（體力回復用）。
+func now_unix() -> int:
+	return int(Time.get_unix_time_from_system())
+
+
+## 副本或挑戰大廳開戰。kind = "dungeon"（key = 副本）或 "hall"（key = 難度 t1～t4）。不花體力。
+## 回傳 {"ok", "error"}。離線不能打（獎勵要伺服器發）。
+var battle_key := ""
+
+
+func begin_mode(kind: String, key: String, weapon_id: String) -> Dictionary:
+	_battle_id = ""
+	battle_mode = kind
+	battle_key = key
+	if mode == "offline":
+		return {"ok": false, "error": "offline_challenge"}
+	if kind == "dungeon":
+		var e := Meta.check_dungeon_start(PlayerData.profile, key, Rules.today())
+		if e != "":
+			return {"ok": false, "error": e}
+	elif not Meta.hall_unlocked(PlayerData.profile) or Meta.hall_tier(key).is_empty():
+		return {"ok": false, "error": "locked"}
+	if mode == "online":
+		var body := {"mode": kind, "weapon": weapon_id}
+		body["dungeon" if kind == "dungeon" else "tier"] = key
+		var res := await api.post_json("/api/v1/battles/start", body)
+		if res["ok"]:
+			_battle_id = String(res["data"].get("battle_id", ""))
+			return {"ok": true}
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return {"ok": false, "error": "offline_challenge"}
+		return {"ok": false, "error": String(res["data"].get("error", "server"))}
+	return {"ok": true}
+
+
+## 養成動作（寵物、裝備、造型、能力、商店、關卡寶箱、挑戰大廳領獎、買體力）：線上送伺服器、開發模式在本機算。
+## 回傳錯誤代碼（成功是空字串）；結果放在 last_meta。
+var last_meta: Dictionary = {}
+
+
+func meta(action: String, args: Dictionary = {}) -> String:
+	last_meta = {}
+	if mode == "online":
+		var res := await api.post_json("/api/v1/meta", {"action": action, "args": args})
+		if res["ok"]:
+			PlayerData.replace(res["data"].get("profile", {}))
+			last_meta = res["data"].get("result", {})
+			return ""
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return "offline"
+		if res["data"].has("profile"):
+			PlayerData.replace(res["data"]["profile"])
+		return String(res["data"].get("error", "server"))
+	if mode == "dev":
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		last_meta = Meta.dispatch(PlayerData.profile, action, args, now_unix(), Rules.today(), rng)
+		var err := String(last_meta.get("error", ""))
+		PlayerData.save_local()
+		PlayerData.changed.emit()
+		return err
+	return "offline"
 
 
 ## 這場是一般關卡（stage）還是每日挑戰（challenge）。
@@ -220,6 +295,24 @@ func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: 
 	if mode == "dev":
 		if battle_mode == "challenge":
 			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared, kills)
+		if battle_mode == "dungeon" or battle_mode == "hall":
+			var p := PlayerData.profile
+			var params := Meta.dungeon_params(p, battle_key) if battle_mode == "dungeon" else Meta.hall_params(p, battle_key, Meta.week_of(Rules.today()))
+			var pct := 100 if cleared else clampi((maxi(0, kills) * 100) / maxi(1, int(params["cells"])), 0, 99)
+			var r := {}
+			if battle_mode == "dungeon":
+				var rng := RandomNumberGenerator.new()
+				rng.randomize()
+				r = Meta.apply_dungeon(p, battle_key, pct, Rules.today(), rng)
+			else:
+				r = Meta.apply_hall(p, battle_key, pct, Meta.week_of(Rules.today()))
+			Progression.track(p, "battles", 1, Rules.today())
+			r["mode"] = battle_mode
+			if not r.has("gold"):
+				r["gold"] = 0
+			PlayerData.save_local()
+			PlayerData.changed.emit()
+			return r
 		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id, kills)
 	return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "practice": true}
 

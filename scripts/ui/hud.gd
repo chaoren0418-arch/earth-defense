@@ -285,6 +285,35 @@ func show_result(cleared: bool, stage: int, difficulty: String, result: Dictiona
 		_show_overlay(I18n.t("battle.defeat"), text, I18n.t("battle.retry"), "retry", I18n.t("battle.lobby"), "lobby")
 
 
+## 副本、挑戰大廳的結算：進度 % 與獲得的東西。這兩種沒有「失敗」，鏈頭到防線就結束、照進度給獎勵。
+func show_mode_result(kind: String, key: String, result: Dictionary) -> void:
+	var lines: Array[String] = []
+	if result.get("rejected", false):
+		lines.append(I18n.t("battle.rejected"))
+	elif result.get("lost", false):
+		lines.append(I18n.t("battle.connection_lost"))
+	else:
+		lines.append(I18n.t("mode.progress", {"n": int(result.get("percent", 0))}))
+		if int(result.get("gold", 0)) > 0:
+			lines.append(I18n.t("battle.gold_gained", {"gold": Art.format_number(int(result["gold"]))}))
+		var shards: Dictionary = result.get("shards", {})
+		for w in shards:
+			lines.append(I18n.t("battle.shards_gained", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(shards[w])}))
+		var items: Dictionary = result.get("items", {})
+		for it in items:
+			lines.append(I18n.t("mode.item_gained", {"item": I18n.t("item.%s.name" % String(it)), "n": int(items[it])}))
+		for g in result.get("gear", []):
+			lines.append(I18n.t("mode.gear_gained", {"rarity": I18n.t("rarity." + String(g["rarity"])), "slot": I18n.t("equip.%s" % String(g["slot"]))}))
+		if kind == "hall":
+			lines.append(I18n.t("hall.best", {"n": int(result.get("best", 0))}))
+	var title := I18n.t("dungeon.%s.name" % key) if kind == "dungeon" else I18n.t("hall.title")
+	var again := AccountService.mode != "offline" and (kind == "hall" or Meta.dungeons_left(PlayerData.profile, key, Rules.today()) > 0)
+	if again:
+		_show_overlay(title, "\n".join(lines), I18n.t("battle.lobby"), "lobby", I18n.t("battle.retry"), "retry")
+	else:
+		_show_overlay(title, "\n".join(lines), I18n.t("battle.lobby"), "lobby", "", "")
+
+
 func hide_overlay() -> void:
 	_overlay.visible = false
 

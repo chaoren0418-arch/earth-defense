@@ -1,0 +1,256 @@
+extends LobbyPage
+## 首頁（戰鬥分頁）：目前關卡卡片（難度、關卡、怪物外形預覽、機制、獎勵、進度寶箱）、
+## 指揮官和兩隻出戰寵物、開始戰鬥（顯示體力消耗）、選關列表；左邊一排任務、信箱、排行榜、社交。
+
+var stage := 1
+var difficulty := "normal"
+
+var _diff_buttons: Dictionary = {}
+var _title: Label
+var _sub: Label
+var _prev: Button
+var _next: Button
+var _monsters: Control
+var _info: Label
+var _mech: Label
+var _reward: Label
+var _power: Label
+var _bar_fill: ColorRect
+var _chest_buttons: Dictionary = {}
+var _start: Button
+var _stage_view: StageView
+var _list_page := 0
+var _side_badges: Dictionary = {}
+
+
+func build() -> void:
+	stage = PlayerData.max_playable_stage("normal")
+	# 關卡卡片
+	UiKit.panel(self, Rect2(24, 12, 1032, 760))
+	var i := 0
+	for d in Balance.difficulties():
+		var b := UiKit.button(self, I18n.t("difficulty." + String(d)), Rect2(48 + i * 330, 28, 316, 70), 30, "secondary")
+		b.pressed.connect(_on_difficulty.bind(String(d)))
+		_diff_buttons[d] = b
+		i += 1
+	_prev = UiKit.button(self, "<", Rect2(44, 112, 110, 120), 64, "secondary")
+	_next = UiKit.button(self, ">", Rect2(926, 112, 110, 120), 64, "secondary")
+	_prev.pressed.connect(func() -> void: _change(-1))
+	_next.pressed.connect(func() -> void: _change(1))
+	_title = UiKit.label(self, "", Rect2(160, 106, 760, 86), 66, HORIZONTAL_ALIGNMENT_CENTER)
+	_sub = UiKit.label(self, "", Rect2(160, 190, 760, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	# 怪物外形預覽
+	UiKit.label(self, I18n.t("home.monsters"), Rect2(48, 244, 400, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_monsters = Control.new()
+	_monsters.position = Vector2(40, 286)
+	_monsters.size = Vector2(1000, 150)
+	_monsters.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_monsters)
+	_info = UiKit.label(self, "", Rect2(48, 440, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER)
+	_mech = UiKit.label(self, "", Rect2(48, 480, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
+	_reward = UiKit.label(self, "", Rect2(48, 522, 984, 70), 25, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	# 進度寶箱：打到 25%、50%、100% 各可以領一次
+	UiKit.label(self, I18n.t("home.progress_chests"), Rect2(48, 596, 360, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	var bg := ColorRect.new()
+	bg.color = Color(0.05, 0.07, 0.15)
+	bg.position = Vector2(60, 676)
+	bg.size = Vector2(860, 24)
+	add_child(bg)
+	_bar_fill = ColorRect.new()
+	_bar_fill.color = UiKit.COLOR_CONFIRM
+	_bar_fill.position = bg.position
+	_bar_fill.size = Vector2(0, 24)
+	add_child(_bar_fill)
+	for m in Meta.ints(Balance.config()["stage_chests"]["milestones"]):
+		var x := 60.0 + 860.0 * float(m) / 100.0 - 60.0
+		var b := UiKit.button(self, "%d%%" % m, Rect2(x, 610, 120, 120), 24, "secondary")
+		var text := b.get_node("Text") as Label
+		UiKit.place(text, b, Rect2(0, 84, 120, 34))
+		UiKit.icon(b, "item_progress_chest", Rect2(20, 8, 80, 76), Color(1.0, 0.7, 0.3))
+		b.pressed.connect(_on_chest.bind(m))
+		_chest_buttons[m] = b
+	# 指揮官和寵物
+	_stage_view = StageView.new()
+	_stage_view.position = Vector2(180, 790)
+	_stage_view.size = Vector2(720, 520)
+	add_child(_stage_view)
+	# 左邊一排：任務、信箱、排行榜、社交
+	var side := [["lobby.missions", "open_missions"], ["lobby.mail", "open_mail"], ["lobby.ranking", "open_ranking"], ["lobby.social", "open_social"]]
+	for k in side.size():
+		var sb := UiKit.button(self, I18n.t(String(side[k][0])), Rect2(20, 800 + k * 122, 150, 110), 26, "secondary")
+		sb.pressed.connect(Callable(lobby, String(side[k][1])))
+		var badge := UiKit.label(sb, "", Rect2(100, -8, 56, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
+		badge.add_theme_constant_override("outline_size", 14)
+		_side_badges[String(side[k][1])] = badge
+	var pick := UiKit.button(self, I18n.t("home.stage_list"), Rect2(910, 800, 150, 110), 26, "secondary")
+	pick.pressed.connect(_open_stage_list)
+	_power = UiKit.label(self, "", Rect2(60, 1310, 960, 44), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	_start = UiKit.button(self, "", Rect2(150, 1360, 780, 150), 56, "confirm")
+	_start.pressed.connect(_on_start)
+
+
+func refresh() -> void:
+	stage = clampi(stage, 1, maxi(1, PlayerData.max_playable_stage(difficulty)))
+	for d in _diff_buttons:
+		var b: Button = _diff_buttons[d]
+		UiKit.set_button_style(b, "selected" if d == difficulty else "secondary")
+		(b.get_node("Text") as Label).add_theme_color_override("font_color", UiKit.difficulty_color(d))
+	var p := Balance.stage_params(stage, difficulty)
+	_title.text = I18n.t("stage.title", {"n": stage})
+	_title.add_theme_color_override("font_color", UiKit.difficulty_color(difficulty))
+	var state: String = I18n.t("lobby.stage_cleared") if PlayerData.is_cleared(stage, difficulty) else I18n.t("lobby.stage_new")
+	if bool(p["boss"]):
+		state = I18n.t("stage.boss") + "  " + state
+	elif bool(p["checkpoint"]):
+		state = I18n.t("stage.checkpoint") + "  " + state
+	_sub.text = I18n.t("biome." + Meta.biome(stage)) + "  ·  " + state
+	_draw_monsters(p)
+	var tracks: int = (Balance.layouts()[p["layout"]]["tracks"] as Array).size()
+	var parts: Array[String] = [I18n.tn("lobby.stage_chains", tracks), I18n.tn("lobby.stage_cells", int(p["cells"])), I18n.tn("lobby.stage_chests", (p["chests"] as Array).size())]
+	if not (Balance.layouts()[p["layout"]]["rocks"] as Array).is_empty():
+		parts.append(I18n.t("lobby.stage_rocks"))
+	_info.text = I18n.t("common.list_separator").join(parts)
+	var mechs: Array[String] = []
+	for m in p["mechanics"]:
+		mechs.append(I18n.t("mechanic.%s.name" % m))
+	_mech.text = I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}) if not mechs.is_empty() else I18n.t("home.no_mechanics")
+	var first := not PlayerData.is_cleared(stage, difficulty)
+	var r := Balance.stage_rewards(stage, difficulty, true, first, PlayerData.selected_weapon())
+	_reward.text = I18n.t("lobby.reward_first" if first else "lobby.reward_replay", {"list": reward_text(r)})
+	# 進度寶箱（只有普通難度）
+	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
+	var claimed: Array = Meta.ints(PlayerData.profile.get("stage_claims", {}).get(str(stage), []))
+	_bar_fill.size.x = 860.0 * best / 100.0
+	for m in _chest_buttons:
+		var b: Button = _chest_buttons[m]
+		b.visible = difficulty == "normal"
+		var done := claimed.has(m)
+		var ready := best >= int(m) and not done
+		UiKit.set_button_style(b, "yellow" if ready else ("selected" if done else "secondary"))
+		b.disabled = not ready or lobby.busy or not AccountService.can_progress()
+		b.modulate = Color(1, 1, 1, 0.55) if done else Color.WHITE
+	_bar_fill.get_parent().get_child(_bar_fill.get_index() - 1).visible = difficulty == "normal"
+	_bar_fill.visible = difficulty == "normal"
+	var need := Balance.recommended_power(stage, difficulty)
+	var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
+	_power.text = I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)})
+	_power.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
+	var cost := Meta.stage_energy_cost(stage, difficulty)
+	UiKit.set_text(_start, I18n.t("lobby.start") if cost == 0 else I18n.t("home.start_cost", {"n": cost}))
+	var offline_locked := not AccountService.can_progress() and not PlayerData.is_cleared(stage, difficulty)
+	_start.disabled = lobby.busy or offline_locked
+	_prev.disabled = stage <= 1
+	_next.disabled = stage >= PlayerData.max_playable_stage(difficulty)
+	_stage_view.queue_redraw()
+	(_side_badges["open_missions"] as Label).text = str(AccountService.missions_badge()) if AccountService.missions_badge() > 0 else ""
+	(_side_badges["open_mail"] as Label).text = str(AccountService.mail_unread) if AccountService.mail_unread > 0 else ""
+	if offline_locked:
+		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
+
+
+## 這一關會出現的怪物種類（各畫一隻）和數量。
+func _draw_monsters(p: Dictionary) -> void:
+	clear(_monsters)
+	var counts := {}
+	var order := ["boss", "normal", "armored", "shielded", "chest", "splitter"]
+	for k in p["kinds"]:
+		counts[k] = int(counts.get(k, 0)) + 1
+	var x := 0.0
+	for k in order:
+		if not counts.has(k):
+			continue
+		var icon := MonsterIcon.new()
+		icon.kind = k
+		icon.position = Vector2(x + 20, 0)
+		icon.size = Vector2(110, 110)
+		_monsters.add_child(icon)
+		var l := UiKit.label(_monsters, I18n.t("monster." + k) + " ×" + str(int(counts[k])), Rect2(x, 108, 150, 40), 22, HORIZONTAL_ALIGNMENT_CENTER)
+		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35) if k == "chest" or k == "boss" else Color.WHITE)
+		x += 160.0
+
+
+func _on_difficulty(d: String) -> void:
+	if d != "normal" and PlayerData.max_playable_stage(d) < 1:
+		lobby.show_note(I18n.t("lobby.difficulty_locked", {"prev": I18n.t("difficulty." + Rules.previous_difficulty(d))}), Color(1.0, 0.7, 0.5))
+		return
+	difficulty = d
+	stage = PlayerData.max_playable_stage(d)
+	lobby.show_error("")
+	refresh()
+
+
+func _change(delta: int) -> void:
+	stage = clampi(stage + delta, 1, maxi(1, PlayerData.max_playable_stage(difficulty)))
+	refresh()
+
+
+func _on_chest(m: int) -> void:
+	var s := stage
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("stage_chest", {"stage": s, "milestone": m}), "kill_chest")
+	if err == "":
+		lobby.show_note(I18n.t("home.chest_got", {"list": reward_text(AccountService.last_meta.get("reward", {}))}), UiKit.COLOR_GOLD)
+
+
+func _on_start() -> void:
+	if lobby.busy:
+		return
+	Settings.mark_tutorial("lobby_start")
+	lobby.busy = true
+	refresh()
+	var err: String = await GameFlow.request_battle(stage, difficulty)
+	lobby.busy = false
+	if err != "" and is_inside_tree():
+		lobby.show_error(err)
+		refresh()
+
+
+# --- 選關列表 ---------------------------------------------------------------
+
+func _open_stage_list() -> void:
+	var sheet: Control = lobby.make_sheet(I18n.t("home.stage_list"))
+	var top := maxi(1, PlayerData.max_playable_stage(difficulty))
+	var per := 10
+	var pages := int(ceil(top / float(per)))
+	_list_page = clampi(_list_page if _list_page > 0 else (pages - 1), 0, pages - 1)
+	_fill_stage_list(sheet, top, per, pages)
+
+
+func _fill_stage_list(sheet: Control, top: int, per: int, pages: int) -> void:
+	var box := Control.new()
+	box.name = "List"
+	box.position = Vector2(0, 270)
+	box.size = Vector2(1080, 1400)
+	sheet.add_child(box)
+	var from := _list_page * per + 1
+	var to := mini(top, from + per - 1)
+	var y := 0.0
+	for s in range(to, from - 1, -1):
+		var p := Balance.stage_params(s, difficulty)
+		var cleared := PlayerData.is_cleared(s, difficulty)
+		var b := UiKit.button(box, "", Rect2(40, y, 1000, 120), 30, "selected" if s == stage else "secondary")
+		UiKit.label(b, I18n.t("stage.title", {"n": s}), Rect2(24, 8, 300, 60), 40, HORIZONTAL_ALIGNMENT_LEFT, UiKit.difficulty_color(difficulty))
+		var tag := I18n.t("biome." + Meta.biome(s))
+		if bool(p["boss"]):
+			tag += "  " + I18n.t("stage.boss")
+		UiKit.label(b, tag, Rect2(24, 66, 400, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+		var best := int(PlayerData.profile.get("stage_best", {}).get(str(s), 0))
+		var state := I18n.t("lobby.stage_cleared") if cleared else (I18n.t("home.best", {"n": best}) if best > 0 else I18n.t("lobby.stage_new"))
+		UiKit.label(b, state, Rect2(560, 30, 400, 60), 30, HORIZONTAL_ALIGNMENT_RIGHT, Color(0.6, 1.0, 0.6) if cleared else Color.WHITE)
+		b.pressed.connect(func() -> void:
+			stage = s
+			lobby.close_sheet())
+		y += 130.0
+	var prev := UiKit.button(sheet, I18n.t("home.newer"), Rect2(40, 1600, 300, 100), 30, "secondary")
+	var next := UiKit.button(sheet, I18n.t("home.older"), Rect2(740, 1600, 300, 100), 30, "secondary")
+	UiKit.label(sheet, "%d / %d" % [pages - _list_page, pages], Rect2(360, 1600, 360, 100), 32, HORIZONTAL_ALIGNMENT_CENTER)
+	prev.disabled = _list_page >= pages - 1
+	next.disabled = _list_page <= 0
+	prev.pressed.connect(func() -> void:
+		_list_page += 1
+		box.queue_free()
+		_fill_stage_list(sheet, top, per, pages))
+	next.pressed.connect(func() -> void:
+		_list_page -= 1
+		box.queue_free()
+		_fill_stage_list(sheet, top, per, pages))

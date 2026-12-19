@@ -15,6 +15,13 @@ var battle_difficulty := "normal"
 var battle_challenge: Dictionary = {}
 ## 團隊討伐時是討伐內容（伺服器給的 raid_id、seed、level、phase 等），其他時候是空字典。
 var battle_raid: Dictionary = {}
+## 這場是一般關卡（stage）、副本（dungeon）還是挑戰大廳（hall）；battle_key 是副本或難度。
+var battle_mode := "stage"
+var battle_key := ""
+## 指揮官能力、造型、裝備、寵物被動的加成（Meta.battle_bonus），出戰寵物（Meta.battle_pets），造型。
+var battle_bonus: Dictionary = {}
+var battle_pets: Array = []
+var battle_skin := "commander"
 ## 模擬／自動測試時設成 true：戰鬥結束不回報伺服器、不改存檔。
 var simulation := false
 ## 只給平衡模擬用：強制換路線（layout）、換機制（mechanics）、血量倍率（hp_x）、去掉關主（no_boss），用來單獨校準每個因素。
@@ -66,6 +73,11 @@ func start_battle(stage: int, difficulty := "normal") -> void:
 	battle_weapon_level = PlayerData.weapon_level(battle_weapon)
 	battle_challenge = {}
 	battle_raid = {}
+	battle_mode = "stage"
+	battle_key = ""
+	battle_bonus = Meta.battle_bonus(PlayerData.profile)
+	battle_pets = Meta.battle_pets(PlayerData.profile)
+	battle_skin = String(PlayerData.character().get("skin", "commander"))
 	simulation = false
 	_change(BATTLE_SCENE)
 
@@ -104,6 +116,17 @@ func request_challenge() -> String:
 	if not bool(res.get("ok", false)):
 		return String(res.get("error", "server"))
 	start_challenge(res["challenge"])
+	return ""
+
+
+## 副本（kind = "dungeon"）或挑戰大廳（kind = "hall"）。先跟帳號服務要開戰憑證，成功才進戰鬥。
+func request_mode(kind: String, key: String) -> String:
+	var res: Dictionary = await AccountService.begin_mode(kind, key, PlayerData.selected_weapon())
+	if not bool(res.get("ok", false)):
+		return String(res.get("error", "server"))
+	start_battle(Meta.dungeon_stage(PlayerData.profile), "normal")
+	battle_mode = kind
+	battle_key = key
 	return ""
 
 

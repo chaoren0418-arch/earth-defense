@@ -184,7 +184,8 @@ static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
 	for id in profile["weapons"]:
 		if int(profile["weapons"][id].get("level", 0)) > 0:
 			owned.append(String(id))
-	var offers := Balance.shop_offers(String(profile.get("player_id", "")), day, int(profile["progress"].get("normal", 0)), owned)
+	var key := Meta.shop_key(profile, day)
+	var offers := Balance.shop_offers(String(profile.get("player_id", "")), key, int(profile["progress"].get("normal", 0)), owned)
 	var offer: Dictionary = {}
 	for o in offers:
 		if String(o["slot"]) == slot:
@@ -192,8 +193,8 @@ static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
 	if offer.is_empty():
 		return {"error": "bad_slot"}
 	var shop: Dictionary = profile.get("shop", {})
-	if String(shop.get("day", "")) != day:
-		shop = {"day": day, "bought": {}}
+	if String(shop.get("day", "")) != key:
+		shop = {"day": key, "bought": {}}
 	var bought: Dictionary = shop.get("bought", {})
 	if int(bought.get(slot, 0)) >= int(offer["limit"]):
 		return {"error": "sold_out"}

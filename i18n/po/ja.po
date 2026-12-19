@@ -197,6 +197,58 @@ msgstr "{weapon} Lv {wlevel}　砲台 Lv {level}"
 msgid "battle.weapon_obtained"
 msgstr "新しい武器：{weapon}！"
 
+#. 地球景色
+msgid "biome.beach"
+msgstr "海邊"
+
+#. 地球景色
+msgid "biome.city"
+msgstr "城市"
+
+#. 地球景色
+msgid "biome.desert"
+msgstr "沙漠"
+
+#. 地球景色
+msgid "biome.forest"
+msgstr "森林"
+
+#. 地球景色
+msgid "biome.grassland"
+msgstr "草原"
+
+#. 地球景色
+msgid "biome.snow"
+msgstr "雪地"
+
+#. 地球景色
+msgid "biome.volcano"
+msgstr "火山"
+
+#. 地球景色
+msgid "biome.waterfall"
+msgstr "瀑布"
+
+#. {v} 是百分比
+msgid "bonus.attack_x"
+msgstr "攻擊 +{v}%"
+
+#. {v} 是百分比
+msgid "bonus.chest_x"
+msgstr "打寶箱怪傷害 +{v}%"
+
+#. {v} 是百分比
+msgid "bonus.crit"
+msgstr "暴擊 +{v}%"
+
+#. {v} 是百分比
+msgid "bonus.elite_x"
+msgstr "打鐵甲、護盾、首領傷害 +{v}%"
+
+#. {v} 是百分比
+msgid "bonus.rate_x"
+msgstr "射速 +{v}%"
+
 msgid "challenge.already_claimed"
 msgstr "本日は受け取り済み。今回は練習扱いです"
 
@@ -235,6 +287,90 @@ msgstr "デイリーチャレンジ"
 msgid "challenge.title_stage"
 msgstr "デイリーチャレンジ・ステージ {n}"
 
+#. {n} 是等級
+msgid "character.attack"
+msgstr "攻擊 Lv.{n}"
+
+#. {x} 是攻擊倍率
+msgid "character.attack_desc"
+msgstr "全部武器傷害 {x}"
+
+#. {list} 是加成清單
+msgid "character.bonus"
+msgstr "穿上或收集加成：{list}"
+
+#. 沒有加成的皮膚
+msgid "character.bonus_none"
+msgstr "外觀皮膚（不加能力）"
+
+#. 購買按鈕，{n} 是寶石
+msgid "character.buy_gems"
+msgstr "用 {n} 寶石購買"
+
+#. {n} 是等級
+msgid "character.crit"
+msgstr "暴擊 Lv.{n}"
+
+#. {v} 是總暴擊率，{per} 是每級
+msgid "character.crit_desc"
+msgstr "暴擊率 {v}%（每級 +{per}%）"
+
+#. {n} 是挑戰券
+msgid "character.exchange_only"
+msgstr "到商城「兌換」用 {n} 挑戰券換"
+
+#. 免費皮膚
+msgid "character.free"
+msgstr "免費"
+
+#. {n} 是等級
+msgid "character.haste"
+msgstr "急速 Lv.{n}"
+
+#. {v} 是總射速加成，{per} 是每級
+msgid "character.haste_desc"
+msgstr "射速 +{v}%（每級 +{per}%）"
+
+#. 已擁有
+msgid "character.owned"
+msgstr "已擁有"
+
+#. {n} 是寶石
+msgid "character.price_gems"
+msgstr "{n} 寶石"
+
+#. {n} 是挑戰券
+msgid "character.price_tickets"
+msgstr "{n} 挑戰券"
+
+#. 角色能力標題
+msgid "character.stats"
+msgstr "角色能力"
+
+#. 角色子分頁
+msgid "character.tab_bag"
+msgstr "背包"
+
+#. 角色子分頁
+msgid "character.tab_gear"
+msgstr "裝備"
+
+#. 角色子分頁
+msgid "character.tab_skins"
+msgstr "皮膚"
+
+#. 升級按鈕，{cost} 是金幣
+msgid "character.upgrade_cost"
+msgstr "升級　{cost} 金幣"
+
+#. 換上皮膚
+msgid "character.wear"
+msgstr "換上"
+
+#. 穿著中
+msgid "character.wearing"
+msgstr "穿著中"
+
 msgid "common.close"
 msgstr "閉じる"
 
@@ -270,6 +406,106 @@ msgstr "ヘル"
 msgid "difficulty.normal"
 msgstr "ノーマル"
 
+#. 副本說明
+msgid "dungeon.egg.desc"
+msgstr "打到 50% 給寵物蛋，打完給稀有寵物蛋。"
+
+#. 副本名稱
+msgid "dungeon.egg.name"
+msgstr "寵物蛋副本"
+
+#. {list} 是打完的獎勵
+msgid "dungeon.full_reward"
+msgstr "打完：{list}"
+
+#. 副本說明
+msgid "dungeon.gear.desc"
+msgstr "打到 50% 給 1 件裝備，打完給 2 件。"
+
+#. 副本名稱
+msgid "dungeon.gear.name"
+msgstr "裝備副本"
+
+#. 副本說明
+msgid "dungeon.gold.desc"
+msgstr "打得越多，金幣越多。"
+
+#. 副本名稱
+msgid "dungeon.gold.name"
+msgstr "金幣副本"
+
+#. {n}/{max} 是剩餘次數
+msgid "dungeon.left"
+msgstr "今天還有 {n}/{max} 次"
+
+#. {n} 是副本等級，{attempts} 是每天次數
+msgid "dungeon.level_note"
+msgstr "副本等級 {n}（普通每過 10 關升 1 級）。每種每天 {attempts} 次，不花體力。"
+
+#. {n} 是開放關卡
+msgid "dungeon.locked"
+msgstr "普通第 {n} 關開放"
+
+#. 打完給稀有蛋
+msgid "dungeon.reward_egg"
+msgstr "稀有寵物蛋 1 顆"
+
+#. {n} 是件數
+msgid "dungeon.reward_gear"
+msgstr "裝備 {n} 件"
+
+#. {n} 是碎片數
+msgid "dungeon.reward_shards"
+msgstr "出戰武器碎片 {n}"
+
+#. 副本說明
+msgid "dungeon.shard.desc"
+msgstr "拿目前出戰武器的碎片。"
+
+#. 副本名稱
+msgid "dungeon.shard.name"
+msgstr "碎片副本"
+
+#. 進入副本
+msgid "dungeon.start"
+msgstr "挑戰"
+
+#. 屬性
+msgid "element.earth"
+msgstr "土"
+
+#. 屬性
+msgid "element.fire"
+msgstr "火"
+
+#. 屬性
+msgid "element.ice"
+msgstr "冰"
+
+#. 屬性
+msgid "element.thunder"
+msgstr "雷"
+
+#. 屬性
+msgid "element.wind"
+msgstr "風"
+
+#. 裝備部位
+msgid "equip.armor"
+msgstr "護甲"
+
+#. 裝備部位
+msgid "equip.boots"
+msgstr "靴子"
+
+#. 裝備部位
+msgid "equip.gloves"
+msgstr "手套"
+
+#. 裝備部位
+msgid "equip.helmet"
+msgstr "頭盔"
+
 #. 錯誤訊息
 msgid "error.already_claimed"
 msgstr "已經領過獎勵了"
@@ -277,6 +513,10 @@ msgstr "已經領過獎勵了"
 #. 錯誤訊息
 msgid "error.already_linked"
 msgstr "這個帳號已經綁定其他 Google 帳號"
+
+#. 錯誤
+msgid "error.already_owned"
+msgstr "已經有了"
 
 #. 錯誤訊息
 msgid "error.bad_battle"
@@ -314,6 +554,10 @@ msgstr "請求內容不正確"
 msgid "error.bad_scope"
 msgstr "沒有這種範圍"
 
+#. 錯誤
+msgid "error.bad_skin"
+msgstr "沒有這個皮膚"
+
 #. 錯誤訊息
 msgid "error.bad_slot"
 msgstr "本日のショップにない商品です"
@@ -321,6 +565,10 @@ msgstr "本日のショップにない商品です"
 #. 錯誤訊息
 msgid "error.bad_stage"
 msgstr "ステージ番号が不正です"
+
+#. 錯誤
+msgid "error.bad_stat"
+msgstr "沒有這個能力"
 
 #. 錯誤訊息
 msgid "error.bad_token"
@@ -362,6 +610,10 @@ msgstr "連線中斷，這場沒有算進去"
 msgid "error.db_unavailable"
 msgstr "伺服器暫時無法使用，請稍後再試。"
 
+#. 錯誤
+msgid "error.exchange_only"
+msgstr "這個皮膚要用挑戰券兌換"
+
 #. 錯誤訊息
 msgid "error.friends_full"
 msgstr "好友已經滿了"
@@ -402,9 +654,17 @@ msgstr "已經在隊伍裡了"
 msgid "error.internal"
 msgstr "伺服器發生錯誤，請稍後再試。"
 
+#. 錯誤
+msgid "error.locked"
+msgstr "還沒開放"
+
 #. 錯誤訊息
 msgid "error.max_level"
 msgstr "すでに最大レベルです"
+
+#. 錯誤
+msgid "error.mismatch"
+msgstr "要 3 件同部位、同稀有度的裝備才能合成"
 
 #. 錯誤訊息
 msgid "error.need_gems_attempt"
@@ -418,9 +678,9 @@ msgstr "人數不夠，至少要 2 個人"
 msgid "error.needs_server"
 msgstr "要連上伺服器才能使用"
 
-#. 錯誤訊息
+#. 錯誤
 msgid "error.no_attempts"
-msgstr "今天的出擊次數用完了"
+msgstr "今天的次數用完了"
 
 #. 錯誤訊息
 msgid "error.no_guild"
@@ -454,9 +714,17 @@ msgstr "沒有這場討伐"
 msgid "error.no_request"
 msgstr "這個好友邀請已經不在了"
 
-#. 錯誤訊息
+#. 錯誤
 msgid "error.not_done"
-msgstr "任務還沒完成"
+msgstr "還沒達成"
+
+#. 錯誤
+msgid "error.not_enough_copies"
+msgstr "重複的寵物不夠"
+
+#. 錯誤
+msgid "error.not_enough_energy"
+msgstr "體力不夠"
 
 #. 錯誤訊息
 msgid "error.not_enough_gems"
@@ -470,6 +738,14 @@ msgstr "ゴールドが足りません"
 msgid "error.not_enough_shards"
 msgstr "かけらが足りません"
 
+#. 錯誤
+msgid "error.not_enough_tickets"
+msgstr "挑戰券不夠"
+
+#. 錯誤
+msgid "error.not_found"
+msgstr "找不到"
+
 #. 錯誤訊息
 msgid "error.not_friend"
 msgstr "只能邀請好友或公會成員"
@@ -477,6 +753,10 @@ msgstr "只能邀請好友或公會成員"
 #. 錯誤訊息
 msgid "error.not_member"
 msgstr "你不在這個隊伍或公會裡"
+
+#. 錯誤
+msgid "error.not_owned"
+msgstr "還沒擁有"
 
 #. 錯誤訊息
 msgid "error.not_participant"
@@ -530,6 +810,10 @@ msgstr "不能加自己為好友"
 msgid "error.server"
 msgstr "サーバーで問題が発生しました"
 
+#. 錯誤
+msgid "error.slot_locked"
+msgstr "這個位置還沒開放"
+
 #. 錯誤訊息
 msgid "error.sold_out"
 msgstr "本日は売り切れです"
@@ -553,6 +837,154 @@ msgstr "登入已經失效，請重新登入。"
 #. 錯誤訊息
 msgid "error.weapon_locked"
 msgstr "この武器はまだ持っていません"
+
+#. 活動子分頁
+msgid "events.tab_daily"
+msgstr "每日挑戰"
+
+#. 活動子分頁
+msgid "events.tab_dungeons"
+msgstr "副本"
+
+#. 活動子分頁
+msgid "events.tab_hall"
+msgstr "挑戰大廳"
+
+#. 活動子分頁
+msgid "events.tab_raid"
+msgstr "團隊討伐"
+
+#. 動物家族
+msgid "family.cat"
+msgstr "貓"
+
+#. 動物家族
+msgid "family.chicken"
+msgstr "雞"
+
+#. 動物家族
+msgid "family.dog"
+msgstr "狗"
+
+#. 動物家族
+msgid "family.mouse"
+msgstr "鼠"
+
+#. 動物家族
+msgid "family.ox"
+msgstr "牛"
+
+#. 動物家族
+msgid "family.pig"
+msgstr "豬"
+
+#. 動物家族
+msgid "family.rabbit"
+msgstr "兔"
+
+#. 動物家族
+msgid "family.sheep"
+msgstr "羊"
+
+#. 背包沒有裝備
+msgid "gear.empty"
+msgstr "還沒有裝備。打「裝備副本」或抽寶箱可以拿到。"
+
+#. 穿上裝備
+msgid "gear.equip"
+msgstr "穿上"
+
+#. 合成按鈕
+msgid "gear.merge"
+msgstr "3 件合成 1 件更高稀有度"
+
+#. 這個部位沒穿裝備
+msgid "gear.none"
+msgstr "（沒有）"
+
+#. {n} 是本週最佳
+msgid "hall.best"
+msgstr "本週最佳 {n}%"
+
+#. 已領取
+msgid "hall.claimed"
+msgstr "已領"
+
+#. {n} 是開放關卡
+msgid "hall.locked"
+msgstr "過普通第 {n} 關開放挑戰大廳"
+
+#. {n} 是挑戰券
+msgid "hall.ms_reward"
+msgstr "券 {n}"
+
+#. {days} 天 {hours} 小時後換規則
+msgid "hall.note"
+msgstr "每週換路線和機制，{days} 天 {hours} 小時後換新。打到 20%、40%、60%、80%、100% 各領一次獎勵。"
+
+#. {x} 是血量倍率，{list} 是機制
+msgid "hall.rule"
+msgstr "怪物血量 {x}　機制：{list}"
+
+#. 開始挑戰
+msgid "hall.start"
+msgstr "挑戰"
+
+#. 挑戰大廳難度
+msgid "hall.tier_t1"
+msgstr "入門"
+
+#. 挑戰大廳難度
+msgid "hall.tier_t2"
+msgstr "進階"
+
+#. 挑戰大廳難度
+msgid "hall.tier_t3"
+msgstr "精英"
+
+#. 挑戰大廳難度
+msgid "hall.tier_t4"
+msgstr "傳說"
+
+#. 挑戰大廳
+msgid "hall.title"
+msgstr "挑戰大廳"
+
+#. {n} 是最佳進度百分比
+msgid "home.best"
+msgstr "最佳 {n}%"
+
+#. {list} 是獎勵清單
+msgid "home.chest_got"
+msgstr "領到：{list}"
+
+#. 首頁：這一關會出現的怪物
+msgid "home.monsters"
+msgstr "本關怪物"
+
+#. 選關列表下一頁
+msgid "home.newer"
+msgstr "後面的關卡"
+
+#. 首頁：這一關沒有特殊機制
+msgid "home.no_mechanics"
+msgstr "沒有特殊機制"
+
+#. 選關列表上一頁
+msgid "home.older"
+msgstr "前面的關卡"
+
+#. 首頁：打到 25%、50%、100% 各領一次
+msgid "home.progress_chests"
+msgstr "進度寶箱"
+
+#. 選關按鈕與選關視窗標題
+msgid "home.stage_list"
+msgstr "選關"
+
+#. 開始戰鬥按鈕，{n} 是體力
+msgid "home.start_cost"
+msgstr "開始戰鬥　體力 {n}"
 
 msgid "item.chest_common.desc"
 msgstr "武器のかけらランダム 2 つとゴールド"
@@ -584,6 +1016,30 @@ msgstr "レア宝箱"
 msgid "item.chest_rare.short"
 msgstr "稀有寶箱"
 
+#. 道具說明
+msgid "item.egg_common.desc"
+msgstr "孵出一隻寵物（綠、藍、紅）。"
+
+#. 道具
+msgid "item.egg_common.name"
+msgstr "寵物蛋"
+
+#. 道具簡稱
+msgid "item.egg_common.short"
+msgstr "寵物蛋"
+
+#. 道具說明
+msgid "item.egg_rare.desc"
+msgstr "孵出一隻寵物（藍以上，有機會紫、金）。"
+
+#. 道具
+msgid "item.egg_rare.name"
+msgstr "稀有寵物蛋"
+
+#. 道具簡稱
+msgid "item.egg_rare.short"
+msgstr "稀有蛋"
+
 msgid "language.download_failed"
 msgstr "言語パックをダウンロードできません。システムフォントで表示します"
 
@@ -597,9 +1053,21 @@ msgstr "言語を選択"
 msgid "lobby.backpack"
 msgstr "バッグ"
 
+#. {n} 是指揮官等級（砲台等級）
+msgid "lobby.commander_level"
+msgstr "指揮官 Lv.{n}"
+
 #. {prev} 是前一個難度名稱
 msgid "lobby.difficulty_locked"
 msgstr "先に{prev}のステージ 1 をクリアしてください"
+
+#. 體力已滿
+msgid "lobby.energy_full"
+msgstr "體力已滿"
+
+#. {time} 是下一點體力的倒數
+msgid "lobby.energy_next"
+msgstr "{time} 後 +1"
 
 #. 大廳的活動按鈕
 msgid "lobby.events"
@@ -975,9 +1443,49 @@ msgstr "第 {n}/{max} 階"
 msgid "missions.title"
 msgstr "任務"
 
+#. {rarity} 稀有度、{slot} 部位
+msgid "mode.gear_gained"
+msgstr "{rarity}{slot}"
+
+#. {item} 道具名、{n} 數量
+msgid "mode.item_gained"
+msgstr "{item} ×{n}"
+
+#. {n} 是擊殺百分比
+msgid "mode.progress"
+msgstr "進度 {n}%"
+
+#. 怪物種類
+msgid "monster.armored"
+msgstr "鐵甲"
+
+#. 怪物種類
+msgid "monster.boss"
+msgstr "首領"
+
+#. 怪物種類
+msgid "monster.chest"
+msgstr "寶箱怪"
+
+#. 怪物種類
+msgid "monster.normal"
+msgstr "一般"
+
+#. 怪物種類
+msgid "monster.shielded"
+msgstr "護盾"
+
+#. 怪物種類
+msgid "monster.splitter"
+msgstr "分裂"
+
 #. 攻擊型態
 msgid "pattern.area"
 msgstr "範囲"
+
+#. 攻擊型態
+msgid "pattern.boomerang"
+msgstr "迴旋"
 
 #. 攻擊型態
 msgid "pattern.chain"
@@ -988,12 +1496,20 @@ msgid "pattern.direct"
 msgstr "直射"
 
 #. 攻擊型態
+msgid "pattern.flare"
+msgstr "爆發"
+
+#. 攻擊型態
 msgid "pattern.frost"
 msgstr "氷結"
 
 #. 攻擊型態
 msgid "pattern.gravity"
 msgstr "重力"
+
+#. 攻擊型態
+msgid "pattern.instant"
+msgstr "瞬斬"
 
 #. 攻擊型態
 msgid "pattern.lob"
@@ -1008,12 +1524,220 @@ msgid "pattern.pierce"
 msgstr "貫通"
 
 #. 攻擊型態
+msgid "pattern.quake"
+msgstr "震波"
+
+#. 攻擊型態
 msgid "pattern.rail"
 msgstr "レール"
 
 #. 攻擊型態
+msgid "pattern.rain"
+msgstr "天降"
+
+#. 攻擊型態
+msgid "pattern.seek"
+msgstr "追蹤"
+
+#. 攻擊型態
+msgid "pattern.snipe"
+msgstr "狙擊"
+
+#. 攻擊型態
+msgid "pattern.split"
+msgstr "折射"
+
+#. 攻擊型態
 msgid "pattern.spread"
 msgstr "拡散"
+
+#. 攻擊型態
+msgid "pattern.wave"
+msgstr "刀光"
+
+#. 寵物名稱
+msgid "pet.bolt_cat.name"
+msgstr "霹靂貓"
+
+#. 寵物技能
+msgid "pet.bolt_cat.skill"
+msgstr "尾巴帶電，指揮官暴擊率提高。"
+
+#. 寵物名稱
+msgid "pet.cloud_sheep.name"
+msgstr "雲朵羊"
+
+#. 寵物技能
+msgid "pet.cloud_sheep.skill"
+msgstr "在身邊飄雲，指揮官射速提高。"
+
+#. 寵物名稱
+msgid "pet.egg_hen.name"
+msgstr "金蛋母雞"
+
+#. 寵物技能
+msgid "pet.egg_hen.skill"
+msgstr "過關時有機會下一顆寵物蛋。"
+
+#. 寵物名稱
+msgid "pet.ember_pig.name"
+msgstr "火花豬"
+
+#. 寵物技能
+msgid "pet.ember_pig.skill"
+msgstr "噴出小火花，讓一圈怪物持續燃燒。"
+
+#. 寵物名稱
+msgid "pet.flame_dog.name"
+msgstr "火焰犬"
+
+#. 寵物技能
+msgid "pet.flame_dog.skill"
+msgstr "一直吐火球打最前面的怪物。"
+
+#. 寵物名稱
+msgid "pet.frost_sheep.name"
+msgstr "冰霜羊"
+
+#. 寵物技能
+msgid "pet.frost_sheep.skill"
+msgstr "吐出寒氣讓怪物鏈變慢（最多慢 30%）。"
+
+#. 寵物名稱
+msgid "pet.gem_mouse.name"
+msgstr "寶石鼠"
+
+#. 寵物技能
+msgid "pet.gem_mouse.skill"
+msgstr "撿亮晶晶的東西，戰鬥金幣變多。"
+
+#. 寵物名稱
+msgid "pet.moon_rabbit.name"
+msgstr "月光兔"
+
+#. 寵物技能
+msgid "pet.moon_rabbit.skill"
+msgstr "射出月光光束，燒過一整排怪物。"
+
+#. 寵物名稱
+msgid "pet.mud_pig.name"
+msgstr "泥巴豬"
+
+#. 寵物技能
+msgid "pet.mud_pig.skill"
+msgstr "丟泥巴讓怪物鏈變慢（最多慢 20%）。"
+
+#. 寵物名稱
+msgid "pet.ninja_cat.name"
+msgstr "忍者貓"
+
+#. 寵物技能
+msgid "pet.ninja_cat.skill"
+msgstr "丟出會穿透的手裏劍，一路打穿。"
+
+#. 寵物名稱
+msgid "pet.peck_chick.name"
+msgstr "啄啄雞"
+
+#. 寵物技能
+msgid "pet.peck_chick.skill"
+msgstr "超快速一直啄，傷害小但不停手。"
+
+#. 寵物名稱
+msgid "pet.rocket_rabbit.name"
+msgstr "火箭兔"
+
+#. 寵物技能
+msgid "pet.rocket_rabbit.skill"
+msgstr "發射小火箭，炸開一大片。"
+
+#. 寵物名稱
+msgid "pet.rush_ox.name"
+msgstr "衝鋒牛"
+
+#. 寵物技能
+msgid "pet.rush_ox.skill"
+msgstr "衝撞鏈頭，把整條鏈往後推一點。"
+
+#. 寵物名稱
+msgid "pet.scout_dog.name"
+msgstr "偵察犬"
+
+#. 寵物技能
+msgid "pet.scout_dog.skill"
+msgstr "專門找寶箱怪咬，打寶箱怪傷害提高。"
+
+#. 寵物名稱
+msgid "pet.spark_mouse.name"
+msgstr "電氣鼠"
+
+#. 寵物技能
+msgid "pet.spark_mouse.skill"
+msgstr "放出跳躍電流，一次電到好幾隻怪物。"
+
+#. 寵物名稱
+msgid "pet.thunder_ox.name"
+msgstr "雷角牛"
+
+#. 寵物技能
+msgid "pet.thunder_ox.skill"
+msgstr "牛角放雷，讓整條鏈停住一下。"
+
+#. 寵物出戰位置標題
+msgid "pets.battle_slots"
+msgstr "出戰寵物"
+
+#. {have}/{total}
+msgid "pets.collection"
+msgstr "寵物圖鑑 {have}/{total}"
+
+#. 孵蛋按鈕
+msgid "pets.hatch"
+msgstr "孵化"
+
+#. {pet} 是寵物名
+msgid "pets.hatched_dup"
+msgstr "孵出 {pet}，已經有了，可以拿來升星"
+
+#. {pet} 是寵物名
+msgid "pets.hatched_new"
+msgstr "孵出新寵物：{pet}！"
+
+#. {n} 是位置
+msgid "pets.in_slot"
+msgstr "在出戰位置 {n}"
+
+#. {level} 等級、{star} 是星星
+msgid "pets.level_star"
+msgstr "Lv.{level}　{star}"
+
+#. 升級按鈕，{cost} 是金幣
+msgid "pets.level_up"
+msgstr "升級　{cost} 金幣"
+
+#. 還沒擁有
+msgid "pets.not_owned"
+msgstr "還沒擁有。孵寵物蛋有機會得到。"
+
+#. {x} 是戰力倍率
+msgid "pets.power"
+msgstr "能力 ×{x}"
+
+#. 空位
+msgid "pets.slot_empty"
+msgstr "點下面的寵物放進來"
+
+#. {n} 是開放關卡
+msgid "pets.slot_locked"
+msgstr "普通第 {n} 關開放"
+
+#. 升星按鈕，{have}/{need} 是重複數
+msgid "pets.star_up"
+msgstr "升星　{have}/{need} 隻"
+
+#. {n} 是位置
+msgid "pets.to_slot"
+msgstr "放到出戰位置 {n}"
 
 msgid "picker.held"
 msgstr "所持スキル"
@@ -1192,6 +1916,14 @@ msgstr "エピック"
 msgid "rarity.red"
 msgstr "ヒーロー"
 
+#. {n} 是體力
+msgid "reward.energy"
+msgstr "體力 {n}"
+
+#. {n} 是挑戰券
+msgid "reward.tickets"
+msgstr "挑戰券 {n}"
+
 #. 設定頁標題
 msgid "settings.account"
 msgstr "帳號"
@@ -1257,6 +1989,58 @@ msgstr "画面の揺れ"
 msgid "settings.vibration"
 msgstr "手機震動回饋"
 
+#. {name} 是商品名
+msgid "shop.bought"
+msgstr "買到：{name}"
+
+#. {n} 是折扣百分比
+msgid "shop.discount"
+msgstr "省 {n}%"
+
+#. {n} 是體力
+msgid "shop.energy_pack"
+msgstr "體力 ×{n}"
+
+#. {n} 是目前挑戰券
+msgid "shop.exchange_note"
+msgstr "挑戰券：{n}（打挑戰大廳拿）"
+
+#. {pct} 是附帶裝備的機率
+msgid "shop.gacha_desc"
+msgstr "每抽一次開一個稀有寶箱（武器碎片＋金幣），另有 {pct}% 機會多一件裝備。寶箱等級越高，碎片越多、裝備越好。"
+
+#. {n} 是寶箱等級
+msgid "shop.gacha_level"
+msgstr "寶箱等級 {n}"
+
+#. 寶箱等級滿了
+msgid "shop.gacha_max"
+msgstr "寶箱等級已滿"
+
+#. {n} 是再抽幾次升級
+msgid "shop.gacha_next"
+msgstr "再抽 {n} 次升級"
+
+#. {n} 是寶石
+msgid "shop.gacha_one"
+msgstr "抽 1 次　{n} 寶石"
+
+#. {n} 是寶石
+msgid "shop.gacha_ten"
+msgstr "抽 10 次　{n} 寶石"
+
+#. 十連抽比較划算
+msgid "shop.gacha_ten_note"
+msgstr "10 次只要 9 次的價錢"
+
+#. 寶箱抽獎標題
+msgid "shop.gacha_title"
+msgstr "寶箱抽獎"
+
+#. 隨機裝備
+msgid "shop.gear_pack"
+msgstr "隨機裝備 1 件"
+
 msgid "shop.gems_note"
 msgstr "ジェムは現在ボスステージとハード・ヘルでのみ入手。課金は未実装"
 
@@ -1266,17 +2050,73 @@ msgstr "ゴールド {gold}"
 msgid "shop.limit"
 msgstr "本日残り {left}/{limit} 回"
 
+#. 每週每種禮包可以買一次
+msgid "shop.limited_note"
+msgstr "每週每種禮包限買 1 次，週一換新"
+
+#. 限時禮包名稱
+msgid "shop.pack_l1"
+msgstr "體力補給包"
+
+#. 限時禮包名稱
+msgid "shop.pack_l2"
+msgstr "寵物夥伴包"
+
+#. 限時禮包名稱
+msgid "shop.pack_l3"
+msgstr "指揮官豪華包"
+
 msgid "shop.price_gems"
 msgstr "{price} ジェム"
 
 msgid "shop.price_gold"
 msgstr "{price} ゴールド"
 
+#. {price} 是挑戰券
+msgid "shop.price_tickets"
+msgstr "{price} 挑戰券"
+
+#. 刷新按鈕，{n} 是寶石
+msgid "shop.refresh"
+msgstr "刷新　{n} 寶石"
+
+#. 今天不能再刷新
+msgid "shop.refresh_none"
+msgstr "今天刷新完了"
+
 msgid "shop.refresh_note"
 msgstr "毎日 UTC 0 時（日本時間 9 時）に入れ替え"
 
+#. {time} 是到換日的倒數
+msgid "shop.resets_in"
+msgstr "{time} 後換新商品"
+
 msgid "shop.shards"
 msgstr "かけら ×{n}"
+
+#. 已售完
+msgid "shop.sold_out"
+msgstr "已售完"
+
+#. 商城子分頁
+msgid "shop.tab_deals"
+msgstr "特惠"
+
+#. 商城子分頁
+msgid "shop.tab_exchange"
+msgstr "兌換"
+
+#. 商城子分頁
+msgid "shop.tab_gacha"
+msgstr "寶箱"
+
+#. 商城子分頁
+msgid "shop.tab_limited"
+msgstr "限時"
+
+#. 商城子分頁
+msgid "shop.tab_topup"
+msgstr "儲值"
 
 #. 真錢購買寶石的按鈕（未開放）
 msgid "shop.topup"
@@ -1380,8 +2220,40 @@ msgid "skill.sig_cannon.name"
 msgstr "集中コア"
 
 #. 武器專屬卡
+msgid "skill.sig_chakram.name"
+msgstr "雙環刃"
+
+#. 武器專屬卡
+msgid "skill.sig_cluster.name"
+msgstr "子母彈艙"
+
+#. 武器專屬卡
 msgid "skill.sig_cryo.name"
 msgstr "凍結コア"
+
+#. 武器專屬卡
+msgid "skill.sig_gatling.name"
+msgstr "高速軸承"
+
+#. 武器專屬卡
+msgid "skill.sig_grenade.name"
+msgstr "彈力外殼"
+
+#. 武器專屬卡
+msgid "skill.sig_hunter.name"
+msgstr "尋寶羅盤"
+
+#. 武器專屬卡
+msgid "skill.sig_iaido.name"
+msgstr "一閃之型"
+
+#. 武器專屬卡
+msgid "skill.sig_knives.name"
+msgstr "鋸齒刀鋒"
+
+#. 武器專屬卡
+msgid "skill.sig_lance.name"
+msgstr "疾風矛尖"
 
 #. 武器專屬卡
 msgid "skill.sig_missile.name"
@@ -1396,6 +2268,14 @@ msgid "skill.sig_orbital.name"
 msgstr "ロックオン衛星"
 
 #. 武器專屬卡
+msgid "skill.sig_prism.name"
+msgstr "七彩鏡片"
+
+#. 武器專屬卡
+msgid "skill.sig_quake.name"
+msgstr "大地之心"
+
+#. 武器專屬卡
 msgid "skill.sig_railgun.name"
 msgstr "破甲アクセラレータ"
 
@@ -1406,6 +2286,26 @@ msgstr "衝撃シェル"
 #. 武器專屬卡
 msgid "skill.sig_singularity.name"
 msgstr "重力レンズ"
+
+#. 武器專屬卡
+msgid "skill.sig_sniper.name"
+msgstr "鷹眼瞄具"
+
+#. 武器專屬卡
+msgid "skill.sig_sunflare.name"
+msgstr "日核碎片"
+
+#. 武器專屬卡
+msgid "skill.sig_swordrain.name"
+msgstr "萬劍陣"
+
+#. 武器專屬卡
+msgid "skill.sig_swordwave.name"
+msgstr "劍氣心法"
+
+#. 武器專屬卡
+msgid "skill.sig_venom.name"
+msgstr "劇毒腺"
 
 msgid "skill.spread.desc"
 msgstr "メイン武器の弾数 +{value}"
@@ -1448,6 +2348,86 @@ msgstr "強化"
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "召喚"
+
+#. 皮膚說明
+msgid "skin.archer.desc"
+msgstr "英格蘭森林的長弓手，箭又快又準。"
+
+#. 皮膚名稱
+msgid "skin.archer.name"
+msgstr "長弓手"
+
+#. 皮膚說明
+msgid "skin.cadet.desc"
+msgstr "圓滾滾的小見習兵，頭盔有點太大。"
+
+#. 皮膚名稱
+msgid "skin.cadet.name"
+msgstr "見習兵小豆"
+
+#. 皮膚說明
+msgid "skin.centurion.desc"
+msgstr "帶領百人隊的羅馬軍官，號令一下動作飛快。"
+
+#. 皮膚名稱
+msgid "skin.centurion.name"
+msgstr "羅馬百夫長"
+
+#. 皮膚說明
+msgid "skin.commander.desc"
+msgstr "守護地球的年輕指揮官，戴著幸運鴨舌帽。"
+
+#. 皮膚名稱
+msgid "skin.commander.name"
+msgstr "指揮官阿遠"
+
+#. 皮膚說明
+msgid "skin.commander_f.desc"
+msgstr "綁著馬尾的指揮官，一出手就很準。"
+
+#. 皮膚名稱
+msgid "skin.commander_f.name"
+msgstr "指揮官小晴"
+
+#. 皮膚說明
+msgid "skin.knight.desc"
+msgstr "歐洲城堡的騎士，盔甲越硬的敵人越想打。"
+
+#. 皮膚名稱
+msgid "skin.knight.name"
+msgstr "騎士"
+
+#. 皮膚說明
+msgid "skin.musketeer.desc"
+msgstr "宮廷火槍手，帽子上的羽毛是招牌。"
+
+#. 皮膚名稱
+msgid "skin.musketeer.name"
+msgstr "火槍手"
+
+#. 皮膚說明
+msgid "skin.pirate.desc"
+msgstr "聞得到寶藏味道的海盜船長，專挑寶箱怪下手。"
+
+#. 皮膚名稱
+msgid "skin.pirate.name"
+msgstr "海盜船長"
+
+#. 皮膚說明
+msgid "skin.samurai.desc"
+msgstr "來自日本戰國的武士，刀光一閃就是暴擊。"
+
+#. 皮膚名稱
+msgid "skin.samurai.name"
+msgstr "武士"
+
+#. 皮膚說明
+msgid "skin.viking.desc"
+msgstr "北歐海上的勇士，力氣大到能舉起整艘船。"
+
+#. 皮膚名稱
+msgid "skin.viking.name"
+msgstr "維京戰士"
 
 #. 按鈕
 msgid "social.accept"
@@ -1584,6 +2564,30 @@ msgstr "試練ステージ"
 msgid "stage.title"
 msgstr "ステージ {n}"
 
+#. 底部分頁
+msgid "tab.battle"
+msgstr "戰鬥"
+
+#. 底部分頁
+msgid "tab.character"
+msgstr "角色"
+
+#. 底部分頁
+msgid "tab.events"
+msgstr "活動"
+
+#. 底部分頁
+msgid "tab.pets"
+msgstr "寵物"
+
+#. 底部分頁
+msgid "tab.shop"
+msgstr "商城"
+
+#. 底部分頁
+msgid "tab.weapons"
+msgstr "武器"
+
 #. 戰鬥中的新手提示
 msgid "tutorial.chest"
 msgstr "發光的方塊是寶箱怪，打掉可以三選一，挑一張卡強化。"
@@ -1646,6 +2650,26 @@ msgstr "機関砲"
 msgid "weapon.cannon.special"
 msgstr "集中：同じ敵に連続で当てるとダメージ上昇（最大 +50%）。覚醒でボスと宝箱に +50%"
 
+msgid "weapon.chakram.desc"
+msgstr "飛出去再飛回來，去回都會砍到"
+
+msgid "weapon.chakram.name"
+msgstr "飛輪"
+
+#. 武器專長
+msgid "weapon.chakram.special"
+msgstr "迴旋：去回各砍一次；覺醒後一次丟兩個"
+
+msgid "weapon.cluster.desc"
+msgstr "落地灑出一圈小炸彈，清一大片"
+
+msgid "weapon.cluster.name"
+msgstr "集束炸彈"
+
+#. 武器專長
+msgid "weapon.cluster.special"
+msgstr "子母彈：落地灑出 5 顆小炸彈；覺醒後小炸彈也會再灑一次"
+
 msgid "weapon.cryo.desc"
 msgstr "高速の氷弾。当たった列を遅くする（物理）"
 
@@ -1655,6 +2679,66 @@ msgstr "クライオ砲"
 #. 武器專長
 msgid "weapon.cryo.special"
 msgstr "凍結：最大 25% 減速。覚醒で最大まで冷えた列を 1 秒凍結"
+
+msgid "weapon.gatling.desc"
+msgstr "站著不動越射越快，移動就慢下來"
+
+msgid "weapon.gatling.name"
+msgstr "旋轉機槍"
+
+#. 武器專長
+msgid "weapon.gatling.special"
+msgstr "轉速：站定 2.5 秒射速最高 ×1.8；覺醒後滿轉速時子彈貫穿 1 隻"
+
+msgid "weapon.grenade.desc"
+msgstr "拋過岩石炸最前面的怪，還會彈一次"
+
+msgid "weapon.grenade.name"
+msgstr "手榴彈"
+
+#. 武器專長
+msgid "weapon.grenade.special"
+msgstr "彈跳：爆炸後往後面的怪彈一次再炸（每級多彈 1 次）"
+
+msgid "weapon.hunter.desc"
+msgstr "子彈會自動追向寶箱怪，抽卡更快"
+
+msgid "weapon.hunter.name"
+msgstr "尋寶砲"
+
+#. 武器專長
+msgid "weapon.hunter.special"
+msgstr "尋寶：子彈追蹤寶箱怪、無視岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主"
+
+msgid "weapon.iaido.desc"
+msgstr "拔刀瞬斬最前面的 3 隻怪，不怕岩石"
+
+msgid "weapon.iaido.name"
+msgstr "居合斬"
+
+#. 武器專長
+msgid "weapon.iaido.special"
+msgstr "拔刀：瞬間斬中最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺"
+
+msgid "weapon.knives.desc"
+msgstr "一次扇形丟出 3 把刀，劃到的怪會流血"
+
+msgid "weapon.knives.name"
+msgstr "飛刀"
+
+#. 武器專長
+msgid "weapon.knives.special"
+msgstr "流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍"
+
+msgid "weapon.lance.desc"
+msgstr "無限貫穿，飛得越遠越痛"
+
+msgid "weapon.lance.name"
+msgstr "光矛"
+
+#. 武器專長
+msgid "weapon.lance.special"
+msgstr "助跑：每飛 100 像素傷害 +8%；覺醒後光矛變寬"
 
 msgid "weapon.missile.desc"
 msgstr "連射は遅いが命中時に爆発し周囲を巻き込む。装甲もシールドも無視"
@@ -1686,6 +2770,26 @@ msgstr "軌道レーザー"
 msgid "weapon.orbital.special"
 msgstr "ロックオン：光柱が最も危険な敵を追う。覚醒で 2 本目"
 
+msgid "weapon.prism.desc"
+msgstr "打中後折射成好幾道光，往上斜射"
+
+msgid "weapon.prism.name"
+msgstr "稜鏡砲"
+
+#. 武器專長
+msgid "weapon.prism.special"
+msgstr "折射：打中第一隻後分成 3 道光，各貫穿 1 隻；覺醒後多分 2 道"
+
+msgid "weapon.quake.desc"
+msgstr "敲地震波打全畫面，順便把怪往回推"
+
+msgid "weapon.quake.name"
+msgstr "地震錘"
+
+#. 武器專長
+msgid "weapon.quake.special"
+msgstr "震波：畫面上所有怪受傷並後退；覺醒後震暈 0.5 秒"
+
 msgid "weapon.railgun.desc"
 msgstr "遅いが重い一撃。無限貫通し岩も貫く（物理）"
 
@@ -1715,4 +2819,102 @@ msgstr "シンギュラリティ砲"
 #. 武器專長
 msgid "weapon.singularity.special"
 msgstr "重力井戸：ブラックホールが列を引き戻す。覚醒でより大きく長く"
+
+msgid "weapon.sniper.desc"
+msgstr "射得慢，但一發重擊血最多的怪"
+
+msgid "weapon.sniper.name"
+msgstr "狙擊砲"
+
+#. 武器專長
+msgid "weapon.sniper.special"
+msgstr "爆頭：鎖定畫面上血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填"
+
+msgid "weapon.sunflare.desc"
+msgstr "在最前面引爆小太陽，大範圍重傷加灼燒"
+
+msgid "weapon.sunflare.name"
+msgstr "日冕"
+
+#. 武器專長
+msgid "weapon.sunflare.special"
+msgstr "日冕：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在鏈子中段再爆一顆"
+
+msgid "weapon.swordrain.desc"
+msgstr "天上落下一陣劍，專打前半段的怪"
+
+msgid "weapon.swordrain.name"
+msgstr "劍雨"
+
+#. 武器專長
+msgid "weapon.swordrain.special"
+msgstr "劍雨：每次落下 6 把劍，每級多 2 把，落地小範圍傷害"
+
+msgid "weapon.swordwave.desc"
+msgstr "揮劍放出月牙刀光，穿過岩石砍中一整排"
+
+msgid "weapon.swordwave.name"
+msgstr "劍氣"
+
+#. 武器專長
+msgid "weapon.swordwave.special"
+msgstr "劍氣：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道"
+
+msgid "weapon.venom.desc"
+msgstr "每發疊一層毒，怪死了毒還會傳染"
+
+msgid "weapon.venom.name"
+msgstr "毒液槍"
+
+#. 武器專長
+msgid "weapon.venom.special"
+msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻"
+
+#. 武器類別
+msgid "weaponcat.blade"
+msgstr "冷兵器"
+
+#. 武器類別
+msgid "weaponcat.blast"
+msgstr "爆破投擲"
+
+#. 武器類別
+msgid "weaponcat.element"
+msgstr "元素"
+
+#. 武器類別
+msgid "weaponcat.firearm"
+msgstr "槍械"
+
+#. 武器類別
+msgid "weaponcat.pierce"
+msgstr "穿透散射"
+
+#. {have}/{total} 是武器收集數
+msgid "weapons.collection"
+msgstr "已收集 {have}/{total}"
+
+#. 出戰按鈕
+msgid "weapons.equip"
+msgstr "裝上"
+
+#. 目前出戰的武器
+msgid "weapons.equipped"
+msgstr "出戰中"
+
+#. {n} 是解鎖關卡
+msgid "weapons.locked_at"
+msgstr "普通第 {n} 關開放"
+
+#. {n} 是招牌技能解鎖等級
+msgid "weapons.sig_hint"
+msgstr "武器升到 Lv.{n} 會開放招牌技能卡"
+
+#. 招牌技能已開放
+msgid "weapons.sig_ready"
+msgstr "招牌技能卡已開放，寶箱怪會給它"
+
+#. {level}/{max} 等級、{damage} 傷害、{rate} 每秒發數
+msgid "weapons.stats"
+msgstr "Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發"
 

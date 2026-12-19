@@ -61,6 +61,8 @@ var _swing := 0.0
 var _last_x := 0.0
 ## 角色養成（指揮官等級、裝備、造型）給的加成，Battle 開場由 Meta.battle_bonus() 設定。
 ## attack_x 攻擊倍率、crit 暴擊率加成、rate_x 射速倍率、elite_x 對菁英倍率、chest_x 對寶箱怪倍率。
+## 指揮官造型（畫在砲台旁邊，冷兵器時由他揮刀）。
+var skin := "commander"
 var meta := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0}
 
 
@@ -966,16 +968,15 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if not Art.draw_centered(self, "player", Vector2(200, 200)):
-		var body := Color(0.37, 0.85, 1.0)
+	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
+	CharacterArt.draw_commander(self, skin, Vector2(0, 70), 170.0, _swing)
+	var icon := Art.texture("weapon_" + weapon_id)
+	if icon:
+		draw_texture_rect(icon, Rect2(Vector2(10, -70), Vector2(80, 80)), false)
+	elif String(Balance.config()["weapons"].get(weapon_id, {}).get("category", "")) != "blade":
 		var barrel: Color = weapon.get("color", Color(0.74, 0.96, 1.0))
-		draw_rect(Rect2(-10, -80, 20, 62), barrel)
-		draw_circle(Vector2(0, -14), 28, body)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(-66, 32), Vector2(66, 32), Vector2(46, -8), Vector2(-46, -8),
-		]), body)
-		draw_circle(Vector2(-50, 36), 8, Color(1.0, 0.95, 0.6))
-		draw_circle(Vector2(50, 36), 8, Color(1.0, 0.95, 0.6))
+		draw_rect(Rect2(28, -78, 16, 56), CharacterArt.OUTLINE)
+		draw_rect(Rect2(31, -75, 10, 50), barrel)
 	# 砲口閃光
 	if _muzzle > 0.0:
 		var c: Color = weapon.get("color", Color.WHITE)
