@@ -1,0 +1,62 @@
+[
+  {
+    "file": "enemy_cell.png",
+    "bytes": 27133,
+    "sha256": "37b4f9f9b2b722d30a50ba0bdcc2e12c92b0a6e4caef8cf21e4282b0872998d4"
+  },
+  {
+    "file": "enemy_armored.png",
+    "bytes": 27025,
+    "sha256": "55c5d8a3cdc3688a86218ee40584b96b777cb06d30d24774ac9b1f12120e83a4"
+  },
+  {
+    "file": "enemy_shielded.png",
+    "bytes": 87804,
+    "sha256": "4a3b1491c7fb0243631982de70b8bacc19af930b331286095826da7904a83ef1"
+  },
+  {
+    "file": "enemy_chest.png",
+    "bytes": 26670,
+    "sha256": "2c892483e279284d24c054fd9f0d18887122cae96f4117d61097307380bf55e8"
+  },
+  {
+    "file": "player.png",
+    "bytes": 34455,
+    "sha256": "6e25053d96cb38ddbf50dd7a5f743a1e004e5895b44004b7649f442631638367"
+  },
+  {
+    "file": "bullet.png",
+    "bytes": 6170,
+    "sha256": "7be6701affc979c3fda7d4f72e8a3f8fbcb77fb559cd2a20529b9e29d6f51aff"
+  },
+  {
+    "file": "bullet_scatter.png",
+    "bytes": 3747,
+    "sha256": "5bd53ee789d34385357a815d26fa81e967a5f0e3475cd676f1edb1ade3542715"
+  },
+  {
+    "file": "bullet_beam.png",
+    "bytes": 7957,
+    "sha256": "d2db5b9717817c77c07f3cfdd232a361f776f833c71279fa1386e24bc8dd41ff"
+  },
+  {
+    "file": "bullet_missile.png",
+    "bytes": 5244,
+    "sha256": "b6052c856733715a61c625ddba540afa23f0223b4d4e92d30afd394809007069"
+  },
+  {
+    "file": "blade.png",
+    "bytes": 25545,
+    "sha256": "c6e5f51cd806fd158ac2c8794f7945ae3928b3d5dc2aa6370e111a5a7298c5a3"
+  },
+  {
+    "file": "drone.png",
+    "bytes": 10801,
+    "sha256": "7c58b3b7e9a4ee223343a0d0d769533c71e0ded392574aea6b3bf9dbb862bbc6"
+  },
+  {
+    "file": "bullet_drone.png",
+    "bytes": 5649,
+    "sha256": "dd89f29d10d9c4e9e1cbc8c7b6bd7568b4a1a678295dfff0981216470c6745fe"
+  }
+]
