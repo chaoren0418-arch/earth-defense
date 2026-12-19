@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blade"]
+radius = 40.0
+
+[node name="Blade" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_proj")
+radius = 44.0
+art_id = "blade"
+art_size = Vector2(110, 110)
+color = Color(0.45, 0.9, 1, 1)
+spin_speed = 14.0
+placeholder_shape = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_blade")
