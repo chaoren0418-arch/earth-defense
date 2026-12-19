@@ -167,6 +167,8 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	var c: Dictionary = config()["stage"]
 	var s := maxi(1, stage)
 	var cells := mini(int(c["cells_max"]), int(c["cells_base"]) + int(floor(float(c["cells_per_stage"]) * (s - 1))))
+	## 副本、挑戰大廳：固定隻數、另外的血量倍率、沒有關主
+	cells = int(variant.get("cells", cells))
 	var speed := minf(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
 	speed *= float(difficulty_info(difficulty)["speed_x"])
 	var hp_head := float(c["hp_base"]) * pow(float(c["hp_growth_per_stage"]), s - 1)
@@ -180,6 +182,7 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	if s <= early.size():
 		hp_head *= float(early[s - 1])
 	hp_head *= stage_hp_x(s, difficulty, variant)
+	hp_head *= float(variant.get("hp_x", 1.0))
 	var chests_n := mini(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) / int(c["chests_every_stages"]))
 	var chests: Array = []
 	for k in chests_n:
@@ -190,6 +193,8 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	var kinds: Array = []
 	for i in cells:
 		var kind := cell_kind(s, i, chests, mechs)
+		if kind == "boss" and variant.has("cells"):
+			kind = "normal"
 		var hp := hp_head * (1.0 + growth * float(i) / float(maxi(1, cells - 1)))
 		if kind == "chest":
 			hp *= float(c["chest_hp_x"])
@@ -208,7 +213,7 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 		"hps": hps,
 		"kinds": kinds,
 		"checkpoint": is_checkpoint(s),
-		"boss": has_boss(s),
+		"boss": has_boss(s) and not variant.has("cells"),
 		"resist_multiplier": float(c["resist_multiplier"]),
 		"layout": String(variant.get("layout", layout_id(s))),
 		"mechanics": mechs,
