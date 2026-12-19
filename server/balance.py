@@ -180,10 +180,11 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
     chests_n = min(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) // int(c["chests_every_stages"]))
     chests = [int(round((k + 0.5) * cells * 0.85 / chests_n)) for k in range(chests_n)]
     mechs = list(variant.get("mechanics", mechanics(s, difficulty)))
+    growth = float(c["chain_growth_base"]) + float(c["chain_growth_per_stage"]) * (s - 1)
     hps, kinds = [], []
     for i in range(cells):
         kind = cell_kind(s, i, chests, mechs)
-        hp = hp_head * (1.0 + float(c["hp_growth_along_chain"]) * i)
+        hp = hp_head * (1.0 + growth * i / max(1, cells - 1))
         if kind == "chest":
             hp *= float(c["chest_hp_x"])
         elif kind == "boss":

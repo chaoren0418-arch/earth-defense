@@ -28,6 +28,7 @@ step "匯入專案" "$GODOT" --headless --import
 step "伺服器測試" env GODOT="$GODOT" python3 -m unittest discover -s server/tests
 step "多語系檢查" python3 tools/i18n/build_i18n.py --check
 step "路線長度檢查" "$GODOT" --headless --script res://tools/bake_layouts.gd -- check
+step "怪物鏈測試" "$GODOT" --headless --fixed-fps 60 --script res://tests/chain_test.gd
 step "流程測試（開發模式）" "$GODOT" --headless --fixed-fps 60 --script res://tests/flow_test.gd
 
 PORT=$(python3 -c "import socket; s=socket.socket(); s.bind(('127.0.0.1',0)); print(s.getsockname()[1])")

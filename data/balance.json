@@ -2,7 +2,7 @@
   "version": 2,
   "stage": {
     "max_stage": 200,
-    "hp_base": 150.0,
+    "hp_base": 111.0,
     "early_hp_x": [
       0.45,
       0.5,
@@ -20,21 +20,20 @@
       0.97,
       0.99
     ],
-    "hp_growth_per_stage": 1.038,
-    "hp_growth_along_chain": 0.06,
+    "hp_growth_per_stage": 1.0355,
     "checkpoint_every": 10,
     "checkpoint_hp_x": 1.0,
-    "cells_base": 30,
-    "cells_per_stage": 0.15,
-    "cells_max": 56,
-    "speed_base": 55.0,
-    "speed_per_stage": 0.08,
-    "speed_max": 72.0,
+    "cells_base": 40,
+    "cells_per_stage": 0.4,
+    "cells_max": 120,
+    "speed_base": 66.0,
+    "speed_per_stage": 0.1,
+    "speed_max": 88.0,
     "rows_6_from": 30,
     "rush_ratio": 0.25,
-    "chests_base": 3,
+    "chests_base": 4,
     "chests_every_stages": 40,
-    "chests_max": 6,
+    "chests_max": 8,
     "chest_hp_x": 2.0,
     "armored_from": 11,
     "shielded_from": 21,
@@ -52,7 +51,9 @@
       "pincer": 0.55,
       "triple": 0.55
     },
-    "checkpoint_second_hp_x": 0.9
+    "checkpoint_second_hp_x": 0.9,
+    "chain_growth_base": 1.8,
+    "chain_growth_per_stage": 0.008
   },
   "economy": {
     "first_clear_gold_base": 20.0,
@@ -261,7 +262,7 @@
     "boss_second_from": 120
   },
   "layouts": {
-    "spacing": 100.0,
+    "spacing": 72.0,
     "schedule": [
       {
         "from": 1,
@@ -270,17 +271,32 @@
         ]
       },
       {
-        "from": 6,
+        "from": 3,
         "pool": [
           "snake_l",
-          "snake_r"
+          "wander_a",
+          "wander_b"
+        ]
+      },
+      {
+        "from": 8,
+        "pool": [
+          "snake_l",
+          "snake_r",
+          "wander_a",
+          "wander_b",
+          "wander_c"
         ]
       },
       {
         "from": 12,
         "pool": [
-          "snake_l",
-          "snake_r",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "side_r",
           "rocks_a"
         ]
@@ -288,44 +304,65 @@
       {
         "from": 25,
         "pool": [
-          "snake_l",
-          "snake_r",
-          "side_r",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "rocks_a",
-          "twin"
+          "twin",
+          "wander_twin_a"
         ]
       },
       {
         "from": 45,
         "pool": [
-          "snake_r",
-          "side_r",
-          "rocks_a",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "twin",
           "pincer",
-          "canyon"
+          "canyon",
+          "wander_twin_a",
+          "wander_twin_b"
         ]
       },
       {
         "from": 70,
         "pool": [
-          "side_r",
-          "rocks_a",
-          "twin",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "pincer",
           "canyon",
-          "triple"
+          "triple",
+          "wander_twin_a",
+          "wander_twin_b",
+          "wander_triple"
         ]
       },
       {
         "from": 110,
         "pool": [
-          "rocks_a",
-          "twin",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
+          "rocks_b",
           "pincer",
-          "canyon",
           "triple",
-          "rocks_b"
+          "wander_twin_a",
+          "wander_twin_b",
+          "wander_triple"
         ]
       }
     ],
@@ -333,21 +370,24 @@
       {
         "from": 10,
         "pool": [
-          "snake_l"
+          "snake_l",
+          "wander_a"
         ]
       },
       {
         "from": 30,
         "pool": [
-          "snake_l",
-          "side_r"
+          "wander_b",
+          "side_r",
+          "wander_c"
         ]
       },
       {
         "from": 50,
         "pool": [
           "twin",
-          "side_r"
+          "wander_twin_a",
+          "wander_d"
         ]
       },
       {
@@ -355,7 +395,9 @@
         "pool": [
           "twin",
           "pincer",
-          "triple"
+          "triple",
+          "wander_twin_b",
+          "wander_triple"
         ]
       }
     ]

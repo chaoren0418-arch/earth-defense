@@ -185,11 +185,12 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	for k in chests_n:
 		chests.append(_round_half_even((k + 0.5) * cells * 0.85 / chests_n))
 	var mechs: Array = variant.get("mechanics", mechanics(s, difficulty))
+	var growth := float(c["chain_growth_base"]) + float(c["chain_growth_per_stage"]) * (s - 1)
 	var hps: Array = []
 	var kinds: Array = []
 	for i in cells:
 		var kind := cell_kind(s, i, chests, mechs)
-		var hp := hp_head * (1.0 + float(c["hp_growth_along_chain"]) * i)
+		var hp := hp_head * (1.0 + growth * float(i) / float(maxi(1, cells - 1)))
 		if kind == "chest":
 			hp *= float(c["chest_hp_x"])
 		elif kind == "boss":

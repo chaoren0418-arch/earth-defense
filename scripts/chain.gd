@@ -25,6 +25,8 @@ class Track:
 	var length := 0.0
 	var head := 0.0
 	var rush_until := 0.0
+	## 進場衝刺結束後就不再衝刺（中間被打斷、鏈頭退回時不會又衝一次）。
+	var rushed := false
 	var cells: Array[ChainCell] = []
 	## 冰晶砲專長：減速程度（0～上限）。
 	var chill := 0.0
@@ -39,6 +41,8 @@ class Track:
 ## 相鄰兩隻怪物沿路線的間距。
 @export var spacing := 100.0
 @export var rush_speed := 900.0
+## 中間被打掉時，前段退回補位的速度（像素／秒，只影響畫面，邏輯上立刻補位）。
+@export var retreat_speed := 700.0
 
 var tracks: Array[Track] = []
 ## 第一條鏈的路線（舊程式相容用）。
@@ -338,7 +342,8 @@ func _physics_process(delta: float) -> void:
 		t.knock_budget = minf(knock_cap_per_sec, t.knock_budget + knock_cap_per_sec * delta)
 		t.chill = maxf(0.0, t.chill - 0.12 * delta)
 		var v := rush_speed
-		if t.head >= t.rush_until:
+		if t.rushed or t.head >= t.rush_until:
+			t.rushed = true
 			v = speed * gx * (1.0 - t.chill)
 			if time < t.frozen_until:
 				v = 0.0
@@ -347,11 +352,16 @@ func _physics_process(delta: float) -> void:
 			var d := t.head - cell.offset
 			cell.progress = d
 			cell.danger = d / t.length
-			if d < 0.0:
+			# 畫面位置：往前走直接跟上；中間被打掉、前段要退回補位時，用 retreat_speed 滑回去
+			if cell.vis_d > d:
+				cell.vis_d = maxf(d, cell.vis_d - retreat_speed * delta)
+			else:
+				cell.vis_d = d
+			if cell.vis_d < 0.0:
 				cell.set_on_path(false)
 				continue
 			cell.set_on_path(true)
-			cell.position = t.curve.sample_baked(minf(d, t.length))
+			cell.position = t.curve.sample_baked(minf(cell.vis_d, t.length))
 			if d >= t.length and _running:
 				_running = false
 				reached_end.emit()
@@ -373,7 +383,25 @@ func _update_mechanics() -> void:
 		mechanic_triggered.emit("evolve")
 
 
+## 鏈永遠連在一起：一隻怪被打掉，前段（比牠更接近終點的那些）退回一格補位，後段不動。
+## 做法：鏈頭往回一格，後段每隻的 offset 也減一格（兩者相抵，後段位置不變）。
+## 分裂怪例外：裂出的小怪補進原位，後段往後推（鏈變長，前段不動）。
+func _close_gap(cell: ChainCell, inserted: int) -> void:
+	if cell.track >= tracks.size():
+		return
+	var t := tracks[cell.track]
+	var o := cell.offset
+	var shift := spacing * float(inserted - 1)  # inserted = 0 時 = -spacing
+	if inserted == 0:
+		t.head -= spacing
+	for c in t.cells:
+		if c != cell and c.offset > o + 0.5:
+			c.offset += shift
+
+
 func _on_cell_died(cell: ChainCell) -> void:
+	var minis := int(Balance.mechanic("splitter")["minis"]) if cell.kind == "splitter" else 0
+	_close_gap(cell, minis)
 	if cell.track < tracks.size():
 		tracks[cell.track].cells.erase(cell)
 	killed += 1
@@ -395,7 +423,7 @@ func _split(cell: ChainCell) -> void:
 	var m := Balance.mechanic("splitter")
 	var n := int(m["minis"])
 	for k in n:
-		var off := cell.offset + spacing * 0.33 * (k + 1)
+		var off := cell.offset + spacing * k
 		_pending_spawns += 1
 		_spawn_pending.call_deferred(cell.track, maxi(1, roundi(cell.max_hp * float(m["mini_hp"]))), off, cell.resist_multiplier)
 	total_cells += n
