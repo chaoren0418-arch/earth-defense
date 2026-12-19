@@ -1,0 +1,6 @@
+battle.defeat_tip|失敗提示|到「角色」升級攻擊、帶上寵物，或換把武器再試試
+mission.d_upgrade|每日任務|升級攻擊或武器 {n} 次
+achievement.a_turret|成就|攻擊升到 Lv{n}
+mail.welcome.body|歡迎信內文|指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓自己越來越強。
+tutorial.move|戰鬥新手提示|按住畫面左右拖曳移動指揮官，他會自動往上攻擊。
+lobby.start|開始戰鬥按鈕（不花體力時）|開始戰鬥

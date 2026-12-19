@@ -33,7 +33,7 @@ func _ready() -> void:
 	add_child(_bg)
 	_build_top_bar()
 	_build_tab_bar()
-	_message = UiKit.label(self, "", Rect2(40, TAB_Y - 120, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5))
+	_message = UiKit.label(self, "", Rect2(40, TAB_Y - 50, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5))
 	_message.z_index = 5
 	PlayerData.changed.connect(refresh)
 	AccountService.status_changed.connect(refresh)

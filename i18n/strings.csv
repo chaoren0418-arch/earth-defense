@@ -34,7 +34,7 @@ lobby.turret_power_max,{mult} 是倍率,火力 ×{mult}（已滿級）,Firepower
 lobby.upgrade,,升級,Upgrade,升级,強化,강화,Nâng cấp
 lobby.upgrade_max,,已滿級,Max level,已满级,最大,최대,Tối đa
 lobby.upgrade_cost,{cost} 是金幣,{cost} 金幣,{cost} gold,{cost} 金币,{cost} ゴールド,{cost} 골드,{cost} vàng
-lobby.start,,出擊,Launch,出击,出撃,출격,Xuất kích
+lobby.start,開始戰鬥按鈕（不花體力時）,開始戰鬥,,,,,
 lobby.logout,,登出,Sign out,退出登录,ログアウト,로그아웃,Đăng xuất
 battle.remaining,{left} 剩餘，{total} 總數,剩餘 {left} / {total},Left {left} / {total},剩余 {left} / {total},残り {left} / {total},남은 적 {left} / {total},Còn {left} / {total}
 battle.danger,,防線危險度,Defense line danger,防线危险度,防衛線の危険度,방어선 위험도,Mức nguy hiểm phòng tuyến
@@ -49,7 +49,7 @@ battle.defeat,,防線失守,Defense line breached,防线失守,防衛線突破,�
 battle.gold_gained,{gold} 是金幣,獲得金幣 {gold},Gold earned: {gold},获得金币 {gold},獲得ゴールド {gold},획득 골드 {gold},Nhận được {gold} vàng
 battle.first_clear,,首次通關獎勵！,First clear bonus!,首次通关奖励！,初回クリア報酬！,첫 클리어 보상!,Thưởng lần đầu qua màn!
 battle.replay_note,,重複通關，獎勵 40%,Replay: 40% rewards,重复通关，奖励 40%,再クリア：報酬40%,재클리어: 보상 40%,Chơi lại: thưởng 40%
-battle.defeat_tip,,升級砲台或換把武器再試試,Upgrade your turret or try another weapon,升级炮台或换把武器再试试,砲台を強化するか、武器を変えて再挑戦,포대를 강화하거나 다른 무기로 도전하세요,Hãy nâng cấp tháp pháo hoặc đổi vũ khí
+battle.defeat_tip,失敗提示,到「角色」升級攻擊、帶上寵物，或換把武器再試試,,,,,
 battle.rejected,,伺服器沒有接受這場結果，這場不計獎勵,"The server rejected this result, so no rewards",服务器没有接受这场结果，这场不计奖励,サーバーがこの結果を受け付けませんでした（報酬なし）,서버가 이 결과를 거부했습니다 (보상 없음),"Máy chủ từ chối kết quả, không có thưởng"
 battle.next,,下一關,Next stage,下一关,次のステージ,다음 스테이지,Màn tiếp
 battle.lobby,,回大廳,Back to lobby,回大厅,ロビーへ,로비로,Về sảnh
@@ -400,7 +400,7 @@ item.chest_epic.short,七日登入格子裡（很窄）,史詩寶箱,,,,,
 mission.d_battle,每日任務，{n} 次數,出戰 {n} 場,,,,,
 mission.d_clear,每日任務,過關 {n} 次,,,,,
 mission.d_kills,每日任務,打倒 {n} 隻怪物,,,,,
-mission.d_upgrade,每日任務,升級砲台或武器 {n} 次,,,,,
+mission.d_upgrade,每日任務,升級攻擊或武器 {n} 次,,,,,
 mission.d_chest,每日任務,開 {n} 個寶箱,,,,,
 mission.d_challenge,每日任務,完成每日挑戰,,,,,
 mission.d_raid,每日任務,參加團隊討伐 {n} 次,,,,,
@@ -409,7 +409,7 @@ achievement.a_hard,成就,困難難度過第 {n} 關,,,,,
 achievement.a_hell,成就,地獄難度過第 {n} 關,,,,,
 achievement.a_kills,成就,累計打倒 {n} 隻怪物,,,,,
 achievement.a_weapons,成就,擁有 {n} 把武器,,,,,
-achievement.a_turret,成就,砲台升到 Lv{n},,,,,
+achievement.a_turret,成就,攻擊升到 Lv{n},,,,,
 achievement.a_chests,成就,累計開 {n} 個寶箱,,,,,
 achievement.a_challenge,成就,完成每日挑戰 {n} 次,,,,,
 achievement.a_raid,成就,打倒討伐巨獸 {n} 次,,,,,
@@ -423,7 +423,7 @@ mail.open,按鈕,打開,,,,,
 mail.close,按鈕,收起,,,,,
 mail.delete,按鈕,刪除,,,,,
 mail.welcome.title,系統信標題,歡迎來到地球保衛戰！,,,,,
-mail.welcome.body,系統信內容,指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓砲台越來越強。,,,,,
+mail.welcome.body,歡迎信內文,指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓自己越來越強。,,,,,
 ranking.title,排行榜頁標題,排行榜,,,,,
 ranking.board_normal,分頁,普通,,,,,
 ranking.board_hard,分頁,困難,,,,,
@@ -447,7 +447,7 @@ settings.delete_warn2,第二次確認,最後確認：真的要永久刪除這個
 settings.delete_yes,按鈕,我要刪除帳號,,,,,
 settings.delete_final,按鈕,永久刪除,,,,,
 settings.delete_no,按鈕,不要刪除,,,,,
-tutorial.move,戰鬥中的新手提示,按住畫面左右拖曳移動砲台，砲台會自動往上射擊。,,,,,
+tutorial.move,戰鬥新手提示,按住畫面左右拖曳移動指揮官，他會自動往上攻擊。,,,,,
 tutorial.defense_line,戰鬥中的新手提示,怪物鏈的頭碰到下方的防線就輸了，優先打最前面的！,,,,,
 tutorial.chest,戰鬥中的新手提示,發光的方塊是寶箱怪，打掉可以三選一，挑一張卡強化。,,,,,
 tutorial.lobby_start,大廳新手提示,按下方「開始戰鬥」挑戰第 1 關！,,,,,

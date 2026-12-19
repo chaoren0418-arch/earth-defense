@@ -68,7 +68,7 @@ msgstr "普通難度過第 {n} 關"
 
 #. 成就
 msgid "achievement.a_turret"
-msgstr "砲台升到 Lv{n}"
+msgstr "攻擊升到 Lv{n}"
 
 #. 成就
 msgid "achievement.a_weapons"
@@ -122,8 +122,9 @@ msgstr "Defense line danger"
 msgid "battle.defeat"
 msgstr "Defense line breached"
 
+#. 失敗提示
 msgid "battle.defeat_tip"
-msgstr "Upgrade your turret or try another weapon"
+msgstr "到「角色」升級攻擊、帶上寵物，或換把武器再試試"
 
 msgid "battle.first_clear"
 msgstr "First clear bonus!"
@@ -1204,8 +1205,9 @@ msgstr "Rocks"
 msgid "lobby.stage_shielded"
 msgstr "{n} shielded"
 
+#. 開始戰鬥按鈕（不花體力時）
 msgid "lobby.start"
-msgstr "Launch"
+msgstr "開始戰鬥"
 
 #. {level} 是等級
 msgid "lobby.turret_level"
@@ -1323,9 +1325,9 @@ msgstr "打開"
 msgid "mail.title"
 msgstr "信箱"
 
-#. 系統信內容
+#. 歡迎信內文
 msgid "mail.welcome.body"
-msgstr "指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓砲台越來越強。"
+msgstr "指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓自己越來越強。"
 
 #. 系統信標題
 msgid "mail.welcome.title"
@@ -1400,7 +1402,7 @@ msgstr "參加團隊討伐 {n} 次"
 
 #. 每日任務
 msgid "mission.d_upgrade"
-msgstr "升級砲台或武器 {n} 次"
+msgstr "升級攻擊或武器 {n} 次"
 
 #. 成就全部領完
 msgid "missions.all_done"
@@ -2640,9 +2642,9 @@ msgstr "到下方「角色」用金幣升級攻擊，全部武器傷害都會變
 msgid "tutorial.lobby_weapons"
 msgstr "拿到新武器了！到下方「武器」就能換上。"
 
-#. 戰鬥中的新手提示
+#. 戰鬥新手提示
 msgid "tutorial.move"
-msgstr "按住畫面左右拖曳移動砲台，砲台會自動往上射擊。"
+msgstr "按住畫面左右拖曳移動指揮官，他會自動往上攻擊。"
 
 msgid "weapon.arc.desc"
 msgstr "Strikes the nearest enemy ahead, then jumps to 3 more nearby (energy)"

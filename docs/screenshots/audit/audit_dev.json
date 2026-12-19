@@ -221,7 +221,7 @@
     },
     {
       "action": "打倒寶箱怪出現三選一，卡牌用點的選",
-      "detail": "抽卡 3 次、點擊成功 3 次",
+      "detail": "抽卡 4 次、點擊成功 4 次",
       "ok": true,
       "section": "第 1 關",
       "shot": ""
@@ -235,14 +235,14 @@
     },
     {
       "action": "第 1 關結算（首通）",
-      "detail": "獲得金幣 20／機砲碎片 +2／首次通關獎勵！",
+      "detail": "獲得金幣 20／散射砲碎片 +2／首次通關獎勵！",
       "ok": true,
       "section": "第 1 關",
       "shot": "dev_10_result_s1.png"
     },
     {
       "action": "首通獎勵入帳和公式一致",
-      "detail": "金幣 +20（公式 20）、cannon 碎片 +2（公式 2）",
+      "detail": "金幣 +20（公式 20）、scatter 碎片 +2（公式 2）",
       "ok": true,
       "section": "第 1 關",
       "shot": ""
@@ -290,22 +290,43 @@
       "shot": ""
     },
     {
-      "action": "過兩關後的大廳",
-      "detail": "",
+      "action": "過兩關後的大廳（首頁關卡卡片、新手提示）",
+      "detail": "到下方「角色」用金幣升級攻擊，全部武器傷害都會變高。",
       "ok": true,
       "section": "大廳（新帳號）",
       "shot": "dev_11_lobby_after2.png"
     },
     {
-      "action": "點「升級砲台」",
+      "action": "點下方「角色」分頁",
       "detail": "",
       "ok": true,
       "section": "大廳（新帳號）",
       "shot": ""
     },
     {
-      "action": "砲台升 1 級、扣掉升級金幣",
+      "action": "點「攻擊」的「升級」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "攻擊（砲台）升 1 級、扣掉升級金幣",
       "detail": "Lv1→Lv2，-15 金幣",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "角色分頁：攻擊、暴擊、急速、皮膚",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": "dev_12_character_new.png"
+    },
+    {
+      "action": "回到「戰鬥」分頁",
+      "detail": "",
       "ok": true,
       "section": "大廳（新帳號）",
       "shot": ""
@@ -329,7 +350,7 @@
       "detail": "",
       "ok": true,
       "section": "大廳（新帳號）",
-      "shot": "dev_12_lobby_hard.png"
+      "shot": "dev_13_lobby_hard.png"
     },
     {
       "action": "點「地獄」",
@@ -350,7 +371,7 @@
       "detail": "",
       "ok": true,
       "section": "大廳（新帳號）",
-      "shot": "dev_13_lobby_hell_locked.png"
+      "shot": "dev_14_lobby_hell_locked.png"
     },
     {
       "action": "點「普通」",
@@ -413,7 +434,7 @@
       "detail": "獲得金幣 2／升級砲台或換把武器再試試",
       "ok": true,
       "section": "失敗與重試",
-      "shot": "dev_14_defeat.png"
+      "shot": "dev_15_defeat.png"
     },
     {
       "action": "失敗安慰獎和公式一致",
@@ -458,7 +479,7 @@
       "shot": ""
     },
     {
-      "action": "出擊：普通第 31 關首通",
+      "action": "開始戰鬥：普通第 31 關首通",
       "detail": "",
       "ok": true,
       "section": "戰鬥獎勵",
@@ -466,7 +487,7 @@
     },
     {
       "action": "普通第 31 關首通：入帳和公式一致",
-      "detail": "金幣 +115（公式 115）、寶石 +0（公式 0）、cannon 碎片 +3（公式 3）、寶箱 無",
+      "detail": "金幣 +115（公式 115）、寶石 +0（公式 0）、venom 碎片 +3（公式 3）、寶箱 無",
       "ok": true,
       "section": "戰鬥獎勵",
       "shot": ""
@@ -479,7 +500,7 @@
       "shot": ""
     },
     {
-      "action": "出擊：普通第 30 關（關主關）重打",
+      "action": "開始戰鬥：普通第 30 關（關主關）重打",
       "detail": "",
       "ok": true,
       "section": "戰鬥獎勵",
@@ -490,7 +511,7 @@
       "detail": "金幣 +87（公式 87）、寶石 +0（公式 0）、cannon 碎片 +1（公式 1）、寶箱 無",
       "ok": true,
       "section": "戰鬥獎勵",
-      "shot": "dev_15_result_normal_30.png"
+      "shot": "dev_16_result_normal_30.png"
     },
     {
       "action": "回大廳",
@@ -500,7 +521,7 @@
       "shot": ""
     },
     {
-      "action": "出擊：困難第 10 關（關主關）首通",
+      "action": "開始戰鬥：困難第 10 關（關主關）首通",
       "detail": "",
       "ok": true,
       "section": "戰鬥獎勵",
@@ -508,7 +529,7 @@
     },
     {
       "action": "困難第 10 關（關主關）首通：入帳和公式一致",
-      "detail": "金幣 +136（公式 136）、寶石 +11（公式 11）、scatter 碎片 +12（公式 12）、寶箱 { \"chest_rare\": 1 }",
+      "detail": "金幣 +136（公式 136）、寶石 +11（公式 11）、knives 碎片 +12（公式 12）、寶箱 { \"chest_rare\": 1 }",
       "ok": true,
       "section": "戰鬥獎勵",
       "shot": ""
@@ -521,7 +542,7 @@
       "shot": ""
     },
     {
-      "action": "出擊：地獄第 10 關（關主關）首通",
+      "action": "開始戰鬥：地獄第 10 關（關主關）首通",
       "detail": "",
       "ok": true,
       "section": "戰鬥獎勵",
@@ -529,10 +550,10 @@
     },
     {
       "action": "地獄第 10 關（關主關）首通：入帳和公式一致",
-      "detail": "金幣 +272（公式 272）、寶石 +23（公式 23）、scatter 碎片 +24（公式 24）、寶箱 { \"chest_epic\": 1 }",
+      "detail": "金幣 +272（公式 272）、寶石 +23（公式 23）、knives 碎片 +24（公式 24）、寶箱 { \"chest_epic\": 1 }",
       "ok": true,
       "section": "戰鬥獎勵",
-      "shot": "dev_16_result_hell_10.png"
+      "shot": "dev_17_result_hell_10.png"
     },
     {
       "action": "回大廳",
@@ -542,7 +563,7 @@
       "shot": ""
     },
     {
-      "action": "出擊：地獄第 9 關失敗",
+      "action": "開始戰鬥：地獄第 9 關失敗",
       "detail": "",
       "ok": true,
       "section": "戰鬥獎勵",
@@ -553,7 +574,7 @@
       "detail": "金幣 +13（公式 13）、寶石 +0（公式 0）、cannon 碎片 +0（公式 0）、寶箱 無",
       "ok": true,
       "section": "戰鬥獎勵",
-      "shot": "dev_17_result_hell_9.png"
+      "shot": "dev_18_result_hell_9.png"
     },
     {
       "action": "回大廳",
@@ -563,11 +584,67 @@
       "shot": ""
     },
     {
-      "action": "中期存檔大廳（第 64 關、6 把武器）",
+      "action": "中期存檔首頁（第 64 關：怪物外形、獎勵、進度寶箱、指揮官與寵物）",
       "detail": "",
       "ok": true,
       "section": "大廳（中期存檔）",
-      "shot": "dev_18_lobby_mid.png"
+      "shot": "dev_19_lobby_mid.png"
+    },
+    {
+      "action": "點「選關」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "選關列表（每頁 10 關、最佳進度）",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": "dev_20_stage_list.png"
+    },
+    {
+      "action": "點「前面的關卡」換頁",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "選第 60 關（關主關）",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "選關後首頁換成第 60 關",
+      "detail": "第 60 關",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "第 60 關（關主關）資訊",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": "dev_21_lobby_stage60.png"
+    },
+    {
+      "action": "點下方「武器」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "切到「槍械」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
     },
     {
       "action": "點武器「機砲」",
@@ -577,7 +654,77 @@
       "shot": ""
     },
     {
-      "action": "已擁有 → 選成出擊武器",
+      "action": "顯示「機砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「尋寶砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「尋寶砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「狙擊砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「狙擊砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「旋轉機槍」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「旋轉機槍」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「磁軌砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「磁軌砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：槍械",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_22_weapons_firearm.png"
+    },
+    {
+      "action": "切到「穿透散射」",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -591,7 +738,7 @@
       "shot": ""
     },
     {
-      "action": "已擁有 → 選成出擊武器",
+      "action": "顯示「散射砲」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -605,98 +752,35 @@
       "shot": ""
     },
     {
-      "action": "已擁有 → 選成出擊武器",
+      "action": "顯示「光束砲」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「飛彈莢艙」",
+      "action": "點武器「光矛」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "已擁有 → 選成出擊武器",
+      "action": "顯示「光矛」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「電弧砲」",
+      "action": "點武器「稜鏡砲」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "已擁有 → 選成出擊武器",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「冰晶砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "未擁有武器的介紹（冰晶砲）",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": "dev_19_weapon_locked.png"
-    },
-    {
-      "action": "點武器「磁軌砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「電漿迫擊砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「奇點砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "action": "顯示「稜鏡砲」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -710,25 +794,312 @@
       "shot": ""
     },
     {
-      "action": "未擁有 → 只顯示介紹與收集進度，不能選",
+      "action": "顯示「軌道雷射」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "回到機砲",
+      "action": "武器：穿透散射",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_23_weapons_pierce.png"
+    },
+    {
+      "action": "切到「爆破投擲」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "機砲介紹與升級按鈕",
+      "action": "點武器「手榴彈」",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_20_weapon_cannon.png"
+      "shot": ""
+    },
+    {
+      "action": "顯示「手榴彈」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「飛彈莢艙」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「飛彈莢艙」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「集束炸彈」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「集束炸彈」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「電漿迫擊砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「電漿迫擊砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「奇點砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「奇點砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：爆破投擲",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_24_weapons_blast.png"
+    },
+    {
+      "action": "切到「冷兵器」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「飛刀」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「飛刀」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「劍氣」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「劍氣」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「居合斬」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「居合斬」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「飛輪」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「飛輪」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「劍雨」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「劍雨」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：冷兵器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_25_weapons_blade.png"
+    },
+    {
+      "action": "切到「元素」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「毒液槍」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「毒液槍」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「冰晶砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「冰晶砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「電弧砲」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「電弧砲」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「地震錘」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「地震錘」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「日冕」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「日冕」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：元素",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_26_weapons_element.png"
+    },
+    {
+      "action": "回到槍械",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點尋寶砲",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點「裝上」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "尋寶砲換成出戰武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點機砲",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "換回機砲",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
     },
     {
       "action": "點「用碎片升級」",
@@ -759,179 +1130,543 @@
       "shot": ""
     },
     {
-      "action": "點「商店」",
+      "action": "點下方「商城」分頁",
       "detail": "",
       "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "商店（每天換一批）",
+      "action": "商城：特惠（倒數、刷新、折扣格）",
       "detail": "",
       "ok": true,
-      "section": "商店",
-      "shot": "dev_21_shop.png"
+      "section": "商城",
+      "shot": "dev_27_shop.png"
     },
     {
       "action": "買 s1（金幣 1334）",
       "detail": "",
       "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "扣款正確、限購數 +1",
+      "action": "扣款正確",
       "detail": "gold -1334",
       "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
       "action": "買 g1（寶石 40）",
       "detail": "",
       "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "扣款正確、限購數 +1",
+      "action": "扣款正確",
       "detail": "gems -40",
       "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "購買後的商店",
+      "action": "點「刷新」",
       "detail": "",
       "ok": true,
-      "section": "商店",
-      "shot": "dev_22_shop_after.png"
-    },
-    {
-      "action": "關閉商店",
-      "detail": "",
-      "ok": true,
-      "section": "商店",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "點「背包」",
-      "detail": "",
+      "action": "花寶石換一組新商品",
+      "detail": "寶石 -10",
       "ok": true,
-      "section": "背包",
+      "section": "商城",
       "shot": ""
     },
     {
-      "action": "背包：武器碎片與寶箱",
+      "action": "切到「寶箱」",
       "detail": "",
       "ok": true,
-      "section": "背包",
-      "shot": "dev_23_backpack.png"
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "點「抽 1 次」",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "抽 1 次扣 60 寶石、顯示開出的東西",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "商城：寶箱抽獎結果",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": "dev_28_shop_gacha.png"
+    },
+    {
+      "action": "切到「限時」",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "商城：限時禮包",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": "dev_29_shop_limited.png"
+    },
+    {
+      "action": "買體力補給包（120 寶石）",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "體力增加（可以超過上限）",
+      "detail": "60 → 120",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "切到「兌換」",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "用 60 挑戰券換寵物蛋",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "挑戰券扣 60",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "商城：兌換（挑戰券）",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": "dev_30_shop_exchange.png"
+    },
+    {
+      "action": "切到「儲值」",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": ""
+    },
+    {
+      "action": "商城：儲值（尚未開放）",
+      "detail": "",
+      "ok": true,
+      "section": "商城",
+      "shot": "dev_31_shop_topup.png"
+    },
+    {
+      "action": "點下方「角色」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "點「暴擊」的「升級」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "暴擊升 1 級、扣金幣",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "點「武士」皮膚",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "角色：皮膚介紹與加成",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": "dev_32_character_skin.png"
+    },
+    {
+      "action": "點「用 300 寶石購買」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "買到武士皮膚",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "點「換上」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "穿上武士皮膚",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "切到「裝備」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "角色：裝備（4 個部位、背包、合成）",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": "dev_33_character_gear.png"
+    },
+    {
+      "action": "點「3 件合成 1 件更高稀有度」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "3 件綠手套合成 1 件藍手套",
+      "detail": "4 件 → 2 件",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "切到「背包」",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": ""
+    },
+    {
+      "action": "角色：背包（寶箱、寵物蛋）",
+      "detail": "",
+      "ok": true,
+      "section": "角色",
+      "shot": "dev_34_backpack.png"
     },
     {
       "action": "點寶箱「開啟」",
       "detail": "",
       "ok": true,
-      "section": "背包",
+      "section": "角色",
       "shot": ""
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 741, \"shards\": { \"beam\": 6, \"cryo\": 3, \"cannon\": 7 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 3, \"scatter\": 3 }, \"new_weapons\": [] }",
       "ok": true,
-      "section": "背包",
+      "section": "角色",
       "shot": ""
     },
     {
-      "action": "開寶箱結果",
+      "action": "點下方「寵物」分頁",
       "detail": "",
       "ok": true,
-      "section": "背包",
-      "shot": "dev_24_backpack_opened.png"
+      "section": "寵物",
+      "shot": ""
     },
     {
-      "action": "關閉背包",
+      "action": "點寵物蛋「孵化」",
       "detail": "",
       "ok": true,
-      "section": "背包",
+      "section": "寵物",
+      "shot": ""
+    },
+    {
+      "action": "孵出寵物、自動放進出戰位置",
+      "detail": "[\"rocket_rabbit\"]",
+      "ok": true,
+      "section": "寵物",
+      "shot": ""
+    },
+    {
+      "action": "寵物詳情（能力、升級、升星、出戰位置）",
+      "detail": "",
+      "ok": true,
+      "section": "寵物",
+      "shot": "dev_35_pet_detail.png"
+    },
+    {
+      "action": "點「升級」",
+      "detail": "",
+      "ok": true,
+      "section": "寵物",
+      "shot": ""
+    },
+    {
+      "action": "寵物升 1 級",
+      "detail": "",
+      "ok": true,
+      "section": "寵物",
+      "shot": ""
+    },
+    {
+      "action": "關閉寵物詳情",
+      "detail": "",
+      "ok": true,
+      "section": "寵物",
+      "shot": ""
+    },
+    {
+      "action": "寵物：出戰位置、孵蛋、16 隻圖鑑",
+      "detail": "",
+      "ok": true,
+      "section": "寵物",
+      "shot": "dev_36_pets.png"
+    },
+    {
+      "action": "點下方「活動」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "活動：副本（金幣、碎片、寵物蛋、裝備）",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_37_events_dungeons.png"
+    },
+    {
+      "action": "點金幣副本「挑戰」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "進到金幣副本",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "副本結算（進度與獎勵）",
+      "detail": "進度 100%／獲得金幣 2,223",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_38_dungeon_result.png"
+    },
+    {
+      "action": "副本金幣入帳、今天剩 1 次",
+      "detail": "金幣 +2223",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
       "action": "點「活動」",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
-      "action": "活動：每日挑戰與團隊討伐",
+      "action": "切到「挑戰大廳」",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
-      "shot": "dev_25_events.png"
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "挑戰大廳：4 個難度、本週最佳、20～100% 領獎",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_39_events_hall.png"
+    },
+    {
+      "action": "點「入門」的「挑戰」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "進到挑戰大廳",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "記錄本週最佳進度",
+      "detail": "100%",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "回大廳",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "點「活動」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "切到「挑戰大廳」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "領 20% 獎勵",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "挑戰券 +10",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "切到「每日挑戰」",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": ""
+    },
+    {
+      "action": "活動：每日挑戰",
+      "detail": "",
+      "ok": true,
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_40_events.png"
     },
     {
       "action": "點「開始挑戰」",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
       "action": "進到每日挑戰戰鬥",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
-      "action": "每日挑戰戰鬥（今天的特殊機制）",
+      "action": "每日挑戰戰鬥（今天的特殊機制、寵物一起打）",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
-      "shot": "dev_26_challenge_battle.png"
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_41_challenge_battle.png"
     },
     {
       "action": "通過挑戰、寶石入帳",
       "detail": "寶石 +5",
       "ok": true,
-      "section": "活動：每日挑戰",
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
       "action": "每日挑戰結算",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
-      "shot": "dev_27_challenge_result.png"
+      "section": "活動：副本、挑戰大廳、每日挑戰",
+      "shot": "dev_42_challenge_result.png"
     },
     {
       "action": "回大廳",
       "detail": "",
       "ok": true,
-      "section": "活動：每日挑戰",
+      "section": "活動：副本、挑戰大廳、每日挑戰",
       "shot": ""
     },
     {
-      "action": "第 61 關資訊（兩條長鏈、岩石）",
+      "action": "第 61 關資訊（體力 5）",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_28_lobby_stage61.png"
+      "shot": "dev_43_lobby_stage61.png"
     },
     {
-      "action": "出擊第 61 關",
+      "action": "開始戰鬥第 61 關",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
       "shot": ""
     },
     {
-      "action": "第 61 關戰鬥中（兩條長鏈夾擊、岩石、命中與傷害數字）",
+      "action": "開戰扣 5 體力",
+      "detail": "120 → 115",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "第 61 關戰鬥中（海邊背景、指揮官和寵物、命中與傷害數字）",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_29_battle_s61.png"
+      "shot": "dev_44_battle_s61.png"
     },
     {
       "action": "暫停",
@@ -948,7 +1683,7 @@
       "shot": ""
     },
     {
-      "action": "出擊困難第 20 關（關主）",
+      "action": "開始戰鬥困難第 20 關（關主）",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
@@ -959,7 +1694,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_30_battle_boss.png"
+      "shot": "dev_45_battle_boss.png"
     },
     {
       "action": "暫停",
@@ -987,7 +1722,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_31_settings.png"
+      "shot": "dev_46_settings.png"
     },
     {
       "action": "音效點「50%」",
@@ -1050,7 +1785,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_32_delete_1.png"
+      "shot": "dev_47_delete_1.png"
     },
     {
       "action": "點「我確定要刪除」",
@@ -1064,7 +1799,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_33_delete_2.png"
+      "shot": "dev_48_delete_2.png"
     },
     {
       "action": "點「先不要」",
@@ -1085,6 +1820,13 @@
       "detail": "",
       "ok": true,
       "section": "設定",
+      "shot": ""
+    },
+    {
+      "action": "點下方「戰鬥」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "社交、信箱、排行榜（開發模式）",
       "shot": ""
     },
     {
@@ -1148,10 +1890,17 @@
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
-      "shot": "dev_34_quit_confirm.png"
+      "shot": "dev_49_quit_confirm.png"
     },
     {
       "action": "點「繼續玩」",
+      "detail": "",
+      "ok": true,
+      "section": "返回鍵與登出",
+      "shot": ""
+    },
+    {
+      "action": "點右上「設定」",
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",

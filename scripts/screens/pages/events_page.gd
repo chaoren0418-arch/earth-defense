@@ -109,7 +109,7 @@ func _draw_hall() -> void:
 	var tier_colors := [SkillDB.rarity_color("green"), SkillDB.rarity_color("blue"), SkillDB.rarity_color("purple"), SkillDB.rarity_color("gold")]
 	for i in tiers.size():
 		var tid := String(tiers[i]["id"])
-		var card := UiKit.panel(_box, Rect2(24, 90 + i * 336, 1032, 324))
+		var card := UiKit.panel(_box, Rect2(24, 90 + i * 326, 1032, 316))
 		UiKit.label(card, I18n.t("hall.tier_%s" % tid), Rect2(24, 10, 500, 60), 40, HORIZONTAL_ALIGNMENT_LEFT, tier_colors[i])
 		var params := Meta.hall_params(PlayerData.profile, tid, week)
 		var mechs: Array[String] = []
