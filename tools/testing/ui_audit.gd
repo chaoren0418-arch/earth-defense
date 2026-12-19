@@ -231,6 +231,17 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 
 ## 離開戰鬥：已經打完就按結算的「回大廳」，還在打就暫停後「放棄並回大廳」。
 func _leave_battle(battle) -> void:
+	# 剛好打倒寶箱怪時，三選一的卡牌會蓋住暫停鍵：先選一張再暫停
+	if battle.picker.visible:
+		var cards: Array = []
+		for c in battle.picker._cards_box.get_children():
+			if c is Button and not c.is_queued_for_deletion():
+				cards.append(c)
+		if cards.size() > 0:
+			await tap_node(cards[0], "剛好開到寶箱：先選一張卡")
+		if battle.picker.visible:
+			battle.picker.choose(0)
+		await _frames(10)
 	if battle.hud.is_overlay_visible():
 		await tap(T("battle.lobby"), "已經打完：點「回大廳」")
 		return

@@ -14,9 +14,7 @@ static var _cache: Dictionary = {}
 
 ## 還沒有專屬圖時借用的圖（Muse 交了同名圖就自動改用新圖）。
 ## 武器專屬卡（icon_sig_<武器>）一律用那把武器的圖示。
-const FALLBACK := {
-	"item_gear": "equip_armor",
-}
+const FALLBACK := {}
 
 
 static func texture(id: String) -> Texture2D:
