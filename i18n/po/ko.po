@@ -34,6 +34,10 @@ msgstr "온라인"
 msgid "account.online_google"
 msgstr "已連線（Google 帳號）"
 
+#. 大廳下方的訊息
+msgid "account.reconnected"
+msgstr "網路恢復了，已重新連上伺服器。"
+
 #. 成就
 msgid "achievement.a_challenge"
 msgstr "完成每日挑戰 {n} 次"
@@ -140,6 +144,10 @@ msgstr "로비로"
 msgid "battle.mechanics"
 msgstr "규칙: {list}"
 
+#. 暫停畫面按鈕上的名稱
+msgid "battle.music"
+msgstr "音樂"
+
 msgid "battle.next"
 msgstr "다음 스테이지"
 
@@ -168,8 +176,16 @@ msgstr "계속"
 msgid "battle.retry"
 msgstr "다시 도전"
 
+#. 暫停畫面按鈕上的名稱
+msgid "battle.sfx"
+msgstr "音效"
+
 msgid "battle.shards_gained"
 msgstr "{weapon} 조각 +{n}"
+
+#. 暫停畫面按鈕，{name} 是音效或音樂，{state} 是開或關
+msgid "battle.sound_toggle"
+msgstr "{name}：{state}"
 
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
@@ -614,6 +630,18 @@ msgstr "오프라인에서는 클리어한 스테이지만 가능, 새 스테이
 #. 戰力 = 砲台等級加上武器等級換算
 msgid "lobby.power"
 msgstr "권장 전투력 {need} (현재 {mine})"
+
+#. 按鈕
+msgid "lobby.quit_no"
+msgstr "繼續玩"
+
+#. 按手機返回鍵時的確認
+msgid "lobby.quit_title"
+msgstr "要離開遊戲嗎？"
+
+#. 按鈕
+msgid "lobby.quit_yes"
+msgstr "離開遊戲"
 
 #. 大廳下方小按鈕
 msgid "lobby.ranking"

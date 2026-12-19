@@ -113,6 +113,25 @@ func login_google(nickname: String) -> String:
 	return ""
 
 
+## 離線（有設定伺服器但連不上）時試著重新連線；成功就回到連線模式並用伺服器的存檔。
+## 離線時只能練習、不會改到進度，所以直接用伺服器的存檔不會蓋掉任何東西。
+func reconnect() -> bool:
+	if mode != "offline" or not logged_in or server_url() == "" or _reconnecting:
+		return false
+	_reconnecting = true
+	var res := await api.post_json("/api/v1/auth/guest", {"device_id": device_id(), "nickname": String(PlayerData.profile.get("nickname", ""))})
+	_reconnecting = false
+	if not res["ok"]:
+		return false
+	api.token = String(res["data"].get("token", ""))
+	PlayerData.replace(res["data"].get("profile", {}))
+	_set_status("online", "account.online", {})
+	return true
+
+
+var _reconnecting := false
+
+
 func google_linked() -> bool:
 	return bool(PlayerData.profile.get("linked", {}).get("google", false))
 

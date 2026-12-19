@@ -12,8 +12,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
+## GET 只讀資料，網路斷掉時自動再試一次（手機網路常常一瞬間斷線）。
 func get_json(path: String) -> Dictionary:
-	return await _send(HTTPClient.METHOD_GET, path, null)
+	var res := await _send(HTTPClient.METHOD_GET, path, null)
+	if res["network_error"]:
+		await get_tree().create_timer(0.6, true, false, true).timeout
+		res = await _send(HTTPClient.METHOD_GET, path, null)
+	return res
 
 
 func post_json(path: String, body: Dictionary) -> Dictionary:

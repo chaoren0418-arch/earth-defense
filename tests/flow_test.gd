@@ -62,6 +62,12 @@ func _run() -> void:
 	flow.goto_lobby()
 	_check(await _wait_scene("Lobby"), "大廳載入")
 	_check(not await acc.select_weapon("missile"), "還沒擁有的武器不能選")
+	var lobby0 = current_scene
+	flow.back()
+	_check(lobby0._sheet != null and is_instance_valid(lobby0._sheet), "返回鍵：大廳問要不要離開")
+	flow.back()
+	await process_frame
+	_check(lobby0._sheet == null, "返回鍵：再按一次關掉確認")
 
 	if expect_mode == "offline":
 		# 離線防作弊：沒過的關不能打、不能升級
@@ -85,6 +91,13 @@ func _run() -> void:
 	var shards_before: int = pd.weapon_shards(Balance.reward_weapon(1))
 	await _wait_frames(3)
 	_check(battle.hud.tip_text() != "", "第一次打第 1 關有新手提示（%s）" % battle.hud.tip_text())
+	flow.back()
+	_check(paused and battle.hud.primary_action() == "resume", "返回鍵：戰鬥中暫停")
+	flow.back()
+	_check(not paused, "返回鍵：暫停時繼續戰鬥")
+	battle.handle_app_paused()
+	_check(paused, "切到背景時自動暫停")
+	battle.hud.press_primary()
 	_check(root.get_node("Music").current == "battle", "戰鬥時播放戰鬥音樂")
 	await _play(battle)
 	_check(battle.is_cleared(), "機器人通過第 1 關（%.1f 秒，抽卡 %d 張）" % [battle.elapsed, battle.cards_drawn])
@@ -289,6 +302,9 @@ func _online_social(acc, pd, flow) -> void:
 
 
 func _online_mail_ranking(acc, pd) -> void:
+	acc._go_offline_after_failure()
+	_check(acc.mode == "offline" and not acc.can_progress(), "模擬斷線：進入離線模式")
+	_check(await acc.reconnect() and acc.mode == "online" and pd.highest("normal") == 40, "網路恢復後自動重新連線，進度不變")
 	_check(await acc.refresh_mail() == "" and acc.mail_unread >= 1, "信箱有歡迎信（未讀 %d）" % acc.mail_unread)
 	var gems_before: int = pd.gems()
 	_check(await acc.mail_action("claim") == "" and pd.gems() - gems_before == 30, "領歡迎信獎勵（寶石 +30）")

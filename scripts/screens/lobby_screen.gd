@@ -141,6 +141,19 @@ func _ready() -> void:
 	_show_tutorial_tip()
 	Music.play("lobby")
 	_load_badges()
+	_keep_reconnecting()
+
+
+## 離線時每 20 秒試著重新連線一次（手機網路恢復後自動回到連線模式）。
+func _keep_reconnecting() -> void:
+	while is_inside_tree():
+		if AccountService.mode == "offline" and AccountService.logged_in and AccountService.server_url() != "":
+			if await AccountService.reconnect() and is_inside_tree():
+				_show_error("")
+				_message.text = I18n.t("account.reconnected")
+				_message.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6))
+				_load_badges()
+		await get_tree().create_timer(20.0).timeout
 
 
 ## 連線時跟伺服器讀任務和信箱的未領數量（大廳紅點）。
@@ -827,6 +840,24 @@ func _toggle_row(y: float, key: String, setting: String, value: bool) -> void:
 		if setting == "vibration" and not value:
 			Settings.vibrate(60)
 		_open_settings())
+
+
+## Android 返回鍵：有開著的分頁就關掉；沒有就問要不要離開遊戲。
+func handle_back() -> void:
+	for c in get_children():
+		if c is LanguagePicker:
+			c.queue_free()
+			return
+	if _sheet and is_instance_valid(_sheet):
+		if _sheet.has_signal("closed"):
+			_sheet.emit_signal("closed")
+		_close_sheet()
+		return
+	_sheet = _make_sheet(I18n.t("lobby.quit_title"))
+	var quit := UiKit.button(_sheet, I18n.t("lobby.quit_yes"), Rect2(140, 760, 800, 120), 40, "secondary")
+	quit.pressed.connect(func() -> void: get_tree().quit())
+	var stay := UiKit.button(_sheet, I18n.t("lobby.quit_no"), Rect2(140, 600, 800, 120), 40, "primary")
+	stay.pressed.connect(_close_sheet)
 
 
 func _make_sheet(title: String) -> Control:

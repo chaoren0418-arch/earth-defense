@@ -227,6 +227,24 @@ func _on_pause() -> void:
 	hud.show_pause()
 
 
+## 返回鍵：選卡時不理會（一定要選）；戰鬥中暫停；暫停畫面時繼續；結算畫面回大廳。
+func handle_back() -> void:
+	if picker.visible:
+		return
+	if state == State.PLAYING and not _user_paused:
+		_on_pause()
+	elif _user_paused:
+		hud.press_primary()
+	elif hud.primary_action() != "":
+		GameFlow.goto_lobby()
+
+
+## 切到背景時自動暫停，回來時玩家按「繼續」才繼續。
+func handle_app_paused() -> void:
+	if state == State.PLAYING and not _user_paused and not GameFlow.simulation:
+		_on_pause()
+
+
 func _on_resume() -> void:
 	_user_paused = false
 	get_tree().paused = false

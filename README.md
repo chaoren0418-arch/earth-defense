@@ -33,10 +33,10 @@
 
 ## 目前狀態
 
-第五階段完成：上線準備（Docker 部署包、自動 HTTPS、每日備份、營運管理工具、限流、停權、請求記錄、壓力測試、隱私權政策草稿）。
-第四階段（每日任務、成就、登入獎勵、信箱、排行榜、新手提示、音樂）在 PR #6；前三階段已合併進 `main`。
+成型版 0.6：六個階段都完成，可以試玩。評估見 [docs/PHASE_REVIEW_06.md](docs/PHASE_REVIEW_06.md)
+（各階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)、[04](docs/PHASE_REVIEW_04.md)、[05](docs/PHASE_REVIEW_05.md)）。
+前三階段已合併進 `main`；第四～六階段在 PR #6、#7、#8（依序疊在一起）。
 目前先做繁體中文版，其他語言之後依 [翻譯規則](i18n/TRANSLATION_GUIDE.md) 交給 Muse。
-評估見 [docs/PHASE_REVIEW_05.md](docs/PHASE_REVIEW_05.md)（前幾階段：[01](docs/PHASE_REVIEW_01.md)、[02](docs/PHASE_REVIEW_02.md)、[03](docs/PHASE_REVIEW_03.md)、[04](docs/PHASE_REVIEW_04.md)），
 部署見 [docs/DEPLOY.md](docs/DEPLOY.md)，活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，Google 登入見 [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md)，美術規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩

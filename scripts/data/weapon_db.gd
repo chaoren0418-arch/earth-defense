@@ -25,7 +25,7 @@ const ORDER: Array[String] = ["cannon", "scatter", "beam", "missile", "arc", "cr
 const WEAPONS := {
 	"cannon": {
 		"pattern": "direct", "damage_type": "kinetic",
-		"damage": 10.0, "interval": 0.18, "shots": 1, "spread_deg": 4.0, "pierce": 0,
+		"damage": 11.5, "interval": 0.18, "shots": 1, "spread_deg": 4.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1900.0,
 		"bullet_art": "bullet", "color": Color(1.0, 0.9, 0.5), "sfx": "shot_cannon",
 		# 集火：連續打同一隻，每發傷害累加，對關主與寶箱怪特別有用
@@ -33,7 +33,7 @@ const WEAPONS := {
 	},
 	"scatter": {
 		"pattern": "spread", "damage_type": "kinetic",
-		"damage": 6.5, "interval": 0.32, "shots": 4, "spread_deg": 7.0, "pierce": 0,
+		"damage": 7.8, "interval": 0.32, "shots": 4, "spread_deg": 7.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1700.0,
 		"bullet_art": "bullet_scatter", "color": Color(1.0, 0.75, 0.35), "sfx": "shot_scatter",
 		# 衝擊：每顆彈丸把被打中的那條怪物鏈往回推
@@ -66,7 +66,7 @@ const WEAPONS := {
 	},
 	"cryo": {
 		"pattern": "frost", "damage_type": "kinetic",
-		"damage": 15.0, "interval": 0.16, "shots": 1, "spread_deg": 3.0, "pierce": 0,
+		"damage": 16.0, "interval": 0.16, "shots": 1, "spread_deg": 3.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2000.0,
 		"bullet_art": "bullet_cryo", "color": Color(0.7, 0.95, 1.0), "sfx": "shot_cryo",
 		# 凍結：每發讓被打中的那條鏈變慢；覺醒後減速滿了會整條凍住

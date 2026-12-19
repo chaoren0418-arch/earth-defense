@@ -89,3 +89,8 @@ func _on_google() -> void:
 		_status.text = I18n.t("error." + err)
 		return
 	GameFlow.goto_lobby()
+
+
+## Android 返回鍵：登入畫面直接離開遊戲。
+func handle_back() -> void:
+	get_tree().quit()

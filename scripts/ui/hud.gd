@@ -23,6 +23,7 @@ var _tip_label: Label
 
 var _overlay: ColorRect
 var _overlay_panel: Panel
+var _sound_row: Control
 var _overlay_title: Label
 var _overlay_lines: Label
 var _btn_primary: Button
@@ -106,6 +107,11 @@ func _ready() -> void:
 	_btn_secondary = UiKit.button(_overlay_panel, "", Rect2(150, 840, 600, 110), 44, "secondary")
 	_btn_primary.pressed.connect(func() -> void: _emit_action(_primary_action))
 	_btn_secondary.pressed.connect(func() -> void: _emit_action(_secondary_action))
+	# 暫停時可以直接開關音效和音樂（不用回大廳）
+	_sound_row = Control.new()
+	_sound_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay_panel.add_child(_sound_row)
+	_sound_row.visible = false
 
 
 func set_stage(number: int, difficulty: String, checkpoint: bool, weapon_id: String, turret_level: int, weapon_level: int) -> void:
@@ -214,6 +220,28 @@ func show_banner(text: String, color := Color.WHITE) -> void:
 
 func show_pause() -> void:
 	_show_overlay(I18n.t("battle.paused"), "", I18n.t("battle.resume"), "resume", I18n.t("battle.give_up"), "lobby")
+	_draw_sound_row()
+
+
+func _draw_sound_row() -> void:
+	for c in _sound_row.get_children():
+		c.queue_free()
+	_sound_row.visible = true
+	var i := 0
+	for item in [["sfx_volume", "battle.sfx"], ["music_volume", "battle.music"]]:
+		var key := String(item[0])
+		var on: bool = float(Settings.get(key)) > 0.0
+		var text := I18n.t("battle.sound_toggle", {"name": I18n.t(String(item[1])), "state": I18n.t("settings.on") if on else I18n.t("settings.off")})
+		var b := UiKit.button(_sound_row, text, Rect2(60 + i * 400, 300, 380, 110), 36, "primary" if on else "secondary")
+		b.pressed.connect(func() -> void:
+			# 關掉時記住原本的音量，再打開時恢復（沒有記錄就用預設）
+			if on:
+				Settings.set_meta("last_" + key, float(Settings.get(key)))
+				Settings.set_value(key, 0.0)
+			else:
+				Settings.set_value(key, float(Settings.get_meta("last_" + key, 0.8 if key == "sfx_volume" else 0.5)))
+			_draw_sound_row())
+		i += 1
 
 
 func show_waiting(cleared: bool) -> void:
@@ -276,6 +304,7 @@ func press_primary() -> void:
 
 func _show_overlay(title: String, lines: String, primary_text: String, primary_action: String,
 		secondary_text: String, secondary_action: String) -> void:
+	_sound_row.visible = false
 	_overlay_title.text = title
 	_overlay_lines.text = lines
 	_primary_action = primary_action
