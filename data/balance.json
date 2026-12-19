@@ -2,7 +2,7 @@
   "version": 2,
   "stage": {
     "max_stage": 200,
-    "hp_base": 150.0,
+    "hp_base": 111.0,
     "early_hp_x": [
       0.45,
       0.5,
@@ -20,21 +20,20 @@
       0.97,
       0.99
     ],
-    "hp_growth_per_stage": 1.038,
-    "hp_growth_along_chain": 0.06,
+    "hp_growth_per_stage": 1.0355,
     "checkpoint_every": 10,
     "checkpoint_hp_x": 1.0,
-    "cells_base": 30,
-    "cells_per_stage": 0.15,
-    "cells_max": 56,
-    "speed_base": 55.0,
-    "speed_per_stage": 0.08,
-    "speed_max": 72.0,
+    "cells_base": 40,
+    "cells_per_stage": 0.4,
+    "cells_max": 120,
+    "speed_base": 66.0,
+    "speed_per_stage": 0.1,
+    "speed_max": 88.0,
     "rows_6_from": 30,
     "rush_ratio": 0.25,
-    "chests_base": 3,
+    "chests_base": 4,
     "chests_every_stages": 40,
-    "chests_max": 6,
+    "chests_max": 8,
     "chest_hp_x": 2.0,
     "armored_from": 11,
     "shielded_from": 21,
@@ -52,7 +51,101 @@
       "pincer": 0.55,
       "triple": 0.55
     },
-    "checkpoint_second_hp_x": 0.9
+    "checkpoint_second_hp_x": 0.9,
+    "chain_growth_base": 1.8,
+    "chain_growth_per_stage": 0.008,
+    "meta_hp_x": [
+      [
+        5,
+        1.0
+      ],
+      [
+        10,
+        1.2
+      ],
+      [
+        35,
+        1.94
+      ],
+      [
+        55,
+        2.66
+      ],
+      [
+        75,
+        2.78
+      ],
+      [
+        95,
+        3.63
+      ],
+      [
+        115,
+        4.11
+      ],
+      [
+        135,
+        4.84
+      ],
+      [
+        155,
+        6.05
+      ],
+      [
+        175,
+        7.86
+      ],
+      [
+        200,
+        9.68
+      ]
+    ],
+    "meta_hp_x_boss": [
+      [
+        10,
+        1.15
+      ],
+      [
+        30,
+        1.81
+      ],
+      [
+        50,
+        2.06
+      ],
+      [
+        70,
+        1.94
+      ],
+      [
+        90,
+        2.18
+      ],
+      [
+        110,
+        2.3
+      ],
+      [
+        130,
+        2.9
+      ],
+      [
+        150,
+        3.63
+      ],
+      [
+        170,
+        3.63
+      ],
+      [
+        190,
+        4.84
+      ],
+      [
+        200,
+        5.56
+      ]
+    ]
   },
   "economy": {
     "first_clear_gold_base": 20.0,
@@ -68,43 +161,128 @@
   "weapons": {
     "cannon": {
       "unlock_stage": 0,
-      "rarity": "green"
+      "rarity": "green",
+      "category": "firearm"
     },
     "scatter": {
-      "unlock_stage": 10,
-      "rarity": "green"
+      "unlock_stage": 8,
+      "rarity": "green",
+      "category": "pierce"
+    },
+    "knives": {
+      "unlock_stage": 16,
+      "rarity": "green",
+      "category": "blade"
+    },
+    "grenade": {
+      "unlock_stage": 24,
+      "rarity": "green",
+      "category": "blast"
+    },
+    "venom": {
+      "unlock_stage": 32,
+      "rarity": "green",
+      "category": "element"
+    },
+    "hunter": {
+      "unlock_stage": 40,
+      "rarity": "blue",
+      "category": "firearm"
     },
     "beam": {
-      "unlock_stage": 20,
-      "rarity": "blue"
+      "unlock_stage": 48,
+      "rarity": "blue",
+      "category": "pierce"
+    },
+    "swordwave": {
+      "unlock_stage": 56,
+      "rarity": "blue",
+      "category": "blade"
     },
     "missile": {
-      "unlock_stage": 40,
-      "rarity": "blue"
-    },
-    "arc": {
-      "unlock_stage": 60,
-      "rarity": "red"
+      "unlock_stage": 64,
+      "rarity": "blue",
+      "category": "blast"
     },
     "cryo": {
-      "unlock_stage": 80,
-      "rarity": "red"
+      "unlock_stage": 72,
+      "rarity": "blue",
+      "category": "element"
     },
-    "railgun": {
-      "unlock_stage": 100,
-      "rarity": "purple"
+    "sniper": {
+      "unlock_stage": 80,
+      "rarity": "red",
+      "category": "firearm"
+    },
+    "lance": {
+      "unlock_stage": 88,
+      "rarity": "red",
+      "category": "pierce"
+    },
+    "iaido": {
+      "unlock_stage": 96,
+      "rarity": "red",
+      "category": "blade"
+    },
+    "cluster": {
+      "unlock_stage": 104,
+      "rarity": "red",
+      "category": "blast"
+    },
+    "arc": {
+      "unlock_stage": 112,
+      "rarity": "red",
+      "category": "element"
+    },
+    "gatling": {
+      "unlock_stage": 120,
+      "rarity": "purple",
+      "category": "firearm"
+    },
+    "prism": {
+      "unlock_stage": 128,
+      "rarity": "purple",
+      "category": "pierce"
+    },
+    "chakram": {
+      "unlock_stage": 136,
+      "rarity": "purple",
+      "category": "blade"
     },
     "mortar": {
-      "unlock_stage": 120,
-      "rarity": "purple"
+      "unlock_stage": 144,
+      "rarity": "purple",
+      "category": "blast"
     },
-    "singularity": {
-      "unlock_stage": 150,
-      "rarity": "gold"
+    "quake": {
+      "unlock_stage": 152,
+      "rarity": "purple",
+      "category": "element"
+    },
+    "railgun": {
+      "unlock_stage": 160,
+      "rarity": "gold",
+      "category": "firearm"
     },
     "orbital": {
-      "unlock_stage": 180,
-      "rarity": "gold"
+      "unlock_stage": 168,
+      "rarity": "gold",
+      "category": "pierce"
+    },
+    "swordrain": {
+      "unlock_stage": 176,
+      "rarity": "gold",
+      "category": "blade"
+    },
+    "singularity": {
+      "unlock_stage": 184,
+      "rarity": "gold",
+      "category": "blast"
+    },
+    "sunflare": {
+      "unlock_stage": 192,
+      "rarity": "gold",
+      "category": "element"
     }
   },
   "weapon_levels": {
@@ -261,7 +439,7 @@
     "boss_second_from": 120
   },
   "layouts": {
-    "spacing": 100.0,
+    "spacing": 72.0,
     "schedule": [
       {
         "from": 1,
@@ -270,17 +448,32 @@
         ]
       },
       {
-        "from": 6,
+        "from": 3,
         "pool": [
           "snake_l",
-          "snake_r"
+          "wander_a",
+          "wander_b"
+        ]
+      },
+      {
+        "from": 8,
+        "pool": [
+          "snake_l",
+          "snake_r",
+          "wander_a",
+          "wander_b",
+          "wander_c"
         ]
       },
       {
         "from": 12,
         "pool": [
-          "snake_l",
-          "snake_r",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "side_r",
           "rocks_a"
         ]
@@ -288,44 +481,65 @@
       {
         "from": 25,
         "pool": [
-          "snake_l",
-          "snake_r",
-          "side_r",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "rocks_a",
-          "twin"
+          "twin",
+          "wander_twin_a"
         ]
       },
       {
         "from": 45,
         "pool": [
-          "snake_r",
-          "side_r",
-          "rocks_a",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "twin",
           "pincer",
-          "canyon"
+          "canyon",
+          "wander_twin_a",
+          "wander_twin_b"
         ]
       },
       {
         "from": 70,
         "pool": [
-          "side_r",
-          "rocks_a",
-          "twin",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
           "pincer",
           "canyon",
-          "triple"
+          "triple",
+          "wander_twin_a",
+          "wander_twin_b",
+          "wander_triple"
         ]
       },
       {
         "from": 110,
         "pool": [
-          "rocks_a",
-          "twin",
+          "wander_a",
+          "wander_b",
+          "wander_c",
+          "wander_d",
+          "wander_e",
+          "wander_f",
+          "rocks_b",
           "pincer",
-          "canyon",
           "triple",
-          "rocks_b"
+          "wander_twin_a",
+          "wander_twin_b",
+          "wander_triple"
         ]
       }
     ],
@@ -333,21 +547,24 @@
       {
         "from": 10,
         "pool": [
-          "snake_l"
+          "snake_l",
+          "wander_a"
         ]
       },
       {
         "from": 30,
         "pool": [
-          "snake_l",
-          "side_r"
+          "wander_b",
+          "side_r",
+          "wander_c"
         ]
       },
       {
         "from": 50,
         "pool": [
           "twin",
-          "side_r"
+          "wander_twin_a",
+          "wander_d"
         ]
       },
       {
@@ -355,7 +572,9 @@
         "pool": [
           "twin",
           "pincer",
-          "triple"
+          "triple",
+          "wander_twin_b",
+          "wander_triple"
         ]
       }
     ]
@@ -459,6 +678,14 @@
       "shards_max": 12,
       "gold_x": 2.0,
       "upcoming_bonus": 8
+    },
+    "egg_common": {
+      "rarity": "green",
+      "kind": "egg"
+    },
+    "egg_rare": {
+      "rarity": "blue",
+      "kind": "egg"
     }
   },
   "boss_chest": {
@@ -698,14 +925,18 @@
         "goals": [
           3,
           5,
-          7,
-          10
+          10,
+          15,
+          20,
+          25
         ],
         "gems": [
           15,
           30,
           50,
-          100
+          80,
+          120,
+          200
         ]
       },
       {
@@ -771,5 +1002,704 @@
       }
     ],
     "kills_cap_x": 2.0
+  },
+  "energy": {
+    "max": 60,
+    "regen_seconds": 300,
+    "stage_cost": 5,
+    "free_until_stage": 10,
+    "fail_refund": 4,
+    "refill": {
+      "gems": 30,
+      "amount": 30,
+      "daily_limit": 3
+    }
+  },
+  "character": {
+    "stats": {
+      "crit": {
+        "max": 40,
+        "per_level": 0.005,
+        "cost_base": 120.0,
+        "cost_growth": 1.22
+      },
+      "haste": {
+        "max": 40,
+        "per_level": 0.01,
+        "cost_base": 120.0,
+        "cost_growth": 1.22
+      }
+    },
+    "skin_collect_attack": 0.01
+  },
+  "skins": {
+    "commander": {
+      "price": {},
+      "bonus": {},
+      "free": true
+    },
+    "commander_f": {
+      "price": {},
+      "bonus": {},
+      "free": true
+    },
+    "cadet": {
+      "price": {
+        "gems": 200
+      },
+      "bonus": {
+        "rate_x": 0.03
+      },
+      "free": false
+    },
+    "samurai": {
+      "price": {
+        "gems": 300
+      },
+      "bonus": {
+        "crit": 0.03
+      },
+      "free": false
+    },
+    "pirate": {
+      "price": {
+        "gems": 300
+      },
+      "bonus": {
+        "chest_x": 0.15
+      },
+      "free": false
+    },
+    "viking": {
+      "price": {
+        "gems": 400
+      },
+      "bonus": {
+        "attack_x": 0.05
+      },
+      "free": false
+    },
+    "knight": {
+      "price": {
+        "gems": 400
+      },
+      "bonus": {
+        "elite_x": 0.1
+      },
+      "free": false
+    },
+    "centurion": {
+      "price": {
+        "tickets": 300
+      },
+      "bonus": {
+        "rate_x": 0.05
+      },
+      "free": false
+    },
+    "archer": {
+      "price": {
+        "tickets": 300
+      },
+      "bonus": {
+        "crit": 0.02,
+        "rate_x": 0.03
+      },
+      "free": false
+    },
+    "musketeer": {
+      "price": {
+        "gems": 600
+      },
+      "bonus": {
+        "attack_x": 0.04,
+        "crit": 0.02
+      },
+      "free": false
+    }
+  },
+  "pets": {
+    "list": {
+      "mud_pig": {
+        "family": "pig",
+        "element": "earth",
+        "rarity": "green",
+        "role": "slow",
+        "stats": {
+          "chill": 0.06,
+          "cap": 0.2,
+          "every": 2.0
+        }
+      },
+      "ember_pig": {
+        "family": "pig",
+        "element": "fire",
+        "rarity": "blue",
+        "role": "burn",
+        "stats": {
+          "dps": 0.8,
+          "radius": 110,
+          "every": 2.4,
+          "time": 2.5
+        }
+      },
+      "rush_ox": {
+        "family": "ox",
+        "element": "earth",
+        "rarity": "green",
+        "role": "knock",
+        "stats": {
+          "px": 28,
+          "every": 3.0,
+          "damage": 3.0
+        }
+      },
+      "thunder_ox": {
+        "family": "ox",
+        "element": "thunder",
+        "rarity": "purple",
+        "role": "stun",
+        "stats": {
+          "time": 0.6,
+          "every": 5.0,
+          "damage": 6.0
+        }
+      },
+      "cloud_sheep": {
+        "family": "sheep",
+        "element": "wind",
+        "rarity": "red",
+        "role": "rate",
+        "stats": {
+          "rate": 0.12,
+          "per_level": 0.004
+        }
+      },
+      "frost_sheep": {
+        "family": "sheep",
+        "element": "ice",
+        "rarity": "blue",
+        "role": "slow",
+        "stats": {
+          "chill": 0.1,
+          "cap": 0.3,
+          "every": 2.2
+        }
+      },
+      "scout_dog": {
+        "family": "dog",
+        "element": "earth",
+        "rarity": "green",
+        "role": "chest",
+        "stats": {
+          "chest_x": 0.3,
+          "damage": 1.6,
+          "every": 1.0
+        }
+      },
+      "flame_dog": {
+        "family": "dog",
+        "element": "fire",
+        "rarity": "blue",
+        "role": "bolt",
+        "stats": {
+          "damage": 3.2,
+          "every": 0.9
+        }
+      },
+      "spark_mouse": {
+        "family": "mouse",
+        "element": "thunder",
+        "rarity": "purple",
+        "role": "chain",
+        "stats": {
+          "damage": 2.6,
+          "jumps": 4,
+          "every": 1.3
+        }
+      },
+      "gem_mouse": {
+        "family": "mouse",
+        "element": "earth",
+        "rarity": "blue",
+        "role": "gold",
+        "stats": {
+          "gold": 0.08,
+          "per_level": 0.003,
+          "damage": 1.4,
+          "every": 1.0
+        }
+      },
+      "bolt_cat": {
+        "family": "cat",
+        "element": "thunder",
+        "rarity": "gold",
+        "role": "crit",
+        "stats": {
+          "crit": 0.08,
+          "per_level": 0.002,
+          "damage": 4.0,
+          "every": 1.0
+        }
+      },
+      "ninja_cat": {
+        "family": "cat",
+        "element": "wind",
+        "rarity": "red",
+        "role": "pierce",
+        "stats": {
+          "damage": 3.0,
+          "every": 1.1
+        }
+      },
+      "moon_rabbit": {
+        "family": "rabbit",
+        "element": "ice",
+        "rarity": "purple",
+        "role": "beam",
+        "stats": {
+          "damage": 1.2,
+          "every": 2.6,
+          "time": 1.0
+        }
+      },
+      "rocket_rabbit": {
+        "family": "rabbit",
+        "element": "fire",
+        "rarity": "red",
+        "role": "splash",
+        "stats": {
+          "damage": 5.0,
+          "radius": 110,
+          "every": 1.8
+        }
+      },
+      "peck_chick": {
+        "family": "chicken",
+        "element": "wind",
+        "rarity": "green",
+        "role": "rapid",
+        "stats": {
+          "damage": 0.9,
+          "every": 0.35
+        }
+      },
+      "egg_hen": {
+        "family": "chicken",
+        "element": "earth",
+        "rarity": "gold",
+        "role": "egg",
+        "stats": {
+          "egg": 0.25,
+          "damage": 2.0,
+          "every": 1.0
+        }
+      }
+    },
+    "families": [
+      "pig",
+      "ox",
+      "sheep",
+      "dog",
+      "mouse",
+      "cat",
+      "rabbit",
+      "chicken"
+    ],
+    "rarity_x": {
+      "green": 1.0,
+      "blue": 1.3,
+      "red": 1.7,
+      "purple": 2.2,
+      "gold": 3.0
+    },
+    "level_max": 30,
+    "level_x": 0.08,
+    "star_max": 5,
+    "star_x": 0.25,
+    "star_copies": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "level_cost_base": 40.0,
+    "level_cost_growth": 1.16,
+    "slots": [
+      5,
+      30
+    ],
+    "element_type": {
+      "fire": "explosive",
+      "thunder": "energy",
+      "ice": "kinetic",
+      "earth": "kinetic",
+      "wind": "energy"
+    },
+    "eggs": {
+      "egg_common": {
+        "green": 60,
+        "blue": 30,
+        "red": 10,
+        "purple": 0,
+        "gold": 0
+      },
+      "egg_rare": {
+        "green": 0,
+        "blue": 45,
+        "red": 32,
+        "purple": 17,
+        "gold": 6
+      }
+    }
+  },
+  "equipment": {
+    "slots": [
+      "helmet",
+      "armor",
+      "gloves",
+      "boots"
+    ],
+    "stat": {
+      "helmet": "crit",
+      "armor": "attack_x",
+      "gloves": "rate_x",
+      "boots": "elite_x"
+    },
+    "base": {
+      "helmet": [
+        0.01,
+        0.02,
+        0.035,
+        0.05,
+        0.07
+      ],
+      "armor": [
+        0.03,
+        0.06,
+        0.1,
+        0.15,
+        0.22
+      ],
+      "gloves": [
+        0.02,
+        0.04,
+        0.07,
+        0.1,
+        0.14
+      ],
+      "boots": [
+        0.05,
+        0.1,
+        0.18,
+        0.28,
+        0.4
+      ]
+    },
+    "level_max": [
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "level_x": 0.1,
+    "level_cost_base": 60.0,
+    "level_cost_growth": 1.18,
+    "merge": 3,
+    "drop": {
+      "1": {
+        "green": 80,
+        "blue": 20,
+        "red": 0,
+        "purple": 0,
+        "gold": 0
+      },
+      "5": {
+        "green": 50,
+        "blue": 38,
+        "red": 12,
+        "purple": 0,
+        "gold": 0
+      },
+      "10": {
+        "green": 30,
+        "blue": 40,
+        "red": 22,
+        "purple": 8,
+        "gold": 0
+      },
+      "15": {
+        "green": 15,
+        "blue": 35,
+        "red": 30,
+        "purple": 16,
+        "gold": 4
+      }
+    }
+  },
+  "dungeons": {
+    "attempts": 2,
+    "unlock_stage": {
+      "gold": 3,
+      "shard": 8,
+      "egg": 15,
+      "gear": 20
+    },
+    "cells": 60,
+    "hp_x": 0.85,
+    "layout": {
+      "gold": "wander_a",
+      "shard": "wander_b",
+      "egg": "wander_c",
+      "gear": "wander_d"
+    },
+    "reward": {
+      "gold": {
+        "gold_x": 3.0
+      },
+      "shard": {
+        "shards_base": 10,
+        "shards_per_10": 2
+      },
+      "egg": {
+        "half": "egg_common",
+        "full": "egg_rare"
+      },
+      "gear": {
+        "pieces_half": 1,
+        "pieces_full": 2
+      }
+    }
+  },
+  "challenge_hall": {
+    "unlock_stage": 12,
+    "tiers": [
+      {
+        "id": "t1",
+        "hp_x": 1.2
+      },
+      {
+        "id": "t2",
+        "hp_x": 2.0
+      },
+      {
+        "id": "t3",
+        "hp_x": 3.5
+      },
+      {
+        "id": "t4",
+        "hp_x": 6.0
+      }
+    ],
+    "cells": 90,
+    "milestones": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "reward": {
+      "tickets": [
+        10,
+        15,
+        20,
+        30,
+        50
+      ],
+      "gems": [
+        0,
+        5,
+        0,
+        10,
+        20
+      ],
+      "tier_x": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  "stage_chests": {
+    "milestones": [
+      25,
+      50,
+      100
+    ],
+    "gold_x": [
+      0.25,
+      0.25,
+      0.0
+    ],
+    "gems": [
+      0,
+      2,
+      3
+    ],
+    "checkpoint_gems": 10,
+    "egg_every": 5
+  },
+  "biomes": [
+    {
+      "id": "grassland",
+      "from": 1
+    },
+    {
+      "id": "forest",
+      "from": 26
+    },
+    {
+      "id": "beach",
+      "from": 51
+    },
+    {
+      "id": "desert",
+      "from": 76
+    },
+    {
+      "id": "waterfall",
+      "from": 101
+    },
+    {
+      "id": "snow",
+      "from": 126
+    },
+    {
+      "id": "volcano",
+      "from": 151
+    },
+    {
+      "id": "city",
+      "from": 176
+    }
+  ],
+  "shop2": {
+    "refresh_gems": [
+      10,
+      20,
+      40,
+      80
+    ],
+    "extra_slots": [
+      {
+        "id": "e1",
+        "item": "energy",
+        "amount": 20,
+        "currency": "gems",
+        "gems": 15,
+        "limit": 2
+      },
+      {
+        "id": "e2",
+        "item": "egg_common",
+        "currency": "gold",
+        "price_x": 4.0,
+        "limit": 1
+      },
+      {
+        "id": "e3",
+        "item": "gear",
+        "currency": "gold",
+        "price_x": 3.0,
+        "limit": 1
+      }
+    ],
+    "discounts": [
+      0.9,
+      0.8,
+      0.7,
+      0.5
+    ],
+    "gacha": {
+      "single": 60,
+      "ten": 540,
+      "levels": [
+        0,
+        10,
+        30,
+        60,
+        100,
+        160,
+        240,
+        340,
+        460,
+        600
+      ],
+      "gear_chance": 0.3
+    },
+    "limited": [
+      {
+        "id": "l1",
+        "gems": 120,
+        "contents": {
+          "energy": 60,
+          "items": {
+            "egg_common": 2
+          }
+        }
+      },
+      {
+        "id": "l2",
+        "gems": 280,
+        "contents": {
+          "items": {
+            "egg_rare": 1,
+            "chest_rare": 2
+          }
+        }
+      },
+      {
+        "id": "l3",
+        "gems": 480,
+        "contents": {
+          "gold_x": 8.0,
+          "items": {
+            "chest_epic": 1,
+            "egg_rare": 1
+          }
+        }
+      }
+    ],
+    "exchange": [
+      {
+        "id": "x1",
+        "tickets": 60,
+        "items": {
+          "egg_common": 1
+        }
+      },
+      {
+        "id": "x2",
+        "tickets": 150,
+        "items": {
+          "egg_rare": 1
+        }
+      },
+      {
+        "id": "x3",
+        "tickets": 40,
+        "energy": 30
+      },
+      {
+        "id": "x4",
+        "tickets": 80,
+        "items": {
+          "chest_rare": 1
+        }
+      },
+      {
+        "id": "x5",
+        "tickets": 300,
+        "skin": "centurion"
+      },
+      {
+        "id": "x6",
+        "tickets": 300,
+        "skin": "archer"
+      }
+    ]
   }
 }

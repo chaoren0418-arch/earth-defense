@@ -1,0 +1,237 @@
+# 第 7 階段：大廳 6 個分頁、首頁關卡卡片、角色、寵物、商店、活動
+tab.shop|底部分頁|商城
+tab.character|底部分頁|角色
+tab.pets|底部分頁|寵物
+tab.battle|底部分頁|戰鬥
+tab.weapons|底部分頁|武器
+tab.events|底部分頁|活動
+lobby.commander_level|{n} 是指揮官等級（砲台等級）|指揮官 Lv.{n}
+lobby.energy_next|{time} 是下一點體力的倒數|{time} 後 +1
+lobby.energy_full|體力已滿|體力已滿
+home.monsters|首頁：這一關會出現的怪物|本關怪物
+home.progress_chests|首頁：打到 25%、50%、100% 各領一次|進度寶箱
+home.chest_got|{list} 是獎勵清單|領到：{list}
+home.start_cost|開始戰鬥按鈕，{n} 是體力|開始戰鬥　體力 {n}
+home.no_mechanics|首頁：這一關沒有特殊機制|沒有特殊機制
+home.stage_list|選關按鈕與選關視窗標題|選關
+home.best|{n} 是最佳進度百分比|最佳 {n}%
+home.newer|選關列表下一頁|後面的關卡
+home.older|選關列表上一頁|前面的關卡
+monster.normal|怪物種類|一般
+monster.armored|怪物種類|鐵甲
+monster.shielded|怪物種類|護盾
+monster.chest|怪物種類|寶箱怪
+monster.splitter|怪物種類|分裂
+monster.boss|怪物種類|首領
+biome.grassland|地球景色|草原
+biome.forest|地球景色|森林
+biome.beach|地球景色|海邊
+biome.desert|地球景色|沙漠
+biome.waterfall|地球景色|瀑布
+biome.snow|地球景色|雪地
+biome.volcano|地球景色|火山
+biome.city|地球景色|城市
+weapons.collection|{have}/{total} 是武器收集數|已收集 {have}/{total}
+weapons.equip|出戰按鈕|裝上
+weapons.equipped|目前出戰的武器|出戰中
+weapons.locked_at|{n} 是解鎖關卡|普通第 {n} 關開放
+weapons.stats|{level}/{max} 等級、{damage} 傷害、{rate} 每秒發數|Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發
+weapons.sig_hint|{n} 是招牌技能解鎖等級|武器升到 Lv.{n} 會開放招牌技能卡
+weapons.sig_ready|招牌技能已開放|招牌技能卡已開放，寶箱怪會給它
+character.stats|角色能力標題|角色能力
+character.attack|{n} 是等級|攻擊 Lv.{n}
+character.crit|{n} 是等級|暴擊 Lv.{n}
+character.haste|{n} 是等級|急速 Lv.{n}
+character.attack_desc|{x} 是攻擊倍率|全部武器傷害 {x}
+character.crit_desc|{v} 是總暴擊率，{per} 是每級|暴擊率 {v}%（每級 +{per}%）
+character.haste_desc|{v} 是總射速加成，{per} 是每級|射速 +{v}%（每級 +{per}%）
+character.upgrade_cost|升級按鈕，{cost} 是金幣|升級　{cost} 金幣
+character.tab_skins|角色子分頁|皮膚
+character.tab_gear|角色子分頁|裝備
+character.tab_bag|角色子分頁|背包
+character.free|免費皮膚|免費
+character.owned|已擁有|已擁有
+character.wear|換上皮膚|換上
+character.wearing|穿著中|穿著中
+character.price_gems|{n} 是寶石|{n} 寶石
+character.price_tickets|{n} 是挑戰券|{n} 挑戰券
+character.buy_gems|購買按鈕，{n} 是寶石|用 {n} 寶石購買
+character.exchange_only|{n} 是挑戰券|到商城「兌換」用 {n} 挑戰券換
+character.bonus|{list} 是加成清單|穿上或收集加成：{list}
+character.bonus_none|沒有加成的皮膚|外觀皮膚（不加能力）
+bonus.attack_x|{v} 是百分比|攻擊 +{v}%
+bonus.crit|{v} 是百分比|暴擊 +{v}%
+bonus.rate_x|{v} 是百分比|射速 +{v}%
+bonus.chest_x|{v} 是百分比|打寶箱怪傷害 +{v}%
+bonus.elite_x|{v} 是百分比|打鐵甲、護盾、首領傷害 +{v}%
+skin.commander.name|皮膚名稱|指揮官阿遠
+skin.commander.desc|皮膚說明|守護地球的年輕指揮官，戴著幸運鴨舌帽。
+skin.commander_f.name|皮膚名稱|指揮官小晴
+skin.commander_f.desc|皮膚說明|綁著馬尾的指揮官，一出手就很準。
+skin.cadet.name|皮膚名稱|見習兵小豆
+skin.cadet.desc|皮膚說明|圓滾滾的小見習兵，頭盔有點太大。
+skin.samurai.name|皮膚名稱|武士
+skin.samurai.desc|皮膚說明|來自日本戰國的武士，刀光一閃就是暴擊。
+skin.pirate.name|皮膚名稱|海盜船長
+skin.pirate.desc|皮膚說明|聞得到寶藏味道的海盜船長，專挑寶箱怪下手。
+skin.viking.name|皮膚名稱|維京戰士
+skin.viking.desc|皮膚說明|北歐海上的勇士，力氣大到能舉起整艘船。
+skin.knight.name|皮膚名稱|騎士
+skin.knight.desc|皮膚說明|歐洲城堡的騎士，盔甲越硬的敵人越想打。
+skin.centurion.name|皮膚名稱|羅馬百夫長
+skin.centurion.desc|皮膚說明|帶領百人隊的羅馬軍官，號令一下動作飛快。
+skin.archer.name|皮膚名稱|長弓手
+skin.archer.desc|皮膚說明|英格蘭森林的長弓手，箭又快又準。
+skin.musketeer.name|皮膚名稱|火槍手
+skin.musketeer.desc|皮膚說明|宮廷火槍手，帽子上的羽毛是招牌。
+equip.helmet|裝備部位|頭盔
+equip.armor|裝備部位|護甲
+equip.gloves|裝備部位|手套
+equip.boots|裝備部位|靴子
+gear.none|這個部位沒穿裝備|（沒有）
+gear.empty|背包沒有裝備|還沒有裝備。打「裝備副本」或抽寶箱可以拿到。
+gear.equip|穿上裝備|穿上
+gear.merge|合成按鈕|3 件合成 1 件更高稀有度
+pets.battle_slots|寵物出戰位置標題|出戰寵物
+pets.slot_empty|空位|點下面的寵物放進來
+pets.slot_locked|{n} 是開放關卡|普通第 {n} 關開放
+pets.level_star|{level} 等級、{star} 是星星|Lv.{level}　{star}
+pets.hatch|孵蛋按鈕|孵化
+pets.hatched_new|{pet} 是寵物名|孵出新寵物：{pet}！
+pets.hatched_dup|{pet} 是寵物名|孵出 {pet}，已經有了，可以拿來升星
+pets.collection|{have}/{total}|寵物圖鑑 {have}/{total}
+pets.not_owned|還沒擁有|還沒擁有。孵寵物蛋有機會得到。
+pets.power|{x} 是戰力倍率|能力 ×{x}
+pets.level_up|升級按鈕，{cost} 是金幣|升級　{cost} 金幣
+pets.star_up|升星按鈕，{have}/{need} 是重複數|升星　{have}/{need} 隻
+pets.in_slot|{n} 是位置|在出戰位置 {n}
+pets.to_slot|{n} 是位置|放到出戰位置 {n}
+family.pig|動物家族|豬
+family.ox|動物家族|牛
+family.sheep|動物家族|羊
+family.dog|動物家族|狗
+family.mouse|動物家族|鼠
+family.cat|動物家族|貓
+family.rabbit|動物家族|兔
+family.chicken|動物家族|雞
+element.fire|屬性|火
+element.thunder|屬性|雷
+element.ice|屬性|冰
+element.earth|屬性|土
+element.wind|屬性|風
+pet.mud_pig.name|寵物名稱|泥巴豬
+pet.mud_pig.skill|寵物技能|丟泥巴讓怪物鏈變慢（最多慢 20%）。
+pet.ember_pig.name|寵物名稱|火花豬
+pet.ember_pig.skill|寵物技能|噴出小火花，讓一圈怪物持續燃燒。
+pet.rush_ox.name|寵物名稱|衝鋒牛
+pet.rush_ox.skill|寵物技能|衝撞鏈頭，把整條鏈往後推一點。
+pet.thunder_ox.name|寵物名稱|雷角牛
+pet.thunder_ox.skill|寵物技能|牛角放雷，讓整條鏈停住一下。
+pet.cloud_sheep.name|寵物名稱|雲朵羊
+pet.cloud_sheep.skill|寵物技能|在身邊飄雲，指揮官射速提高。
+pet.frost_sheep.name|寵物名稱|冰霜羊
+pet.frost_sheep.skill|寵物技能|吐出寒氣讓怪物鏈變慢（最多慢 30%）。
+pet.scout_dog.name|寵物名稱|偵察犬
+pet.scout_dog.skill|寵物技能|專門找寶箱怪咬，打寶箱怪傷害提高。
+pet.flame_dog.name|寵物名稱|火焰犬
+pet.flame_dog.skill|寵物技能|一直吐火球打最前面的怪物。
+pet.spark_mouse.name|寵物名稱|電氣鼠
+pet.spark_mouse.skill|寵物技能|放出跳躍電流，一次電到好幾隻怪物。
+pet.gem_mouse.name|寵物名稱|寶石鼠
+pet.gem_mouse.skill|寵物技能|撿亮晶晶的東西，戰鬥金幣變多。
+pet.bolt_cat.name|寵物名稱|霹靂貓
+pet.bolt_cat.skill|寵物技能|尾巴帶電，指揮官暴擊率提高。
+pet.ninja_cat.name|寵物名稱|忍者貓
+pet.ninja_cat.skill|寵物技能|丟出會穿透的手裏劍，一路打穿。
+pet.moon_rabbit.name|寵物名稱|月光兔
+pet.moon_rabbit.skill|寵物技能|射出月光光束，燒過一整排怪物。
+pet.rocket_rabbit.name|寵物名稱|火箭兔
+pet.rocket_rabbit.skill|寵物技能|發射小火箭，炸開一大片。
+pet.peck_chick.name|寵物名稱|啄啄雞
+pet.peck_chick.skill|寵物技能|超快速一直啄，傷害小但不停手。
+pet.egg_hen.name|寵物名稱|金蛋母雞
+pet.egg_hen.skill|寵物技能|過關時有機會下一顆寵物蛋。
+item.egg_common.name|道具|寵物蛋
+item.egg_common.desc|道具說明|孵出一隻寵物（綠、藍、紅）。
+item.egg_common.short|道具簡稱|寵物蛋
+item.egg_rare.name|道具|稀有寵物蛋
+item.egg_rare.desc|道具說明|孵出一隻寵物（藍以上，有機會紫、金）。
+item.egg_rare.short|道具簡稱|稀有蛋
+reward.tickets|{n} 是挑戰券|挑戰券 {n}
+reward.energy|{n} 是體力|體力 {n}
+mode.progress|{n} 是擊殺百分比|進度 {n}%
+mode.item_gained|{item} 道具名、{n} 數量|{item} ×{n}
+mode.gear_gained|{rarity} 稀有度、{slot} 部位|{rarity}{slot}
+shop.tab_deals|商城子分頁|特惠
+shop.tab_gacha|商城子分頁|寶箱
+shop.tab_limited|商城子分頁|限時
+shop.tab_exchange|商城子分頁|兌換
+shop.tab_topup|商城子分頁|儲值
+shop.resets_in|{time} 是到換日的倒數|{time} 後換新商品
+shop.refresh|刷新按鈕，{n} 是寶石|刷新　{n} 寶石
+shop.refresh_none|今天不能再刷新|今天刷新完了
+shop.discount|{n} 是折扣百分比|省 {n}%
+shop.sold_out|已售完|已售完
+shop.energy_pack|{n} 是體力|體力 ×{n}
+shop.gear_pack|隨機裝備|隨機裝備 1 件
+shop.price_tickets|{price} 是挑戰券|{price} 挑戰券
+shop.gacha_title|寶箱抽獎標題|寶箱抽獎
+shop.gacha_level|{n} 是寶箱等級|寶箱等級 {n}
+shop.gacha_next|{n} 是再抽幾次升級|再抽 {n} 次升級
+shop.gacha_max|寶箱等級滿了|寶箱等級已滿
+shop.gacha_desc|{pct} 是附帶裝備的機率|每抽一次開一個稀有寶箱（武器碎片＋金幣），另有 {pct}% 機會多一件裝備。寶箱等級越高，碎片越多、裝備越好。
+shop.gacha_one|{n} 是寶石|抽 1 次　{n} 寶石
+shop.gacha_ten|{n} 是寶石|抽 10 次　{n} 寶石
+shop.gacha_ten_note|十連抽比較划算|10 次只要 9 次的價錢
+shop.limited_note|每週每種禮包可以買一次|每週每種禮包限買 1 次，週一換新
+shop.pack_l1|限時禮包名稱|體力補給包
+shop.pack_l2|限時禮包名稱|寵物夥伴包
+shop.pack_l3|限時禮包名稱|指揮官豪華包
+shop.bought|{name} 是商品名|買到：{name}
+shop.exchange_note|{n} 是目前挑戰券|挑戰券：{n}（打挑戰大廳拿）
+events.tab_dungeons|活動子分頁|副本
+events.tab_hall|活動子分頁|挑戰大廳
+events.tab_daily|活動子分頁|每日挑戰
+events.tab_raid|活動子分頁|團隊討伐
+dungeon.gold.name|副本名稱|金幣副本
+dungeon.gold.desc|副本說明|打得越多，金幣越多。
+dungeon.shard.name|副本名稱|碎片副本
+dungeon.shard.desc|副本說明|拿目前出戰武器的碎片。
+dungeon.egg.name|副本名稱|寵物蛋副本
+dungeon.egg.desc|副本說明|打到 50% 給寵物蛋，打完給稀有寵物蛋。
+dungeon.gear.name|副本名稱|裝備副本
+dungeon.gear.desc|副本說明|打到 50% 給 1 件裝備，打完給 2 件。
+dungeon.level_note|{n} 是副本等級，{attempts} 是每天次數|副本等級 {n}（普通每過 10 關升 1 級）。每種每天 {attempts} 次，不花體力。
+dungeon.full_reward|{list} 是打完的獎勵|打完：{list}
+dungeon.reward_shards|{n} 是碎片數|出戰武器碎片 {n}
+dungeon.reward_egg|打完給稀有蛋|稀有寵物蛋 1 顆
+dungeon.reward_gear|{n} 是件數|裝備 {n} 件
+dungeon.left|{n}/{max} 是剩餘次數|今天還有 {n}/{max} 次
+dungeon.locked|{n} 是開放關卡|普通第 {n} 關開放
+dungeon.start|進入副本|挑戰
+hall.title|挑戰大廳|挑戰大廳
+hall.locked|{n} 是開放關卡|過普通第 {n} 關開放挑戰大廳
+hall.note|{days} 天 {hours} 小時後換規則|每週換路線和機制，{days} 天 {hours} 小時後換新。打到 20%、40%、60%、80%、100% 各領一次獎勵。
+hall.tier_t1|挑戰大廳難度|入門
+hall.tier_t2|挑戰大廳難度|進階
+hall.tier_t3|挑戰大廳難度|精英
+hall.tier_t4|挑戰大廳難度|傳說
+hall.rule|{x} 是血量倍率，{list} 是機制|怪物血量 {x}　機制：{list}
+hall.best|{n} 是本週最佳|本週最佳 {n}%
+hall.start|開始挑戰|挑戰
+hall.ms_reward|{n} 是挑戰券|券 {n}
+hall.claimed|已領取|已領
+error.not_enough_energy|錯誤|體力不夠
+error.not_enough_tickets|錯誤|挑戰券不夠
+error.locked|錯誤|還沒開放
+error.already_owned|錯誤|已經有了
+error.bad_skin|錯誤|沒有這個皮膚
+error.bad_stat|錯誤|沒有這個能力
+error.exchange_only|錯誤|這個皮膚要用挑戰券兌換
+error.mismatch|錯誤|要 3 件同部位、同稀有度的裝備才能合成
+error.not_enough_copies|錯誤|重複的寵物不夠
+error.not_found|錯誤|找不到
+error.not_owned|錯誤|還沒擁有
+error.slot_locked|錯誤|這個位置還沒開放
+error.no_attempts|錯誤|今天的次數用完了
+error.not_done|錯誤|還沒達成

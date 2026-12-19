@@ -8,13 +8,21 @@ extends RefCounted
 ## - 按鈕的文字是子節點 Label，同樣會自動縮小。
 ## 有美術圖（assets/art/ui_*.png）就用圖，沒有就用純色圓角框頂替。
 
-const COLOR_PRIMARY := Color(0.1, 0.5, 0.82)
-const COLOR_SELECTED := Color(0.12, 0.2, 0.36)
-const COLOR_SECONDARY := Color(0.2, 0.24, 0.36)
-const COLOR_DANGER := Color(0.85, 0.3, 0.3)
-const COLOR_PANEL := Color(0.07, 0.09, 0.18, 0.92)
+## 第七階段配色（REN 指定）：深色底為主，按鈕鮮明、對比強，玩家一眼看出哪裡能按。
+const COLOR_BG := Color(0.078, 0.102, 0.2)
+const COLOR_PRIMARY := Color(0.24, 0.55, 1.0)
+const COLOR_CONFIRM := Color(0.2, 0.77, 0.42)
+const COLOR_YELLOW := Color(1.0, 0.78, 0.24)
+const COLOR_SELECTED := Color(0.14, 0.19, 0.36)
+const COLOR_SECONDARY := Color(0.22, 0.28, 0.48)
+const COLOR_DANGER := Color(1.0, 0.35, 0.35)
+const COLOR_PANEL := Color(0.11, 0.14, 0.27, 0.95)
+const COLOR_PANEL_BORDER := Color(0.3, 0.4, 0.75)
 const COLOR_GOLD := Color(1.0, 0.85, 0.35)
 const COLOR_GEM := Color(0.55, 0.9, 1.0)
+const COLOR_ENERGY := Color(0.65, 1.0, 0.45)
+const COLOR_TICKET := Color(1.0, 0.6, 0.8)
+const COLOR_TEXT_DIM := Color(0.78, 0.82, 0.95)
 const DIFFICULTY_COLORS := {
 	"normal": Color(1, 1, 1),
 	"hard": Color(1.0, 0.7, 0.3),
@@ -67,8 +75,13 @@ static func label(parent: Node, text: String, rect: Rect2, font_size: int,
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
-	l.add_theme_constant_override("outline_size", 8)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	l.add_theme_constant_override("outline_size", 8 if font_size < 40 else 12)
+	l.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.1, 0.9))
+	if font_size >= 40:
+		# 標題和大按鈕：加一點陰影，比較立體
+		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
+		l.add_theme_constant_override("shadow_offset_y", 4)
+		l.add_theme_constant_override("shadow_offset_x", 0)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -83,7 +96,8 @@ static func label(parent: Node, text: String, rect: Rect2, font_size: int,
 	return l
 
 
-## style：primary（主要動作）、secondary（次要）、danger（危險／放棄）。
+## style：primary（主要動作，亮藍）、confirm（開戰、領取、購買，亮綠）、yellow（強調，亮黃）、
+## secondary（次要，灰藍）、selected（選中，深底亮框）、danger（危險／放棄，紅）。
 static func button(parent: Node, text: String, rect: Rect2, font_size := 48, style := "primary") -> Button:
 	var b := Button.new()
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -133,15 +147,24 @@ static func _button_box(style: String, brightness: float) -> StyleBox:
 			color = COLOR_DANGER
 		"selected":
 			color = COLOR_SELECTED
+		"confirm":
+			color = COLOR_CONFIRM
+		"yellow":
+			color = COLOR_YELLOW
 	var flat := StyleBoxFlat.new()
 	flat.bg_color = color * Color(brightness, brightness, brightness, 1.0)
-	flat.border_color = color.lightened(0.35)
+	# 下緣深一點的厚邊，做出 Q 版按鈕的立體感
+	flat.border_color = color.darkened(0.35)
 	flat.set_border_width_all(3)
+	flat.border_width_bottom = 9
+	flat.shadow_color = Color(0, 0, 0, 0.35)
+	flat.shadow_size = 4
+	flat.shadow_offset = Vector2(0, 4)
 	if style == "selected":
-		# 選中的卡片：底色維持深色讓小字好讀，用亮框標示
-		flat.border_color = Color(0.4, 0.85, 1.0)
+		# 選中的卡片：底色維持深色讓小字好讀，用亮黃框標示
+		flat.border_color = COLOR_YELLOW
 		flat.set_border_width_all(7)
-	flat.set_corner_radius_all(22)
+	flat.set_corner_radius_all(26)
 	return flat
 
 
@@ -157,9 +180,11 @@ static func panel(parent: Node, rect: Rect2, art_id := "ui_panel") -> Panel:
 	else:
 		var flat := StyleBoxFlat.new()
 		flat.bg_color = COLOR_PANEL
-		flat.border_color = Color(0.35, 0.5, 0.85, 0.6)
-		flat.set_border_width_all(2)
-		flat.set_corner_radius_all(26)
+		flat.border_color = COLOR_PANEL_BORDER
+		flat.set_border_width_all(3)
+		flat.set_corner_radius_all(28)
+		flat.shadow_color = Color(0, 0, 0, 0.3)
+		flat.shadow_size = 6
 		p.add_theme_stylebox_override("panel", flat)
 	parent.add_child(p)
 	place(p, parent, rect)
@@ -172,4 +197,39 @@ static func full_rect_control(parent: Node) -> Control:
 	c.size = GameConfig.SCREEN_SIZE
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(c)
+	return c
+
+
+## 一個有顏色外框的格子（武器、寵物、裝備、道具卡片用）。有 Muse 的 frame_<稀有度>.png 就用圖框。
+static func rarity_box(parent: Node, rect: Rect2, rarity: String, selected := false) -> Panel:
+	var p := Panel.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var flat := StyleBoxFlat.new()
+	flat.bg_color = Color(0.09, 0.11, 0.22)
+	flat.border_color = COLOR_YELLOW if selected else SkillDB.rarity_color(rarity)
+	flat.set_border_width_all(7 if selected else 5)
+	flat.set_corner_radius_all(20)
+	p.add_theme_stylebox_override("panel", flat)
+	parent.add_child(p)
+	place(p, parent, rect)
+	var frame := Art.texture("frame_" + rarity)
+	if frame:
+		var tr := TextureRect.new()
+		tr.texture = frame
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.size = rect.size
+		p.add_child(tr)
+	return p
+
+
+## 一個小圖示（貨幣、道具）：有 assets/art/<id>.png 就畫圖，沒有就畫一個帶顏色的圓。
+static func icon(parent: Node, art_id: String, rect: Rect2, fallback := Color.WHITE) -> Control:
+	var c := IconView.new()
+	c.art_id = art_id
+	c.fallback = fallback
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(c)
+	place(c, parent, rect)
 	return c

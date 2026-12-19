@@ -1,0 +1,77 @@
+weaponcat.firearm|武器類別|槍械
+weaponcat.pierce|武器類別|穿透散射
+weaponcat.blast|武器類別|爆破投擲
+weaponcat.blade|武器類別|冷兵器
+weaponcat.element|武器類別|元素
+pattern.seek|攻擊型態|追蹤
+pattern.snipe|攻擊型態|狙擊
+pattern.split|攻擊型態|折射
+pattern.wave|攻擊型態|刀光
+pattern.instant|攻擊型態|瞬斬
+pattern.boomerang|攻擊型態|迴旋
+pattern.rain|攻擊型態|天降
+pattern.quake|攻擊型態|震波
+pattern.flare|攻擊型態|爆發
+weapon.hunter.name||尋寶砲
+weapon.hunter.desc||子彈會自動追向寶箱怪，抽卡更快
+weapon.hunter.special|武器專長|尋寶：子彈追蹤寶箱怪、無視岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主
+weapon.sniper.name||狙擊砲
+weapon.sniper.desc||射得慢，但一發重擊血最多的怪
+weapon.sniper.special|武器專長|爆頭：鎖定畫面上血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填
+weapon.gatling.name||旋轉機槍
+weapon.gatling.desc||站著不動越射越快，移動就慢下來
+weapon.gatling.special|武器專長|轉速：站定 2.5 秒射速最高 ×1.8；覺醒後滿轉速時子彈貫穿 1 隻
+weapon.lance.name||光矛
+weapon.lance.desc||無限貫穿，飛得越遠越痛
+weapon.lance.special|武器專長|助跑：每飛 100 像素傷害 +8%；覺醒後光矛變寬
+weapon.prism.name||稜鏡砲
+weapon.prism.desc||打中後折射成好幾道光，往上斜射
+weapon.prism.special|武器專長|折射：打中第一隻後分成 3 道光，各貫穿 1 隻；覺醒後多分 2 道
+weapon.grenade.name||手榴彈
+weapon.grenade.desc||拋過岩石炸最前面的怪，還會彈一次
+weapon.grenade.special|武器專長|彈跳：爆炸後往後面的怪彈一次再炸（每級多彈 1 次）
+weapon.cluster.name||集束炸彈
+weapon.cluster.desc||落地灑出一圈小炸彈，清一大片
+weapon.cluster.special|武器專長|子母彈：落地灑出 5 顆小炸彈；覺醒後小炸彈也會再灑一次
+weapon.knives.name||飛刀
+weapon.knives.desc||一次扇形丟出 3 把刀，劃到的怪會流血
+weapon.knives.special|武器專長|流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍
+weapon.swordwave.name||劍氣
+weapon.swordwave.desc||揮劍放出月牙刀光，穿過岩石砍中一整排
+weapon.swordwave.special|武器專長|劍氣：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道
+weapon.iaido.name||居合斬
+weapon.iaido.desc||拔刀瞬斬最前面的 3 隻怪，不怕岩石
+weapon.iaido.special|武器專長|拔刀：瞬間斬中最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺
+weapon.chakram.name||飛輪
+weapon.chakram.desc||飛出去再飛回來，去回都會砍到
+weapon.chakram.special|武器專長|迴旋：去回各砍一次；覺醒後一次丟兩個
+weapon.swordrain.name||劍雨
+weapon.swordrain.desc||天上落下一陣劍，專打前半段的怪
+weapon.swordrain.special|武器專長|劍雨：每次落下 6 把劍，每級多 2 把，落地小範圍傷害
+weapon.venom.name||毒液槍
+weapon.venom.desc||每發疊一層毒，怪死了毒還會傳染
+weapon.venom.special|武器專長|中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻
+weapon.quake.name||地震錘
+weapon.quake.desc||敲地震波打全畫面，順便把怪往回推
+weapon.quake.special|武器專長|震波：畫面上所有怪受傷並後退；覺醒後震暈 0.5 秒
+weapon.sunflare.name||日冕
+weapon.sunflare.desc||在最前面引爆小太陽，大範圍重傷加灼燒
+weapon.sunflare.special|武器專長|日冕：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在鏈子中段再爆一顆
+skill.sig_hunter.name|武器專屬卡|尋寶羅盤
+skill.sig_sniper.name|武器專屬卡|鷹眼瞄具
+skill.sig_gatling.name|武器專屬卡|高速軸承
+skill.sig_lance.name|武器專屬卡|疾風矛尖
+skill.sig_prism.name|武器專屬卡|七彩鏡片
+skill.sig_grenade.name|武器專屬卡|彈力外殼
+skill.sig_cluster.name|武器專屬卡|子母彈艙
+skill.sig_knives.name|武器專屬卡|鋸齒刀鋒
+skill.sig_swordwave.name|武器專屬卡|劍氣心法
+skill.sig_iaido.name|武器專屬卡|一閃之型
+skill.sig_chakram.name|武器專屬卡|雙環刃
+skill.sig_swordrain.name|武器專屬卡|萬劍陣
+skill.sig_venom.name|武器專屬卡|劇毒腺
+skill.sig_quake.name|武器專屬卡|大地之心
+skill.sig_sunflare.name|武器專屬卡|日核碎片
+weapon.sniper.special|武器專長|爆頭：鎖定最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後擊殺立刻再裝填
+weapon.sniper.desc|武器說明|射得慢，但一發重擊前排血最多的怪
+weapon.knives.desc|武器說明|一次扇形丟出 3 把刀，可以穿過 1 隻，劃到的怪會流血

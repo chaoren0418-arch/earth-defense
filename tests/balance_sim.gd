@@ -14,6 +14,7 @@ extends SceneTree
 ##   difficulties  normal／hard／hell，可多個；困難、地獄的砲台等級會再加上建議戰力差
 ##   bot      chase = 追著最前面的怪打；still = 站在中間不動
 ##   max_sec  單場最長模擬秒數（預設 400）
+##   meta     1 = 套用「照進度正常養成的玩家」的角色能力、裝備、皮膚、寵物（expected_profile）；0 = 全部不算
 ## 結果行以 "SIM " 開頭，方便 tools/run_balance.py 收集。
 
 var _cfg := {}
@@ -89,6 +90,14 @@ func _next_job() -> void:
 	# 團隊討伐模擬：-- raid=1 時每關改打同等級的討伐（固定秒數，記錄總傷害）
 	flow.battle_raid = Balance.raid_info("sim-%d-%d" % [_job["stage"], _job["seed"]], _job["stage"]) if _cfg.get("raid", "") == "1" else {}
 	flow.battle_challenge = {}
+	flow.battle_mode = "stage"
+	if _cfg.get("meta", "0") == "1":
+		var prof := expected_profile(int(_job["stage"]))
+		flow.battle_bonus = Meta.battle_bonus(prof)
+		flow.battle_pets = Meta.battle_pets(prof)
+	else:
+		flow.battle_bonus = {}
+		flow.battle_pets = []
 	_battle = (load("res://scenes/battle.tscn") as PackedScene).instantiate()
 	_battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, _battle.skill_levels)
 	root.add_child(_battle)
@@ -124,3 +133,34 @@ func _report() -> void:
 		"damage": _battle.damage_total,
 	}
 	print("SIM ", JSON.stringify(out))
+
+
+## 照進度正常養成的玩家（平衡用的「預期」模型，故意偏保守）：
+## - 角色暴擊、急速：每 8 關各升 1 級（最多 40）
+## - 裝備：4 個部位都有，稀有度每 50 關升一階（綠→金），等級約 關卡/10
+## - 皮膚：每 40 關多買 1 套付費皮膚（收集加成），穿第一套付費皮膚
+## - 寵物：第 5 關起 1 隻（火焰犬，等級 關卡/6），第 30 關起第 2 隻（電氣鼠），每 60 關多 1 星
+static func expected_profile(stage: int) -> Dictionary:
+	var p := {"progress": {"normal": stage}}
+	Meta.ensure(p)
+	var lv := mini(40, stage / 8)
+	p["character"]["crit"] = lv
+	p["character"]["haste"] = lv
+	var paid := ["cadet", "samurai", "pirate", "viking", "knight"]
+	for i in mini(paid.size(), stage / 40):
+		p["character"]["skins"].append(paid[i])
+	if stage >= 40:
+		p["character"]["skin"] = "samurai"
+	var rarities := ["green", "blue", "red", "purple", "gold"]
+	var ri := mini(4, stage / 50)
+	for slot in Balance.config()["equipment"]["slots"]:
+		var it := Meta.gear_add(p, String(slot), String(rarities[ri]))
+		it["level"] = clampi(stage / 10, 1, Meta.gear_level_max(String(rarities[ri])))
+	var star := mini(5, 1 + stage / 60)
+	if stage >= 5:
+		p["pets"]["owned"]["flame_dog"] = {"level": clampi(stage / 6, 1, 30), "star": star, "copies": 0}
+		p["pets"]["slots"][0] = "flame_dog"
+	if stage >= 30:
+		p["pets"]["owned"]["spark_mouse"] = {"level": clampi(stage / 7, 1, 30), "star": star, "copies": 0}
+		p["pets"]["slots"][1] = "spark_mouse"
+	return p

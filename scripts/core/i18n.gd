@@ -271,13 +271,22 @@ func download_pack(pack: String, base_url: String) -> bool:
 
 
 func _rebuild_font() -> void:
-	if _font == null:
+	var pack := required_pack()
+	# 繁體中文用可愛的圓體（jf open 粉圓裁切版，OFL 授權，見 docs/FONTS.md）當主字型，
+	# 圓體沒有的字再退回黑體語言包、拉丁核心字型、系統字型。
+	var rounded := load(UI_FONT) as FontFile if pack == "hant" and ResourceLoader.exists(UI_FONT) else null
+	if rounded:
+		_font = rounded.duplicate()
+	else:
 		_font = FontFile.new()
 		var core := load(CORE_FONT) as FontFile
 		if core:
 			_font = core.duplicate()
 	var fallbacks: Array[Font] = []
-	var pack := required_pack()
+	if rounded:
+		var core2 := load(CORE_FONT) as FontFile
+		if core2:
+			fallbacks.append(core2)
 	if pack != "" and not _loaded_packs.has(pack):
 		load_pack(pack)
 	# 目前語系的字型包排第一（同一個漢字在中日韓字形不同，要先用對的那套）
@@ -303,6 +312,9 @@ func _rebuild_font() -> void:
 	var project_theme := ThemeDB.get_project_theme()
 	if project_theme:
 		project_theme.default_font = _font
+
+
+const UI_FONT := "res://i18n/fonts/ui_rounded.woff2"
 
 
 func font() -> Font:

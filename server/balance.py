@@ -158,12 +158,34 @@ def stage_hp_x(stage: int, difficulty: str = "normal", variant: dict | None = No
     return x
 
 
+def meta_hp_x(stage: int) -> float:
+    """第七階段起玩家有角色能力、裝備、寵物、皮膚：照「正常養成」預期多出來的戰力，在血量上補回來。
+    stage.meta_hp_x 是 [[關卡, 倍率], ...]，中間線性內插（和 balance.gd 同一個算法）。"""
+    # 關主關（每 10 關）用 meta_hp_x_boss：關主是一隻血很厚的怪，靠單體火力，補的比例比一般關少。
+    key = "meta_hp_x_boss" if is_checkpoint(stage) and "meta_hp_x_boss" in config()["stage"] else "meta_hp_x"
+    pts = config()["stage"].get(key, [])
+    if not pts:
+        return 1.0
+    if stage <= int(pts[0][0]):
+        return float(pts[0][1])
+    for i in range(1, len(pts)):
+        s1 = int(pts[i][0])
+        if stage <= s1:
+            s0 = int(pts[i - 1][0])
+            x0 = float(pts[i - 1][1])
+            x1 = float(pts[i][1])
+            return x0 + (x1 - x0) * float(stage - s0) / float(s1 - s0)
+    return float(pts[-1][1])
+
+
 def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = None) -> dict:
     """variant 可換掉路線（layout）和機制（mechanics），每日挑戰用；血量倍率跟著換。"""
     variant = variant or {}
     c = config()["stage"]
     s = max(1, int(stage))
     cells = min(int(c["cells_max"]), int(c["cells_base"]) + int(math.floor(float(c["cells_per_stage"]) * (s - 1))))
+    # 副本、挑戰大廳：固定隻數、另外的血量倍率、沒有關主
+    cells = int(variant.get("cells", cells))
     speed = min(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
     speed *= float(difficulty_info(difficulty)["speed_x"])
     hp_head = float(c["hp_base"]) * float(c["hp_growth_per_stage"]) ** (s - 1)
@@ -176,14 +198,19 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
     early = c.get("early_hp_x", [])
     if s <= len(early):
         hp_head *= float(early[s - 1])
+    hp_head *= meta_hp_x(s)
     hp_head *= stage_hp_x(s, difficulty, variant)
+    hp_head *= float(variant.get("hp_x", 1.0))
     chests_n = min(int(c["chests_max"]), int(c["chests_base"]) + (s - 1) // int(c["chests_every_stages"]))
     chests = [int(round((k + 0.5) * cells * 0.85 / chests_n)) for k in range(chests_n)]
     mechs = list(variant.get("mechanics", mechanics(s, difficulty)))
+    growth = float(c["chain_growth_base"]) + float(c["chain_growth_per_stage"]) * (s - 1)
     hps, kinds = [], []
     for i in range(cells):
         kind = cell_kind(s, i, chests, mechs)
-        hp = hp_head * (1.0 + float(c["hp_growth_along_chain"]) * i)
+        if kind == "boss" and "cells" in variant:
+            kind = "normal"
+        hp = hp_head * (1.0 + growth * i / max(1, cells - 1))
         if kind == "chest":
             hp *= float(c["chest_hp_x"])
         elif kind == "boss":
@@ -201,7 +228,7 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
         "hps": hps,
         "kinds": kinds,
         "checkpoint": is_checkpoint(s),
-        "boss": has_boss(s),
+        "boss": has_boss(s) and "cells" not in variant,
         "layout": str(variant.get("layout", layout_id(s))),
         "mechanics": mechs,
         "spacing": float(config()["layouts"]["spacing"]),

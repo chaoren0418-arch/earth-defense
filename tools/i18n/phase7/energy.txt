@@ -1,0 +1,5 @@
+energy.title|補充體力視窗標題|體力
+energy.rules|{min} 分鐘回 1 點、上限 {max}、每場 {cost}、普通前 {free} 關免費、失敗退 {refund}|每 {min} 分鐘回復 1 點，自然回復最多到 {max}。\n普通第 {free} 關以後、困難和地獄每場花 {cost} 點；沒過關退還 {refund} 點。副本、挑戰大廳、每日挑戰不花體力。
+energy.refill|{gems} 寶石換 {n} 體力|{gems} 寶石補 {n} 體力
+energy.refill_left|今天還能買幾次|今天還能買 {n}/{max} 次（用買的可以超過上限）
+energy.to_shop|去商城|去商城看體力特惠

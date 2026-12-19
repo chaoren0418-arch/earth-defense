@@ -101,7 +101,7 @@ class ApiTest(unittest.TestCase):
         # 重打：部分金幣 + 這場用的武器 1 個碎片
         status, data = self.play(token, 1)
         self.assertEqual(data["result"], dict(balance.stage_rewards(1, "normal", True, False, "cannon"), reward=data["result"]["reward"],
-                                              first_clear=False, new_weapons=[]))
+                                              first_clear=False, new_weapons=[], pet_gold=0, energy_refund=0, percent=100))
         # 失敗拿安慰獎，不影響進度
         status, data = self.play(token, 2, cleared=False)
         self.assertEqual(data["result"]["gold"], balance.stage_rewards(2, "normal", False, False, "cannon")["gold"])
@@ -269,14 +269,14 @@ class ApiTest(unittest.TestCase):
 
     def test_v1_profile_upgrade(self):
         v1 = {"version": 1, "player_id": "p-old", "nickname": "老玩家", "gold": 50, "turret_level": 7,
-              "highest_cleared": 25, "selected_weapon": "beam", "stats": {"battles": 30, "clears": 25}, "revision": 9}
+              "highest_cleared": 25, "selected_weapon": "grenade", "stats": {"battles": 30, "clears": 25}, "revision": 9}
         p = app.upgrade_profile(v1)
         self.assertEqual(p["progress"]["normal"], 25)
         self.assertEqual(p["turret_level"], 7)
         self.assertGreaterEqual(p["weapons"]["scatter"]["level"], 1)
-        self.assertGreaterEqual(p["weapons"]["beam"]["level"], 1)
-        self.assertEqual(p["weapons"]["missile"]["level"], 0)
-        self.assertEqual(p["selected_weapon"], "beam")
+        self.assertGreaterEqual(p["weapons"]["grenade"]["level"], 1)
+        self.assertEqual(p["weapons"]["beam"]["level"], 0)
+        self.assertEqual(p["selected_weapon"], "grenade")
 
     def test_language_packs(self):
         status, manifest = self.call("GET", "/packs/manifest.json")

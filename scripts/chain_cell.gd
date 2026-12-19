@@ -14,7 +14,7 @@ signal died(cell: ChainCell)
 ## 每次受到傷害（含暴擊旗標），給傷害數字與音效用。
 signal damaged(cell: ChainCell, amount: int, crit: bool)
 
-const RADIUS := 46.0
+const RADIUS := 34.0
 const ART_IDS := {
 	"normal": "enemy_cell",
 	"armored": "enemy_armored",
@@ -24,7 +24,8 @@ const ART_IDS := {
 	"splitter": "enemy_splitter",
 	"mini": "enemy_mini",
 }
-const SIZES := {"boss": 68.0, "mini": 30.0}
+const SIZES := {"boss": 54.0, "mini": 23.0}
+const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
 var labels_by_chain := false
@@ -40,6 +41,8 @@ var resist_multiplier := 0.5
 var track := 0
 ## 與鏈頭的距離（像素）。鏈子前進時，這隻怪的位置 = 鏈頭進度 - offset。
 var offset := 0.0
+## 畫面上沿路線的位置（像素）。平常等於 progress；前段退回補位時會慢慢滑回去。
+var vis_d := -99999.0
 ## 是否已經進到路線上（還沒進場的不能被打）。
 var on_path := false
 ## 沿路線走了多遠（由 Chain 每格更新），用來判斷誰在最前面。
@@ -56,6 +59,10 @@ var shock_bonus := 0.0
 var last_source: Dictionary = {}
 ## 自己的時鐘（秒），感電計時用。
 var clock := 0.0
+## 持續傷害（流血、中毒、灼燒）：[{"dps": 每秒傷害, "until": 結束時間, "type": 屬性, "tag": 種類, "src": 來源}]。
+var dots: Array = []
+## 中毒層數（毒液槍）。
+var poison_stacks := 0
 
 var is_chest: bool:
 	get:
@@ -113,7 +120,48 @@ func damage_multiplier(damage_type: String, source: Dictionary = {}) -> float:
 		m *= 1.0 + shock_bonus
 	if kind == "boss" or kind == "chest":
 		m *= float(source.get("vs_elite", 1.0))
+	if kind == "chest":
+		m *= float(source.get("vs_chest", 1.0))
 	return m
+
+
+## 加上一段持續傷害。同一種 tag 只留一段：新的覆蓋舊的（取較高的每秒傷害、時間重算）。
+func add_dot(tag: String, dps: float, duration: float, damage_type: String, source: Dictionary = {}) -> void:
+	for d in dots:
+		if d["tag"] == tag:
+			d["dps"] = maxf(float(d["dps"]), dps)
+			d["until"] = clock + duration
+			return
+	dots.append({"tag": tag, "dps": dps, "until": clock + duration, "type": damage_type, "src": source, "acc": 0.0})
+
+
+func has_dot(tag: String) -> bool:
+	for d in dots:
+		if d["tag"] == tag and clock < float(d["until"]):
+			return true
+	return false
+
+
+func _tick_dots(delta: float) -> void:
+	var i := dots.size() - 1
+	while i >= 0:
+		var d: Dictionary = dots[i]
+		if clock >= float(d["until"]):
+			dots.remove_at(i)
+			if d["tag"] == "poison":
+				poison_stacks = 0
+		else:
+			d["acc"] = float(d["acc"]) + float(d["dps"]) * delta
+			# 每 0.25 秒結算一次，避免每格跳一個小數字
+			if float(d["acc"]) >= maxf(1.0, float(d["dps"]) * 0.25):
+				var amt := float(d["acc"])
+				d["acc"] = 0.0
+				var src: Dictionary = d["src"].duplicate()
+				src["dot"] = true
+				take_damage(amt, String(d["type"]), src)
+				if _dying:
+					return
+		i -= 1
 
 
 ## source：攻擊者附帶的資料，例如 {"weapon": "missile", "crit": true, "detonate": 120.0}。
@@ -148,6 +196,11 @@ func _process(delta: float) -> void:
 	clock += delta
 	_since_hit += delta
 	var redraw := false
+	if not dots.is_empty() and on_path and not _dying:
+		_tick_dots(delta)
+		if _dying:
+			return
+		redraw = true
 	if _flash > 0.0:
 		_flash -= delta
 		redraw = true
@@ -174,6 +227,9 @@ func _draw() -> void:
 		_draw_placeholder()
 	elif _flash > 0.0:
 		draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
+	for d in dots:
+		var dc: Color = DOT_COLORS.get(d["tag"], Color(1, 0.5, 0.3))
+		draw_arc(Vector2.ZERO, radius + 3, 0.0, TAU, 24, dc, 3.0)
 	if is_shocked():
 		draw_arc(Vector2.ZERO, radius + 6, 0.0, TAU, 24, Color(0.55, 0.9, 1.0, 0.8), 4.0)
 	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp:
@@ -187,12 +243,12 @@ func _draw() -> void:
 func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	var font := ThemeDB.fallback_font
 	var text := Art.format_number(hp)
-	var base := 34
+	var base := 28
 	if kind == "mini":
-		base = 24
+		base = 20
 	elif kind == "boss":
-		base = 46
-	var size := base if text.length() <= 3 else (base - 6 if text.length() <= 5 else base - 10)
+		base = 40
+	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
 	var pos := at + Vector2(-radius, size * 0.35)
 	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)

@@ -54,6 +54,16 @@ var _focus_id := 0
 var _focus_stacks := 0
 var _freeze_ready := {}
 var _muzzle := 0.0
+## 旋轉機槍：站著不動的累積秒數（移動就快速歸零）。
+var _still := 0.0
+## 冷兵器揮動動畫的剩餘時間。
+var _swing := 0.0
+var _last_x := 0.0
+## 角色養成（指揮官等級、裝備、造型）給的加成，Battle 開場由 Meta.battle_bonus() 設定。
+## attack_x 攻擊倍率、crit 暴擊率加成、rate_x 射速倍率、elite_x 對菁英倍率、chest_x 對寶箱怪倍率。
+## 指揮官造型（畫在砲台旁邊，冷兵器時由他揮刀）。
+var skin := "commander"
+var meta := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0}
 
 
 func _ready() -> void:
@@ -101,18 +111,18 @@ func starts_with_signature() -> bool:
 
 
 func _recompute() -> void:
-	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power"))
+	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * float(meta.get("attack_x", 1.0))
 	main_damage = float(weapon["damage"]) * damage_mult
 	skill_base = SKILL_BASE_DAMAGE * damage_mult
-	fire_interval = float(weapon["interval"]) / (1.0 + pct("rapid"))
+	fire_interval = float(weapon["interval"]) / ((1.0 + pct("rapid")) * float(meta.get("rate_x", 1.0)))
 	shots = int(weapon["shots"]) + int(skill_values.get("spread", 0))
 	pierce = int(weapon["pierce"])
 	if pierce >= 0:
 		pierce += int(skill_values.get("pierce", 0))
-	crit_chance = minf(0.75, pct("crit"))
+	crit_chance = minf(0.75, pct("crit") + float(meta.get("crit", 0.0)))
 	crit_mult = 2.0 + pct("critdmg")
 	area_x = 1.0 + pct("area")
-	elite_x = 1.0 + pct("elite")
+	elite_x = (1.0 + pct("elite")) * float(meta.get("elite_x", 1.0))
 	velocity_x = 1.0 + pct("velocity")
 	burst_ratio = 0.0 if lv("burst") == 0 else (0.2 + 0.1 * lv("burst")) * (1.0 + _bonus("burst"))
 	sig = mini(SkillDB.SIGNATURE_MAX, lv(SkillDB.signature_for(weapon_id)))
@@ -157,10 +167,18 @@ func _physics_process(delta: float) -> void:
 	if _muzzle > 0.0:
 		_muzzle -= delta
 		queue_redraw()
+	if _swing > 0.0:
+		_swing = maxf(0.0, _swing - delta)
+		queue_redraw()
 
 	if not firing_enabled or projectile_parent == null:
 		return
-	if _tick("main", delta, fire_interval):
+	if absf(position.x - _last_x) > 1.5:
+		_still = maxf(0.0, _still - delta * 4.0)
+	else:
+		_still += delta
+	_last_x = position.x
+	if _tick("main", delta, fire_interval / spin_multiplier()):
 		_fire_main()
 	if _timers["rail2"] > 0.0:
 		_timers["rail2"] -= delta
@@ -196,6 +214,22 @@ func _fire_main() -> void:
 			_fire_mortar()
 		"lockon":
 			_fire_orbital()
+		"headshot":
+			_fire_snipe()
+		"bounce", "bomblets":
+			_fire_lob()
+		"crescent":
+			_fire_crescent()
+		"quickdraw":
+			_fire_quickdraw()
+		"return":
+			_fire_chakram()
+		"rain":
+			_fire_rain()
+		"shockwave":
+			_fire_quake()
+		"corona":
+			_fire_flare()
 		_:
 			_fire_bullets(shots)
 			if special.get("id", "") == "breach" and awakened():
@@ -209,6 +243,11 @@ func _base_source() -> Dictionary:
 		vs *= float(special["awaken_vs_elite"])
 	if vs != 1.0:
 		src["vs_elite"] = vs
+	var chest_x := float(meta.get("chest_x", 1.0))
+	if special.get("id", "") == "treasure":
+		chest_x *= float(special["chest_x"]) + float(special["chest_x_lv"]) * sig
+	if chest_x != 1.0:
+		src["vs_chest"] = chest_x
 	return src
 
 
@@ -248,6 +287,24 @@ func _fire_bullets(count: int) -> void:
 			"gravity":
 				bullet.radius = 18.0
 				bullet.art_size = Vector2(64, 64)
+			"treasure":
+				bullet.homing_target = _seek_target()
+				bullet.ignore_rocks = bullet.homing_target != null
+			"spinup":
+				if awakened() and spin_multiplier() >= _spin_max() - 0.01:
+					bullet.pierce = maxi(bullet.pierce, 1)
+			"momentum":
+				bullet.dist_bonus = float(special["per_100"]) + float(special["per_100_lv"]) * sig
+				bullet.art_size = Vector2(30, 110)
+				if awakened():
+					bullet.hit_size = Vector2(40, 60)
+					bullet.art_size = Vector2(54, 130)
+			"bleed":
+				bullet.art_size = Vector2(26, 52)
+				bullet.placeholder_shape = 3
+				bullet.radius = 8.0
+			"poison":
+				bullet.art_size = Vector2(26, 44)
 		projectile_parent.add_child(bullet)
 
 
@@ -281,6 +338,14 @@ func on_projectile_hit(cell: ChainCell, proj: Projectile) -> void:
 				_freeze_ready[cell.track] = chain.time + float(special["freeze_cd"])
 		"gravity":
 			_spawn_gravity(cell.position, proj.damage)
+		"refract":
+			if proj.can_split:
+				_refract.call_deferred(cell.position, proj.damage)
+		"bleed":
+			var ratio := (float(special["ratio"]) + float(special["ratio_lv"]) * sig) * (2.0 if awakened() else 1.0)
+			cell.add_dot("bleed", proj.damage * ratio / float(special["duration"]) * 2.0, float(special["duration"]), "kinetic", {"weapon": weapon_id})
+		"poison":
+			_add_poison(cell, proj.damage)
 
 
 func _on_cell_died(cell: ChainCell) -> void:
@@ -292,6 +357,10 @@ func _on_cell_died(cell: ChainCell) -> void:
 			_detonate.call_deferred(cell.position, depth + 1)
 	elif sid == "knockback" and awakened() and String(src.get("weapon", "")) == "scatter":
 		_shrapnel.call_deferred(cell.position)
+	elif sid == "poison" and cell.poison_stacks > 0:
+		_spread_poison.call_deferred(cell.position, cell.poison_stacks)
+	elif sid == "headshot" and awakened() and String(src.get("weapon", "")) == "sniper" and not bool(src.get("dot", false)):
+		_timers["main"] = minf(float(_timers["main"]), 0.12)
 
 
 ## 誘爆（飛彈專長）：被飛彈打死的怪再爆一次，可以連鎖。
@@ -459,6 +528,368 @@ func _fire_orbital() -> void:
 		effects_parent.add_child(beam)
 
 
+# --- 第七階段新武器 -----------------------------------------------------------
+
+## 旋轉機槍：站著不動時射速倍率（1 → 最高）；其他武器固定 1。
+func spin_multiplier() -> float:
+	if special.get("id", "") != "spinup":
+		return 1.0
+	var k := clampf(_still / float(special["spin_time"]), 0.0, 1.0)
+	return lerpf(0.6, _spin_max(), k)
+
+
+func _spin_max() -> float:
+	return float(special["max_x"]) + float(special["max_x_lv"]) * sig
+
+
+## 尋寶砲的追蹤目標：畫面上的寶箱怪（最前面的）；覺醒後沒有寶箱怪時追關主。
+func _seek_target() -> ChainCell:
+	if chain == null:
+		return null
+	var best: ChainCell = null
+	for c in chain.cells_from_front():
+		if c.is_chest and c.position.y < position.y - 60.0:
+			return c
+		if awakened() and best == null and c.kind == "boss":
+			best = c
+	return best
+
+
+## 狙擊砲：瞄準最前面 10 隻裡血最多的怪（一樣多時選比較前面的），子彈很快、無視岩石。
+## 只看前段：鏈子越後面血越多，看整條會一直打到最後面，前面的怪就衝下來了。
+const SNIPE_FRONT := 10
+
+func _fire_snipe() -> void:
+	if chain == null:
+		return
+	var target: ChainCell = null
+	var seen := 0
+	for c in chain.cells_from_front():
+		if c.position.y > position.y - 60.0:
+			continue
+		seen += 1
+		if seen > SNIPE_FRONT:
+			break
+		if target == null or c.hp > target.hp:
+			target = c
+	if target == null:
+		return
+	var b := BULLET_SCENE.instantiate() as Projectile
+	b.position = position + Vector2(0, -90.0)
+	b.velocity = (target.position - b.position).normalized() * float(weapon["bullet_speed"]) * velocity_x
+	b.homing_target = target
+	b.ignore_rocks = true
+	b.is_crit = randf() < crit_chance + float(special["crit"]) + float(special["crit_lv"]) * sig
+	b.damage = main_damage * (crit_mult if b.is_crit else 1.0)
+	b.damage_type = String(weapon["damage_type"])
+	b.art_id = String(weapon["bullet_art"])
+	b.art_size = Vector2(24, 110)
+	b.color = weapon["color"]
+	b.chain = chain
+	b.effects_parent = effects_parent
+	b.weapon_id = weapon_id
+	b.player = self
+	b.extra_source = _base_source()
+	projectile_parent.add_child(b)
+
+
+## 稜鏡砲：打中第一隻後往上分出幾道光。
+func _refract(at: Vector2, dmg: float) -> void:
+	if projectile_parent == null:
+		return
+	var n := int(special["beams"]) + int(special["beams_lv"]) * sig + (2 if awakened() else 0)
+	for i in n:
+		var b := BULLET_SCENE.instantiate() as Projectile
+		var ang := -50.0 + 100.0 * i / maxf(1.0, n - 1)
+		b.position = at + Vector2(0, -30)
+		b.velocity = Vector2.UP.rotated(deg_to_rad(ang)) * 1700.0
+		b.damage = dmg * float(special["ratio"])
+		b.damage_type = String(weapon["damage_type"])
+		b.pierce = 1
+		b.can_split = false
+		b.radius = 6.0
+		b.art_id = String(weapon["bullet_art"])
+		b.art_size = Vector2(18, 70)
+		b.color = weapon["color"]
+		b.chain = chain
+		b.effects_parent = effects_parent
+		b.weapon_id = weapon_id
+		b.player = self
+		b.extra_source = _base_source()
+		projectile_parent.add_child(b)
+
+
+## 手榴彈、子母彈：拋過岩石落在最前面的怪。
+func _fire_lob() -> void:
+	if chain == null or effects_parent == null:
+		return
+	var targets := chain.cells_from_front()
+	if targets.is_empty():
+		return
+	var shell := MortarShell.new()
+	shell.start = position + Vector2(0, -80)
+	shell.target = targets[0].position if special["id"] == "bounce" else targets[mini(targets.size() - 1, randi() % 3)].position
+	shell.flight = 0.45 / velocity_x
+	shell.art_id = String(weapon["bullet_art"])
+	shell.color = weapon["color"]
+	shell.art_px = 46.0
+	shell.data = {"bounces": int(special.get("bounces", 0)) + int(special.get("bounces_lv", 0)) * sig, "ratio": 1.0, "depth": 0}
+	shell.landed.connect(_on_lob_landed)
+	effects_parent.add_child(shell)
+
+
+func _on_lob_landed(shell: MortarShell) -> void:
+	if chain == null:
+		return
+	var crit := randf() < crit_chance
+	var dmg := main_damage * float(shell.data["ratio"]) * (crit_mult if crit else 1.0)
+	var src := _base_source()
+	src["weapon"] = weapon_id
+	src["crit"] = crit
+	var r := float(weapon["splash_radius"]) * area_x * (0.6 if int(shell.data["depth"]) > 0 and special["id"] == "bomblets" else 1.0)
+	var near := chain.cells_near(shell.position, r)
+	for c in near:
+		c.take_damage(dmg if c == near[0] else dmg * float(weapon["splash_ratio"]), "explosive", src)
+	_spawn_explosion(shell.position, r, weapon["color"], 3)
+	Sfx.play("explode", -12.0, 0.1)
+	if special["id"] == "bounce" and int(shell.data["bounces"]) > 0:
+		# 往後彈到後面一點的怪
+		var next: ChainCell = null
+		for c in chain.cells_from_front():
+			if c.position.distance_to(shell.position) > r * 0.8 and c.position.distance_to(shell.position) < 420.0:
+				next = c
+				break
+		if next != null:
+			var b := MortarShell.new()
+			b.start = shell.position
+			b.target = next.position
+			b.flight = 0.3
+			b.arc_height = 120.0
+			b.art_id = shell.art_id
+			b.color = shell.color
+			b.art_px = 40.0
+			b.data = {"bounces": int(shell.data["bounces"]) - 1, "ratio": float(shell.data["ratio"]) * float(special["ratio"]), "depth": int(shell.data["depth"]) + 1}
+			b.landed.connect(_on_lob_landed)
+			effects_parent.add_child.call_deferred(b)
+	elif special["id"] == "bomblets" and int(shell.data["depth"]) < (2 if awakened() else 1):
+		var n := int(special["count"]) + int(special["count_lv"]) * sig
+		if int(shell.data["depth"]) > 0:
+			n = 3
+		for i in n:
+			var b := MortarShell.new()
+			b.start = shell.position
+			b.target = shell.position + Vector2.RIGHT.rotated(TAU * i / n + randf() * 0.4) * float(special["spread"]) * randf_range(0.5, 1.0)
+			b.flight = 0.32
+			b.arc_height = 90.0
+			b.art_id = shell.art_id
+			b.color = shell.color
+			b.art_px = 26.0
+			b.data = {"bounces": 0, "ratio": float(special["ratio"]), "depth": int(shell.data["depth"]) + 1}
+			b.landed.connect(_on_lob_landed)
+			effects_parent.add_child.call_deferred(b)
+
+
+## 劍氣：月牙刀光往上飛，穿過岩石、砍中路上所有怪。
+func _fire_crescent() -> void:
+	var w := (float(special["width"]) + float(special["width_lv"]) * sig) * area_x
+	var angles := [-9.0, 9.0] if awakened() else [0.0]
+	for ang in angles:
+		var b := BULLET_SCENE.instantiate() as Projectile
+		b.position = position + Vector2(0, -100.0)
+		b.velocity = Vector2.UP.rotated(deg_to_rad(ang)) * float(weapon["bullet_speed"]) * velocity_x
+		b.is_crit = randf() < crit_chance
+		b.damage = main_damage * (crit_mult if b.is_crit else 1.0)
+		b.damage_type = "kinetic"
+		b.pierce = -1
+		b.ignore_rocks = true
+		b.hit_size = Vector2(w, 46.0)
+		b.art_id = String(weapon["bullet_art"])
+		b.art_size = Vector2(w + 30.0, 70.0)
+		b.placeholder_shape = 2
+		b.color = weapon["color"]
+		b.chain = chain
+		b.effects_parent = effects_parent
+		b.weapon_id = weapon_id
+		b.player = self
+		b.extra_source = _base_source()
+		projectile_parent.add_child(b)
+	_swing = 0.18
+
+
+## 居合斬：瞬間斬中最前面的幾隻怪。
+func _fire_quickdraw() -> void:
+	if chain == null:
+		return
+	var targets := chain.cells_from_front()
+	var n := mini(targets.size(), int(special["targets"]) + int(special["targets_lv"]) * sig)
+	if n == 0:
+		return
+	var src := _base_source()
+	src["weapon"] = weapon_id
+	for i in n:
+		var c := targets[i]
+		var crit := randf() < crit_chance
+		var s2 := src.duplicate()
+		s2["crit"] = crit
+		if awakened() and c.kind != "boss" and c.hp <= c.max_hp * float(special["execute"]):
+			c.take_damage(float(c.hp) * 50.0, "explosive", s2)
+		else:
+			c.take_damage(main_damage * (crit_mult if crit else 1.0), "kinetic", s2)
+		if effects_parent:
+			var fx := SlashFx.new()
+			fx.position = c.position
+			fx.angle = randf_range(-0.9, -0.3) if i % 2 == 0 else randf_range(0.3, 0.9)
+			fx.size = c.radius * 2.6
+			fx.color = Color(0.75, 0.95, 1.0)
+			effects_parent.add_child(fx)
+	_swing = 0.18
+	Sfx.play("hit", -8.0, 0.1)
+
+
+## 飛輪：飛出去再飛回來。
+func _fire_chakram() -> void:
+	var count := 2 if awakened() else 1
+	for k in count:
+		var b := BULLET_SCENE.instantiate() as Projectile
+		var ang := 0.0 if count == 1 else (-10.0 if k == 0 else 10.0)
+		b.position = position + Vector2(0, -90.0)
+		b.velocity = Vector2.UP.rotated(deg_to_rad(ang)) * float(weapon["bullet_speed"]) * velocity_x
+		b.is_crit = randf() < crit_chance
+		b.damage = main_damage * (crit_mult if b.is_crit else 1.0)
+		b.damage_type = "kinetic"
+		b.pierce = -1
+		b.return_after = float(special["range"]) + float(special["range_lv"]) * sig
+		b.return_to = self
+		b.back_x = float(special["back_x"]) + float(special["back_x_lv"]) * sig
+		b.spin_speed = 14.0
+		b.radius = 34.0
+		b.hit_size = Vector2(70, 70)
+		b.art_id = String(weapon["bullet_art"])
+		b.art_size = Vector2(80, 80)
+		b.placeholder_shape = 4
+		b.color = weapon["color"]
+		b.chain = chain
+		b.effects_parent = effects_parent
+		b.weapon_id = weapon_id
+		b.player = self
+		b.extra_source = _base_source()
+		projectile_parent.add_child(b)
+	_swing = 0.18
+
+
+## 劍雨：天上落下一陣劍，偏向前半段的怪。
+func _fire_rain() -> void:
+	if chain == null or effects_parent == null:
+		return
+	var targets := chain.cells_from_front()
+	if targets.is_empty():
+		return
+	var n := int(special["swords"]) + int(special["swords_lv"]) * sig
+	var half := maxi(1, targets.size() / 2)
+	for i in n:
+		var c := targets[mini(targets.size() - 1, randi() % half)]
+		var d := SwordDrop.new()
+		d.target = c.position + Vector2(randf_range(-14, 14), randf_range(-14, 14))
+		d.fall_time = 0.22 + 0.03 * i
+		d.color = weapon["color"]
+		d.landed.connect(_on_sword_landed)
+		effects_parent.add_child(d)
+
+
+func _on_sword_landed(drop: SwordDrop) -> void:
+	if chain == null:
+		return
+	var crit := randf() < crit_chance
+	var src := _base_source()
+	src["weapon"] = weapon_id
+	src["crit"] = crit
+	var dmg := main_damage * (crit_mult if crit else 1.0)
+	var r := float(weapon["splash_radius"]) * area_x
+	var near := chain.cells_near(drop.position, r)
+	for c in near:
+		c.take_damage(dmg if c == near[0] else dmg * float(weapon["splash_ratio"]), "kinetic", src)
+	if effects_parent:
+		var fx := HitSpark.new()
+		fx.position = drop.position
+		fx.color = weapon["color"]
+		effects_parent.add_child.call_deferred(fx)
+
+
+## 毒液槍：每發疊一層毒。
+func _add_poison(cell: ChainCell, hit_damage: float) -> void:
+	var cap := int(special["max_stacks"])
+	cell.poison_stacks = mini(cap, cell.poison_stacks + 1)
+	var per := float(special["per_stack"]) + float(special["per_stack_lv"]) * sig
+	cell.add_dot("poison", hit_damage * per * cell.poison_stacks * 4.0, float(special["duration"]), "energy", {"weapon": weapon_id})
+
+
+## 中毒的怪死掉時，毒傳給附近的怪。
+func _spread_poison(at: Vector2, stacks: int) -> void:
+	if chain == null:
+		return
+	var n := int(special["spread"]) * (2 if awakened() else 1)
+	var near := chain.cells_near(at, 160.0)
+	near.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.position.distance_squared_to(at) < b.position.distance_squared_to(at))
+	var per := float(special["per_stack"]) + float(special["per_stack_lv"]) * sig
+	for i in mini(n, near.size()):
+		var c := near[i]
+		c.poison_stacks = maxi(c.poison_stacks, stacks)
+		c.add_dot("poison", main_damage * per * stacks * 4.0, float(special["duration"]), "energy", {"weapon": weapon_id})
+	if effects_parent:
+		var fx := Explosion.new()
+		fx.position = at
+		fx.max_radius = 80.0
+		fx.color = Color(0.5, 1.0, 0.35)
+		effects_parent.add_child(fx)
+
+
+## 地震錘：畫面上所有怪受傷並被往回推。
+func _fire_quake() -> void:
+	if chain == null:
+		return
+	var crit := randf() < crit_chance
+	var src := _base_source()
+	src["weapon"] = weapon_id
+	src["crit"] = crit
+	var dmg := main_damage * (crit_mult if crit else 1.0)
+	for c in chain.all_cells():
+		if c.is_targetable():
+			c.take_damage(dmg, "explosive", src)
+	var knock := float(special["knock"]) + float(special["knock_lv"]) * sig
+	for i in chain.tracks.size():
+		chain.knock_back(i, knock)
+		if awakened():
+			chain.freeze(i, float(special["stun"]))
+	_spawn_explosion(position + Vector2(0, -40), 900.0, weapon["color"], 0)
+	_swing = 0.18
+	Battle.shake_current(6.0)
+
+
+## 日冕：在最前面的怪身上引爆小太陽。
+func _fire_flare() -> void:
+	if chain == null:
+		return
+	var targets := chain.cells_from_front()
+	if targets.is_empty():
+		return
+	var spots: Array[Vector2] = [targets[0].position]
+	if awakened() and targets.size() > 6:
+		spots.append(targets[targets.size() / 2].position)
+	var r := float(weapon["splash_radius"]) * area_x
+	var burn := main_damage * (float(special["burn"]) + float(special["burn_lv"]) * sig)
+	for at in spots:
+		var crit := randf() < crit_chance
+		var src := _base_source()
+		src["weapon"] = weapon_id
+		src["crit"] = crit
+		for c in chain.cells_near(at, r):
+			c.take_damage(main_damage * (crit_mult if crit else 1.0), "energy", src)
+			c.add_dot("burn", burn, float(special["burn_time"]), "energy", {"weapon": weapon_id})
+		_spawn_explosion(at, r, Color(1.0, 0.75, 0.25), 10)
+	Sfx.play("explode", -6.0, 0.1)
+	Battle.shake_current(5.0)
+
+
 func _spawn_explosion(at: Vector2, r: float, c: Color, debris: int) -> void:
 	if effects_parent == null:
 		return
@@ -544,16 +975,15 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if not Art.draw_centered(self, "player", Vector2(200, 200)):
-		var body := Color(0.37, 0.85, 1.0)
+	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
+	CharacterArt.draw_commander(self, skin, Vector2(0, 70), 170.0, _swing)
+	var icon := Art.texture("weapon_" + weapon_id)
+	if icon:
+		draw_texture_rect(icon, Rect2(Vector2(10, -70), Vector2(80, 80)), false)
+	elif String(Balance.config()["weapons"].get(weapon_id, {}).get("category", "")) != "blade":
 		var barrel: Color = weapon.get("color", Color(0.74, 0.96, 1.0))
-		draw_rect(Rect2(-10, -80, 20, 62), barrel)
-		draw_circle(Vector2(0, -14), 28, body)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(-66, 32), Vector2(66, 32), Vector2(46, -8), Vector2(-46, -8),
-		]), body)
-		draw_circle(Vector2(-50, 36), 8, Color(1.0, 0.95, 0.6))
-		draw_circle(Vector2(50, 36), 8, Color(1.0, 0.95, 0.6))
+		draw_rect(Rect2(28, -78, 16, 56), CharacterArt.OUTLINE)
+		draw_rect(Rect2(31, -75, 10, 50), barrel)
 	# 砲口閃光
 	if _muzzle > 0.0:
 		var c: Color = weapon.get("color", Color.WHITE)

@@ -51,7 +51,7 @@ static func today() -> String:
 	return "%04d%02d%02d" % [d["year"], d["month"], d["day"]]
 
 
-static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "") -> Dictionary:
+static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "", now := -1) -> Dictionary:
 	var progress: Dictionary = profile["progress"]
 	var first_clear := cleared and stage > int(progress.get(difficulty, 0))
 	var used := weapon_id if int(profile["weapons"].get(weapon_id, {}).get("level", 0)) > 0 else ""
@@ -74,14 +74,21 @@ static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cl
 			Progression.track(profile, "boss_clears", 1, day)
 		if difficulty == "hard" or difficulty == "hell":
 			Progression.track(profile, difficulty + "_clears", 1, day)
+	var extra := Meta.after_battle(profile, stage, difficulty, cleared, kills, now, int(rewards["gold"]))
+	var items: Dictionary = rewards["items"].duplicate()
+	for k in extra["items"]:
+		items[k] = int(items.get(k, 0)) + int(extra["items"][k])
 	return {
 		"reward": int(rewards["gold"]),
 		"gold": int(rewards["gold"]),
 		"gems": int(rewards["gems"]),
 		"shards": rewards["shards"],
-		"items": rewards["items"],
+		"items": items,
 		"first_clear": first_clear,
 		"new_weapons": new_weapons,
+		"pet_gold": int(extra["pet_gold"]),
+		"energy_refund": int(extra["energy_refund"]),
+		"percent": int(extra["percent"]),
 	}
 
 
@@ -177,7 +184,8 @@ static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
 	for id in profile["weapons"]:
 		if int(profile["weapons"][id].get("level", 0)) > 0:
 			owned.append(String(id))
-	var offers := Balance.shop_offers(String(profile.get("player_id", "")), day, int(profile["progress"].get("normal", 0)), owned)
+	var key := Meta.shop_key(profile, day)
+	var offers := Balance.shop_offers(String(profile.get("player_id", "")), key, int(profile["progress"].get("normal", 0)), owned)
 	var offer: Dictionary = {}
 	for o in offers:
 		if String(o["slot"]) == slot:
@@ -185,8 +193,8 @@ static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
 	if offer.is_empty():
 		return {"error": "bad_slot"}
 	var shop: Dictionary = profile.get("shop", {})
-	if String(shop.get("day", "")) != day:
-		shop = {"day": day, "bought": {}}
+	if String(shop.get("day", "")) != key:
+		shop = {"day": key, "bought": {}}
 	var bought: Dictionary = shop.get("bought", {})
 	if int(bought.get(slot, 0)) >= int(offer["limit"]):
 		return {"error": "sold_out"}
