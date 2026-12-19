@@ -102,14 +102,16 @@ func _ready() -> void:
 
 	# 砲台升級與商店
 	UiKit.panel(self, Rect2(30, 1484, 1020, 150))
-	_turret_label = UiKit.label(self, "", Rect2(60, 1494, 330, 130), 28, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	_upgrade_button = UiKit.button(self, "", Rect2(398, 1500, 244, 118), 26, "primary")
-	var events := UiKit.button(self, I18n.t("lobby.events"), Rect2(654, 1500, 118, 118), 28, "secondary")
+	_turret_label = UiKit.label(self, "", Rect2(56, 1494, 280, 130), 26, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	_upgrade_button = UiKit.button(self, "", Rect2(340, 1500, 222, 118), 26, "primary")
+	var social := UiKit.button(self, I18n.t("lobby.social"), Rect2(570, 1500, 110, 118), 28, "secondary")
+	social.pressed.connect(_open_social)
+	var events := UiKit.button(self, I18n.t("lobby.events"), Rect2(688, 1500, 110, 118), 28, "secondary")
 	events.pressed.connect(_open_events)
 	_upgrade_button.pressed.connect(_on_upgrade)
-	var bag := UiKit.button(self, I18n.t("lobby.backpack"), Rect2(782, 1500, 118, 118), 28, "secondary")
+	var bag := UiKit.button(self, I18n.t("lobby.backpack"), Rect2(806, 1500, 110, 118), 28, "secondary")
 	bag.pressed.connect(_open_backpack)
-	var shop := UiKit.button(self, I18n.t("lobby.shop"), Rect2(910, 1500, 116, 118), 28, "secondary")
+	var shop := UiKit.button(self, I18n.t("lobby.shop"), Rect2(924, 1500, 110, 118), 28, "secondary")
 	shop.pressed.connect(_open_shop)
 
 	_start_button = UiKit.button(self, I18n.t("lobby.start"), Rect2(140, 1650, 800, 150), 70, "primary")
@@ -379,45 +381,167 @@ func _open_shop() -> void:
 func _open_events() -> void:
 	_close_sheet()
 	_sheet = _make_sheet(I18n.t("lobby.events"))
-	var box := UiKit.panel(_sheet, Rect2(40, 310, 1000, 760))
-	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
-	UiKit.label(box, I18n.t("challenge.desc"), Rect2(30, 84, 940, 110), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	var box := UiKit.panel(_sheet, Rect2(40, 296, 1000, 604))
+	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 12, 940, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
+	UiKit.label(box, I18n.t("challenge.desc"), Rect2(30, 72, 940, 96), 25, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
 	var info := PlayerData.challenge_today()
-	var start := UiKit.button(box, I18n.t("challenge.start"), Rect2(200, 610, 600, 120), 44, "primary")
+	var start := UiKit.button(box, I18n.t("challenge.start"), Rect2(200, 484, 600, 100), 40, "primary")
 	start.pressed.connect(_on_challenge)
 	if info.is_empty():
-		UiKit.label(box, I18n.t("challenge.locked", {"n": int(Balance.challenge_config()["unlock_stage"])}), Rect2(30, 220, 940, 80), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
+		UiKit.label(box, I18n.t("challenge.locked", {"n": int(Balance.challenge_config()["unlock_stage"])}), Rect2(30, 200, 940, 80), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 		start.disabled = true
 	else:
 		var lay: Dictionary = Balance.layouts()[String(info["layout"])]
 		var parts: Array[String] = [I18n.t("stage.title", {"n": int(info["stage"])}), I18n.tn("lobby.stage_chains", (lay["tracks"] as Array).size())]
 		if not (lay["rocks"] as Array).is_empty():
 			parts.append(I18n.t("lobby.stage_rocks"))
-		UiKit.label(box, I18n.t("common.list_separator").join(parts), Rect2(30, 210, 940, 56), 34, HORIZONTAL_ALIGNMENT_LEFT)
+		UiKit.label(box, I18n.t("common.list_separator").join(parts), Rect2(30, 170, 940, 52), 32, HORIZONTAL_ALIGNMENT_LEFT)
 		var mechs: Array[String] = []
 		for m in info["mechanics"]:
 			mechs.append(I18n.t("mechanic.%s.name" % m))
-		UiKit.label(box, I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}), Rect2(30, 270, 940, 56), 30, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
+		UiKit.label(box, I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}), Rect2(30, 224, 940, 52), 28, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
 		var r: Dictionary = info["rewards"]
 		var rparts: Array[String] = [I18n.t("lobby.reward_gold", {"gold": Art.format_number(int(r["gold"]))}), I18n.t("lobby.reward_gems", {"n": int(r["gems"])})]
 		for w in r["shards"]:
 			rparts.append(I18n.t("lobby.reward_shards", {"weapon": I18n.t(WeaponDB.name_key(String(w))), "n": int(r["shards"][w])}))
-		UiKit.label(box, I18n.t("challenge.rewards", {"list": I18n.t("common.list_separator").join(rparts)}), Rect2(30, 332, 940, 90), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD, true)
+		UiKit.label(box, I18n.t("challenge.rewards", {"list": I18n.t("common.list_separator").join(rparts)}), Rect2(30, 278, 940, 80), 28, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD, true)
 		var need := Balance.recommended_power(int(info["stage"]), "normal")
 		var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
-		UiKit.label(box, I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)}), Rect2(30, 428, 940, 50), 28, HORIZONTAL_ALIGNMENT_LEFT,
+		UiKit.label(box, I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)}), Rect2(30, 360, 940, 44), 26, HORIZONTAL_ALIGNMENT_LEFT,
 			Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
 		var state := I18n.t("challenge.done_today") if PlayerData.challenge_done_today() else I18n.t("challenge.reset_note")
 		if not AccountService.can_progress():
 			state = I18n.t("error.offline_challenge")
-		UiKit.label(box, state, Rect2(30, 490, 940, 100), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
+		UiKit.label(box, state, Rect2(30, 406, 940, 70), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
 		start.disabled = _busy or PlayerData.challenge_done_today() or not AccountService.can_progress()
-	# 團隊討伐：多人一起打的特殊怪物，需要伺服器上線（第 3 階段）
-	var raid := UiKit.panel(_sheet, Rect2(40, 1090, 1000, 420))
-	UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 16, 940, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
-	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 84, 940, 180), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
-	var soon := UiKit.button(raid, I18n.t("raid.soon"), Rect2(200, 280, 600, 110), 40, "secondary")
-	soon.disabled = true
+	# 團隊討伐：隊伍或公會一起打一隻巨獸，全部由伺服器計算
+	var raid := UiKit.panel(_sheet, Rect2(40, 916, 1000, 770))
+	raid.name = "RaidBox"
+	UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 12, 940, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 72, 940, 110), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8), true)
+	if not AccountService.is_online():
+		UiKit.label(raid, I18n.t("social.needs_server"), Rect2(30, 220, 940, 140), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7), true)
+		return
+	var sheet := _sheet
+	var err: String = await AccountService.refresh_social()
+	if sheet != _sheet or not is_instance_valid(raid):
+		return
+	if err != "":
+		UiKit.label(raid, I18n.t("error." + err), Rect2(30, 220, 940, 120), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
+		return
+	_draw_raids(raid, AccountService.social)
+
+
+## 討伐清單：進行中或可以領獎的討伐各一張卡；有隊伍或公會但沒有討伐時給「開始討伐」。
+func _draw_raids(box: Control, s: Dictionary) -> void:
+	var y := 190.0
+	var raids: Array = s.get("raids", [])
+	var att: Dictionary = s.get("attempts", {})
+	var free_left := maxi(0, int(att.get("free", 3)) - int(att.get("used", 0)))
+	var extra_left := maxi(0, int(att.get("free", 3)) + int(att.get("extra_max", 3)) - int(att.get("used", 0)) - free_left)
+	var groups_with_raid := {}
+	for r in raids:
+		if String(r["state"]) == "active":
+			groups_with_raid[String(r["group"])] = true
+		if y > 600:
+			break
+		var card := UiKit.panel(box, Rect2(20, y, 960, 250))
+		var group_name := I18n.t("raid.group_" + String(r["group"]))
+		UiKit.label(card, I18n.t("raid.card_title", {"group": group_name, "n": int(r["level"])}) + ("  " + I18n.t("raid.phase2") if int(r["phase"]) >= 2 and String(r["state"]) == "active" else ""),
+			Rect2(20, 6, 920, 50), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+		var pct := 100.0 * float(r["hp_left"]) / maxf(1.0, float(r["hp_max"]))
+		var bar_bg := ColorRect.new()
+		bar_bg.color = Color(0.15, 0.05, 0.05)
+		card.add_child(bar_bg)
+		UiKit.place(bar_bg, card, Rect2(20, 62, 920, 28))
+		var bar := ColorRect.new()
+		bar.color = Color(0.95, 0.3, 0.25)
+		card.add_child(bar)
+		UiKit.place(bar, card, Rect2(20, 62, 920 * pct / 100.0, 28))
+		var state_text := ""
+		match String(r["state"]):
+			"active":
+				state_text = I18n.t("raid.hp_and_time", {"pct": "%.1f" % pct, "hours": int(r["seconds_left"]) / 3600})
+			"killed":
+				state_text = I18n.t("raid.killed")
+			_:
+				state_text = I18n.t("raid.expired", {"pct": "%.1f" % (100.0 - pct)})
+		UiKit.label(card, state_text, Rect2(20, 96, 920, 44), 26)
+		UiKit.label(card, I18n.t("raid.my_damage", {"damage": Art.format_number(int(r["my_damage"])), "rank": _raid_rank(r)}), Rect2(20, 140, 560, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8))
+		var rid := String(r["raid_id"])
+		if bool(r["claimable"]):
+			var claim := UiKit.button(card, I18n.t("raid.claim"), Rect2(620, 150, 320, 86), 32, "primary")
+			claim.pressed.connect(_on_raid_claim.bind(rid))
+		elif String(r["state"]) == "active":
+			UiKit.label(card, I18n.t("raid.attempts", {"n": free_left}), Rect2(20, 190, 560, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.7))
+			if free_left > 0:
+				var fight := UiKit.button(card, I18n.t("raid.fight"), Rect2(620, 150, 320, 86), 32, "primary")
+				fight.pressed.connect(_on_raid_fight.bind(rid, false))
+			else:
+				var more := UiKit.button(card, I18n.t("raid.fight_gems", {"n": int(att.get("extra_gems", 10))}), Rect2(620, 150, 320, 86), 26, "selected")
+				more.disabled = extra_left <= 0 or PlayerData.gems() < int(att.get("extra_gems", 10))
+				more.pressed.connect(_on_raid_fight.bind(rid, true))
+		y += 262.0
+	var any_group := false
+	for g in ["party", "guild"]:
+		var info = s.get(g)
+		if info == null:
+			continue
+		any_group = true
+		if groups_with_raid.has(g) or y > 640:
+			continue
+		var n := (info["members"] as Array).size()
+		var b := UiKit.button(box, I18n.t("raid.start_" + g, {"n": n}), Rect2(120, y + 10, 760, 96), 32, "primary")
+		b.disabled = n < int(Balance.raid_config()["min_members"]) or PlayerData.highest("normal") < int(Balance.raid_config()["unlock_stage"])
+		b.pressed.connect(_on_raid_start.bind(g))
+		y += 116.0
+	if not any_group:
+		UiKit.label(box, I18n.t("raid.need_group"), Rect2(30, y + 10, 940, 120), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7), true)
+	elif y <= 300.0 and raids.is_empty():
+		UiKit.label(box, I18n.t("raid.need_members", {"n": int(Balance.raid_config()["min_members"]), "stage": int(Balance.raid_config()["unlock_stage"])}),
+			Rect2(30, y + 10, 940, 100), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7), true)
+
+
+func _raid_rank(r: Dictionary) -> int:
+	var board: Array = r.get("board", [])
+	for i in board.size():
+		if bool(board[i].get("me", false)):
+			return i + 1
+	return board.size() + 1
+
+
+func _on_raid_start(group: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await AccountService.social_action("/api/v1/raids/start", {"group": group})
+	_busy = false
+	_open_events()
+	_show_error(err)
+
+
+func _on_raid_fight(raid_id: String, use_gems: bool) -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await GameFlow.request_raid(raid_id, use_gems)
+	_busy = false
+	if err != "":
+		_close_sheet()
+		_show_error(err)
+		_refresh()
+
+
+func _on_raid_claim(raid_id: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await AccountService.social_action("/api/v1/raids/claim", {"raid_id": raid_id})
+	_busy = false
+	if err == "":
+		Sfx.play("kill_chest")
+	_open_events()
+	_show_error(err)
 
 
 func _on_challenge() -> void:
@@ -508,6 +632,15 @@ func _on_buy(slot: String) -> void:
 	_refresh()
 
 
+# --- 社交 -----------------------------------------------------------------
+
+func _open_social() -> void:
+	_close_sheet()
+	var sheet := SocialSheet.new()
+	add_child(sheet)
+	_sheet = sheet
+
+
 # --- 設定 -----------------------------------------------------------------
 
 func _open_settings() -> void:
@@ -524,6 +657,30 @@ func _open_settings() -> void:
 			_open_settings())
 	_toggle_row(560, "settings.shake", "screen_shake", Settings.screen_shake)
 	_toggle_row(720, "settings.numbers", "damage_numbers", Settings.damage_numbers)
+	# 帳號：訪客可以綁定 Google，換手機時用 Google 登入拿回進度
+	UiKit.label(_sheet, I18n.t("settings.account"), Rect2(80, 900, 920, 56), 36)
+	var linked: bool = AccountService.google_linked()
+	UiKit.label(_sheet, I18n.t("settings.google_linked") if linked else I18n.t("settings.guest_account"), Rect2(80, 960, 920, 90), 28, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75), true)
+	var bind := UiKit.button(_sheet, I18n.t("settings.link_google"), Rect2(80, 1060, 920, 100), 34, "primary")
+	bind.disabled = linked or not AccountService.is_online()
+	bind.pressed.connect(_on_link_google)
+	if not AccountService.is_online() and not linked:
+		UiKit.label(_sheet, I18n.t("social.needs_server"), Rect2(80, 1170, 920, 80), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6), true)
+
+
+func _on_link_google() -> void:
+	if _busy:
+		return
+	if not GoogleSignIn.available():
+		_close_sheet()
+		_show_error("google_unavailable")
+		return
+	_busy = true
+	var err: String = await AccountService.login_google(PlayerData.nickname())
+	_busy = false
+	_close_sheet()
+	_show_error(err)
+	_refresh()
 
 
 func _toggle_row(y: float, key: String, setting: String, value: bool) -> void:

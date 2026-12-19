@@ -36,6 +36,10 @@ var auto_pick: Callable
 var result: Dictionary = {}
 ## 每日挑戰時是挑戰內容，一般關卡是空字典。
 var challenge: Dictionary = {}
+## 團隊討伐時是討伐內容，其他時候是空字典。討伐固定打 attempt_seconds 秒，算總傷害。
+var raid: Dictionary = {}
+var damage_total := 0
+var raid_seconds := 90.0
 
 var numbers: DamageNumbers
 var _camera: Camera2D
@@ -50,7 +54,11 @@ func _ready() -> void:
 	stage = GameFlow.battle_stage
 	difficulty = GameFlow.battle_difficulty
 	challenge = GameFlow.battle_challenge
-	if challenge.is_empty():
+	raid = GameFlow.battle_raid
+	if not raid.is_empty():
+		params = Balance.raid_params(raid)
+		raid_seconds = float(Balance.raid_config()["attempt_seconds"])
+	elif challenge.is_empty():
 		params = Balance.stage_params(stage, difficulty)
 	else:
 		params = Balance.challenge_params(challenge)
@@ -89,9 +97,13 @@ func _ready() -> void:
 	hud.set_stage(stage, difficulty, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level)
 	if not challenge.is_empty():
 		hud.set_challenge(stage)
+	if not raid.is_empty():
+		hud.set_raid(int(raid["level"]), int(raid.get("phase", 1)))
 	hud.set_mechanics(params["mechanics"])
 	hud.set_skills(skill_levels)
 	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
+	if not raid.is_empty():
+		banner = I18n.t("raid.title")
 	if bool(params["boss"]):
 		banner = I18n.t("battle.boss_incoming")
 	hud.show_banner(banner)
@@ -143,6 +155,8 @@ static func shake_current(amount: float) -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.PLAYING:
 		elapsed += delta
+		if not raid.is_empty() and elapsed >= raid_seconds:
+			_end_raid()
 	_spark_budget = minf(40.0, _spark_budget + delta * 40.0)
 
 
@@ -158,6 +172,18 @@ func _process(delta: float) -> void:
 
 func _refresh_hud() -> void:
 	hud.update_status(chain.remaining(), chain.total_cells, chain.danger_ratio())
+	if not raid.is_empty():
+		hud.update_raid(maxf(0.0, raid_seconds - elapsed), damage_total)
+
+
+## 討伐時間到：這場結束，傷害照算（輸掉也一樣算已經打出的傷害）。
+func _end_raid() -> void:
+	if state != State.PLAYING:
+		return
+	state = State.CLEARED
+	_pending_picks = 0
+	picker.visible = false
+	_finish(true)
 
 
 func _on_pause() -> void:
@@ -174,6 +200,7 @@ func _on_resume() -> void:
 
 
 func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
+	damage_total += cell.last_effective
 	numbers.add(cell.position, amount, crit, cell.get_instance_id())
 	if _spark_budget >= 1.0:
 		_spark_budget -= 1.0
@@ -300,7 +327,9 @@ func _on_next() -> void:
 
 func _on_retry() -> void:
 	var err: String
-	if challenge.is_empty():
+	if not raid.is_empty():
+		err = await GameFlow.request_raid(String(raid.get("raid_id", "")))
+	elif challenge.is_empty():
 		err = await GameFlow.request_battle(stage, difficulty)
 	else:
 		err = await GameFlow.request_challenge()
@@ -317,6 +346,10 @@ func _finish(cleared: bool) -> void:
 		return
 	Sfx.play("clear" if cleared else "defeat")
 	hud.show_waiting(cleared)
+	if not raid.is_empty():
+		result = await AccountService.report_raid(damage_total, elapsed)
+		hud.show_raid_result(damage_total, result)
+		return
 	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id)
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")

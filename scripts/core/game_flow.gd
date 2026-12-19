@@ -13,6 +13,8 @@ var battle_weapon_level := 1
 var battle_difficulty := "normal"
 ## 每日挑戰時是挑戰內容（Balance.challenge_info），一般關卡是空字典。
 var battle_challenge: Dictionary = {}
+## 團隊討伐時是討伐內容（伺服器給的 raid_id、seed、level、phase 等），其他時候是空字典。
+var battle_raid: Dictionary = {}
 ## 模擬／自動測試時設成 true：戰鬥結束不回報伺服器、不改存檔。
 var simulation := false
 ## 只給平衡模擬用：強制換路線（layout）、換機制（mechanics）、血量倍率（hp_x）、去掉關主（no_boss），用來單獨校準每個因素。
@@ -35,8 +37,23 @@ func start_battle(stage: int, difficulty := "normal") -> void:
 	battle_turret_level = PlayerData.turret_level()
 	battle_weapon_level = PlayerData.weapon_level(battle_weapon)
 	battle_challenge = {}
+	battle_raid = {}
 	simulation = false
 	_change(BATTLE_SCENE)
+
+
+## 團隊討伐：info 來自 AccountService.begin_raid()。
+func start_raid(info: Dictionary) -> void:
+	start_battle(int(info["level"]), "normal")
+	battle_raid = info
+
+
+func request_raid(raid_id: String, use_gems := false) -> String:
+	var res: Dictionary = await AccountService.begin_raid(raid_id, PlayerData.selected_weapon(), use_gems)
+	if not bool(res.get("ok", false)):
+		return String(res.get("error", "server"))
+	start_raid(res["raid"])
+	return ""
 
 
 ## 每日挑戰：info 來自 AccountService.begin_challenge()。

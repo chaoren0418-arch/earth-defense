@@ -81,6 +81,36 @@ func login(nickname: String) -> void:
 	_set_status("online", "account.online", {})
 
 
+## Google 登入。還沒登入時：用 Google 帳號登入（第一次會建新帳號）。
+## 已經用訪客帳號連線時：把 Google 綁到目前的帳號，換手機時用 Google 登入就能拿回進度。
+## 回傳錯誤代碼，成功是空字串。
+func login_google(nickname: String) -> String:
+	if server_url() == "":
+		return "needs_server"
+	var got: Dictionary = await GoogleSignIn.get_id_token()
+	if not bool(got.get("ok", false)):
+		return String(got.get("error", "google_failed"))
+	var linking := logged_in and mode == "online"
+	if not linking:
+		api.base_url = server_url()
+		api.token = ""
+	var res := await api.post_json("/api/v1/auth/google", {"id_token": got["token"], "nickname": nickname})
+	if not res["ok"]:
+		if res["network_error"]:
+			return "offline"
+		return String(res["data"].get("error", "server"))
+	var data: Dictionary = res["data"]
+	api.token = String(data.get("token", ""))
+	PlayerData.replace(data.get("profile", {}))
+	logged_in = true
+	_set_status("online", "account.online_google", {})
+	return ""
+
+
+func google_linked() -> bool:
+	return bool(PlayerData.profile.get("linked", {}).get("google", false))
+
+
 func logout() -> void:
 	logged_in = false
 	api.token = ""
@@ -166,6 +196,77 @@ func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: 
 			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared)
 		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id)
 	return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "practice": true}
+
+
+# --- 社交（好友、公會、隊伍）與團隊討伐：全部要連上伺服器 ------------------------
+
+## 最近一次讀到的社交資料（GET /api/v1/social）。
+var social: Dictionary = {}
+
+
+## 讀取好友、公會、隊伍、討伐的最新狀態。回傳錯誤代碼，成功是空字串。
+func refresh_social() -> String:
+	if mode != "online":
+		return "needs_server"
+	var res := await api.get_json("/api/v1/social")
+	if res["ok"]:
+		social = res["data"]
+		return ""
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return "offline"
+	return String(res["data"].get("error", "server"))
+
+
+## 社交動作（加好友、建公會、組隊、開討伐……）。成功後會重新讀社交資料。
+func social_action(path: String, body: Dictionary = {}) -> String:
+	if mode != "online":
+		return "needs_server"
+	var res := await api.post_json(path, body)
+	if res["ok"]:
+		if res["data"].has("profile"):
+			PlayerData.replace(res["data"]["profile"])
+		return await refresh_social()
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return "offline"
+	return String(res["data"].get("error", "server"))
+
+
+## 討伐開戰：伺服器給開戰憑證和這場的內容（等級、路線、機制、階段）。
+func begin_raid(raid_id: String, weapon_id: String, use_gems := false) -> Dictionary:
+	_battle_id = ""
+	battle_mode = "raid"
+	if mode != "online":
+		return {"ok": false, "error": "needs_server"}
+	var res := await api.post_json("/api/v1/raids/battle", {"raid_id": raid_id, "weapon": weapon_id, "use_gems": use_gems})
+	if res["ok"]:
+		_battle_id = String(res["data"].get("battle_id", ""))
+		var info: Dictionary = res["data"].get("raid", {})
+		info["raid_id"] = raid_id
+		if res["data"].has("profile"):
+			PlayerData.replace(res["data"]["profile"])
+		return {"ok": true, "raid": info}
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return {"ok": false, "error": "offline"}
+	return {"ok": false, "error": String(res["data"].get("error", "server"))}
+
+
+## 回報討伐傷害。伺服器依戰力和經過時間決定承認多少，回傳 {accepted, raid, killed, attempts_left}。
+func report_raid(damage: int, duration_sec: float) -> Dictionary:
+	if mode != "online" or _battle_id == "":
+		return {"error": "needs_server"}
+	var res := await api.post_json("/api/v1/raids/result", {"battle_id": _battle_id, "damage": damage, "duration_sec": duration_sec})
+	_battle_id = ""
+	if res["ok"]:
+		if res["data"].has("profile"):
+			PlayerData.replace(res["data"]["profile"])
+		return res["data"]
+	if res["network_error"]:
+		_go_offline_after_failure()
+		return {"error": "connection_lost"}
+	return {"error": String(res["data"].get("error", "server"))}
 
 
 func upgrade_turret() -> String:

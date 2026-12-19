@@ -28,6 +28,8 @@ const SIZES := {"boss": 68.0, "mini": 30.0}
 
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
 var labels_by_chain := false
+## 最近一次受傷實際扣掉的血（不含溢出），團隊討伐用來算總傷害。
+var last_effective := 0
 var max_hp := 1
 var hp := 1
 var kind := "normal"
@@ -119,6 +121,7 @@ func take_damage(amount: float, damage_type: String, source: Dictionary = {}) ->
 	if not is_targetable():
 		return
 	var dealt := maxi(1, roundi(amount * damage_multiplier(damage_type, source)))
+	last_effective = mini(dealt, hp)
 	hp -= dealt
 	_flash = 0.07
 	_punch = 1.0

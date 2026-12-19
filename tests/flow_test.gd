@@ -132,6 +132,10 @@ func _run() -> void:
 	battle.hud.lobby_requested.emit()
 	await _wait_scene("Lobby")
 
+	# 6b. 連線模式：社交、團隊討伐、Google 綁定（伺服器要用 --test-hooks 啟動）
+	if expect_mode == "online":
+		await _online_social(acc, pd, flow)
+
 	# 7. 開發模式：商店、寶箱、武器升級（線上版由伺服器測試涵蓋）
 	if expect_mode == "dev":
 		pd.profile["gold"] = 1000000
@@ -188,6 +192,64 @@ func _play(battle, expect_win := true) -> void:
 	var deadline := Time.get_ticks_msec() + 15000
 	while battle.hud.primary_action() == "" and Time.get_ticks_msec() < deadline:
 		await process_frame
+
+
+## 另一個玩家（隊友）直接打伺服器 API。
+func _http(acc, method: int, path: String, body: Dictionary, token := "") -> Dictionary:
+	var req := HTTPRequest.new()
+	root.add_child(req)
+	var headers := PackedStringArray(["Content-Type: application/json"])
+	if token != "":
+		headers.append("Authorization: Bearer " + token)
+	req.request(acc.server_url() + path, headers, method, JSON.stringify(body))
+	var r: Array = await req.request_completed
+	req.queue_free()
+	var data = JSON.parse_string((r[3] as PackedByteArray).get_string_from_utf8())
+	return {"status": int(r[1]), "data": data if data is Dictionary else {}}
+
+
+func _online_social(acc, pd, flow) -> void:
+	_check(await acc.refresh_social() == "" and String(acc.social["me"]["code"]).length() == 8, "讀取社交資料、有好友碼")
+	var hook: Dictionary = await acc.api.post_json("/api/v1/test/progress", {"normal": 40})
+	_check(hook["ok"], "測試用：把進度設到第 40 關（伺服器要開 --test-hooks）")
+	pd.replace(hook["data"].get("profile", {}))
+	_check(await acc.social_action("/api/v1/parties/create") == "" and acc.social["party"] != null, "建立隊伍")
+	var party_code := String(acc.social["party"]["code"])
+	# 隊友：另一個訪客帳號
+	var buddy: Dictionary = await _http(acc, HTTPClient.METHOD_POST, "/api/v1/auth/guest", {"device_id": "flow-buddy-000001", "nickname": "隊友"})
+	var bt := String(buddy["data"].get("token", ""))
+	await _http(acc, HTTPClient.METHOD_POST, "/api/v1/test/progress", {"normal": 40}, bt)
+	var joined: Dictionary = await _http(acc, HTTPClient.METHOD_POST, "/api/v1/parties/join", {"code": party_code}, bt)
+	_check(joined["status"] == 200, "隊友用隊伍碼加入")
+	await _http(acc, HTTPClient.METHOD_POST, "/api/v1/friends/add", {"code": String(acc.social["me"]["code"])}, bt)
+	await acc.refresh_social()
+	_check((acc.social["requests_in"] as Array).size() == 1, "收到好友邀請")
+	var buddy_id := String(acc.social["requests_in"][0]["player_id"])
+	_check(await acc.social_action("/api/v1/friends/accept", {"player_id": buddy_id}) == "" and (acc.social["friends"] as Array).size() == 1, "接受好友")
+	_check((acc.social["party"]["members"] as Array).size() == 2, "隊伍有 2 人")
+	_check(await acc.social_action("/api/v1/raids/start", {"group": "party"}) == "", "開始隊伍討伐")
+	var raid: Dictionary = acc.social["raids"][0]
+	var hp_before := int(raid["hp_left"])
+	_check(hp_before == Balance.raid_hp(40, 2), "討伐血量和公式一致（%d）" % hp_before)
+	_check(await flow.request_raid(String(raid["raid_id"])) == "", "討伐出擊")
+	_check(await _wait_scene("Battle"), "討伐戰鬥畫面載入")
+	var battle = current_scene
+	_check(not battle.raid.is_empty() and battle.params["kinds"][0] == "boss", "討伐模式：最前面是巨獸")
+	battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, battle.skill_levels)
+	await _play(battle)
+	var accepted := int(battle.result.get("accepted", 0))
+	_check(accepted > 0 and accepted == battle.damage_total, "伺服器承認這場傷害（%d）" % accepted)
+	_check(battle.hud.primary_action() == "lobby", "出擊結束只有回大廳")
+	await acc.refresh_social()
+	var after: Dictionary = acc.social["raids"][0]
+	_check(int(after["hp_left"]) == hp_before - accepted and int(after["my_damage"]) == accepted, "血條扣掉這場傷害")
+	battle.hud.lobby_requested.emit()
+	await _wait_scene("Lobby")
+	if OS.get_environment("EARTH_DEFENSE_GOOGLE_TEST_TOKEN") != "":
+		_check(not acc.google_linked(), "一開始是訪客帳號")
+		var err: String = await acc.login_google("")
+		_check(err == "" and acc.google_linked(), "綁定 Google（%s）" % err)
+		_check(pd.highest("normal") == 40, "綁定後進度不變")
 
 
 func _finish() -> void:

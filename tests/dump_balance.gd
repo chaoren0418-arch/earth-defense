@@ -48,9 +48,18 @@ func _initialize() -> void:
 				row["kinds"] = cp["kinds"]
 				row["min_seconds"] = Balance.challenge_min_seconds(info)
 			challenges.append(row)
+	var raids: Array = []
+	for seed_text in ["r-0001", "r-abcdef", "r-zz9"]:
+		for level in [10, 37, 120, 200]:
+			for phase in [1, 2]:
+				var info := Balance.raid_info(seed_text, level, phase)
+				var rp := Balance.raid_params(info)
+				raids.append({"seed": seed_text, "level": level, "phase": phase, "info": info, "hps": rp["hps"], "kinds": rp["kinds"],
+					"chests": rp["chests"], "expected": Balance.raid_expected_damage(level), "hp": Balance.raid_hp(level, 3),
+					"kill": Balance.raid_rewards(level, "kill", true), "expire": Balance.raid_rewards(level, "expire", false, 0.37)})
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"stages": stages, "levels": levels, "progress": progress,
-		"weapon_costs": weapon_costs, "shops": shops, "challenges": challenges, "fnv": Balance.fnv1a32("地球|earth|42")}))
+		"weapon_costs": weapon_costs, "shops": shops, "challenges": challenges, "raids": raids, "fnv": Balance.fnv1a32("地球|earth|42")}))
 	f.close()
 	print("dumped ", stages.size(), " stage/difficulty rows to ", out_path)
 	quit(0)

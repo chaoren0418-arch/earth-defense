@@ -38,6 +38,7 @@ window/handheld/orientation=1
 [earth_defense]
 
 server_url=""
+google_web_client_id=""
 
 [internationalization]
 

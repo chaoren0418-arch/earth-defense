@@ -549,3 +549,82 @@ def challenge_params(info: dict) -> dict:
 
 def challenge_min_seconds(info: dict) -> float:
     return min_clear_seconds(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+
+
+# --- 團隊討伐（非同步：隊員各自打，傷害加到同一條血條）------------------------------
+# 討伐的等級、血量、機制、傷害上限、獎勵都由伺服器用這些函式算；遊戲端用同一套（平衡一致性測試會比對）
+# 只是為了畫出同樣的怪物鏈。
+
+def raid_config() -> dict:
+    return config()["raid"]
+
+
+def raid_info(seed: str, level: int, phase: int = 1) -> dict:
+    """一場討伐的內容：seed 由伺服器建立討伐時產生，level 是隊員的平均普通進度。"""
+    c = raid_config()
+    level = max(1, min(int(level), max_stage()))
+    pool = c["layouts"]
+    lay = str(pool[fnv1a32("raid-l|" + seed) % len(pool)])
+    unlocked = [str(m) for m in config()["mechanics"]["order"] if level >= int(mechanic(m)["from"])]
+    mechs = []
+    h = fnv1a32("raid-m|" + seed)
+    for k in range(min(int(c["mechanics"]), len(unlocked))):
+        left = [x for x in unlocked if x not in mechs]
+        mechs.append(left[(h >> (k * 5)) % len(left)])
+    if int(phase) >= 2 and str(c["phase2_mechanic"]) not in mechs:
+        mechs.append(str(c["phase2_mechanic"]))
+    return {"seed": seed, "level": level, "layout": lay, "mechanics": mechs, "phase": int(phase)}
+
+
+def raid_params(info: dict) -> dict:
+    """討伐的怪物鏈：同等級關卡的怪物排 cells_x 次，最前面是血很厚的討伐巨獸。"""
+    c = raid_config()
+    level = int(info["level"])
+    p = stage_params(level, "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+    n = len(p["hps"])
+    reps = int(c["cells_x"])
+    hps, kinds, chests = [], [], []
+    for r in range(reps):
+        hps += [int(round(h * (1.0 + 0.15 * r))) for h in p["hps"]]
+        kinds += list(p["kinds"])
+        chests += [i + r * n for i in p["chests"]]
+    kinds = ["normal" if k == "boss" else k for k in kinds]
+    kinds[0] = "boss"
+    hps[0] = max(1, int(round(sum(p["hps"]) / n * float(c["boss_hp_x"]))))
+    p.update({"cells": len(hps), "hps": hps, "kinds": kinds, "chests": [i for i in chests if i != 0],
+              "checkpoint": False, "boss": True, "raid": True})
+    return p
+
+
+def raid_expected_damage(level: int) -> float:
+    """照正常進度的玩家，一場討伐（attempt_seconds 秒）大約打出多少傷害（用模擬校準 expected_damage_x）。"""
+    p = stage_params(max(1, int(level)), "normal")
+    return float(raid_config()["expected_damage_x"]) * float(sum(p["hps"]))
+
+
+def raid_hp(level: int, members: int) -> int:
+    c = raid_config()
+    m = max(int(c["min_members"]), int(members))
+    return int(round(raid_expected_damage(level) * int(c["attempts_per_day"]) * int(c["days"]) * m * float(c["fill"])))
+
+
+def raid_damage_cap(level: int, power: float, seconds: float) -> int:
+    """一場討伐最多承認多少傷害：依玩家戰力和實際經過時間算，超過的部分不算。"""
+    c = raid_config()
+    per = float(config()["economy"]["turret_damage_per_level"])
+    rate = raid_expected_damage(level) / float(c["attempt_seconds"])
+    rate *= per ** (float(power) - recommended_power(level, "normal"))
+    secs = max(0.0, min(float(seconds), float(c["attempt_seconds"]) + 5.0))
+    return int(rate * secs * float(c["damage_cap_x"]))
+
+
+def raid_rewards(level: int, outcome: str, top: bool, progress: float = 1.0) -> dict:
+    """outcome：kill（打倒）或 expire（期限到沒打倒，金幣依血條進度 progress 給，至少 20%）。top：傷害第一名多一個稀有寶箱。"""
+    r = raid_config()["rewards"]
+    base = r["kill" if outcome == "kill" else "expire"]
+    items = dict(base.get("items", {}))
+    if top and outcome == "kill":
+        for k, v in r["top"]["items"].items():
+            items[k] = items.get(k, 0) + int(v)
+    ratio = 1.0 if outcome == "kill" else max(0.2, min(1.0, float(progress)))
+    return {"gold": int(round(first_clear_gold(level) * float(base["gold_x"]) * ratio)), "gems": int(base.get("gems", 0)), "items": items}

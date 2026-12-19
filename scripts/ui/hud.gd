@@ -125,6 +125,36 @@ func set_challenge(stage_number: int) -> void:
 	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GEM)
 
 
+## 團隊討伐：標題、剩下秒數與這場傷害。
+func set_raid(level: int, phase: int) -> void:
+	_stage_label.text = I18n.t("raid.title_level", {"n": level}) + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
+	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GOLD)
+
+
+func update_raid(seconds_left: float, damage: int) -> void:
+	_remain_label.text = I18n.t("raid.timer", {"sec": ceili(seconds_left)})
+	_weapon_label.text = I18n.t("raid.damage_now", {"damage": Art.format_number(damage)})
+
+
+## result 來自 AccountService.report_raid()：{accepted, raid:{hp_left, hp_max, state}, killed, attempts_left, error}
+func show_raid_result(damage: int, result: Dictionary) -> void:
+	var lines: Array[String] = []
+	if result.has("error"):
+		lines.append(I18n.t("error." + String(result["error"])))
+	else:
+		lines.append(I18n.t("raid.damage_done", {"damage": Art.format_number(int(result.get("accepted", damage)))}))
+		if int(result.get("accepted", damage)) < damage:
+			lines.append(I18n.t("raid.damage_capped"))
+		var r: Dictionary = result.get("raid", {})
+		if bool(result.get("killed", false)):
+			lines.append(I18n.t("raid.killed"))
+		elif not r.is_empty():
+			var pct := 100.0 * float(r.get("hp_left", 0)) / maxf(1.0, float(r.get("hp_max", 1)))
+			lines.append(I18n.t("raid.hp_left", {"pct": "%.1f" % pct}))
+		lines.append(I18n.t("raid.attempts_left", {"n": int(result.get("attempts_left", 0))}))
+	_show_overlay(I18n.t("raid.attempt_over"), "\n".join(lines), I18n.t("battle.lobby"), "lobby", "", "")
+
+
 func set_mechanics(mechs: Array) -> void:
 	var names: Array[String] = []
 	for m in mechs:

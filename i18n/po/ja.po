@@ -30,6 +30,10 @@ msgstr "オフライン練習（サーバーに接続できません。クリア
 msgid "account.online"
 msgstr "オンライン"
 
+#. 帳號狀態
+msgid "account.online_google"
+msgstr "已連線（Google 帳號）"
+
 #. 標誌下的副標
 msgid "app.subtitle"
 msgstr "EARTH DEFENSE"
@@ -215,6 +219,14 @@ msgid "difficulty.normal"
 msgstr "ノーマル"
 
 #. 錯誤訊息
+msgid "error.already_claimed"
+msgstr "已經領過獎勵了"
+
+#. 錯誤訊息
+msgid "error.already_linked"
+msgstr "這個帳號已經綁定其他 Google 帳號"
+
+#. 錯誤訊息
 msgid "error.bad_battle"
 msgstr "この戦闘は報告済みです"
 
@@ -223,8 +235,20 @@ msgid "error.bad_difficulty"
 msgstr "不明な難易度です"
 
 #. 錯誤訊息
+msgid "error.bad_group"
+msgstr "沒有這種隊伍"
+
+#. 錯誤訊息
+msgid "error.bad_guild_name"
+msgstr "公會名稱要 2～16 個字"
+
+#. 錯誤訊息
 msgid "error.bad_item"
 msgstr "このアイテムは開けません"
+
+#. 錯誤訊息
+msgid "error.bad_request"
+msgstr "請求內容不正確"
 
 #. 錯誤訊息
 msgid "error.bad_slot"
@@ -233,6 +257,10 @@ msgstr "本日のショップにない商品です"
 #. 錯誤訊息
 msgid "error.bad_stage"
 msgstr "ステージ番号が不正です"
+
+#. 錯誤訊息
+msgid "error.bad_token"
+msgstr "Google 登入驗證失敗"
 
 #. 錯誤訊息
 msgid "error.bad_weapon"
@@ -251,16 +279,92 @@ msgid "error.challenge_locked"
 msgstr "デイリーチャレンジはまだ開放されていません"
 
 #. 錯誤訊息
+msgid "error.connection_lost"
+msgstr "連線中斷，這場沒有算進去"
+
+#. 錯誤訊息
+msgid "error.friends_full"
+msgstr "好友已經滿了"
+
+#. 錯誤訊息
+msgid "error.google_cancelled"
+msgstr "已取消 Google 登入"
+
+#. 錯誤訊息
+msgid "error.google_failed"
+msgstr "Google 登入失敗，請再試一次"
+
+#. 錯誤訊息
+msgid "error.google_not_configured"
+msgstr "伺服器還沒設定 Google 登入"
+
+#. 錯誤訊息
+msgid "error.google_unavailable"
+msgstr "這個版本還不能用 Google 登入（正式 Android 版才會開放）"
+
+#. 錯誤訊息
+msgid "error.guild_full"
+msgstr "公會人數已滿"
+
+#. 錯誤訊息
 msgid "error.implausible"
 msgstr "戦力がステージに比べ低すぎるため無効です"
+
+#. 錯誤訊息
+msgid "error.in_guild"
+msgstr "已經在公會裡了"
+
+#. 錯誤訊息
+msgid "error.in_party"
+msgstr "已經在隊伍裡了"
 
 #. 錯誤訊息
 msgid "error.max_level"
 msgstr "すでに最大レベルです"
 
 #. 錯誤訊息
+msgid "error.need_gems_attempt"
+msgstr "今天的免費次數用完了，可以用寶石再打"
+
+#. 錯誤訊息
+msgid "error.need_members"
+msgstr "人數不夠，至少要 2 個人"
+
+#. 錯誤訊息
+msgid "error.needs_server"
+msgstr "要連上伺服器才能使用"
+
+#. 錯誤訊息
+msgid "error.no_attempts"
+msgstr "今天的出擊次數用完了"
+
+#. 錯誤訊息
+msgid "error.no_guild"
+msgstr "找不到這個公會"
+
+#. 錯誤訊息
+msgid "error.no_invite"
+msgstr "這個組隊邀請已經不在了"
+
+#. 錯誤訊息
 msgid "error.no_item"
 msgstr "そのアイテムを持っていません"
+
+#. 錯誤訊息
+msgid "error.no_party"
+msgstr "找不到這個隊伍"
+
+#. 錯誤訊息
+msgid "error.no_player"
+msgstr "找不到這個好友碼"
+
+#. 錯誤訊息
+msgid "error.no_raid"
+msgstr "沒有這場討伐"
+
+#. 錯誤訊息
+msgid "error.no_request"
+msgstr "這個好友邀請已經不在了"
 
 #. 錯誤訊息
 msgid "error.not_enough_gems"
@@ -275,6 +379,18 @@ msgid "error.not_enough_shards"
 msgstr "かけらが足りません"
 
 #. 錯誤訊息
+msgid "error.not_friend"
+msgstr "只能邀請好友或公會成員"
+
+#. 錯誤訊息
+msgid "error.not_member"
+msgstr "你不在這個隊伍或公會裡"
+
+#. 錯誤訊息
+msgid "error.not_participant"
+msgstr "沒有參加這場討伐"
+
+#. 錯誤訊息
 msgid "error.offline"
 msgstr "オフラインでは使えません"
 
@@ -287,6 +403,30 @@ msgid "error.offline_new_stage"
 msgstr "オフラインではクリア済みステージのみ"
 
 #. 錯誤訊息
+msgid "error.party_full"
+msgstr "隊伍人數已滿"
+
+#. 錯誤訊息
+msgid "error.raid_active"
+msgstr "已經有一場討伐在進行"
+
+#. 錯誤訊息
+msgid "error.raid_locked"
+msgstr "普通難度要先過第 10 關才能討伐"
+
+#. 錯誤訊息
+msgid "error.raid_over"
+msgstr "這場討伐已經結束"
+
+#. 錯誤訊息
+msgid "error.raid_running"
+msgstr "討伐還在進行，打倒或時間到才能領獎"
+
+#. 錯誤訊息
+msgid "error.self_friend"
+msgstr "不能加自己為好友"
+
+#. 錯誤訊息
 msgid "error.server"
 msgstr "サーバーで問題が発生しました"
 
@@ -297,6 +437,10 @@ msgstr "本日は売り切れです"
 #. 錯誤訊息
 msgid "error.stage_locked"
 msgstr "このステージはまだロック中"
+
+#. 錯誤訊息
+msgid "error.token_expired"
+msgstr "Google 登入逾時，請再試一次"
 
 #. 錯誤訊息
 msgid "error.too_fast"
@@ -386,6 +530,10 @@ msgstr "設定"
 
 msgid "lobby.shop"
 msgstr "ショップ"
+
+#. 大廳按鈕（寬約 110px）
+msgid "lobby.social"
+msgstr "社交"
 
 #. {n} 是數量
 msgid "lobby.stage_armored"
@@ -486,6 +634,10 @@ msgstr "メイン武器"
 
 msgid "lobby.weapons_hint2"
 msgstr "かけらを集めると武器を入手、さらにかけらで強化"
+
+#. 登入畫面按鈕
+msgid "login.google"
+msgstr "使用 Google 登入"
 
 msgid "login.name_label"
 msgstr "司令官名"
@@ -602,15 +754,95 @@ msgstr "新スキル"
 msgid "picker.title"
 msgstr "宝箱オープン！カードを1枚選択"
 
+#. 結算標題
+msgid "raid.attempt_over"
+msgstr "出擊結束"
+
+msgid "raid.attempts"
+msgstr "今天還能免費出擊 {n} 次"
+
+msgid "raid.attempts_left"
+msgstr "今天還能免費出擊 {n} 次"
+
+#. {group} 是隊伍或公會，{n} 是等級
+msgid "raid.card_title"
+msgstr "{group}討伐・Lv{n}"
+
+#. 按鈕
+msgid "raid.claim"
+msgstr "領取獎勵"
+
+msgid "raid.damage_capped"
+msgstr "有一部分傷害超過這個戰力合理的上限，沒有算進去。"
+
+msgid "raid.damage_done"
+msgstr "這場打出 {damage} 傷害"
+
+#. 戰鬥中
+msgid "raid.damage_now"
+msgstr "這場傷害 {damage}"
+
 msgid "raid.desc"
-msgstr "仲間と 1 体の巨大モンスターを倒します。全員のダメージが共通の HP に入り、貢献度で報酬が決まります。本番サーバー開始後に開放。"
+msgstr "隊伍或公會一起打同一隻巨獸：每個人各自出擊，傷害都加在同一條血條上，3 天內打倒就全隊拿獎勵。所有計算都在伺服器。"
 
-msgid "raid.soon"
-msgstr "近日公開"
+msgid "raid.expired"
+msgstr "時間到，打掉了 {pct}% 的血量"
 
-#. 團隊討伐（多人）
+#. 按鈕
+msgid "raid.fight"
+msgstr "出擊"
+
+#. 按鈕
+msgid "raid.fight_gems"
+msgstr "{n} 寶石再打一次"
+
+msgid "raid.group_guild"
+msgstr "公會"
+
+msgid "raid.group_party"
+msgstr "隊伍"
+
+msgid "raid.hp_and_time"
+msgstr "巨獸血量 {pct}%・還有 {hours} 小時"
+
+msgid "raid.hp_left"
+msgstr "巨獸還剩 {pct}% 血量"
+
+msgid "raid.killed"
+msgstr "巨獸已被打倒！"
+
+msgid "raid.my_damage"
+msgstr "我的傷害 {damage}（第 {rank} 名）"
+
+msgid "raid.need_group"
+msgstr "要先在「社交」建立或加入隊伍、公會，才能開始團隊討伐。"
+
+msgid "raid.need_members"
+msgstr "隊伍或公會至少要 {n} 個人，而且普通難度要先過第 {stage} 關。"
+
+#. 巨獸血量剩一半以下
+msgid "raid.phase2"
+msgstr "第二階段"
+
+#. 按鈕
+msgid "raid.start_guild"
+msgstr "開始公會討伐（{n} 人）"
+
+#. 按鈕
+msgid "raid.start_party"
+msgstr "開始隊伍討伐（{n} 人）"
+
+#. 戰鬥中右上角
+msgid "raid.timer"
+msgstr "剩 {sec} 秒"
+
+#. 活動頁標題
 msgid "raid.title"
 msgstr "チームレイド"
+
+#. 戰鬥畫面標題
+msgid "raid.title_level"
+msgstr "團隊討伐・Lv{n}"
 
 #. 稀有度（藍）
 msgid "rarity.blue"
@@ -631,6 +863,20 @@ msgstr "エピック"
 #. 稀有度（紅）
 msgid "rarity.red"
 msgstr "ヒーロー"
+
+#. 設定頁標題
+msgid "settings.account"
+msgstr "帳號"
+
+msgid "settings.google_linked"
+msgstr "已綁定 Google 帳號，換手機時用 Google 登入就能拿回進度。"
+
+msgid "settings.guest_account"
+msgstr "目前是訪客帳號：換手機或刪掉遊戲，進度就拿不回來。綁定 Google 後可以在任何手機登入。"
+
+#. 按鈕
+msgid "settings.link_google"
+msgstr "綁定 Google 帳號"
 
 msgid "settings.numbers"
 msgstr "ダメージ表示"
@@ -838,6 +1084,129 @@ msgstr "強化"
 #. 卡牌分類
 msgid "skillcat.summon"
 msgstr "召喚"
+
+#. 按鈕
+msgid "social.accept"
+msgstr "接受"
+
+#. 按鈕
+msgid "social.add_friend"
+msgstr "加好友"
+
+#. 按鈕
+msgid "social.cancel"
+msgstr "取消"
+
+#. 輸入框提示
+msgid "social.code_placeholder"
+msgstr "輸入代碼"
+
+#. 按鈕
+msgid "social.create"
+msgstr "建立"
+
+#. 按鈕
+msgid "social.decline"
+msgstr "拒絕"
+
+msgid "social.friends_count"
+msgstr "好友 {n}/{max}"
+
+msgid "social.friends_empty"
+msgstr "還沒有好友。把你的好友碼給朋友，或輸入朋友的好友碼。"
+
+msgid "social.guild_code"
+msgstr "公會碼 {code}・成員 {n}/{max}"
+
+msgid "social.guild_create_label"
+msgstr "建立公會"
+
+msgid "social.guild_join_label"
+msgstr "用公會碼加入"
+
+#. 輸入框提示，2～16 個字
+msgid "social.guild_name_placeholder"
+msgstr "公會名稱（2～16 個字）"
+
+msgid "social.guild_none"
+msgstr "還沒加入公會。可以自己建立，或輸入朋友給你的公會碼。"
+
+#. 按鈕：邀請加入隊伍
+msgid "social.invite"
+msgstr "邀請組隊"
+
+msgid "social.invited_you"
+msgstr "邀請你組隊"
+
+#. 按鈕
+msgid "social.join"
+msgstr "加入"
+
+msgid "social.leader"
+msgstr "隊長"
+
+#. 按鈕
+msgid "social.leave"
+msgstr "離開"
+
+msgid "social.loading"
+msgstr "讀取中…"
+
+#. {code} 是 8 碼好友碼
+msgid "social.my_code"
+msgstr "我的好友碼：{code}"
+
+msgid "social.needs_server"
+msgstr "好友、公會、隊伍和團隊討伐要連上伺服器才能用。"
+
+msgid "social.party_code"
+msgstr "隊伍碼 {code}・成員 {n}/{max}"
+
+#. 按鈕
+msgid "social.party_create"
+msgstr "建立隊伍"
+
+msgid "social.party_hint"
+msgstr "到「好友」或「公會」分頁按「邀請組隊」找人，人到齊後到「活動」開始團隊討伐。"
+
+msgid "social.party_invites"
+msgstr "收到的組隊邀請"
+
+msgid "social.party_join_label"
+msgstr "用隊伍碼加入"
+
+msgid "social.party_none"
+msgstr "還沒有隊伍。建立隊伍後把隊伍碼給朋友，或從好友、公會清單邀請。"
+
+#. {n} 普通難度進度，{level} 砲台等級
+msgid "social.progress"
+msgstr "第 {n} 關・砲台 Lv{level}"
+
+#. 按鈕
+msgid "social.remove"
+msgstr "刪除"
+
+#. 分頁
+msgid "social.tab_friends"
+msgstr "好友"
+
+#. 分頁
+msgid "social.tab_guild"
+msgstr "公會"
+
+#. 分頁
+msgid "social.tab_party"
+msgstr "隊伍"
+
+#. 社交頁標題
+msgid "social.title"
+msgstr "社交"
+
+msgid "social.waiting_reply"
+msgstr "等對方回覆"
+
+msgid "social.wants_friend"
+msgstr "想加你為好友"
 
 #. 關主關
 msgid "stage.boss"

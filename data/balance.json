@@ -84,19 +84,19 @@
     },
     "arc": {
       "unlock_stage": 60,
-      "rarity": "purple"
+      "rarity": "red"
     },
     "cryo": {
       "unlock_stage": 80,
-      "rarity": "purple"
+      "rarity": "red"
     },
     "railgun": {
       "unlock_stage": 100,
-      "rarity": "red"
+      "rarity": "purple"
     },
     "mortar": {
       "unlock_stage": 120,
-      "rarity": "red"
+      "rarity": "purple"
     },
     "singularity": {
       "unlock_stage": 150,
@@ -124,8 +124,8 @@
     "rarity_shards_x": {
       "green": 1.0,
       "blue": 1.25,
-      "purple": 1.5,
-      "red": 1.75,
+      "red": 1.5,
+      "purple": 1.75,
       "gold": 2.0
     },
     "gold_per_missing_shard_x": 1.5,
@@ -140,8 +140,8 @@
     "unlock": {
       "green": 10,
       "blue": 20,
-      "purple": 30,
-      "red": 40,
+      "red": 30,
+      "purple": 40,
       "gold": 50
     }
   },
@@ -387,15 +387,15 @@
     "order": [
       "green",
       "blue",
-      "purple",
       "red",
+      "purple",
       "gold"
     ],
     "shop_price_x": {
       "green": 1.0,
       "blue": 1.2,
-      "purple": 1.5,
-      "red": 1.8,
+      "red": 1.5,
+      "purple": 1.8,
       "gold": 2.2
     }
   },
@@ -465,5 +465,53 @@
     "normal": "chest_common",
     "hard": "chest_rare",
     "hell": "chest_epic"
+  },
+  "raid": {
+    "unlock_stage": 10,
+    "attempt_seconds": 90,
+    "attempts_per_day": 3,
+    "extra_attempt_gems": 10,
+    "extra_attempts_max": 3,
+    "duration_hours": 72,
+    "days": 3,
+    "fill": 0.8,
+    "cells_x": 3,
+    "boss_hp_x": 30.0,
+    "mechanics": 2,
+    "phase2_ratio": 0.5,
+    "phase2_mechanic": "surge",
+    "expected_damage_x": 1.0,
+    "damage_cap_x": 5.0,
+    "party_max": 4,
+    "guild_max": 30,
+    "min_members": 2,
+    "layouts": [
+      "snake_l",
+      "snake_r",
+      "side_r",
+      "rocks_a",
+      "canyon"
+    ],
+    "rewards": {
+      "kill": {
+        "gems": 30,
+        "gold_x": 5.0,
+        "items": {
+          "chest_epic": 1
+        }
+      },
+      "top": {
+        "items": {
+          "chest_rare": 1
+        }
+      },
+      "expire": {
+        "gems": 0,
+        "gold_x": 3.0,
+        "items": {
+          "chest_common": 1
+        }
+      }
+    }
   }
 }
