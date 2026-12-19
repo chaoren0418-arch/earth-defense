@@ -1,0 +1,32 @@
+[
+  {
+    "file": "enemy_boss.png",
+    "bytes": 85395,
+    "sha256": "058d6cf842efdc9611555a2cbfbf739899477c691039cd9ceda064c0c4f5d794"
+  },
+  {
+    "file": "enemy_splitter.png",
+    "bytes": 41991,
+    "sha256": "ce859ad780a9be2283d1f04a1db8937870f969b6cd60c93f08fe087843d74029"
+  },
+  {
+    "file": "enemy_mini.png",
+    "bytes": 22936,
+    "sha256": "54e0ee63b66f713685a0ee4fea7acb33b5a5ebf49a5033ff85173d4971e9b071"
+  },
+  {
+    "file": "bullet_cryo.png",
+    "bytes": 9132,
+    "sha256": "5a17f9050f2f1bd1a69bfbed2d713076c432afa16e682c3c7c025635e3f7442b"
+  },
+  {
+    "file": "bullet_rail.png",
+    "bytes": 14542,
+    "sha256": "6acfdf8e9cdc28d4adc5d523bb836acc93ef9bc6eac56a6f24b611a22020ffc9"
+  },
+  {
+    "file": "bullet_mortar.png",
+    "bytes": 17345,
+    "sha256": "5a317ddba50ff44b165becb0593ca1a0ab754f08674b09adb79cb4f04d1c0cdf"
+  }
+]
