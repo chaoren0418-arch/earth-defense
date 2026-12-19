@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg
+
+# Android 匯出與簽章
+android/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# 系統檔
+.DS_Store
+Thumbs.db
