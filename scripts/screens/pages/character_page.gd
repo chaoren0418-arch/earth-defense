@@ -4,6 +4,7 @@ extends LobbyPage
 
 var tab := "skins"
 var view_skin := ""
+var _skin_page := -1
 
 var _figure: CommanderView
 var _stat_rows: Dictionary = {}
@@ -97,18 +98,24 @@ func _draw_skins() -> void:
 	var skins: Dictionary = Balance.config()["skins"]
 	var ch := PlayerData.character()
 	var ids := skins.keys()
-	for i in ids.size():
+	# 第九階段：造型增加到 20 套，一頁 10 套，用左右箭頭換頁
+	var per_page := 10
+	var pages := maxi(1, ceili(ids.size() / float(per_page)))
+	if _skin_page < 0:
+		_skin_page = maxi(0, ids.find(view_skin)) / per_page
+	_skin_page = clampi(_skin_page, 0, pages - 1)
+	for i in range(_skin_page * per_page, mini(ids.size(), (_skin_page + 1) * per_page)):
 		var id := String(ids[i])
-		var col := i % 5
-		var r := i / 5
-		var rect := Rect2(24 + col * 208, 10 + r * 270, 196, 258)
+		var col := (i % per_page) % 5
+		var r := (i % per_page) / 5
+		var rect := Rect2(24 + col * 208, 4 + r * 250, 196, 242)
 		var b := UiKit.button(_body, "", rect, 22, "selected" if id == view_skin else "secondary")
 		var fig := CommanderView.new()
 		fig.skin = id
 		fig.position = Vector2(8, 4)
-		fig.size = Vector2(180, 190)
 		b.add_child(fig)
-		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(6, 192, 184, 36), 24, HORIZONTAL_ALIGNMENT_CENTER)
+		fig.size = Vector2(180, 176)
+		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(6, 176, 184, 36), 24, HORIZONTAL_ALIGNMENT_CENTER)
 		var state := ""
 		var state_color := UiKit.COLOR_TEXT_DIM
 		if String(ch["skin"]) == id:
@@ -118,9 +125,21 @@ func _draw_skins() -> void:
 			state = I18n.t("character.owned")
 		else:
 			state = _price_text(skins[id]["price"])
-		UiKit.label(b, state, Rect2(6, 224, 184, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, state_color)
+		UiKit.label(b, state, Rect2(6, 208, 184, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, state_color)
 		b.pressed.connect(func() -> void:
 			view_skin = id
+			refresh())
+	if pages > 1:
+		var prev := UiKit.button(_body, I18n.t("common.prev_page"), Rect2(260, 500, 180, 56), 28, "secondary")
+		prev.disabled = _skin_page == 0
+		prev.pressed.connect(func() -> void:
+			_skin_page -= 1
+			refresh())
+		UiKit.label(_body, "%d / %d" % [_skin_page + 1, pages], Rect2(440, 500, 200, 56), 28, HORIZONTAL_ALIGNMENT_CENTER)
+		var next := UiKit.button(_body, I18n.t("common.next_page"), Rect2(640, 500, 180, 56), 28, "secondary")
+		next.disabled = _skin_page >= pages - 1
+		next.pressed.connect(func() -> void:
+			_skin_page += 1
 			refresh())
 	# 選中的造型：說明、加成、買／穿
 	var s: Dictionary = skins[view_skin]

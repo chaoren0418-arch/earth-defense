@@ -6,6 +6,7 @@ extends Control
 var skill_id := ""
 var level := 0
 var show_level := true
+var _wicon: WeaponIcon
 
 
 func set_skill(id: String, lv: int) -> void:
@@ -23,13 +24,32 @@ func _draw() -> void:
 	var center := size * 0.5
 	var r := minf(size.x, size.y) * 0.5
 	if skill_id == "":
+		if _wicon:
+			_wicon.visible = false
 		draw_circle(center, r - 2.0, Color(1, 1, 1, 0.08))
 		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 1, 1, 0.25), 2.0)
 		return
 	var info := SkillDB.info(skill_id)
 	var tex := Art.texture(String(info.get("icon", "")))
 	var font := ThemeDB.fallback_font
-	if tex and SkillDB.is_signature(skill_id):
+	var sig_silhouette := tex == null and SkillDB.is_signature(skill_id)
+	if sig_silhouette:
+		# 新武器還沒有圖時，專屬卡畫武器剪影，不畫文字
+		if _wicon == null:
+			_wicon = WeaponIcon.new()
+			add_child(_wicon)
+		_wicon.weapon_id = SkillDB.weapon_of(skill_id)
+		_wicon.position = Vector2(r * 0.22, r * 0.22)
+		_wicon.size = size - Vector2(r * 0.44, r * 0.44)
+		_wicon.visible = true
+		_wicon.queue_redraw()
+		draw_circle(center, r - 2.0, SkillDB.color(skill_id).darkened(0.35))
+		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 0.9, 0.5), 3.0)
+	elif _wicon:
+		_wicon.visible = false
+	if sig_silhouette:
+		pass
+	elif tex and SkillDB.is_signature(skill_id):
 		# 武器專屬卡借用武器圖示：墊一顆金色圓底，武器圖縮小放中間
 		draw_circle(center, r - 2.0, SkillDB.color(skill_id).darkened(0.35))
 		draw_arc(center, r - 2.0, 0.0, TAU, 32, Color(1, 0.9, 0.5), 3.0)

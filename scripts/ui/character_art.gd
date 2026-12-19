@@ -15,6 +15,17 @@ const SKINS := {
 	"centurion": {"hair": Color(0.15, 0.12, 0.1), "outfit": Color(0.84, 0.27, 0.24), "trim": Color(0.85, 0.6, 0.25), "hat": "crest"},
 	"archer": {"hair": Color(0.1, 0.1, 0.12), "outfit": Color(0.2, 0.64, 0.42), "trim": Color(0.6, 0.42, 0.25), "hat": "furcap"},
 	"musketeer": {"hair": Color(1.0, 0.82, 0.4), "outfit": Color(0.21, 0.32, 0.79), "trim": Color(1.0, 0.82, 0.3), "hat": "plume"},
+	# 第九階段新增 10 套（Muse 交圖前的暫代剪影）
+	"ninja": {"hair": Color(0.12, 0.1, 0.14), "outfit": Color(0.2, 0.18, 0.3), "trim": Color(0.85, 0.2, 0.3), "hat": "hood"},
+	"spartan": {"hair": Color(0.3, 0.2, 0.12), "outfit": Color(0.78, 0.2, 0.18), "trim": Color(0.85, 0.62, 0.3), "hat": "crest"},
+	"persian": {"hair": Color(0.1, 0.1, 0.12), "outfit": Color(0.25, 0.45, 0.75), "trim": Color(0.95, 0.75, 0.3), "hat": "furcap"},
+	"general": {"hair": Color(0.1, 0.1, 0.12), "outfit": Color(0.2, 0.5, 0.35), "trim": Color(0.95, 0.8, 0.3), "hat": "kabuto"},
+	"pharaoh_guard": {"hair": Color(0.1, 0.1, 0.12), "outfit": Color(0.95, 0.9, 0.75), "trim": Color(0.2, 0.45, 0.9), "hat": "hood"},
+	"aztec": {"hair": Color(0.12, 0.1, 0.1), "outfit": Color(0.2, 0.62, 0.45), "trim": Color(1.0, 0.78, 0.25), "hat": "plume"},
+	"highlander": {"hair": Color(0.8, 0.4, 0.2), "outfit": Color(0.2, 0.42, 0.3), "trim": Color(0.8, 0.2, 0.2), "hat": "round"},
+	"hwarang": {"hair": Color(0.12, 0.1, 0.12), "outfit": Color(0.95, 0.6, 0.7), "trim": Color(0.35, 0.55, 0.9), "hat": "bob"},
+	"cossack": {"hair": Color(0.45, 0.3, 0.2), "outfit": Color(0.55, 0.15, 0.2), "trim": Color(0.9, 0.85, 0.7), "hat": "furcap"},
+	"valkyrie": {"hair": Color(1.0, 0.85, 0.45), "outfit": Color(0.7, 0.78, 0.9), "trim": Color(0.35, 0.6, 1.0), "hat": "visor"},
 }
 
 const ELEMENT_COLORS := {

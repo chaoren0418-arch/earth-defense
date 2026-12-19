@@ -164,123 +164,248 @@
       "rarity": "green",
       "category": "firearm"
     },
+    "twin": {
+      "unlock_stage": 4,
+      "rarity": "green",
+      "category": "firearm"
+    },
     "scatter": {
+      "unlock_stage": 0,
+      "rarity": "green",
+      "category": "pierce"
+    },
+    "dart": {
       "unlock_stage": 8,
       "rarity": "green",
       "category": "pierce"
     },
     "knives": {
-      "unlock_stage": 16,
+      "unlock_stage": 0,
+      "rarity": "green",
+      "category": "blade"
+    },
+    "axe": {
+      "unlock_stage": 12,
       "rarity": "green",
       "category": "blade"
     },
     "grenade": {
-      "unlock_stage": 24,
+      "unlock_stage": 16,
+      "rarity": "green",
+      "category": "blast"
+    },
+    "firecracker": {
+      "unlock_stage": 20,
       "rarity": "green",
       "category": "blast"
     },
     "venom": {
-      "unlock_stage": 32,
+      "unlock_stage": 24,
+      "rarity": "green",
+      "category": "element"
+    },
+    "thorn": {
+      "unlock_stage": 28,
       "rarity": "green",
       "category": "element"
     },
     "hunter": {
-      "unlock_stage": 40,
+      "unlock_stage": 32,
+      "rarity": "blue",
+      "category": "firearm"
+    },
+    "shotgun": {
+      "unlock_stage": 36,
       "rarity": "blue",
       "category": "firearm"
     },
     "beam": {
-      "unlock_stage": 48,
+      "unlock_stage": 40,
+      "rarity": "blue",
+      "category": "pierce"
+    },
+    "javelin": {
+      "unlock_stage": 44,
       "rarity": "blue",
       "category": "pierce"
     },
     "swordwave": {
-      "unlock_stage": 56,
+      "unlock_stage": 48,
+      "rarity": "blue",
+      "category": "blade"
+    },
+    "whip": {
+      "unlock_stage": 52,
       "rarity": "blue",
       "category": "blade"
     },
     "missile": {
-      "unlock_stage": 64,
+      "unlock_stage": 56,
+      "rarity": "blue",
+      "category": "blast"
+    },
+    "rocket": {
+      "unlock_stage": 60,
       "rarity": "blue",
       "category": "blast"
     },
     "cryo": {
-      "unlock_stage": 72,
+      "unlock_stage": 64,
+      "rarity": "blue",
+      "category": "element"
+    },
+    "cloud": {
+      "unlock_stage": 68,
       "rarity": "blue",
       "category": "element"
     },
     "sniper": {
-      "unlock_stage": 80,
+      "unlock_stage": 72,
+      "rarity": "red",
+      "category": "firearm"
+    },
+    "revolver": {
+      "unlock_stage": 76,
       "rarity": "red",
       "category": "firearm"
     },
     "lance": {
-      "unlock_stage": 88,
+      "unlock_stage": 80,
+      "rarity": "red",
+      "category": "pierce"
+    },
+    "laser": {
+      "unlock_stage": 84,
       "rarity": "red",
       "category": "pierce"
     },
     "iaido": {
-      "unlock_stage": 96,
+      "unlock_stage": 88,
+      "rarity": "red",
+      "category": "blade"
+    },
+    "scythe": {
+      "unlock_stage": 92,
       "rarity": "red",
       "category": "blade"
     },
     "cluster": {
-      "unlock_stage": 104,
+      "unlock_stage": 96,
+      "rarity": "red",
+      "category": "blast"
+    },
+    "mine": {
+      "unlock_stage": 100,
       "rarity": "red",
       "category": "blast"
     },
     "arc": {
-      "unlock_stage": 112,
+      "unlock_stage": 104,
+      "rarity": "red",
+      "category": "element"
+    },
+    "icewall": {
+      "unlock_stage": 108,
       "rarity": "red",
       "category": "element"
     },
     "gatling": {
-      "unlock_stage": 120,
+      "unlock_stage": 112,
+      "rarity": "purple",
+      "category": "firearm"
+    },
+    "smartgun": {
+      "unlock_stage": 116,
       "rarity": "purple",
       "category": "firearm"
     },
     "prism": {
-      "unlock_stage": 128,
+      "unlock_stage": 120,
+      "rarity": "purple",
+      "category": "pierce"
+    },
+    "grid": {
+      "unlock_stage": 124,
       "rarity": "purple",
       "category": "pierce"
     },
     "chakram": {
-      "unlock_stage": 136,
+      "unlock_stage": 128,
+      "rarity": "purple",
+      "category": "blade"
+    },
+    "phantom": {
+      "unlock_stage": 132,
       "rarity": "purple",
       "category": "blade"
     },
     "mortar": {
-      "unlock_stage": 144,
+      "unlock_stage": 136,
+      "rarity": "purple",
+      "category": "blast"
+    },
+    "bomber": {
+      "unlock_stage": 140,
       "rarity": "purple",
       "category": "blast"
     },
     "quake": {
-      "unlock_stage": 152,
+      "unlock_stage": 144,
+      "rarity": "purple",
+      "category": "element"
+    },
+    "tornado": {
+      "unlock_stage": 148,
       "rarity": "purple",
       "category": "element"
     },
     "railgun": {
-      "unlock_stage": 160,
+      "unlock_stage": 152,
+      "rarity": "gold",
+      "category": "firearm"
+    },
+    "chrono": {
+      "unlock_stage": 156,
       "rarity": "gold",
       "category": "firearm"
     },
     "orbital": {
-      "unlock_stage": 168,
+      "unlock_stage": 160,
+      "rarity": "gold",
+      "category": "pierce"
+    },
+    "holy": {
+      "unlock_stage": 164,
       "rarity": "gold",
       "category": "pierce"
     },
     "swordrain": {
-      "unlock_stage": 176,
+      "unlock_stage": 168,
+      "rarity": "gold",
+      "category": "blade"
+    },
+    "zantetsu": {
+      "unlock_stage": 172,
       "rarity": "gold",
       "category": "blade"
     },
     "singularity": {
-      "unlock_stage": 184,
+      "unlock_stage": 176,
+      "rarity": "gold",
+      "category": "blast"
+    },
+    "meteor": {
+      "unlock_stage": 180,
       "rarity": "gold",
       "category": "blast"
     },
     "sunflare": {
-      "unlock_stage": 192,
+      "unlock_stage": 184,
+      "rarity": "gold",
+      "category": "element"
+    },
+    "glacier": {
+      "unlock_stage": 188,
       "rarity": "gold",
       "category": "element"
     }
@@ -314,13 +439,13 @@
     "first_clear_every": 30,
     "boss_x": 3,
     "replay": 1,
-    "window": 8,
+    "window": 4,
     "unlock": {
-      "green": 10,
-      "blue": 20,
-      "red": 30,
-      "purple": 40,
-      "gold": 50
+      "green": 6,
+      "blue": 10,
+      "red": 14,
+      "purple": 18,
+      "gold": 22
     }
   },
   "shop": {
@@ -439,7 +564,7 @@
     "boss_second_from": 120
   },
   "layouts": {
-    "spacing": 72.0,
+    "spacing": 104.0,
     "schedule": [
       {
         "from": 1,
@@ -1116,6 +1241,101 @@
         "crit": 0.02
       },
       "free": false
+    },
+    "ninja": {
+      "price": {
+        "tickets": 350
+      },
+      "bonus": {
+        "rate_x": 0.04,
+        "crit": 0.01
+      },
+      "free": false
+    },
+    "spartan": {
+      "price": {
+        "gems": 450
+      },
+      "bonus": {
+        "elite_x": 0.08,
+        "attack_x": 0.02
+      },
+      "free": false
+    },
+    "persian": {
+      "price": {
+        "gems": 450
+      },
+      "bonus": {
+        "crit": 0.03,
+        "rate_x": 0.02
+      },
+      "free": false
+    },
+    "general": {
+      "price": {
+        "gems": 600
+      },
+      "bonus": {
+        "attack_x": 0.06
+      },
+      "free": false
+    },
+    "pharaoh_guard": {
+      "price": {
+        "tickets": 400
+      },
+      "bonus": {
+        "chest_x": 0.2
+      },
+      "free": false
+    },
+    "aztec": {
+      "price": {
+        "gems": 500
+      },
+      "bonus": {
+        "crit": 0.04
+      },
+      "free": false
+    },
+    "highlander": {
+      "price": {
+        "gems": 450
+      },
+      "bonus": {
+        "elite_x": 0.12
+      },
+      "free": false
+    },
+    "hwarang": {
+      "price": {
+        "tickets": 450
+      },
+      "bonus": {
+        "rate_x": 0.06
+      },
+      "free": false
+    },
+    "cossack": {
+      "price": {
+        "gems": 500
+      },
+      "bonus": {
+        "attack_x": 0.03,
+        "crit": 0.02
+      },
+      "free": false
+    },
+    "valkyrie": {
+      "price": {
+        "gems": 700
+      },
+      "bonus": {
+        "attack_x": 0.05,
+        "elite_x": 0.05
+      },
+      "free": false
     }
   },
   "pets": {
@@ -1699,6 +1919,21 @@
         "id": "x6",
         "tickets": 300,
         "skin": "archer"
+      },
+      {
+        "id": "x7",
+        "tickets": 350,
+        "skin": "ninja"
+      },
+      {
+        "id": "x8",
+        "tickets": 400,
+        "skin": "pharaoh_guard"
+      },
+      {
+        "id": "x9",
+        "tickets": 450,
+        "skin": "hwarang"
       }
     ]
   }

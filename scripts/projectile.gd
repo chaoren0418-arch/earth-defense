@@ -49,6 +49,16 @@ var back_x := 1.0
 var can_split := true
 ## 不是零就換成這個大小的碰撞框（劍氣、飛輪比一般子彈寬）。
 var hit_size := Vector2.ZERO
+## 第九階段：飛鏢碰到畫面左右邊反彈幾次、每次反彈傷害 +bounce_gain。
+var wall_bounces := 0
+var bounce_gain := 0.0
+## 霰彈槍「近距離」：怪越靠近防線傷害越高（最多 +near_bonus）。
+var near_bonus := 0.0
+## 「射程延伸」卡：打越遠的怪傷害越高（最多 +far_bonus）。
+var far_bonus := 0.0
+## 拖尾：飛行時在後面畫一條漸淡的光（特效加強）。
+var trail := true
+var _trail_pts: Array[Vector2] = []
 
 var _start := Vector2.ZERO
 var _traveled := 0.0
@@ -78,6 +88,22 @@ func _physics_process(delta: float) -> void:
 			homing_target = null
 	position += velocity * delta
 	_traveled += velocity.length() * delta
+	if wall_bounces > 0 and ((position.x < 18.0 and velocity.x < 0.0) or (position.x > GameConfig.SCREEN_SIZE.x - 18.0 and velocity.x > 0.0)):
+		velocity.x = -velocity.x
+		wall_bounces -= 1
+		damage *= 1.0 + bounce_gain
+		_hit_ids.clear()
+		rotation = velocity.angle() + PI * 0.5
+		if effects_parent:
+			var fx := HitSpark.new()
+			fx.position = position
+			fx.color = color
+			effects_parent.add_child(fx)
+	if trail:
+		_trail_pts.push_front(position)
+		if _trail_pts.size() > 6:
+			_trail_pts.pop_back()
+		queue_redraw()
 	if return_after > 0.0:
 		if not _returning and _traveled >= return_after:
 			_returning = true
@@ -126,6 +152,10 @@ func _on_area_entered(area: Area2D) -> void:
 	var amount := damage * (1.0 + overcharge * _hits) * (1.0 + dist_bonus * _traveled / 100.0)
 	if player and weapon_id != "":
 		amount *= player.focus_multiplier(cell)
+	if near_bonus > 0.0:
+		amount *= 1.0 + near_bonus * clampf(1.0 - (GameConfig.PLAYER_Y - hit_pos.y) / 1400.0, 0.0, 1.0)
+	if far_bonus > 0.0:
+		amount *= 1.0 + far_bonus * clampf((GameConfig.PLAYER_Y - hit_pos.y) / 1400.0, 0.0, 1.0)
 	var source := {"weapon": weapon_id, "crit": is_crit}
 	source.merge(extra_source)
 	cell.take_damage(amount, damage_type, source)
@@ -136,10 +166,14 @@ func _on_area_entered(area: Area2D) -> void:
 		_splash(hit_pos, cell, burst_radius, amount * burst_ratio, "explosive", Color(1.0, 0.45, 0.2), {"weapon": weapon_id})
 	if player and weapon_id != "":
 		player.on_projectile_hit(cell, self)
-	elif effects_parent:
+	if effects_parent:
+		# 特效加強：每一發都有命中火花，暴擊的更大
 		var fx := HitSpark.new()
-		fx.position = hit_pos + Vector2(0, cell.radius * 0.6)
+		fx.position = hit_pos + Vector2(0, cell.radius * 0.5)
 		fx.color = color
+		if is_crit:
+			fx.count = 10
+			fx.length = 44.0
 		effects_parent.add_child(fx)
 	if pierce == 0:
 		_spent = true
@@ -163,6 +197,7 @@ func _splash(center: Vector2, hit: ChainCell, radius_px: float, amount: float, t
 
 
 func _draw() -> void:
+	_draw_trail()
 	if Art.draw_centered(self, art_id, art_size):
 		return
 	if placeholder_shape == 2:
@@ -201,3 +236,16 @@ func _draw() -> void:
 	else:
 		draw_rect(Rect2(-radius * 0.6, -radius * 1.6, radius * 1.2, radius * 3.2), color)
 		draw_circle(Vector2(0, -radius * 1.6), radius * 0.6, Color.WHITE)
+
+
+## 子彈拖尾：最近幾個位置連成一條由亮到透明的線（畫在子彈自己的座標系，所以要扣掉位置和旋轉）。
+func _draw_trail() -> void:
+	if not trail or _trail_pts.size() < 2:
+		return
+	var inv := transform.affine_inverse()
+	var w := clampf(art_size.x * 0.35, 4.0, 18.0) * (1.4 if is_crit else 1.0)
+	for i in _trail_pts.size() - 1:
+		var a: Vector2 = inv * _trail_pts[i]
+		var b: Vector2 = inv * _trail_pts[i + 1]
+		var k := 1.0 - float(i) / _trail_pts.size()
+		draw_line(a, b, Color(color.r, color.g, color.b, 0.55 * k), w * k + 1.0)

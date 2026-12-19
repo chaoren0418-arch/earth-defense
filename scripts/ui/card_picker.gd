@@ -84,34 +84,40 @@ func _make_card(id: String, rarity: String, current_level: int, index: int) -> B
 	var card := Button.new()
 	card.focus_mode = Control.FOCUS_NONE
 	card.size = CARD_SIZE
-	var flat := StyleBoxFlat.new()
-	flat.bg_color = color.darkened(0.72)
-	flat.border_color = color
-	flat.set_border_width_all(8 if rarity == "gold" or rarity == "purple" else 6)
-	flat.set_corner_radius_all(24)
-	if rarity == "gold":
-		flat.shadow_color = Color(1.0, 0.8, 0.2, 0.45)
-		flat.shadow_size = 18
-	card.add_theme_stylebox_override("normal", flat)
-	card.add_theme_stylebox_override("hover", flat)
-	card.add_theme_stylebox_override("pressed", flat)
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "focus"]:
+		card.add_theme_stylebox_override(st, empty)
 	card.pressed.connect(choose.bind(index))
+	# 第九階段卡面：程式畫的卡身與光效（CardFace），Muse 的卡框圖到了會自動疊上
+	var face := CardFace.new()
+	face.rarity = rarity
+	face.size = CARD_SIZE
+	card.add_child(face)
 
 	var w := CARD_SIZE.x - 20
-	UiKit.label(card, I18n.t("rarity." + rarity), Rect2(10, 14, w, 36), 28, HORIZONTAL_ALIGNMENT_CENTER, color)
+	UiKit.label(card, I18n.t("rarity." + rarity), Rect2(10, 12, w, 40), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 	var icon := SkillIcon.new()
 	icon.show_level = false
-	icon.position = Vector2((CARD_SIZE.x - 140) * 0.5, 56)
-	icon.size = Vector2(140, 140)
+	icon.position = Vector2((CARD_SIZE.x - 150) * 0.5, 56)
+	icon.size = Vector2(150, 150)
 	icon.set_skill(id, current_level)
 	card.add_child(icon)
 
-	UiKit.label(card, I18n.t(SkillDB.category_key(id)), Rect2(10, 204, w, 34), 26, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.color(id).lightened(0.3))
-	UiKit.label(card, I18n.t(SkillDB.name_key(id)), Rect2(10, 238, w, 60), 42, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.label(card, I18n.t(SkillDB.category_key(id)), Rect2(10, 214, w, 32), 24, HORIZONTAL_ALIGNMENT_CENTER, color.lightened(0.35))
+	UiKit.label(card, I18n.t(SkillDB.name_key(id)), Rect2(10, 244, w, 58), 42, HORIZONTAL_ALIGNMENT_CENTER)
 	var level_text := I18n.t("picker.new") if current_level == 0 else I18n.t("picker.level_up", {"from": current_level, "to": current_level + 1})
-	UiKit.label(card, level_text, Rect2(10, 302, w, 44), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 0.92, 0.5))
-	var desc := UiKit.label(card, describe(id, rarity, current_level), Rect2(20, 352, CARD_SIZE.x - 40, 196), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.92), true)
+	UiKit.label(card, level_text, Rect2(10, 298, w, 40), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 0.92, 0.5))
+	var desc := UiKit.label(card, describe(id, rarity, current_level), Rect2(26, 348, CARD_SIZE.x - 52, 196), 27, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.95), true)
 	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	# 出場動畫：依序彈出（暫停中也要動，所以用 ALWAYS 的 tween）
+	card.pivot_offset = CARD_SIZE * 0.5
+	card.scale = Vector2(0.6, 0.6)
+	card.modulate.a = 0.0
+	var tw := card.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_interval(0.07 * index)
+	tw.tween_property(card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(card, "modulate:a", 1.0, 0.15)
 	return card
 
 
