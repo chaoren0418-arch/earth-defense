@@ -18,6 +18,8 @@ var _banner: Label
 var _mech_label: Label
 var _slots: Array[SkillIcon] = []
 var _banner_tween: Tween
+var _tip: Panel
+var _tip_label: Label
 
 var _overlay: ColorRect
 var _overlay_panel: Panel
@@ -178,6 +180,23 @@ func set_skills(levels: Dictionary) -> void:
 			_slots[i].set_skill(ids[i], int(levels[ids[i]]))
 		else:
 			_slots[i].set_skill("", 0)
+
+
+## 新手提示：畫面中下方的一塊說明框（不擋操作）。text 空字串就收起來。
+func show_tip(text: String) -> void:
+	if _tip == null:
+		var root := get_child(0) as Control
+		_tip = UiKit.panel(root, Rect2(70, 1400, 940, 170))
+		_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tip.modulate = Color(1.15, 1.15, 1.25, 0.95)
+		_tip_label = UiKit.label(_tip, "", Rect2(30, 12, 880, 146), 34, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
+		_tip_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tip.visible = text != ""
+	_tip_label.text = text
+
+
+func tip_text() -> String:
+	return _tip_label.text if _tip and _tip.visible else ""
 
 
 func show_banner(text: String, color := Color.WHITE) -> void:

@@ -3,7 +3,7 @@ extends Control
 ## 有設定伺服器就用訪客帳號連線登入，連不上自動改用離線模式（進度存在本機）。
 ## 右上角可以切換語言。
 
-const VERSION := "0.3"
+const VERSION := GameConfig.VERSION
 
 var _name_edit: LineEdit
 var _start_button: Button
@@ -12,6 +12,7 @@ var _status: Label
 
 
 func _ready() -> void:
+	Music.play("lobby")
 	size = GameConfig.SCREEN_SIZE
 	var bg := MenuBackground.new()
 	bg.art_id = "login_bg"

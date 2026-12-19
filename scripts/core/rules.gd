@@ -6,6 +6,29 @@ extends RefCounted
 ## 失敗時回傳錯誤代碼（和伺服器的 error 相同），成功回傳空字串。
 
 
+## 新存檔（和 server/app.py 的 default_profile 對應）。
+static func default_profile(version := 2) -> Dictionary:
+	var weapons := {}
+	for id in Balance.weapon_ids():
+		weapons[String(id)] = {"level": 1 if Balance.weapon_unlock_shards(String(id)) == 0 else 0, "shards": 0}
+	return {
+		"version": version,
+		"player_id": "",
+		"nickname": "",
+		"gold": 0,
+		"gems": 0,
+		"turret_level": 1,
+		"progress": {"normal": 0, "hard": 0, "hell": 0},
+		"weapons": weapons,
+		"items": {},
+		"selected_weapon": "cannon",
+		"shop": {"day": "", "bought": {}},
+		"challenge": {"day": "", "cleared": false},
+		"stats": {"battles": 0, "clears": 0},
+		"revision": 0,
+	}
+
+
 ## 前一個難度（困難的前一個是普通）。普通回傳空字串。
 static func previous_difficulty(difficulty: String) -> String:
 	var order := Balance.difficulties()
@@ -28,7 +51,7 @@ static func today() -> String:
 	return "%04d%02d%02d" % [d["year"], d["month"], d["day"]]
 
 
-static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String) -> Dictionary:
+static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "") -> Dictionary:
 	var progress: Dictionary = profile["progress"]
 	var first_clear := cleared and stage > int(progress.get(difficulty, 0))
 	var used := weapon_id if int(profile["weapons"].get(weapon_id, {}).get("level", 0)) > 0 else ""
@@ -41,11 +64,16 @@ static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cl
 	add_items(profile, rewards["items"])
 	if first_clear:
 		progress[difficulty] = stage
-	var stats: Dictionary = profile.get("stats", {})
-	stats["battles"] = int(stats.get("battles", 0)) + 1
+	if day == "":
+		day = today()
+	Progression.track(profile, "battles", 1, day)
+	Progression.track(profile, "kills", clampi(kills, 0, Progression.kills_cap(stage)), day)
 	if cleared:
-		stats["clears"] = int(stats.get("clears", 0)) + 1
-	profile["stats"] = stats
+		Progression.track(profile, "clears", 1, day)
+		if Balance.is_checkpoint(stage):
+			Progression.track(profile, "boss_clears", 1, day)
+		if difficulty == "hard" or difficulty == "hell":
+			Progression.track(profile, difficulty + "_clears", 1, day)
 	return {
 		"reward": int(rewards["gold"]),
 		"gold": int(rewards["gold"]),
@@ -67,15 +95,20 @@ static func challenge_done(profile: Dictionary, day: String) -> bool:
 	return String(c.get("day", "")) == day and bool(c.get("cleared", false))
 
 
-static func apply_challenge(profile: Dictionary, day: String, cleared: bool) -> Dictionary:
+## day 是挑戰的日期（開戰那天），now_day 是任務計數用的日期（回報那天）。
+static func apply_challenge(profile: Dictionary, day: String, cleared: bool, kills := 0, now_day := "") -> Dictionary:
 	var info := challenge_today(profile, day)
 	var out := {"reward": 0, "gold": 0, "gems": 0, "shards": {}, "items": {}, "first_clear": false, "new_weapons": [], "challenge": true}
-	var stats: Dictionary = profile.get("stats", {})
-	stats["battles"] = int(stats.get("battles", 0)) + 1
-	profile["stats"] = stats
+	if now_day == "":
+		now_day = day
+	Progression.track(profile, "battles", 1, now_day)
+	if not info.is_empty():
+		var variant := {"layout": info["layout"], "mechanics": info["mechanics"]}
+		Progression.track(profile, "kills", clampi(kills, 0, Progression.kills_cap(int(info["stage"]), variant)), now_day)
 	if not cleared or info.is_empty() or challenge_done(profile, day):
 		return out
-	stats["clears"] = int(stats.get("clears", 0)) + 1
+	Progression.track(profile, "clears", 1, now_day)
+	Progression.track(profile, "challenge_clears", 1, now_day)
 	var r: Dictionary = info["rewards"]
 	profile["gold"] = int(profile.get("gold", 0)) + int(r["gold"])
 	profile["gems"] = int(profile.get("gems", 0)) + int(r["gems"])
@@ -101,6 +134,7 @@ static func upgrade_turret(profile: Dictionary) -> String:
 		return "not_enough_gold"
 	profile["gold"] = int(profile["gold"]) - cost
 	profile["turret_level"] = level + 1
+	Progression.track(profile, "upgrades", 1, today())
 	return ""
 
 
@@ -134,6 +168,7 @@ static func upgrade_weapon(profile: Dictionary, weapon_id: String, use_gold: boo
 	else:
 		w["shards"] = int(w["shards"]) - int(price["shards"])
 	w["level"] = level + 1
+	Progression.track(profile, "upgrades", 1, today())
 	return ""
 
 
@@ -162,6 +197,7 @@ static func buy(profile: Dictionary, slot: String, day: String) -> Dictionary:
 	bought[slot] = int(bought.get(slot, 0)) + 1
 	shop["bought"] = bought
 	profile["shop"] = shop
+	Progression.track(profile, "shop_buys", 1, day)
 	var item := String(offer.get("item", ""))
 	if item == "gold":
 		profile["gold"] = int(profile.get("gold", 0)) + int(offer["gold"])
@@ -192,6 +228,7 @@ static func open_chest(profile: Dictionary, item_id: String, rng: RandomNumberGe
 	bag[item_id] = int(bag[item_id]) - 1
 	if int(bag[item_id]) <= 0:
 		bag.erase(item_id)
+	Progression.track(profile, "chests", 1, today())
 	var owned: Array = []
 	for id in profile["weapons"]:
 		if int(profile["weapons"][id].get("level", 0)) > 0:

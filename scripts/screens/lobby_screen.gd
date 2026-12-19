@@ -28,6 +28,8 @@ var _wgold_button: Button
 var _turret_label: Label
 var _upgrade_button: Button
 var _start_button: Button
+var _badge: Label
+var _mail_badge: Label
 var _message: Label
 ## 開著的子畫面（商店、設定）。
 var _sheet: Control
@@ -47,8 +49,11 @@ func _ready() -> void:
 	_mode_label = UiKit.label(self, "", Rect2(50, 92, 520, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.6))
 	_gold_label = UiKit.label(self, "", Rect2(430, 30, 300, 56), 36, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_GOLD)
 	_gem_label = UiKit.label(self, "", Rect2(430, 88, 300, 50), 30, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_GEM)
-	var lang := UiKit.button(self, I18n.locale_info()["native"], Rect2(750, 36, 150, 108), 26, "secondary")
-	lang.pressed.connect(func() -> void: add_child(LanguagePicker.new()))
+	var missions := UiKit.button(self, I18n.t("lobby.missions"), Rect2(750, 36, 150, 108), 28, "secondary")
+	missions.pressed.connect(_open_missions)
+	_badge = UiKit.label(missions, "", Rect2(96, -6, 60, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	_badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
+	_badge.add_theme_constant_override("outline_size", 14)
 	var settings := UiKit.button(self, I18n.t("lobby.settings"), Rect2(910, 36, 130, 108), 26, "secondary")
 	settings.pressed.connect(_open_settings)
 
@@ -117,13 +122,33 @@ func _ready() -> void:
 	_start_button = UiKit.button(self, I18n.t("lobby.start"), Rect2(140, 1650, 800, 150), 70, "primary")
 	_start_button.pressed.connect(_on_start)
 	_message = UiKit.label(self, "", Rect2(40, 1806, 1000, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5))
+	_message.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
+	_message.add_theme_constant_override("outline_size", 10)
 
 	var logout := UiKit.button(self, I18n.t("lobby.logout"), Rect2(40, 1846, 220, 60), 26, "secondary")
 	logout.pressed.connect(_on_logout)
+	var mail := UiKit.button(self, I18n.t("lobby.mail"), Rect2(580, 1846, 220, 60), 26, "secondary")
+	mail.pressed.connect(_open_mail)
+	_mail_badge = UiKit.label(mail, "", Rect2(170, -10, 60, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	_mail_badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
+	_mail_badge.add_theme_constant_override("outline_size", 12)
+	var ranks := UiKit.button(self, I18n.t("lobby.ranking"), Rect2(820, 1846, 220, 60), 26, "secondary")
+	ranks.pressed.connect(_open_ranking)
 
 	PlayerData.changed.connect(_refresh)
 	AccountService.status_changed.connect(_refresh)
 	_refresh()
+	_show_tutorial_tip()
+	Music.play("lobby")
+	_load_badges()
+
+
+## 連線時跟伺服器讀任務和信箱的未領數量（大廳紅點）。
+func _load_badges() -> void:
+	await AccountService.refresh_missions()
+	await AccountService.refresh_mail()
+	if is_inside_tree():
+		_refresh_badges()
 
 
 func _on_difficulty(d: String) -> void:
@@ -154,6 +179,7 @@ func _refresh() -> void:
 	_refresh_stage()
 	_refresh_weapons()
 	_refresh_turret()
+	_refresh_badges()
 	var offline_locked := not AccountService.can_progress() and not PlayerData.is_cleared(_stage, _difficulty)
 	_start_button.disabled = _busy or offline_locked
 	if offline_locked:
@@ -276,6 +302,35 @@ static func _fmt_mult(m: float) -> String:
 
 func _show_error(code: String) -> void:
 	_message.text = "" if code == "" else I18n.t("error." + code)
+	_message.add_theme_color_override("font_color", Color(1.0, 0.7, 0.5))
+	if code == "":
+		_show_tutorial_tip()
+
+
+## 新手提示（大廳）：依進度提示下一件該做的事，做過一次就不再提示。存在本機設定。
+const LOBBY_TIPS := [
+	["lobby_start", 0], ["lobby_upgrade", 1], ["lobby_missions", 2], ["lobby_weapons", 3], ["lobby_events", 5],
+]
+
+
+func _show_tutorial_tip() -> void:
+	var highest := PlayerData.highest_cleared()
+	_message.text = ""
+	# 老玩家（例如換手機、刪掉重裝）不需要新手提示
+	if highest >= 10:
+		return
+	for tip in LOBBY_TIPS:
+		var id := String(tip[0])
+		if highest < int(tip[1]) or Settings.tutorial_seen(id):
+			continue
+		if id == "lobby_start" and highest > 0:
+			continue
+		if id == "lobby_weapons" and PlayerData.owned_weapons().size() < 2:
+			continue
+		_message.text = I18n.t("tutorial." + id)
+		_message.add_theme_color_override("font_color", UiKit.COLOR_GEM)
+		return
+	_message.text = ""
 
 
 func _on_weapon(id: String) -> void:
@@ -283,6 +338,7 @@ func _on_weapon(id: String) -> void:
 		return
 	Sfx.play("ui_click")
 	_weapon_view = id
+	Settings.mark_tutorial("lobby_weapons")
 	if PlayerData.owns(id) and id != PlayerData.selected_weapon():
 		_busy = true
 		await AccountService.select_weapon(id)
@@ -310,6 +366,8 @@ func _on_upgrade() -> void:
 	_refresh()
 	var err: String = await AccountService.upgrade_turret()
 	_busy = false
+	if err == "":
+		Settings.mark_tutorial("lobby_upgrade")
 	_show_error(err)
 	if err == "":
 		Sfx.play("coin")
@@ -319,6 +377,7 @@ func _on_upgrade() -> void:
 func _on_start() -> void:
 	if _busy:
 		return
+	Settings.mark_tutorial("lobby_start")
 	_busy = true
 	_refresh()
 	var err: String = await GameFlow.request_battle(_stage, _difficulty)
@@ -334,6 +393,39 @@ func _on_logout() -> void:
 
 
 # --- 商店 -----------------------------------------------------------------
+
+# --- 任務、信箱、排行榜 ------------------------------------------------------
+
+func _open_missions() -> void:
+	_close_sheet()
+	Settings.mark_tutorial("lobby_missions")
+	var sheet := MissionsSheet.new()
+	sheet.closed.connect(_refresh)
+	add_child(sheet)
+	_sheet = sheet
+
+
+func _open_mail() -> void:
+	_close_sheet()
+	var sheet := MailSheet.new()
+	sheet.closed.connect(_refresh)
+	add_child(sheet)
+	_sheet = sheet
+
+
+func _open_ranking() -> void:
+	_close_sheet()
+	var sheet := RankingSheet.new()
+	add_child(sheet)
+	_sheet = sheet
+
+
+func _refresh_badges() -> void:
+	var n: int = AccountService.missions_badge()
+	_badge.text = str(n) if n > 0 else ""
+	var m: int = AccountService.mail_unread
+	_mail_badge.text = str(m) if m > 0 else ""
+
 
 func _open_shop() -> void:
 	_close_sheet()
@@ -380,6 +472,7 @@ func _open_shop() -> void:
 
 func _open_events() -> void:
 	_close_sheet()
+	Settings.mark_tutorial("lobby_events")
 	_sheet = _make_sheet(I18n.t("lobby.events"))
 	var box := UiKit.panel(_sheet, Rect2(40, 296, 1000, 604))
 	UiKit.label(box, I18n.t("challenge.title"), Rect2(30, 12, 940, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
@@ -647,26 +740,67 @@ func _open_social() -> void:
 func _open_settings() -> void:
 	_close_sheet()
 	_sheet = _make_sheet(I18n.t("lobby.settings"))
-	UiKit.label(_sheet, I18n.t("settings.sfx"), Rect2(80, 360, 920, 56), 36)
-	var levels := [0.0, 0.25, 0.5, 0.75, 1.0]
-	for i in levels.size():
-		var b := UiKit.button(_sheet, str(int(levels[i] * 100)) + "%", Rect2(80 + i * 186, 430, 170, 100), 32,
-			"selected" if is_equal_approx(Settings.sfx_volume, levels[i]) else "secondary")
-		b.pressed.connect(func() -> void:
-			Settings.set_value("sfx_volume", levels[i])
-			Sfx.play("ui_click")
-			_open_settings())
-	_toggle_row(560, "settings.shake", "screen_shake", Settings.screen_shake)
-	_toggle_row(720, "settings.numbers", "damage_numbers", Settings.damage_numbers)
+	var lang := UiKit.button(_sheet, I18n.t("settings.language", {"name": I18n.locale_info()["native"]}), Rect2(80, 300, 920, 70), 30, "secondary")
+	lang.pressed.connect(func() -> void: add_child(LanguagePicker.new()))
+	_volume_row(388, "settings.sfx", "sfx_volume", Settings.sfx_volume)
+	_volume_row(536, "settings.music", "music_volume", Settings.music_volume)
+	_toggle_row(688, "settings.shake", "screen_shake", Settings.screen_shake)
+	_toggle_row(792, "settings.numbers", "damage_numbers", Settings.damage_numbers)
+	_toggle_row(896, "settings.vibration", "vibration", Settings.vibration)
 	# 帳號：訪客可以綁定 Google，換手機時用 Google 登入拿回進度
-	UiKit.label(_sheet, I18n.t("settings.account"), Rect2(80, 900, 920, 56), 36)
+	UiKit.label(_sheet, I18n.t("settings.account"), Rect2(80, 1010, 920, 56), 36)
 	var linked: bool = AccountService.google_linked()
-	UiKit.label(_sheet, I18n.t("settings.google_linked") if linked else I18n.t("settings.guest_account"), Rect2(80, 960, 920, 90), 28, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75), true)
-	var bind := UiKit.button(_sheet, I18n.t("settings.link_google"), Rect2(80, 1060, 920, 100), 34, "primary")
+	UiKit.label(_sheet, I18n.t("settings.google_linked") if linked else I18n.t("settings.guest_account"), Rect2(80, 1066, 920, 90), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75), true)
+	var bind := UiKit.button(_sheet, I18n.t("settings.link_google"), Rect2(80, 1162, 920, 90), 32, "primary")
 	bind.disabled = linked or not AccountService.is_online()
 	bind.pressed.connect(_on_link_google)
 	if not AccountService.is_online() and not linked:
-		UiKit.label(_sheet, I18n.t("social.needs_server"), Rect2(80, 1170, 920, 80), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6), true)
+		UiKit.label(_sheet, I18n.t("social.needs_server"), Rect2(80, 1256, 920, 60), 24, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6), true)
+	var del := UiKit.button(_sheet, I18n.t("settings.delete_account"), Rect2(80, 1330, 920, 80), 28, "secondary")
+	(del.get_node("Text") as Label).add_theme_color_override("font_color", Color(1.0, 0.55, 0.5))
+	del.disabled = not AccountService.can_progress()
+	del.pressed.connect(_confirm_delete.bind(1))
+	UiKit.label(_sheet, I18n.t("app.version", {"version": GameConfig.VERSION}), Rect2(80, 1620, 920, 50), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.4))
+
+
+func _volume_row(y: float, key: String, setting: String, value: float) -> void:
+	UiKit.label(_sheet, I18n.t(key), Rect2(80, y, 920, 52), 34)
+	var levels := [0.0, 0.25, 0.5, 0.75, 1.0]
+	for i in levels.size():
+		var b := UiKit.button(_sheet, str(int(levels[i] * 100)) + "%", Rect2(80 + i * 186, y + 56, 170, 84), 30,
+			"selected" if is_equal_approx(value, levels[i]) else "secondary")
+		b.pressed.connect(func() -> void:
+			Settings.set_value(setting, levels[i])
+			Sfx.play("ui_click")
+			_open_settings())
+
+
+## 刪除帳號要按兩次確認；刪掉後伺服器上的存檔、好友、公會資料都會清掉，回到登入畫面。
+func _confirm_delete(step: int) -> void:
+	_close_sheet()
+	_sheet = _make_sheet(I18n.t("settings.delete_account"))
+	UiKit.label(_sheet, I18n.t("settings.delete_warn" if step == 1 else "settings.delete_warn2"), Rect2(80, 360, 920, 400), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.6), true)
+	var yes := UiKit.button(_sheet, I18n.t("settings.delete_yes" if step == 1 else "settings.delete_final"), Rect2(140, 820, 800, 120), 38, "primary")
+	yes.pressed.connect(func() -> void:
+		if step == 1:
+			_confirm_delete(2)
+		else:
+			_do_delete())
+	var no := UiKit.button(_sheet, I18n.t("settings.delete_no"), Rect2(140, 970, 800, 120), 38, "secondary")
+	no.pressed.connect(_open_settings)
+
+
+func _do_delete() -> void:
+	if _busy:
+		return
+	_busy = true
+	var err: String = await AccountService.delete_account()
+	_busy = false
+	if err != "":
+		_close_sheet()
+		_show_error(err)
+		return
+	GameFlow.goto_login()
 
 
 func _on_link_google() -> void:
@@ -685,11 +819,13 @@ func _on_link_google() -> void:
 
 
 func _toggle_row(y: float, key: String, setting: String, value: bool) -> void:
-	UiKit.label(_sheet, I18n.t(key), Rect2(80, y, 600, 120), 36, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	var b := UiKit.button(_sheet, I18n.t("settings.on") if value else I18n.t("settings.off"), Rect2(700, y + 10, 300, 100), 34,
+	UiKit.label(_sheet, I18n.t(key), Rect2(80, y, 600, 96), 34, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	var b := UiKit.button(_sheet, I18n.t("settings.on") if value else I18n.t("settings.off"), Rect2(700, y + 6, 300, 84), 32,
 		"primary" if value else "secondary")
 	b.pressed.connect(func() -> void:
 		Settings.set_value(setting, not value)
+		if setting == "vibration" and not value:
+			Settings.vibrate(60)
 		_open_settings())
 
 

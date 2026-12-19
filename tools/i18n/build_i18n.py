@@ -134,13 +134,16 @@ def all_texts(entries: dict, locale: str) -> list[str]:
 
 def scan_code() -> tuple[set[str], set[str], list[str], set[str]]:
     keys, patterns, hardcoded, literals = set(), set(), [], set()
-    files = list((ROOT / "scripts").rglob("*.gd")) + list((ROOT / "scenes").rglob("*.tscn"))
+    # server/*.py 也算：伺服器寄的系統信用翻譯 key 存標題和內容
+    files = list((ROOT / "scripts").rglob("*.gd")) + list((ROOT / "scenes").rglob("*.tscn")) + list((ROOT / "server").glob("*.py"))
     for path in files:
         text = path.read_text(encoding="utf-8")
         keys.update(CODE_KEY_RE.findall(text))
         literals.update(LITERAL_RE.findall(text))
         patterns.update(CODE_PREFIX_RE.findall(text))
         patterns.update(p.split("%s")[0] for p in CODE_FORMAT_RE.findall(text))
+        if path.suffix == ".py":
+            continue  # 伺服器的訊息是給開發者看的，不檢查寫死的文字
         for no, line in enumerate(text.splitlines(), 1):
             code = line.split("#", 1)[0] if path.suffix == ".gd" else line
             if CJK_RE.search(code):

@@ -34,6 +34,42 @@ msgstr "Online"
 msgid "account.online_google"
 msgstr "已連線（Google 帳號）"
 
+#. 成就
+msgid "achievement.a_challenge"
+msgstr "完成每日挑戰 {n} 次"
+
+#. 成就
+msgid "achievement.a_chests"
+msgstr "累計開 {n} 個寶箱"
+
+#. 成就
+msgid "achievement.a_hard"
+msgstr "困難難度過第 {n} 關"
+
+#. 成就
+msgid "achievement.a_hell"
+msgstr "地獄難度過第 {n} 關"
+
+#. 成就
+msgid "achievement.a_kills"
+msgstr "累計打倒 {n} 隻怪物"
+
+#. 成就
+msgid "achievement.a_raid"
+msgstr "打倒討伐巨獸 {n} 次"
+
+#. 成就，{n} 關卡數
+msgid "achievement.a_stage"
+msgstr "普通難度過第 {n} 關"
+
+#. 成就
+msgid "achievement.a_turret"
+msgstr "砲台升到 Lv{n}"
+
+#. 成就
+msgid "achievement.a_weapons"
+msgstr "擁有 {n} 把武器"
+
 #. 標誌下的副標
 msgid "app.subtitle"
 msgstr "EARTH DEFENSE"
@@ -231,6 +267,10 @@ msgid "error.bad_battle"
 msgstr "This battle was already reported"
 
 #. 錯誤訊息
+msgid "error.bad_board"
+msgstr "沒有這個排行榜"
+
+#. 錯誤訊息
 msgid "error.bad_difficulty"
 msgstr "Unknown difficulty"
 
@@ -247,8 +287,16 @@ msgid "error.bad_item"
 msgstr "That item can't be opened"
 
 #. 錯誤訊息
+msgid "error.bad_mission"
+msgstr "沒有這個任務"
+
+#. 錯誤訊息
 msgid "error.bad_request"
 msgstr "請求內容不正確"
+
+#. 錯誤訊息
+msgid "error.bad_scope"
+msgstr "沒有這種範圍"
 
 #. 錯誤訊息
 msgid "error.bad_slot"
@@ -277,6 +325,14 @@ msgstr "Today's challenge is already done"
 #. 錯誤訊息
 msgid "error.challenge_locked"
 msgstr "Daily Challenge isn't unlocked yet"
+
+#. 錯誤訊息
+msgid "error.claim_first"
+msgstr "先領取獎勵才能刪除"
+
+#. 錯誤訊息
+msgid "error.confirm_needed"
+msgstr "需要確認才能刪除帳號"
 
 #. 錯誤訊息
 msgid "error.connection_lost"
@@ -351,6 +407,10 @@ msgid "error.no_item"
 msgstr "You don't have that item"
 
 #. 錯誤訊息
+msgid "error.no_mail"
+msgstr "沒有這封信"
+
+#. 錯誤訊息
 msgid "error.no_party"
 msgstr "找不到這個隊伍"
 
@@ -365,6 +425,10 @@ msgstr "沒有這場討伐"
 #. 錯誤訊息
 msgid "error.no_request"
 msgstr "這個好友邀請已經不在了"
+
+#. 錯誤訊息
+msgid "error.not_done"
+msgstr "任務還沒完成"
 
 #. 錯誤訊息
 msgid "error.not_enough_gems"
@@ -389,6 +453,10 @@ msgstr "你不在這個隊伍或公會裡"
 #. 錯誤訊息
 msgid "error.not_participant"
 msgstr "沒有參加這場討伐"
+
+#. 錯誤訊息
+msgid "error.nothing_to_claim"
+msgstr "沒有可以領的獎勵"
 
 #. 錯誤訊息
 msgid "error.offline"
@@ -456,17 +524,29 @@ msgstr "2 random weapon shard bundles and some gold"
 msgid "item.chest_common.name"
 msgstr "Common Chest"
 
+#. 七日登入格子裡（很窄）
+msgid "item.chest_common.short"
+msgstr "普通寶箱"
+
 msgid "item.chest_epic.desc"
 msgstr "Lots of shards, always including the next new weapon"
 
 msgid "item.chest_epic.name"
 msgstr "Epic Chest"
 
+#. 七日登入格子裡（很窄）
+msgid "item.chest_epic.short"
+msgstr "史詩寶箱"
+
 msgid "item.chest_rare.desc"
 msgstr "3 bigger random shard bundles and gold"
 
 msgid "item.chest_rare.name"
 msgstr "Rare Chest"
+
+#. 七日登入格子裡（很窄）
+msgid "item.chest_rare.short"
+msgstr "稀有寶箱"
 
 msgid "language.download_failed"
 msgstr "Couldn't download the language pack; using system fonts for now"
@@ -500,12 +580,24 @@ msgstr "Gold {gold}"
 msgid "lobby.logout"
 msgstr "Sign out"
 
+#. 大廳下方小按鈕
+msgid "lobby.mail"
+msgstr "信箱"
+
+#. 大廳右上按鈕（寬約 150px），旁邊有紅點數字
+msgid "lobby.missions"
+msgstr "任務"
+
 msgid "lobby.offline_practice_only"
 msgstr "Offline you can only replay cleared stages; new stages need the server"
 
 #. 戰力 = 砲台等級加上武器等級換算
 msgid "lobby.power"
 msgstr "Suggested power {need} (yours: {mine})"
+
+#. 大廳下方小按鈕
+msgid "lobby.ranking"
+msgstr "排行榜"
 
 #. 第一次過關的獎勵
 msgid "lobby.reward_first"
@@ -661,6 +753,47 @@ msgstr "Signing in…"
 msgid "login.start"
 msgstr "Start"
 
+#. 按鈕
+msgid "mail.claim_all"
+msgstr "全部領取"
+
+msgid "mail.claimed"
+msgstr "已領取"
+
+#. 按鈕
+msgid "mail.close"
+msgstr "收起"
+
+#. 按鈕
+msgid "mail.delete"
+msgstr "刪除"
+
+msgid "mail.empty"
+msgstr "目前沒有信。"
+
+#. {n} 天數
+msgid "mail.expires"
+msgstr "{n} 天後到期"
+
+msgid "mail.needs_server"
+msgstr "信箱要連上伺服器才能使用。"
+
+#. 按鈕
+msgid "mail.open"
+msgstr "打開"
+
+#. 信箱頁標題
+msgid "mail.title"
+msgstr "信箱"
+
+#. 系統信內容
+msgid "mail.welcome.body"
+msgstr "指揮官，感謝你加入防衛行動！這是一點見面禮，記得每天領七日登入獎勵、完成每日任務，讓砲台越來越強。"
+
+#. 系統信標題
+msgid "mail.welcome.title"
+msgstr "歡迎來到地球保衛戰！"
+
 #. 機制觸發時的提示
 msgid "mechanic.enrage.banner"
 msgstr "Enraged! Enemies speed up"
@@ -703,6 +836,99 @@ msgstr "Surge!"
 #. 關卡機制
 msgid "mechanic.surge.name"
 msgstr "Surge"
+
+#. 每日任務，{n} 次數
+msgid "mission.d_battle"
+msgstr "出戰 {n} 場"
+
+#. 每日任務
+msgid "mission.d_challenge"
+msgstr "完成每日挑戰"
+
+#. 每日任務
+msgid "mission.d_chest"
+msgstr "開 {n} 個寶箱"
+
+#. 每日任務
+msgid "mission.d_clear"
+msgstr "過關 {n} 次"
+
+#. 每日任務
+msgid "mission.d_kills"
+msgstr "打倒 {n} 隻怪物"
+
+#. 每日任務
+msgid "mission.d_raid"
+msgstr "參加團隊討伐 {n} 次"
+
+#. 每日任務
+msgid "mission.d_upgrade"
+msgstr "升級砲台或武器 {n} 次"
+
+#. 成就全部領完
+msgid "missions.all_done"
+msgstr "全部完成！"
+
+#. {done}/{need} 已完成的任務數
+msgid "missions.bonus"
+msgstr "全勤獎：完成 {done}/{need} 個任務"
+
+#. 按鈕
+msgid "missions.claim"
+msgstr "領取"
+
+#. 按鈕（已經領過）
+msgid "missions.claimed"
+msgstr "已領取"
+
+#. {list} 是獎勵清單
+msgid "missions.got"
+msgstr "領到：{list}"
+
+#. 一格的標題，{n} 是 1～7
+msgid "missions.login_day"
+msgstr "第 {n} 天"
+
+msgid "missions.login_note"
+msgstr "每天登入領一次，不用連續，七天一輪。"
+
+msgid "missions.login_title"
+msgstr "七日登入獎勵"
+
+#. 按鈕（還沒完成）
+msgid "missions.not_done"
+msgstr "未完成"
+
+msgid "missions.reset_note"
+msgstr "每日任務在台灣時間早上 8 點（UTC 0 點）重新開始，和商店同時換。"
+
+#. {item} 道具名稱，{n} 數量
+msgid "missions.reward_item"
+msgstr "{item} ×{n}"
+
+#. 七日登入格子裡（很窄）
+msgid "missions.short_gems"
+msgstr "寶石 {n}"
+
+#. 七日登入格子裡（很窄）
+msgid "missions.short_gold"
+msgstr "金幣 {n}"
+
+#. 分頁
+msgid "missions.tab_achievements"
+msgstr "成就"
+
+#. 分頁
+msgid "missions.tab_daily"
+msgstr "每日"
+
+#. 成就的第幾階
+msgid "missions.tier"
+msgstr "第 {n}/{max} 階"
+
+#. 任務頁標題
+msgid "missions.title"
+msgstr "任務"
 
 #. 攻擊型態
 msgid "pattern.area"
@@ -850,6 +1076,57 @@ msgstr "Team Raid"
 msgid "raid.title_level"
 msgstr "團隊討伐・Lv{n}"
 
+#. 分頁
+msgid "ranking.board_guild"
+msgstr "公會"
+
+#. 分頁
+msgid "ranking.board_hard"
+msgstr "困難"
+
+#. 分頁
+msgid "ranking.board_hell"
+msgstr "地獄"
+
+#. 分頁
+msgid "ranking.board_normal"
+msgstr "普通"
+
+msgid "ranking.empty"
+msgstr "這個排行榜還沒有人。"
+
+#. {n} 打倒討伐巨獸的次數，{members} 成員數
+msgid "ranking.guild_value"
+msgstr "打倒 {n} 次・{members} 人"
+
+msgid "ranking.my_rank"
+msgstr "我的名次：第 {rank} 名（共 {total} 人）"
+
+msgid "ranking.needs_server"
+msgstr "排行榜要連上伺服器才能使用。"
+
+msgid "ranking.not_ranked"
+msgstr "還沒上榜：在這個難度過一關就會出現在榜上。"
+
+msgid "ranking.not_ranked_guild"
+msgstr "還沒加入公會。"
+
+#. 分頁
+msgid "ranking.scope_friends"
+msgstr "好友"
+
+#. 分頁
+msgid "ranking.scope_global"
+msgstr "全服"
+
+#. 分頁
+msgid "ranking.scope_guild"
+msgstr "公會成員"
+
+#. 排行榜頁標題
+msgid "ranking.title"
+msgstr "排行榜"
+
 #. 稀有度（藍）
 msgid "rarity.blue"
 msgstr "Rare"
@@ -874,15 +1151,47 @@ msgstr "Heroic"
 msgid "settings.account"
 msgstr "帳號"
 
+#. 設定頁按鈕
+msgid "settings.delete_account"
+msgstr "刪除帳號"
+
+#. 按鈕
+msgid "settings.delete_final"
+msgstr "永久刪除"
+
+#. 按鈕
+msgid "settings.delete_no"
+msgstr "不要刪除"
+
+#. 第一次確認
+msgid "settings.delete_warn"
+msgstr "刪除帳號後，關卡進度、金幣、寶石、武器、好友、公會資料都會永久刪除，沒辦法復原。確定要刪除嗎？"
+
+#. 第二次確認
+msgid "settings.delete_warn2"
+msgstr "最後確認：真的要永久刪除這個帳號嗎？"
+
+#. 按鈕
+msgid "settings.delete_yes"
+msgstr "我要刪除帳號"
+
 msgid "settings.google_linked"
 msgstr "已綁定 Google 帳號，換手機時用 Google 登入就能拿回進度。"
 
 msgid "settings.guest_account"
 msgstr "目前是訪客帳號：換手機或刪掉遊戲，進度就拿不回來。綁定 Google 後可以在任何手機登入。"
 
+#. 設定頁按鈕，{name} 是目前語言的名稱
+msgid "settings.language"
+msgstr "語言：{name}"
+
 #. 按鈕
 msgid "settings.link_google"
 msgstr "綁定 Google 帳號"
+
+#. 設定頁標題
+msgid "settings.music"
+msgstr "音樂音量"
 
 msgid "settings.numbers"
 msgstr "Damage numbers"
@@ -898,6 +1207,10 @@ msgstr "Sound effects"
 
 msgid "settings.shake"
 msgstr "Screen shake"
+
+#. 設定頁開關
+msgid "settings.vibration"
+msgstr "手機震動回饋"
 
 msgid "shop.gems_note"
 msgstr "Gems currently come only from boss stages and Hard/Hell; purchases aren't open yet"
@@ -1225,6 +1538,38 @@ msgstr "Checkpoint"
 #. {n} 是關卡編號
 msgid "stage.title"
 msgstr "Stage {n}"
+
+#. 戰鬥中的新手提示
+msgid "tutorial.chest"
+msgstr "發光的方塊是寶箱怪，打掉可以三選一，挑一張卡強化。"
+
+#. 戰鬥中的新手提示
+msgid "tutorial.defense_line"
+msgstr "怪物鏈的頭碰到下方的防線就輸了，優先打最前面的！"
+
+#. 大廳下方的新手提示
+msgid "tutorial.lobby_events"
+msgstr "每日挑戰開放了！點「活動」看看今天的關卡。"
+
+#. 大廳下方的新手提示
+msgid "tutorial.lobby_missions"
+msgstr "點右上角「任務」可以領每日任務和登入獎勵。"
+
+#. 大廳下方的新手提示；「出擊」是大廳的開始按鈕
+msgid "tutorial.lobby_start"
+msgstr "按「出擊」挑戰第 1 關！"
+
+#. 大廳下方的新手提示
+msgid "tutorial.lobby_upgrade"
+msgstr "用金幣升級砲台，傷害會變高。"
+
+#. 大廳下方的新手提示
+msgid "tutorial.lobby_weapons"
+msgstr "拿到新武器了！點武器就能換上。"
+
+#. 戰鬥中的新手提示
+msgid "tutorial.move"
+msgstr "按住畫面左右拖曳移動砲台，砲台會自動往上射擊。"
 
 msgid "weapon.arc.desc"
 msgstr "Strikes the nearest enemy ahead, then jumps to 3 more nearby (energy)"

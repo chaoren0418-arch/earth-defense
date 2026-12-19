@@ -242,12 +242,13 @@ class SocialApiTest(unittest.TestCase):
         gold_before = self.store.get_profile(a)["gold"]
         status, res = self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, ta)
         self.assertEqual(status, 200, res)
-        self.assertEqual(res["reward"], balance.raid_rewards(40, "kill", True))
+        self.assertEqual(res["reward"], dict(balance.raid_rewards(40, "kill", True), outcome="kill"))
+        self.assertEqual(res["profile"]["stats"]["raid_kills"], 1)
         self.assertEqual(res["profile"]["gold"] - gold_before, res["reward"]["gold"])
         self.assertEqual(res["profile"]["items"].get("chest_rare"), 1)
         self.assertEqual(self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, ta)[1]["error"], "already_claimed")
         status, res = self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, tb)
-        self.assertEqual(res["reward"], balance.raid_rewards(40, "kill", False))
+        self.assertEqual(res["reward"], dict(balance.raid_rewards(40, "kill", False), outcome="kill"))
         # 結束後可以開新的一場
         self.assertEqual(self.call("POST", "/api/v1/raids/start", {"group": "party"}, ta)[0], 200)
 
@@ -261,7 +262,7 @@ class SocialApiTest(unittest.TestCase):
         self.assertEqual(view["state"], "expired")
         self.assertTrue(view["claimable"])
         status, res = self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, ta)
-        self.assertEqual(res["reward"], balance.raid_rewards(60, "expire", True, 1000 / view["hp_max"]))
+        self.assertEqual(res["reward"], dict(balance.raid_rewards(60, "expire", True, 1000 / view["hp_max"]), outcome="expire"))
         # 沒出手的人不能領
         self.assertEqual(self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, tb)[1]["error"], "not_participant")
 
