@@ -773,7 +773,7 @@
       "shot": "dev_21_shop.png"
     },
     {
-      "action": "買 s1（金幣 1112）",
+      "action": "買 s1（金幣 1334）",
       "detail": "",
       "ok": true,
       "section": "商店",
@@ -781,7 +781,7 @@
     },
     {
       "action": "扣款正確、限購數 +1",
-      "detail": "gold -1112",
+      "detail": "gold -1334",
       "ok": true,
       "section": "商店",
       "shot": ""
@@ -837,7 +837,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 741, \"shards\": { \"cannon\": 5, \"missile\": 3, \"scatter\": 4 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 741, \"shards\": { \"beam\": 6, \"cryo\": 3, \"cannon\": 7 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "背包",
       "shot": ""
