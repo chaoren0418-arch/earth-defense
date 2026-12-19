@@ -898,6 +898,7 @@ func _spawn_explosion(at: Vector2, r: float, c: Color, debris: int) -> void:
 	fx.max_radius = r
 	fx.color = c
 	fx.debris = debris
+	fx.use_art = debris > 0  # 爆破類（飛彈、迫擊砲、手榴彈、集束、日冕）用爆炸雲；地震錘的全畫面衝擊波不用
 	effects_parent.add_child.call_deferred(fx)
 
 

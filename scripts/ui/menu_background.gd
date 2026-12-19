@@ -20,6 +20,7 @@ func _draw() -> void:
 	var tex := Art.texture(art_id)
 	if tex:
 		draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false)
+		_draw_shade()
 		return
 	if art_id == "lobby_bg":
 		_draw_lobby()
@@ -39,6 +40,25 @@ func _draw() -> void:
 	draw_circle(center + Vector2(-200, -760), 160, Color(0.15, 0.5, 0.3, 0.7))
 	draw_circle(center + Vector2(260, -820), 110, Color(0.15, 0.5, 0.3, 0.7))
 	draw_arc(center, 960, PI, TAU, 96, Color(0.5, 0.85, 1.0, 0.6), 6.0)
+
+
+## Muse 的介面背景偏亮：上方（資源列、關卡卡片）和下方（按鈕、分頁）各疊一層深色漸層，讓字和按鈕看得清楚。
+## 商店、副本、寵物頁的背景幾乎被面板蓋住，只壓暗一點。
+func _draw_shade() -> void:
+	var bright := art_id == "lobby_bg" or art_id == "login_bg"
+	var shade := Color(0.03, 0.04, 0.12)
+	var top_a := 0.62 if bright else 0.35
+	var bot_a := 0.7 if bright else 0.35
+	var clear := Color(shade, 0.0)
+	# 用頂點顏色畫兩塊漸層（一塊一塊疊的話，重疊的地方會出現細橫線）
+	var h1 := size.y * 0.42
+	draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(size.x, 0), Vector2(size.x, h1), Vector2(0, h1)]),
+		PackedColorArray([Color(shade, top_a), Color(shade, top_a), clear, clear]))
+	var y0 := size.y * 0.72
+	draw_polygon(PackedVector2Array([Vector2(0, y0), Vector2(size.x, y0), Vector2(size.x, size.y), Vector2(0, size.y)]),
+		PackedColorArray([clear, clear, Color(shade, bot_a), Color(shade, bot_a)]))
+	if not bright:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(shade, 0.25))
 
 
 ## 首頁（沒有 Muse 的圖時）：傍晚深藍天空、遠山和雷達塔剪影、中間一塊圓形草地平台給指揮官和寵物站。

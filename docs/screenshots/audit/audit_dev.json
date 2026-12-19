@@ -137,7 +137,7 @@
     },
     {
       "action": "第 1 關：新手提示",
-      "detail": "按住畫面左右拖曳移動砲台，砲台會自動往上射擊。",
+      "detail": "按住畫面左右拖曳移動指揮官，他會自動往上攻擊。",
       "ok": true,
       "section": "第 1 關",
       "shot": "dev_06_battle_tutorial.png"
@@ -431,7 +431,7 @@
     },
     {
       "action": "失敗結算",
-      "detail": "獲得金幣 2／升級砲台或換把武器再試試",
+      "detail": "獲得金幣 2／到「角色」升級攻擊、帶上寵物，或換把武器再試試",
       "ok": true,
       "section": "失敗與重試",
       "shot": "dev_15_defeat.png"
@@ -1144,7 +1144,7 @@
       "shot": "dev_27_shop.png"
     },
     {
-      "action": "買 s1（金幣 1334）",
+      "action": "買 s1（金幣 1112）",
       "detail": "",
       "ok": true,
       "section": "商城",
@@ -1152,7 +1152,7 @@
     },
     {
       "action": "扣款正確",
-      "detail": "gold -1334",
+      "detail": "gold -1112",
       "ok": true,
       "section": "商城",
       "shot": ""
@@ -1397,7 +1397,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 3, \"scatter\": 3 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"scatter\": 4, \"swordwave\": 3 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -1418,7 +1418,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"rocket_rabbit\"]",
+      "detail": "[\"rush_ox\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""

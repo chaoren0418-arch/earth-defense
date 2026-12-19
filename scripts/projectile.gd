@@ -158,6 +158,7 @@ func _splash(center: Vector2, hit: ChainCell, radius_px: float, amount: float, t
 		fx.position = center
 		fx.max_radius = radius_px
 		fx.color = fx_color
+		fx.use_art = type == "explosive"
 		effects_parent.add_child.call_deferred(fx)
 
 
