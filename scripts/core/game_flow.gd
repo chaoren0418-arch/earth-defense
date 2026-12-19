@@ -21,6 +21,34 @@ var simulation := false
 var sim_overrides: Dictionary = {}
 
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+## Android 的返回鍵（電腦上是 Esc）：交給目前畫面的 handle_back() 處理（戰鬥中暫停、大廳關掉分頁或問要不要離開）。
+## 切到背景（接電話、回桌面）時，交給 handle_app_paused()（戰鬥中自動暫停）。
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			back()
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			var scene := get_tree().current_scene if get_tree() else null
+			if scene and scene.has_method("handle_app_paused"):
+				scene.handle_app_paused()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not simulation:
+		back()
+		get_viewport().set_input_as_handled()
+
+
+func back() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("handle_back"):
+		scene.handle_back()
+
+
 func goto_login() -> void:
 	_change(LOGIN_SCENE)
 
