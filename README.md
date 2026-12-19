@@ -33,8 +33,11 @@
 
 ## 目前狀態
 
-第一階段完成：登入、遊戲大廳、戰鬥畫面串成完整流程，4 種主武器、10 種卡牌、200 關的數值曲線、帳號存檔後端、多語系基礎（6 種語言）。
-評估與測試結果見 [docs/PHASE_REVIEW_01.md](docs/PHASE_REVIEW_01.md)。美術素材的規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)，還沒交的圖會用幾何圖形代替。
+第二階段完成：打擊感（命中火花、閃白、跳傷害數字、死亡爆炸、震屏、音效）、10 把武器分 5 種稀有度且各有專長、
+每關不同路線（1～3 條長龍、繞岩石）、5 種關卡機制、關主、普通／困難／地獄三種難度、碎片解鎖與升級、
+寶石、背包、商店、寶箱、每日挑戰、離線防作弊，以及 Android APK 匯出。
+評估與測試結果見 [docs/PHASE_REVIEW_02.md](docs/PHASE_REVIEW_02.md)（第一階段見 [PHASE_REVIEW_01](docs/PHASE_REVIEW_01.md)），
+活動設計見 [docs/DESIGN_EVENTS.md](docs/DESIGN_EVENTS.md)，美術素材規格見 [docs/ART_HANDOFF.md](docs/ART_HANDOFF.md)。
 
 ## 如何試玩
 
@@ -84,7 +87,14 @@ python3 server/app.py --port 8787
 godot --headless --fixed-fps 60 --script res://tests/flow_test.gd       # 登入→大廳→戰鬥→結算→升級
 godot --headless --script res://tests/i18n_test.gd                      # 翻譯齊全、數字格式、語言包
 python3 -m unittest discover -s server/tests                            # 伺服器（設 GODOT 會一起比對兩邊的數值公式）
-GODOT=<godot> python3 tools/run_balance.py --stages 1-200/10 --offsets=0,-10   # 200 關平衡模擬
+GODOT=<godot> python3 tools/run_balance.py --stages 1-200/10 --offsets=0,-10 --difficulties normal,hard,hell   # 200 關平衡模擬
+xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/screenshots.gd   # 12 個畫面截圖
+xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/perf_probe.gd    # 效能與觸控
 ```
+
+## Android
+
+`tools/android/build_apk.sh` 匯出除錯版 APK（需要 Android SDK 的 build-tools 與 platform-tools、JDK 17 以上、Godot 4.8 匯出範本，說明在腳本開頭）。
+套件名稱 `org.earthdefense.game` 是暫用的，上架前要換。
 
 連伺服器測試：先啟動伺服器，再加上環境變數 `EARTH_DEFENSE_SERVER=http://127.0.0.1:8787`。

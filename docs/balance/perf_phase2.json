@@ -2,33 +2,33 @@
   "cases": [
     {
       "draw_calls": {
-        "avg": 186.67,
-        "max": 198.0,
-        "p95": 192.0
+        "avg": 188.34,
+        "max": 204.0,
+        "p95": 198.0
       },
       "frame_ms": {
         "avg": 16.66,
-        "max": 28.42,
-        "p95": 17.03
+        "max": 24.23,
+        "p95": 17.13
       },
       "frames": 2402,
       "layout": "rocks_a",
       "mechanics": [],
-      "nodes_max": 154,
+      "nodes_max": 155,
       "physics_ms": {
-        "avg": 4.26,
-        "max": 112.73,
-        "p95": 8.78
+        "avg": 3.88,
+        "max": 120.91,
+        "p95": 5.87
       },
       "result": "running",
       "script_ms": {
-        "avg": 14.36,
-        "max": 73.55,
-        "p95": 16.04
+        "avg": 14.99,
+        "max": 98.89,
+        "p95": 15.22
       },
       "seconds": 40.016,
       "stage": 12,
-      "static_mem_mb": 93.4,
+      "static_mem_mb": 89.7,
       "touch": {
         "ok": true,
         "x_after": 740.0,
@@ -39,35 +39,35 @@
     },
     {
       "draw_calls": {
-        "avg": 243.09,
-        "max": 286.0,
-        "p95": 269.0
+        "avg": 251.57,
+        "max": 304.0,
+        "p95": 283.0
       },
       "frame_ms": {
         "avg": 16.66,
-        "max": 29.97,
-        "p95": 17.34
+        "max": 29.51,
+        "p95": 17.6
       },
-      "frames": 2029,
+      "frames": 1564,
       "layout": "pincer",
       "mechanics": [
         "enrage"
       ],
-      "nodes_max": 193,
+      "nodes_max": 194,
       "physics_ms": {
-        "avg": 2.56,
-        "max": 10.43,
-        "p95": 9.1
+        "avg": 3.1,
+        "max": 13.14,
+        "p95": 10.92
       },
       "result": "cleared",
       "script_ms": {
-        "avg": 17.99,
-        "max": 29.45,
-        "p95": 25.3
+        "avg": 18.27,
+        "max": 25.83,
+        "p95": 22.86
       },
-      "seconds": 33.811,
+      "seconds": 26.06,
       "stage": 100,
-      "static_mem_mb": 120.8,
+      "static_mem_mb": 120.7,
       "touch": {
         "ok": true,
         "x_after": 740.0,
@@ -78,34 +78,34 @@
     },
     {
       "draw_calls": {
-        "avg": 220.03,
-        "max": 263.0,
+        "avg": 218.47,
+        "max": 269.0,
         "p95": 248.0
       },
       "frame_ms": {
         "avg": 16.66,
-        "max": 26.97,
-        "p95": 17.14
+        "max": 24.72,
+        "p95": 17.61
       },
-      "frames": 1721,
+      "frames": 1843,
       "layout": "twin",
       "mechanics": [
         "enrage",
         "evolve"
       ],
-      "nodes_max": 199,
+      "nodes_max": 200,
       "physics_ms": {
-        "avg": 3.18,
-        "max": 12.39,
-        "p95": 10.7
+        "avg": 3.06,
+        "max": 11.03,
+        "p95": 9.02
       },
       "result": "cleared",
       "script_ms": {
-        "avg": 16.29,
-        "max": 22.34,
-        "p95": 18.95
+        "avg": 17.77,
+        "max": 23.58,
+        "p95": 22.65
       },
-      "seconds": 28.668,
+      "seconds": 30.701,
       "stage": 150,
       "static_mem_mb": 121.0,
       "touch": {
@@ -118,36 +118,36 @@
     },
     {
       "draw_calls": {
-        "avg": 268.25,
-        "max": 370.0,
+        "avg": 269.06,
+        "max": 345.0,
         "p95": 306.0
       },
       "frame_ms": {
-        "avg": 16.69,
-        "max": 38.17,
-        "p95": 18.69
+        "avg": 16.87,
+        "max": 35.35,
+        "p95": 19.88
       },
-      "frames": 2397,
+      "frames": 2371,
       "layout": "triple",
       "mechanics": [
         "enrage",
         "splitter"
       ],
-      "nodes_max": 198,
+      "nodes_max": 199,
       "physics_ms": {
-        "avg": 2.08,
-        "max": 7.91,
-        "p95": 7.46
+        "avg": 2.04,
+        "max": 8.24,
+        "p95": 6.29
       },
       "result": "running",
       "script_ms": {
-        "avg": 19.45,
-        "max": 37.1,
-        "p95": 23.28
+        "avg": 20.77,
+        "max": 33.38,
+        "p95": 24.7
       },
-      "seconds": 40.0,
+      "seconds": 40.006,
       "stage": 170,
-      "static_mem_mb": 121.9,
+      "static_mem_mb": 123.4,
       "touch": {
         "ok": true,
         "x_after": 740.0,
@@ -158,36 +158,36 @@
     },
     {
       "draw_calls": {
-        "avg": 208.1,
-        "max": 240.0,
-        "p95": 229.0
+        "avg": 207.24,
+        "max": 239.0,
+        "p95": 228.0
       },
       "frame_ms": {
         "avg": 16.66,
-        "max": 27.75,
-        "p95": 17.08
+        "max": 24.67,
+        "p95": 17.31
       },
-      "frames": 1847,
+      "frames": 1852,
       "layout": "pincer",
       "mechanics": [
         "enrage",
         "evolve"
       ],
-      "nodes_max": 203,
+      "nodes_max": 204,
       "physics_ms": {
-        "avg": 2.46,
-        "max": 11.72,
-        "p95": 9.15
+        "avg": 2.62,
+        "max": 8.53,
+        "p95": 7.94
       },
       "result": "cleared",
       "script_ms": {
-        "avg": 15.15,
-        "max": 23.71,
-        "p95": 17.73
+        "avg": 17.12,
+        "max": 24.34,
+        "p95": 22.87
       },
-      "seconds": 30.768,
+      "seconds": 30.852,
       "stage": 190,
-      "static_mem_mb": 122.6,
+      "static_mem_mb": 124.3,
       "touch": {
         "ok": true,
         "x_after": 740.0,
