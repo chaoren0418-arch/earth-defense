@@ -315,6 +315,10 @@ msgid "error.bad_weapon"
 msgstr "Vũ khí không tồn tại"
 
 #. 錯誤訊息
+msgid "error.banned"
+msgstr "這個帳號已被停權。如果有疑問，請聯絡客服。"
+
+#. 錯誤訊息
 msgid "error.challenge_changed"
 msgstr "Thử thách đã đổi; lượt này không tính"
 
@@ -337,6 +341,10 @@ msgstr "需要確認才能刪除帳號"
 #. 錯誤訊息
 msgid "error.connection_lost"
 msgstr "連線中斷，這場沒有算進去"
+
+#. 錯誤訊息
+msgid "error.db_unavailable"
+msgstr "伺服器暫時無法使用，請稍後再試。"
 
 #. 錯誤訊息
 msgid "error.friends_full"
@@ -373,6 +381,10 @@ msgstr "已經在公會裡了"
 #. 錯誤訊息
 msgid "error.in_party"
 msgstr "已經在隊伍裡了"
+
+#. 錯誤訊息
+msgid "error.internal"
+msgstr "伺服器發生錯誤，請稍後再試。"
 
 #. 錯誤訊息
 msgid "error.max_level"
@@ -491,6 +503,10 @@ msgid "error.raid_running"
 msgstr "討伐還在進行，打倒或時間到才能領獎"
 
 #. 錯誤訊息
+msgid "error.rate_limited"
+msgstr "操作太頻繁了，請稍等一下再試。"
+
+#. 錯誤訊息
 msgid "error.self_friend"
 msgstr "不能加自己為好友"
 
@@ -513,6 +529,10 @@ msgstr "Google 登入逾時，請再試一次"
 #. 錯誤訊息
 msgid "error.too_fast"
 msgstr "Thời gian qua màn bất thường, không được tính"
+
+#. 錯誤訊息
+msgid "error.unauthorized"
+msgstr "登入已經失效，請重新登入。"
 
 #. 錯誤訊息
 msgid "error.weapon_locked"

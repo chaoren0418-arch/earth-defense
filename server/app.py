@@ -55,14 +55,18 @@ from pathlib import Path
 import balance
 import community
 import google_auth
+import ops
 import progression
 import social
 
 API_VERSION = "1"
+SERVER_VERSION = "0.5.0"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
 DEFAULT_PACKS = Path(__file__).resolve().parent.parent / "dist" / "packs"
 MAX_BODY = 64 * 1024
 NICKNAME_MAX = 12
+# 登入憑證的有效天數；過期後遊戲會自動用裝置 ID 或 Google 重新登入
+TOKEN_DAYS = 90
 
 
 def default_profile(player_id: str, nickname: str) -> dict:
@@ -139,7 +143,12 @@ class Store:
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()  # 社交模組（social.py）會在同一把鎖裡再讀寫存檔
         self._db = sqlite3.connect(self.path, check_same_thread=False)
-        self._db.execute("PRAGMA journal_mode=WAL") if self.path != ":memory:" else None
+        if self.path != ":memory:":
+            # WAL：讀寫可以同時進行；synchronous=NORMAL：每次寫入不用等硬碟同步，伺服器程式當掉不會遺失資料，
+            # 只有整台主機突然斷電時可能少掉最後幾筆（每天的備份另外保護）
+            self._db.execute("PRAGMA journal_mode=WAL")
+            self._db.execute("PRAGMA synchronous=NORMAL")
+        self._db.execute("PRAGMA busy_timeout=5000")
         self._db.executescript(
             """
             CREATE TABLE IF NOT EXISTS players (
@@ -189,7 +198,30 @@ class Store:
             );
             """
         )
+        self._db.executescript(ops.SCHEMA)
+        self._db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)", (str(ops.SCHEMA_VERSION),))
         self._db.commit()
+
+    # --- 封鎖（營運工具 server/admin.py 使用）----------------------------------
+
+    def ban(self, player_id: str, reason: str) -> None:
+        with self._lock:
+            self._db.execute("INSERT OR REPLACE INTO bans (player_id, reason, created_at) VALUES (?, ?, ?)", (player_id, reason, time.time()))
+            self._db.execute("DELETE FROM tokens WHERE player_id = ?", (player_id,))
+            self._db.commit()
+
+    def unban(self, player_id: str) -> None:
+        with self._lock:
+            self._db.execute("DELETE FROM bans WHERE player_id = ?", (player_id,))
+            self._db.commit()
+
+    def is_banned(self, player_id: str) -> bool:
+        with self._lock:
+            return self._db.execute("SELECT 1 FROM bans WHERE player_id = ?", (player_id,)).fetchone() is not None
+
+    def ping(self) -> bool:
+        with self._lock:
+            return self._db.execute("SELECT 1").fetchone() == (1,)
 
     @staticmethod
     def _hash(token: str) -> str:
@@ -201,6 +233,8 @@ class Store:
             now = time.time()
             if row:
                 player_id, profile = row[0], upgrade_profile(json.loads(row[1]))
+                if self.is_banned(player_id):
+                    raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
             else:
                 player_id = "p-" + secrets.token_hex(8)
                 profile = default_profile(player_id, clean_nickname(nickname))
@@ -237,9 +271,12 @@ class Store:
             self._db.commit()
 
     def player_for_token(self, token: str) -> str | None:
+        """有效（沒過期）的登入憑證對應的玩家。"""
         with self._lock:
-            row = self._db.execute("SELECT player_id FROM tokens WHERE token_hash = ?", (self._hash(token),)).fetchone()
-            return row[0] if row else None
+            row = self._db.execute("SELECT player_id, created_at FROM tokens WHERE token_hash = ?", (self._hash(token),)).fetchone()
+            if not row or row[1] < time.time() - TOKEN_DAYS * 86400:
+                return None
+            return row[0]
 
     def get_profile(self, player_id: str) -> dict:
         with self._lock:
@@ -603,10 +640,43 @@ class Handler(BaseHTTPRequestHandler):
             return None
         return self.store.player_for_token(auth[len("Bearer "):].strip())
 
+    def client_ip(self) -> str:
+        """有設 --trust-proxy（伺服器在反向代理後面）時用代理轉過來的 IP，否則用連線的 IP。"""
+        if getattr(self.server, "trust_proxy", False):
+            fwd = self.headers.get("X-Forwarded-For", "")
+            if fwd:
+                return fwd.split(",")[-1].strip()
+        return self.client_address[0]
+
+    def _limit(self, path: str) -> None:
+        limits = getattr(self.server, "limits", None)
+        if not limits:
+            return
+        if path.startswith("/api/v1/auth/"):
+            limiter, key = limits["auth"], "ip:" + self.client_ip()
+        elif path.startswith("/packs/"):
+            limiter, key = limits["packs"], "ip:" + self.client_ip()
+        else:
+            auth = self.headers.get("Authorization", "")
+            limiter, key = limits["api"], ("t:" + self._hash_token(auth)) if auth else "ip:" + self.client_ip()
+        ok, wait = limiter.allow(key)
+        if not ok:
+            self._retry_after = max(1, int(wait + 0.999))
+            raise ApiError(HTTPStatus.TOO_MANY_REQUESTS, "rate_limited", "請求太頻繁，請稍後再試")
+
+    @staticmethod
+    def _hash_token(auth: str) -> str:
+        return hashlib.sha256(auth.encode()).hexdigest()[:24]
+
     def _dispatch(self, method: str):
+        started = time.monotonic()
+        path, _, qs = self.path.partition("?")
+        self._status = 0
+        self._retry_after = 0
+        self._pid = ""
         try:
-            path, _, qs = self.path.partition("?")
             self.query = {k: v[-1] for k, v in urllib.parse.parse_qs(qs).items()}
+            self._limit(path)
             if method == "GET" and path.startswith("/packs/"):
                 self._send_pack(path[len("/packs/"):])
                 return
@@ -623,7 +693,16 @@ class Handler(BaseHTTPRequestHandler):
         except google_auth.GoogleAuthError as e:
             self._send(HTTPStatus.UNAUTHORIZED, {"error": e.code, "message": e.message})
         except Exception as e:  # noqa: BLE001 - 不讓伺服器因單一請求掛掉
-            self._send(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "internal", "message": str(e)})
+            # 錯誤細節只記在伺服器的紀錄裡，不回給遊戲（避免洩漏內部資訊）
+            log = getattr(self.server, "request_log", None)
+            if log:
+                log.error(path, e)
+            self._send(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "internal", "message": "伺服器發生錯誤"})
+        finally:
+            log = getattr(self.server, "request_log", None)
+            if log and path not in ("/api/v1/health", "/api/v1/ready"):
+                log.write(method=method, path=path, status=self._status, ms=round((time.monotonic() - started) * 1000, 1),
+                          player=ops.short_hash(self._pid))
 
     def _send_pack(self, name: str):
         # 只允許 manifest.json 和 <英數字>.pck，避免讀到資料夾外的檔案
@@ -633,6 +712,7 @@ class Handler(BaseHTTPRequestHandler):
         if not path.is_file():
             raise ApiError(HTTPStatus.NOT_FOUND, "not_found", "沒有這個檔案")
         data = path.read_bytes()
+        self._status = 200
         self.send_response(HTTPStatus.OK)
         ctype = "application/json; charset=utf-8" if name.endswith(".json") else "application/octet-stream"
         self.send_header("Content-Type", ctype)
@@ -659,9 +739,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, status, payload: dict):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self._status = int(status)
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        if getattr(self, "_retry_after", 0):
+            self.send_header("Retry-After", str(self._retry_after))
         self.end_headers()
         self.wfile.write(data)
 
@@ -672,11 +756,21 @@ class Handler(BaseHTTPRequestHandler):
         pid = self.store.player_for_token(auth[len("Bearer "):].strip())
         if pid is None:
             raise ApiError(HTTPStatus.UNAUTHORIZED, "unauthorized", "登入已失效")
+        if self.store.is_banned(pid):
+            raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
+        self._pid = pid
         return pid
 
 
 def r_health(h: Handler, _body):
-    return HTTPStatus.OK, {"ok": True, "api_version": API_VERSION, "max_stage": balance.max_stage()}
+    return HTTPStatus.OK, {"ok": True, "api_version": API_VERSION, "max_stage": balance.max_stage(), "version": SERVER_VERSION}
+
+
+def r_ready(h: Handler, _body):
+    """給負載平衡器或監控用：資料庫可以讀寫才算準備好。"""
+    if not h.store.ping():
+        raise ApiError(HTTPStatus.SERVICE_UNAVAILABLE, "db_unavailable", "資料庫無法使用")
+    return HTTPStatus.OK, {"ok": True}
 
 
 def r_guest(h: Handler, body):
@@ -810,6 +904,8 @@ def r_google(h: Handler, body):
             created = True
         h.store.link_google(key, pid)
         h.store.update_profile(pid, lambda p: p.setdefault("linked", {}).update(google=True))
+    if h.store.is_banned(pid):
+        raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
     token = h.store.issue_token(pid)
     return HTTPStatus.OK, {"token": token, "profile": h.store.get_profile(pid), "created": created}
 
@@ -974,6 +1070,7 @@ def r_account_delete(h: Handler, body):
 
 ROUTES = {
     ("GET", "/api/v1/health"): r_health,
+    ("GET", "/api/v1/ready"): r_ready,
     ("POST", "/api/v1/auth/guest"): r_guest,
     ("GET", "/api/v1/profile"): r_get_profile,
     ("PUT", "/api/v1/profile"): r_put_profile,
@@ -1025,7 +1122,19 @@ def make_server(host: str, port: int, db_path: str | Path, verbose: bool = False
     httpd.google_jwks = google_auth.JwksCache()
     httpd.verbose = verbose
     httpd.packs_dir = str(packs_dir)
+    httpd.trust_proxy = False
+    httpd.request_log = None
+    httpd.limits = make_limits()
     return httpd
+
+
+def make_limits(auth_per_min: float = 30, api_per_sec: float = 20, packs_per_min: float = 60) -> dict:
+    """預設限流：登入每個 IP 每分鐘 30 次（可以瞬間 30 次）、一般 API 每個玩家每秒 20 次（瞬間 60 次）、語言包每分鐘 60 次。"""
+    return {
+        "auth": ops.RateLimiter(auth_per_min / 60.0, auth_per_min),
+        "api": ops.RateLimiter(api_per_sec, api_per_sec * 3),
+        "packs": ops.RateLimiter(packs_per_min / 60.0, max(10.0, packs_per_min / 6)),
+    }
 
 
 def main():
@@ -1041,10 +1150,21 @@ def main():
                         help="只給自動測試用：開放 /api/v1/test/progress。正式環境不要開")
     parser.add_argument("--google-test-jwks", default="",
                         help="只給自動測試用：用這個檔案裡的金鑰驗 Google token，不連 Google")
+    parser.add_argument("--trust-proxy", action="store_true", default=os.environ.get("EARTH_DEFENSE_TRUST_PROXY") == "1",
+                        help="伺服器在反向代理（例如 Caddy、nginx）後面時開啟，限流才會用玩家真正的 IP")
+    parser.add_argument("--log", choices=["json", "off"], default=os.environ.get("EARTH_DEFENSE_LOG", "json"),
+                        help="請求記錄：json（每個請求一行，印到標準輸出）或 off")
+    parser.add_argument("--auth-per-min", type=float, default=float(os.environ.get("EARTH_DEFENSE_AUTH_PER_MIN", "30")))
+    parser.add_argument("--api-per-sec", type=float, default=float(os.environ.get("EARTH_DEFENSE_API_PER_SEC", "20")))
     args = parser.parse_args()
+    if args.test_hooks or args.trust_client_time or args.google_test_jwks:
+        print("警告：開了測試用旗標（--test-hooks／--trust-client-time／--google-test-jwks），正式環境不要開", flush=True)
     httpd = make_server(args.host, args.port, args.db, args.verbose, args.packs)
     httpd.trust_client_time = args.trust_client_time
     httpd.test_hooks = args.test_hooks
+    httpd.trust_proxy = args.trust_proxy
+    httpd.request_log = ops.RequestLog(enabled=args.log == "json")
+    httpd.limits = make_limits(args.auth_per_min, args.api_per_sec)
     if args.google_test_jwks:
         jwks = json.loads(Path(args.google_test_jwks).read_text(encoding="utf-8"))
         httpd.google_jwks = google_auth.JwksCache(fetch=lambda: (jwks, 3600.0))

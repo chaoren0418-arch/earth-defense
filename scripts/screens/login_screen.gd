@@ -69,6 +69,9 @@ func _on_start() -> void:
 	_status.text = I18n.t("login.signing_in")
 	await AccountService.login(_name_edit.text)
 	_status.text = AccountService.status_text()
+	if not AccountService.logged_in:
+		_start_button.disabled = false
+		return
 	GameFlow.goto_lobby()
 
 
