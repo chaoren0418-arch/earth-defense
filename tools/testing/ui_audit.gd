@@ -208,6 +208,9 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 			var opts: Array = battle.picker._options
 			var idx: int = TestBot.pick(opts, battle.skill_levels)
 			if shot_pick != "" and pick_shot == "":
+				# 卡片有彈出動畫（第九階段），等動畫跑完再截圖
+				for k in 40:
+					await process_frame
 				pick_shot = await _shot(shot_pick)
 			var cards: Array = []
 			for c in battle.picker._cards_box.get_children():
