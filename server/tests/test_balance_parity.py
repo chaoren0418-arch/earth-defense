@@ -76,6 +76,20 @@ class BalanceParityTest(unittest.TestCase):
                     self.assertEqual(g["kinds"], p["kinds"])
                     self.assertAlmostEqual(g["min_seconds"], balance.challenge_min_seconds(info), places=6)
 
+    def test_raids_match(self):
+        for g in self.dump["raids"]:
+            with self.subTest(seed=g["seed"], level=g["level"], phase=g["phase"]):
+                info = balance.raid_info(g["seed"], g["level"], g["phase"])
+                self.assertEqual(g["info"], info)
+                p = balance.raid_params(info)
+                self.assertEqual(g["hps"], p["hps"])
+                self.assertEqual(g["kinds"], p["kinds"])
+                self.assertEqual(g["chests"], p["chests"])
+                self.assertAlmostEqual(g["expected"], balance.raid_expected_damage(g["level"]), places=3)
+                self.assertEqual(g["hp"], balance.raid_hp(g["level"], 3))
+                self.assertEqual(g["kill"], balance.raid_rewards(g["level"], "kill", True))
+                self.assertEqual(g["expire"], balance.raid_rewards(g["level"], "expire", False, 0.37))
+
 
 if __name__ == "__main__":
     unittest.main()

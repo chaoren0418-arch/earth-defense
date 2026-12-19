@@ -14,7 +14,8 @@ extends RefCounted
 ##   專屬類 signature：sig_<武器>，只在帶那把武器時出現，強化武器專長；第 3 級覺醒（見 WeaponDB）
 ## 名稱與說明在 i18n/strings.csv（skill.<id>.name / .desc，{value} 換成這張卡的數值）。
 
-const RARITIES: Array[String] = ["green", "blue", "purple", "red", "gold"]
+## 由低到高：綠（高級）＜藍（稀有）＜紅（英雄）＜紫（史詩）＜金（傳說），REN 2026-12-19 決定紫高於紅。
+const RARITIES: Array[String] = ["green", "blue", "red", "purple", "gold"]
 const RARITY_COLORS := {
 	"green": Color(0.35, 0.85, 0.4),
 	"blue": Color(0.3, 0.6, 1.0),

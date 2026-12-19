@@ -36,7 +36,7 @@ PLACEHOLDER_RE = re.compile(r"\{([a-z_]+)\}")
 # 程式裡寫死的 key：I18n.t("lobby.start")、I18n.tn("lobby.stage_cells", n)
 CODE_KEY_RE = re.compile(r"""\b(?:I18n\.t|I18n\.tn|tr|tr_n)\(\s*"([a-z0-9_.]*[a-z0-9_])"\s*[,)]""")
 # 由資料組出來的 key：I18n.t("damage." + type) 或 "weapon.%s.name" % id
-CODE_PREFIX_RE = re.compile(r"""\b(?:I18n\.t|I18n\.tn)\(\s*"([a-z0-9_.]+\.)"\s*\+""")
+CODE_PREFIX_RE = re.compile(r"""\b(?:I18n\.t|I18n\.tn)\(\s*"([a-z0-9_.]+[._])"\s*\+""")
 # 其他寫在程式裡、剛好等於某個 key 的字串（例：狀態文字的 key 存在變數裡再翻譯）
 LITERAL_RE = re.compile(r'"([a-z0-9_]+(?:\.[a-z0-9_]+)+)"')
 CODE_FORMAT_RE = re.compile(r'"([a-z0-9_]+(?:\.[a-z0-9_]+)*\.%s(?:\.[a-z0-9_]+)*)"')
@@ -72,6 +72,11 @@ def po_escape(s: str) -> str:
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
+# 原文語系：所有字串一定要有繁體中文。其他語系缺的字先用繁中頂替（REN 2026-12-19：先做繁中版、
+# 翻譯之後交給 Muse），檢查時列為警告、不算錯誤。翻譯規則見 i18n/TRANSLATION_GUIDE.md。
+SOURCE = "zh_TW"
+
+
 def render_po(locale: str, cfg: dict, entries: dict) -> tuple[str, list[str]]:
     plural = cfg["plural"]
     forms = plural["forms"]
@@ -95,7 +100,9 @@ def render_po(locale: str, cfg: dict, entries: dict) -> tuple[str, list[str]]:
             text = e["rows"][""].get(locale, "")
             if not text:
                 missing.append(key)
-                continue
+                text = e["rows"][""].get(SOURCE, "") if locale != SOURCE else ""
+                if not text:
+                    continue
             out += [f'msgid "{po_escape(key)}"', f'msgstr "{po_escape(text)}"', ""]
         else:
             values = []
@@ -104,7 +111,12 @@ def render_po(locale: str, cfg: dict, entries: dict) -> tuple[str, list[str]]:
                 values.append(row.get(locale, "") if row else "")
             if not all(values):
                 missing.append(key)
-                continue
+                if locale == SOURCE:
+                    continue
+                src = e["rows"].get("other") or next(iter(e["rows"].values()))
+                values = [v or src.get(SOURCE, "") for v in values]
+                if not all(values):
+                    continue
             out += [f'msgid "{po_escape(key)}"', f'msgid_plural "{po_escape(key)}.plural"']
             out += [f'msgstr[{i}] "{po_escape(v)}"' for i, v in enumerate(values)]
             out.append("")
@@ -149,20 +161,24 @@ def main() -> int:
     en_ph = {}
     for key, e in entries.items():
         for form, row in e["rows"].items():
-            en_ph[(key, form)] = set(PLACEHOLDER_RE.findall(row.get(loc["fallback"], "")))
+            ref = row.get(SOURCE, "") or (e["rows"].get("other") or {}).get(SOURCE, "")
+            en_ph[(key, form)] = set(PLACEHOLDER_RE.findall(ref))
 
     for locale in loc["shipped"]:
         if locale not in columns:
             errors.append(f"上架語系 {locale} 在 strings.csv 沒有欄位")
             continue
         po_text, missing = render_po(locale, loc["locales"][locale], entries)
-        for key in missing:
-            errors.append(f"{locale}: 缺翻譯 {key}")
+        if locale == SOURCE:
+            for key in missing:
+                errors.append(f"{locale}: 缺原文 {key}")
+        elif missing:
+            warnings.append(f"{locale}: {len(missing)} 個字串還沒翻譯，先顯示繁中（{', '.join(sorted(missing)[:3])}…）")
         for key, e in entries.items():
             for form, row in e["rows"].items():
                 text = row.get(locale, "")
                 if text and set(PLACEHOLDER_RE.findall(text)) != en_ph[(key, form)]:
-                    errors.append(f"{locale}: {key}{'[' + form + ']' if form else ''} 佔位符和英文不一致")
+                    errors.append(f"{locale}: {key}{'[' + form + ']' if form else ''} 佔位符和繁中原文不一致")
         path = PO_DIR / f"{locale}.po"
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != po_text + "\n":

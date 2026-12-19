@@ -86,6 +86,9 @@ func _next_job() -> void:
 	flow.battle_weapon = _job["weapon"]
 	flow.battle_turret_level = _job["level"]
 	flow.battle_weapon_level = _job["wlevel"]
+	# 團隊討伐模擬：-- raid=1 時每關改打同等級的討伐（固定秒數，記錄總傷害）
+	flow.battle_raid = Balance.raid_info("sim-%d-%d" % [_job["stage"], _job["seed"]], _job["stage"]) if _cfg.get("raid", "") == "1" else {}
+	flow.battle_challenge = {}
 	_battle = (load("res://scenes/battle.tscn") as PackedScene).instantiate()
 	_battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, _battle.skill_levels)
 	root.add_child(_battle)
@@ -118,5 +121,6 @@ func _report() -> void:
 		"cards": _battle.cards_drawn, "remaining": _battle.chain.remaining(),
 		"total": _battle.chain.total_cells, "max_danger": snappedf(_max_danger, 0.001),
 		"skills": _battle.skill_levels,
+		"damage": _battle.damage_total,
 	}
 	print("SIM ", JSON.stringify(out))

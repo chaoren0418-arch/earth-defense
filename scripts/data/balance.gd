@@ -637,3 +637,87 @@ static func challenge_params(info: Dictionary) -> Dictionary:
 
 static func challenge_min_seconds(info: Dictionary) -> float:
 	return min_clear_seconds(int(info["stage"]), "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+
+
+# --- 團隊討伐（非同步：隊員各自打，傷害加到同一條血條）------------------------------
+## 等級、血量、機制、傷害上限、獎勵都以伺服器（server/balance.py 同名函式）為準；
+## 遊戲端用同一套公式，只為了畫出同樣的怪物鏈和顯示獎勵。
+
+static func raid_config() -> Dictionary:
+	return config()["raid"]
+
+
+static func raid_info(seed_text: String, level: int, phase := 1) -> Dictionary:
+	var c := raid_config()
+	level = clampi(level, 1, max_stage())
+	var pool: Array = c["layouts"]
+	var lay := String(pool[fnv1a32("raid-l|" + seed_text) % pool.size()])
+	var unlocked: Array = []
+	for id in config()["mechanics"]["order"]:
+		if level >= int(mechanic(String(id))["from"]):
+			unlocked.append(String(id))
+	var mechs: Array = []
+	var h := fnv1a32("raid-m|" + seed_text)
+	for k in mini(int(c["mechanics"]), unlocked.size()):
+		var left: Array = unlocked.filter(func(x: String) -> bool: return not mechs.has(x))
+		mechs.append(String(left[(h >> (k * 5)) % left.size()]))
+	if phase >= 2 and not mechs.has(String(c["phase2_mechanic"])):
+		mechs.append(String(c["phase2_mechanic"]))
+	return {"seed": seed_text, "level": level, "layout": lay, "mechanics": mechs, "phase": phase}
+
+
+static func raid_params(info: Dictionary) -> Dictionary:
+	var c := raid_config()
+	var level := int(info["level"])
+	var p := stage_params(level, "normal", {"layout": info["layout"], "mechanics": info["mechanics"]})
+	var base_hps: Array = p["hps"]
+	var n := base_hps.size()
+	var hps: Array = []
+	var kinds: Array = []
+	var chests: Array = []
+	var base_sum := 0
+	for v in base_hps:
+		base_sum += int(v)
+	for r in int(c["cells_x"]):
+		for v in base_hps:
+			hps.append(_round_half_even(float(v) * (1.0 + 0.15 * r)))
+		for k in p["kinds"]:
+			kinds.append("normal" if k == "boss" else String(k))
+		for i in p["chests"]:
+			if int(i) + r * n != 0:
+				chests.append(int(i) + r * n)
+	kinds[0] = "boss"
+	hps[0] = maxi(1, _round_half_even(float(base_sum) / n * float(c["boss_hp_x"])))
+	p["cells"] = hps.size()
+	p["hps"] = hps
+	p["kinds"] = kinds
+	p["chests"] = chests
+	p["checkpoint"] = false
+	p["boss"] = true
+	p["raid"] = true
+	return p
+
+
+static func raid_expected_damage(level: int) -> float:
+	var p := stage_params(maxi(1, level), "normal")
+	var total := 0
+	for v in p["hps"]:
+		total += int(v)
+	return float(raid_config()["expected_damage_x"]) * total
+
+
+static func raid_hp(level: int, members: int) -> int:
+	var c := raid_config()
+	var m := maxi(int(c["min_members"]), members)
+	return _round_half_even(raid_expected_damage(level) * int(c["attempts_per_day"]) * int(c["days"]) * m * float(c["fill"]))
+
+
+static func raid_rewards(level: int, outcome: String, top: bool, progress := 1.0) -> Dictionary:
+	var r: Dictionary = raid_config()["rewards"]
+	var base: Dictionary = r["kill" if outcome == "kill" else "expire"]
+	var items: Dictionary = base.get("items", {}).duplicate()
+	if top and outcome == "kill":
+		for k in r["top"]["items"]:
+			items[k] = int(items.get(k, 0)) + int(r["top"]["items"][k])
+	var ratio := 1.0 if outcome == "kill" else clampf(progress, 0.2, 1.0)
+	return {"gold": _round_half_even(first_clear_gold(level) * float(base["gold_x"]) * ratio), "gems": int(base.get("gems", 0)), "items": items}

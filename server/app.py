@@ -46,6 +46,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import balance
+import google_auth
+import social
 
 API_VERSION = "1"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
@@ -126,7 +128,7 @@ class Store:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()  # 社交模組（social.py）會在同一把鎖裡再讀寫存檔
         self._db = sqlite3.connect(self.path, check_same_thread=False)
         self._db.execute("PRAGMA journal_mode=WAL") if self.path != ":memory:" else None
         self._db.executescript(
@@ -151,6 +153,11 @@ class Store:
                 weapon TEXT NOT NULL,
                 started_at REAL NOT NULL,
                 used INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE IF NOT EXISTS google_links (
+                sub_hash TEXT PRIMARY KEY,
+                player_id TEXT UNIQUE NOT NULL,
+                linked_at REAL NOT NULL
             );
             CREATE TABLE IF NOT EXISTS battles (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -189,6 +196,26 @@ class Store:
             )
             self._db.commit()
             return token, profile
+
+    def issue_token(self, player_id: str) -> str:
+        with self._lock:
+            token = secrets.token_urlsafe(32)
+            self._db.execute("INSERT INTO tokens (token_hash, player_id, created_at) VALUES (?, ?, ?)",
+                             (self._hash(token), player_id, time.time()))
+            self._db.commit()
+            return token
+
+    def google_player(self, sub_hash: str) -> str | None:
+        with self._lock:
+            row = self._db.execute("SELECT player_id FROM google_links WHERE sub_hash = ?", (sub_hash,)).fetchone()
+            return row[0] if row else None
+
+    def link_google(self, sub_hash: str, player_id: str) -> None:
+        with self._lock:
+            if self._db.execute("SELECT 1 FROM google_links WHERE player_id = ?", (player_id,)).fetchone():
+                raise ApiError(HTTPStatus.CONFLICT, "already_linked", "這個帳號已經綁定別的 Google 帳號")
+            self._db.execute("INSERT INTO google_links (sub_hash, player_id, linked_at) VALUES (?, ?, ?)", (sub_hash, player_id, time.time()))
+            self._db.commit()
 
     def player_for_token(self, token: str) -> str | None:
         with self._lock:
@@ -520,6 +547,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_PUT(self):
         self._dispatch("PUT")
 
+    def bearer_player(self) -> str | None:
+        """有帶有效登入就回傳玩家 ID，沒有就 None（不丟錯）。"""
+        auth = self.headers.get("Authorization", "")
+        if not auth.startswith("Bearer "):
+            return None
+        return self.store.player_for_token(auth[len("Bearer "):].strip())
+
     def _dispatch(self, method: str):
         try:
             path = self.path.split("?")[0]
@@ -534,6 +568,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(status, payload)
         except ApiError as e:
             self._send(e.status, {"error": e.code, "message": e.message})
+        except social.SocialError as e:
+            self._send(e.status, {"error": e.code, "message": e.message})
+        except google_auth.GoogleAuthError as e:
+            self._send(HTTPStatus.UNAUTHORIZED, {"error": e.code, "message": e.message})
         except Exception as e:  # noqa: BLE001 - 不讓伺服器因單一請求掛掉
             self._send(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "internal", "message": str(e)})
 
@@ -699,6 +737,102 @@ def r_shop_buy(h: Handler, body):
     return HTTPStatus.OK, {"profile": profile, "bought": holder}
 
 
+def _now(h: Handler) -> float:
+    return getattr(h.server, "clock", time.time)()
+
+
+def r_google(h: Handler, body):
+    """Google 登入。已綁定 → 登入那個帳號；有帶訪客登入 → 綁定到目前帳號；都沒有 → 建新帳號。"""
+    ids = getattr(h.server, "google_client_ids", [])
+    if not ids:
+        raise ApiError(HTTPStatus.SERVICE_UNAVAILABLE, "google_not_configured", "伺服器還沒設定 Google 登入")
+    claims = google_auth.verify_id_token(str(body.get("id_token", "")), ids, h.server.google_jwks, _now(h))
+    key = google_auth.sub_key(claims["sub"])
+    pid = h.store.google_player(key)
+    created = False
+    if pid is None:
+        pid = h.bearer_player()
+        if pid is None:
+            _token, profile = h.store.login_guest("google-" + key[:40], body.get("nickname", ""))
+            pid = profile["player_id"]
+            created = True
+        h.store.link_google(key, pid)
+        h.store.update_profile(pid, lambda p: p.setdefault("linked", {}).update(google=True))
+    token = h.store.issue_token(pid)
+    return HTTPStatus.OK, {"token": token, "profile": h.store.get_profile(pid), "created": created}
+
+
+def r_test_progress(h: Handler, body):
+    """只給自動測試用（--test-hooks）：直接設定自己的普通難度進度和砲台等級。正式環境不會有這個 API。"""
+    if not getattr(h.server, "test_hooks", False):
+        raise ApiError(HTTPStatus.NOT_FOUND, "not_found", "沒有這個 API")
+    n = max(0, min(int(body.get("normal", 0)), balance.max_stage()))
+    def change(p):
+        p["progress"]["normal"] = n
+        p["turret_level"] = balance.expected_turret_level(n)
+
+    profile = h.store.update_profile(h.player_id(), change)
+    return HTTPStatus.OK, {"profile": profile}
+
+
+def r_social(h: Handler, _body):
+    return HTTPStatus.OK, h.social.overview(h.player_id(), _now(h))
+
+
+def r_social_do(h: Handler, action):
+    pid = h.player_id()
+    out = action(h.social, pid)
+    return HTTPStatus.OK, {"ok": True, "result": out}
+
+
+def r_raid_battle(h: Handler, body):
+    pid = h.player_id()
+    weapon = str(body.get("weapon", ""))
+    profile = h.store.get_profile(pid)
+    if weapon not in owned(profile):
+        raise ApiError(HTTPStatus.CONFLICT, "weapon_locked", "還沒有這把武器")
+
+    def spend(n: int):
+        def change(p):
+            if int(p.get("gems", 0)) < n:
+                raise ApiError(HTTPStatus.CONFLICT, "not_enough_gems", "寶石不夠")
+            p["gems"] = int(p["gems"]) - n
+        h.store.update_profile(pid, change)
+
+    out = h.social.begin_attempt(pid, str(body.get("raid_id", "")), weapon, bool(body.get("use_gems", False)), _now(h), spend)
+    out["profile"] = h.store.get_profile(pid)
+    return HTTPStatus.OK, out
+
+
+def r_raid_result(h: Handler, body):
+    pid = h.player_id()
+    try:
+        damage = max(0, int(body.get("damage", 0)))
+        duration = float(body.get("duration_sec", 0))
+    except (TypeError, ValueError):
+        raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
+    profile = h.store.get_profile(pid)
+    row = h.social._one("SELECT weapon FROM raid_sessions WHERE id = ? AND player_id = ?", (str(body.get("battle_id", "")), pid))
+    weapon = row[0] if row else ""
+    power = balance.power_level(int(profile.get("turret_level", 1)), int(profile["weapons"].get(weapon, {}).get("level", 1)))
+    out = h.social.finish_attempt(pid, str(body.get("battle_id", "")), damage, duration, _now(h), power)
+    return HTTPStatus.OK, out
+
+
+def r_raid_claim(h: Handler, body):
+    pid = h.player_id()
+    reward = h.social.claim(pid, str(body.get("raid_id", "")), _now(h))
+    new_weapons: list = []
+
+    def change(p):
+        p["gold"] = int(p.get("gold", 0)) + int(reward["gold"])
+        p["gems"] = int(p.get("gems", 0)) + int(reward["gems"])
+        add_items(p, reward["items"])
+
+    profile = h.store.update_profile(pid, change)
+    return HTTPStatus.OK, {"reward": reward, "new_weapons": new_weapons, "profile": profile}
+
+
 ROUTES = {
     ("GET", "/api/v1/health"): r_health,
     ("POST", "/api/v1/auth/guest"): r_guest,
@@ -712,14 +846,35 @@ ROUTES = {
     ("GET", "/api/v1/shop"): r_shop,
     ("POST", "/api/v1/shop/buy"): r_shop_buy,
     ("POST", "/api/v1/items/open"): r_open_item,
+    ("POST", "/api/v1/auth/google"): r_google,
+    ("GET", "/api/v1/social"): r_social,
+    ("POST", "/api/v1/test/progress"): r_test_progress,
+    ("POST", "/api/v1/friends/add"): lambda h, b: r_social_do(h, lambda s, pid: s.add_friend(pid, b.get("code"))),
+    ("POST", "/api/v1/friends/accept"): lambda h, b: r_social_do(h, lambda s, pid: s.accept_friend(pid, str(b.get("player_id", "")))),
+    ("POST", "/api/v1/friends/remove"): lambda h, b: r_social_do(h, lambda s, pid: s.remove_friend(pid, str(b.get("player_id", "")))),
+    ("POST", "/api/v1/guilds/create"): lambda h, b: r_social_do(h, lambda s, pid: s.create_guild(pid, b.get("name"))),
+    ("POST", "/api/v1/guilds/join"): lambda h, b: r_social_do(h, lambda s, pid: s.join_guild(pid, b.get("code"))),
+    ("POST", "/api/v1/guilds/leave"): lambda h, b: r_social_do(h, lambda s, pid: s.leave_guild(pid)),
+    ("POST", "/api/v1/parties/create"): lambda h, b: r_social_do(h, lambda s, pid: s.create_party(pid)),
+    ("POST", "/api/v1/parties/join"): lambda h, b: r_social_do(h, lambda s, pid: s.join_party(pid, b.get("code"))),
+    ("POST", "/api/v1/parties/invite"): lambda h, b: r_social_do(h, lambda s, pid: s.invite_party(pid, str(b.get("player_id", "")))),
+    ("POST", "/api/v1/parties/accept"): lambda h, b: r_social_do(h, lambda s, pid: s.accept_party(pid, str(b.get("party_id", "")))),
+    ("POST", "/api/v1/parties/leave"): lambda h, b: r_social_do(h, lambda s, pid: s.leave_party(pid)),
+    ("POST", "/api/v1/raids/start"): lambda h, b: r_social_do(h, lambda s, pid: s.start_raid(pid, str(b.get("group", "party")), _now(h))),
+    ("POST", "/api/v1/raids/battle"): r_raid_battle,
+    ("POST", "/api/v1/raids/result"): r_raid_result,
+    ("POST", "/api/v1/raids/claim"): r_raid_claim,
 }
 
 
 def make_server(host: str, port: int, db_path: str | Path, verbose: bool = False,
                 packs_dir: str | Path = DEFAULT_PACKS) -> ThreadingHTTPServer:
     store = Store(db_path)
-    handler = type("BoundHandler", (Handler,), {"store": store})
+    handler = type("BoundHandler", (Handler,), {"store": store, "social": social.Social(store)})
     httpd = ThreadingHTTPServer((host, port), handler)
+    # Google 登入：允許的 OAuth 用戶端 ID（REN 的 Google Cloud 專案建立後填入）；金鑰快取可在測試時替換
+    httpd.google_client_ids = [x.strip() for x in os.environ.get("EARTH_DEFENSE_GOOGLE_CLIENT_IDS", "").split(",") if x.strip()]
+    httpd.google_jwks = google_auth.JwksCache()
     httpd.verbose = verbose
     httpd.packs_dir = str(packs_dir)
     return httpd
@@ -734,9 +889,17 @@ def main():
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--trust-client-time", action="store_true",
                         help="只給自動測試用：過關時間改信任遊戲回報的秒數（快轉測試時真實時間太短）。正式環境不要開")
+    parser.add_argument("--test-hooks", action="store_true",
+                        help="只給自動測試用：開放 /api/v1/test/progress。正式環境不要開")
+    parser.add_argument("--google-test-jwks", default="",
+                        help="只給自動測試用：用這個檔案裡的金鑰驗 Google token，不連 Google")
     args = parser.parse_args()
     httpd = make_server(args.host, args.port, args.db, args.verbose, args.packs)
     httpd.trust_client_time = args.trust_client_time
+    httpd.test_hooks = args.test_hooks
+    if args.google_test_jwks:
+        jwks = json.loads(Path(args.google_test_jwks).read_text(encoding="utf-8"))
+        httpd.google_jwks = google_auth.JwksCache(fetch=lambda: (jwks, 3600.0))
     print(f"地球保衛戰伺服器啟動：http://{args.host}:{args.port}  資料庫：{args.db}", flush=True)
     try:
         httpd.serve_forever()

@@ -87,7 +87,7 @@ func _make_card(id: String, rarity: String, current_level: int, index: int) -> B
 	var flat := StyleBoxFlat.new()
 	flat.bg_color = color.darkened(0.72)
 	flat.border_color = color
-	flat.set_border_width_all(8 if rarity == "gold" or rarity == "red" else 6)
+	flat.set_border_width_all(8 if rarity == "gold" or rarity == "purple" else 6)
 	flat.set_corner_radius_all(24)
 	if rarity == "gold":
 		flat.shadow_color = Color(1.0, 0.8, 0.2, 0.45)
