@@ -15,8 +15,23 @@ mkdir -p "$ROOT/build/web" && touch "$ROOT/build/.gdignore"
 rm -f "$ROOT/build/web/"*
 cp "$ROOT/tools/web/export_presets.cfg" "$ROOT/export_presets.cfg"
 "$GODOT" --headless --path "$ROOT" --import >/dev/null 2>&1 || true
-"$GODOT" --headless --path "$ROOT" --export-release "Web" "$ROOT/build/web/index.html"
 VERSION=$(sed -n 's/^const VERSION := "\(.*\)"/\1/p' "$ROOT/scripts/game_config.gd")
+# 檔名帶版本號（earth-defense-<版本>.html/.js/.wasm/.pck）：瀏覽器和 GitHub Pages 會快取同名檔案，
+# 換了檔名，新版一定會重新下載。index.html 只是一個很小的轉址頁，指到這一版的檔名。
+NAME="earth-defense-$VERSION"
+"$GODOT" --headless --path "$ROOT" --export-release "Web" "$ROOT/build/web/$NAME.html"
+cat >"$ROOT/build/web/index.html" <<HTML
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球保衛戰</title>
+<script>location.replace("$NAME.html" + location.hash);</script>
+</head><body style="background:#05070f;color:#e8eefc;font-family:sans-serif;text-align:center;padding-top:40vh">
+<a style="color:#3db8ff" href="$NAME.html">地球保衛戰 v$VERSION</a>
+</body></html>
+HTML
 cp "$ROOT/tools/web/serve.py" "$ROOT/tools/web/README_WEB.txt" "$ROOT/build/web/"
 ZIP="$ROOT/build/earth-defense-web-$VERSION.zip"
 rm -f "$ZIP"

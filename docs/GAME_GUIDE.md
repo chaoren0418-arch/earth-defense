@@ -228,7 +228,7 @@
 
 ### 手機或電腦瀏覽器（網頁版，最簡單）
 
-直接打開 https://chaoren0418-arch.github.io/earth-defense/ （GitHub Pages，任何人有網址都能開）。右下角版本號應該是 v0.6.2；看到舊版就重新整理。進度存在那個瀏覽器裡。
+直接打開 https://chaoren0418-arch.github.io/earth-defense/ （GitHub Pages，任何人有網址都能開），會自動轉到這一版的網址（例如 earth-defense-0.6.2.html）。每一版的檔名都帶版本號，所以不會一直看到快取的舊版。右下角是版本號。進度存在那個瀏覽器裡。
 
 ### 電腦瀏覽器（自己開，不用網路）
 

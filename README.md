@@ -44,7 +44,7 @@
 
 ### 瀏覽器（網頁版）
 
-1. `GODOT=/path/to/godot tools/web/build_web.sh` 匯出到 `build/web/`，並打包成 `build/earth-defense-web-<版本>.zip`（需要 Godot 4.8 的網頁匯出範本）。
+1. `GODOT=/path/to/godot tools/web/build_web.sh` 匯出到 `build/web/`（檔名帶版本號，`index.html` 是轉址頁，避免瀏覽器快取舊版），並打包成 `build/earth-defense-web-<版本>.zip`（需要 Godot 4.8 的網頁匯出範本）。
 2. 在 `build/web/`（或解壓後的資料夾）執行 `python3 serve.py`，瀏覽器開 `http://localhost:8060`。直接雙擊 `index.html` 不能玩。
 3. 直式畫面，電腦上置中顯示；滑鼠點按鈕、按住拖曳或用 ← → 移動砲台。手機瀏覽器用手指拖曳。
 4. 用的是不需要多執行緒的版本，放到任何靜態網站主機都能跑（不需要特別的伺服器標頭）。
