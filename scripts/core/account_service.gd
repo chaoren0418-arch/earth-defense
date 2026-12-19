@@ -172,12 +172,13 @@ func begin_challenge(weapon_id: String) -> Dictionary:
 
 
 ## 回報戰鬥結果。回傳 {"gold", "gems", "shards": {武器: 數量}, "first_clear", "new_weapons", "practice"}。
-func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: float, weapon_id: String) -> Dictionary:
+func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: float, weapon_id: String, kills := 0) -> Dictionary:
 	if mode == "online" and _battle_id != "":
 		var res := await api.post_json("/api/v1/battles/result", {
 			"battle_id": _battle_id,
 			"cleared": cleared,
 			"duration_sec": duration_sec,
+			"kills": kills,
 		})
 		_battle_id = ""
 		if res["ok"]:
@@ -193,8 +194,8 @@ func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: 
 		return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "rejected": true}
 	if mode == "dev":
 		if battle_mode == "challenge":
-			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared)
-		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id)
+			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared, kills)
+		return PlayerData.apply_battle_result_local(stage, difficulty, cleared, weapon_id, kills)
 	return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "practice": true}
 
 
@@ -267,6 +268,84 @@ func report_raid(damage: int, duration_sec: float) -> Dictionary:
 		_go_offline_after_failure()
 		return {"error": "connection_lost"}
 	return {"error": String(res["data"].get("error", "server"))}
+
+
+# --- 每日任務、成就、七日登入 -----------------------------------------------
+
+## 最近一次的任務畫面內容（Progression.view 的格式）。連線時以伺服器為準。
+var missions: Dictionary = {}
+## 最近一次領到的獎勵 {gold, gems, items}。
+var last_claim: Dictionary = {}
+
+
+## 重新讀任務。連線時問伺服器；開發模式在本機算；離線時顯示本機最後的狀態（不能領）。
+func refresh_missions() -> String:
+	if mode == "online":
+		var res := await api.get_json("/api/v1/missions")
+		if res["ok"]:
+			missions = res["data"].get("missions", {})
+			return ""
+		if res["network_error"]:
+			_go_offline_after_failure()
+		else:
+			return String(res["data"].get("error", "server"))
+	missions = Progression.view(PlayerData.profile, Rules.today(), mode == "online")
+	return ""
+
+
+## 大廳紅點數字（用最近一次讀到的任務內容；開發模式即時算）。
+func missions_badge() -> int:
+	if mode == "dev":
+		return Progression.count_claimable(PlayerData.profile, Rules.today(), false)
+	if missions.is_empty():
+		return 0
+	var n := 0
+	for m in missions.get("daily", []):
+		n += 1 if bool(m.get("claimable", false)) else 0
+	for a in missions.get("achievements", []):
+		n += 1 if bool(a.get("claimable", false)) else 0
+	n += 1 if bool(missions.get("bonus", {}).get("claimable", false)) else 0
+	n += 0 if bool(missions.get("login", {}).get("claimed_today", true)) else 1
+	return n
+
+
+## 領獎 kind：daily、bonus、achievement、login。回傳錯誤代碼，成功是空字串（獎勵在 last_claim）。
+func claim_mission(kind: String, id := "") -> String:
+	last_claim = {}
+	if mode == "online":
+		var res := await api.post_json("/api/v1/missions/claim", {"kind": kind, "id": id})
+		if res["ok"]:
+			PlayerData.replace(res["data"].get("profile", {}))
+			missions = res["data"].get("missions", {})
+			last_claim = res["data"].get("claimed", {}).get("reward", {})
+			return ""
+		if res["network_error"]:
+			_go_offline_after_failure()
+			return "offline"
+		return String(res["data"].get("error", "server"))
+	if mode != "dev":
+		return "offline"
+	var p := PlayerData.profile
+	var day := Rules.today()
+	var out: Dictionary
+	match kind:
+		"daily":
+			out = Progression.claim_daily(p, id, day, false)
+		"bonus":
+			out = Progression.claim_bonus(p, day, false)
+		"achievement":
+			out = Progression.claim_achievement(p, id, false)
+		"login":
+			out = Progression.claim_login(p, day)
+		_:
+			out = {"error": "bad_mission"}
+	var err := String(out.get("error", ""))
+	if err == "":
+		last_claim = out.get("reward", {})
+		PlayerData.save_local()
+		PlayerData.changed.emit()
+	missions = Progression.view(p, day, false)
+	return err
 
 
 func upgrade_turret() -> String:

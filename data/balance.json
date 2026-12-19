@@ -513,5 +513,263 @@
         }
       }
     }
+  },
+  "missions": {
+    "daily": [
+      {
+        "id": "d_battle",
+        "stat": "battles",
+        "goal": 3,
+        "reward": {
+          "gold_x": 1.0
+        }
+      },
+      {
+        "id": "d_clear",
+        "stat": "clears",
+        "goal": 2,
+        "reward": {
+          "gold_x": 1.0,
+          "gems": 2
+        }
+      },
+      {
+        "id": "d_kills",
+        "stat": "kills",
+        "goal": 150,
+        "reward": {
+          "gold_x": 0.8,
+          "gems": 2
+        }
+      },
+      {
+        "id": "d_upgrade",
+        "stat": "upgrades",
+        "goal": 1,
+        "reward": {
+          "gold_x": 0.5,
+          "gems": 2
+        }
+      },
+      {
+        "id": "d_chest",
+        "stat": "chests",
+        "goal": 1,
+        "reward": {
+          "gems": 3
+        }
+      },
+      {
+        "id": "d_challenge",
+        "stat": "challenge_clears",
+        "goal": 1,
+        "unlock_stage": 5,
+        "reward": {
+          "gems": 5
+        }
+      },
+      {
+        "id": "d_raid",
+        "stat": "raid_attempts",
+        "goal": 1,
+        "unlock_stage": 10,
+        "online": true,
+        "reward": {
+          "gems": 5
+        }
+      }
+    ],
+    "daily_bonus": {
+      "need": 5,
+      "reward": {
+        "gems": 5,
+        "items": {
+          "chest_rare": 1
+        }
+      }
+    },
+    "login": [
+      {
+        "gold_x": 2.0
+      },
+      {
+        "gems": 10
+      },
+      {
+        "items": {
+          "chest_common": 1
+        }
+      },
+      {
+        "gold_x": 3.0
+      },
+      {
+        "gems": 15
+      },
+      {
+        "items": {
+          "chest_rare": 1
+        }
+      },
+      {
+        "gems": 30,
+        "items": {
+          "chest_epic": 1
+        }
+      }
+    ],
+    "achievements": [
+      {
+        "id": "a_stage",
+        "stat": "progress.normal",
+        "goals": [
+          10,
+          25,
+          50,
+          75,
+          100,
+          150,
+          200
+        ],
+        "gems": [
+          10,
+          20,
+          30,
+          40,
+          60,
+          80,
+          120
+        ]
+      },
+      {
+        "id": "a_hard",
+        "stat": "progress.hard",
+        "goals": [
+          10,
+          50,
+          100,
+          200
+        ],
+        "gems": [
+          20,
+          40,
+          80,
+          150
+        ]
+      },
+      {
+        "id": "a_hell",
+        "stat": "progress.hell",
+        "goals": [
+          10,
+          50,
+          100,
+          200
+        ],
+        "gems": [
+          30,
+          60,
+          120,
+          200
+        ],
+        "items_last": {
+          "chest_epic": 1
+        }
+      },
+      {
+        "id": "a_kills",
+        "stat": "kills",
+        "goals": [
+          1000,
+          5000,
+          20000,
+          100000
+        ],
+        "gems": [
+          10,
+          20,
+          40,
+          80
+        ]
+      },
+      {
+        "id": "a_weapons",
+        "stat": "weapons_owned",
+        "goals": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "gems": [
+          15,
+          30,
+          50,
+          100
+        ]
+      },
+      {
+        "id": "a_turret",
+        "stat": "turret_level",
+        "goals": [
+          25,
+          50,
+          100,
+          200,
+          400
+        ],
+        "gems": [
+          10,
+          20,
+          30,
+          50,
+          100
+        ]
+      },
+      {
+        "id": "a_chests",
+        "stat": "chests",
+        "goals": [
+          10,
+          50,
+          200
+        ],
+        "gems": [
+          10,
+          20,
+          40
+        ]
+      },
+      {
+        "id": "a_challenge",
+        "stat": "challenge_clears",
+        "goals": [
+          7,
+          30,
+          100
+        ],
+        "gems": [
+          15,
+          30,
+          60
+        ]
+      },
+      {
+        "id": "a_raid",
+        "stat": "raid_kills",
+        "goals": [
+          1,
+          10,
+          50
+        ],
+        "gems": [
+          20,
+          50,
+          100
+        ],
+        "online": true
+      }
+    ],
+    "kills_cap_x": 2.0
   }
 }

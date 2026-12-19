@@ -27,25 +27,7 @@ func _ready() -> void:
 
 
 static func default_profile() -> Dictionary:
-	var weapons := {}
-	for id in Balance.weapon_ids():
-		weapons[String(id)] = {"level": 1 if Balance.weapon_unlock_shards(String(id)) == 0 else 0, "shards": 0}
-	return {
-		"version": SAVE_VERSION,
-		"player_id": "",
-		"nickname": "",
-		"gold": 0,
-		"gems": 0,
-		"turret_level": 1,
-		"progress": {"normal": 0, "hard": 0, "hell": 0},
-		"weapons": weapons,
-		"items": {},
-		"selected_weapon": "cannon",
-		"shop": {"day": "", "bought": {}},
-		"challenge": {"day": "", "cleared": false},
-		"stats": {"battles": 0, "clears": 0},
-		"revision": 0,
-	}
+	return Rules.default_profile(SAVE_VERSION)
 
 
 func has_profile() -> bool:
@@ -221,14 +203,14 @@ func challenge_done_today() -> bool:
 	return Rules.challenge_done(profile, Rules.today())
 
 
-func apply_challenge_local(day: String, cleared: bool) -> Dictionary:
-	var result := Rules.apply_challenge(profile, day, cleared)
+func apply_challenge_local(day: String, cleared: bool, kills := 0) -> Dictionary:
+	var result := Rules.apply_challenge(profile, day, cleared, kills, Rules.today())
 	_touch()
 	return result
 
 
-func apply_battle_result_local(stage: int, difficulty: String, cleared: bool, weapon_id: String) -> Dictionary:
-	var result := Rules.apply_battle(profile, stage, difficulty, cleared, weapon_id)
+func apply_battle_result_local(stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0) -> Dictionary:
+	var result := Rules.apply_battle(profile, stage, difficulty, cleared, weapon_id, kills)
 	_touch()
 	return result
 

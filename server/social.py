@@ -417,6 +417,7 @@ class Social:
             outcome = "kill" if raid["state"] == "killed" else "expire"
             progress = 1.0 - raid["hp_left"] / max(1, raid["hp_max"])
             reward = balance.raid_rewards(raid["level"], outcome, int(mine[0]) >= int(top) and int(mine[0]) > 0, progress)
+            reward["outcome"] = outcome
             self.db.execute("INSERT INTO raid_claims (raid_id, player_id, claimed_at) VALUES (?, ?, ?)", (rid, pid, now))
             self.db.commit()
             return reward

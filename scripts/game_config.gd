@@ -2,6 +2,9 @@ class_name GameConfig
 extends RefCounted
 ## 全域共用的常數：畫面尺寸、玩家位置、碰撞層與技能上限。
 
+## 遊戲版本（登入畫面和設定頁顯示；Android 匯出的 version_name 也要一起改）。
+const VERSION := "0.4"
+
 const SCREEN_SIZE := Vector2(1080, 1920)
 
 ## 玩家固定在畫面下方的這條水平線上，只能左右移動。

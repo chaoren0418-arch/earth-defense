@@ -350,7 +350,7 @@ func _finish(cleared: bool) -> void:
 		result = await AccountService.report_raid(damage_total, elapsed)
 		hud.show_raid_result(damage_total, result)
 		return
-	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id)
+	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id, chain.killed)
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")
 	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())

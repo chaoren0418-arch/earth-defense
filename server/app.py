@@ -18,6 +18,8 @@ API（JSON）：
     GET  /api/v1/shop                    今天的商店品項與已買次數 → {day, offers}
     POST /api/v1/shop/buy                買一格 {slot} → {profile, bought}
     POST /api/v1/items/open              開背包裡的寶箱 {item} → {profile, opened}
+    GET  /api/v1/missions                每日任務、全勤獎、成就、七日登入 → {missions}
+    POST /api/v1/missions/claim          領獎 {kind: daily|bonus|achievement|login, id} → {claimed, profile, missions}
     GET  /packs/manifest.json            語言包清單（檔名、大小、SHA-256）
     GET  /packs/<名稱>.pck               下載語言包（中日韓字型等，切換語言時才下載）
 
@@ -47,6 +49,7 @@ from pathlib import Path
 
 import balance
 import google_auth
+import progression
 import social
 
 API_VERSION = "1"
@@ -352,7 +355,8 @@ def check_battle_result(profile: dict, session: dict, cleared: bool, duration: f
         raise ApiError(HTTPStatus.UNPROCESSABLE_ENTITY, "implausible", "戰力和關卡差太多，這場不承認")
 
 
-def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weapon: str) -> dict:
+def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weapon: str,
+                 kills: int = 0, day: str = "") -> dict:
     progress = profile["progress"]
     first_clear = cleared and stage > int(progress.get(difficulty, 0))
     used = weapon if weapon in owned(profile) else ""
@@ -365,10 +369,15 @@ def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weap
     add_items(profile, rewards["items"])
     if first_clear:
         progress[difficulty] = stage
-    stats = profile.setdefault("stats", {"battles": 0, "clears": 0})
-    stats["battles"] = int(stats.get("battles", 0)) + 1
+    day = day or today()
+    progression.track(profile, "battles", 1, day)
+    progression.track(profile, "kills", max(0, min(int(kills), progression.kills_cap(stage))), day)
     if cleared:
-        stats["clears"] = int(stats.get("clears", 0)) + 1
+        progression.track(profile, "clears", 1, day)
+        if balance.is_checkpoint(stage):
+            progression.track(profile, "boss_clears", 1, day)
+        if difficulty in ("hard", "hell"):
+            progression.track(profile, difficulty + "_clears", 1, day)
     return {
         "reward": rewards["gold"],
         "gold": rewards["gold"],
@@ -380,15 +389,20 @@ def apply_battle(profile: dict, stage: int, difficulty: str, cleared: bool, weap
     }
 
 
-def apply_challenge(profile: dict, day: str, cleared: bool) -> dict:
-    """每日挑戰：過關且今天還沒領過才給獎勵；不影響關卡進度。"""
+def apply_challenge(profile: dict, day: str, cleared: bool, kills: int = 0, now_day: str = "") -> dict:
+    """每日挑戰：過關且今天還沒領過才給獎勵；不影響關卡進度。
+    day 是挑戰的日期（開戰那天），now_day 是任務計數用的日期（回報那天）。"""
     info = challenge_today(profile, day)
     out = {"reward": 0, "gold": 0, "gems": 0, "shards": {}, "items": {}, "first_clear": False, "new_weapons": [], "challenge": True}
-    stats = profile.setdefault("stats", {"battles": 0, "clears": 0})
-    stats["battles"] = int(stats.get("battles", 0)) + 1
+    now_day = now_day or day
+    progression.track(profile, "battles", 1, now_day)
+    if info:
+        variant = {"layout": info["layout"], "mechanics": info["mechanics"]}
+        progression.track(profile, "kills", max(0, min(int(kills), progression.kills_cap(int(info["stage"]), variant))), now_day)
     if not cleared or not info or challenge_done(profile, day):
         return out
-    stats["clears"] = int(stats.get("clears", 0)) + 1
+    progression.track(profile, "clears", 1, now_day)
+    progression.track(profile, "challenge_clears", 1, now_day)
     r = info["rewards"]
     profile["gold"] = int(profile.get("gold", 0)) + int(r["gold"])
     profile["gems"] = int(profile.get("gems", 0)) + int(r["gems"])
@@ -408,6 +422,7 @@ def apply_upgrade(profile: dict) -> None:
         raise ApiError(HTTPStatus.CONFLICT, "not_enough_gold", "金幣不足")
     profile["gold"] = int(profile["gold"]) - cost
     profile["turret_level"] = level + 1
+    progression.track(profile, "upgrades", 1, today())
 
 
 def apply_weapon_upgrade(profile: dict, weapon: str, use_gold: bool) -> None:
@@ -432,6 +447,7 @@ def apply_weapon_upgrade(profile: dict, weapon: str, use_gold: bool) -> None:
     else:
         w["shards"] = int(w["shards"]) - need
     w["level"] = level + 1
+    progression.track(profile, "upgrades", 1, today())
 
 
 def apply_weapon(profile: dict, weapon: str) -> None:
@@ -467,6 +483,7 @@ def apply_buy(profile: dict, slot: str, day: str) -> dict:
         shop = {"day": day, "bought": {}}
     shop["bought"][slot] = int(shop["bought"].get(slot, 0)) + 1
     profile["shop"] = shop
+    progression.track(profile, "shop_buys", 1, day)
     item = offer.get("item", "")
     if item == "gold":
         profile["gold"] = int(profile.get("gold", 0)) + int(offer["gold"])
@@ -499,6 +516,7 @@ def apply_open_chest(profile: dict, item_id: str, rng=None) -> dict:
     bag[item_id] = int(bag[item_id]) - 1
     if bag[item_id] <= 0:
         del bag[item_id]
+    progression.track(profile, "chests", 1, today())
     mine = owned(profile)
     pool = list(mine)
     nxt = balance.upcoming_weapon(mine)
@@ -675,6 +693,7 @@ def r_battle(h: Handler, body):
         battle_id = str(body.get("battle_id", ""))
         cleared = bool(body.get("cleared"))
         duration = float(body.get("duration_sec", 0))
+        kills = int(body.get("kills", 0))
     except (TypeError, ValueError):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
     pid = h.player_id()
@@ -689,10 +708,11 @@ def r_battle(h: Handler, body):
 
     def change(p):
         check_battle_result(p, session, cleared, duration, elapsed)
+        now_day = day_of(_now(h))
         if str(session["difficulty"]) == CHALLENGE:
-            holder.update(apply_challenge(p, session_day(session), cleared))
+            holder.update(apply_challenge(p, session_day(session), cleared, kills, now_day))
         else:
-            holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"])))
+            holder.update(apply_battle(p, int(session["stage"]), str(session["difficulty"]), cleared, str(session["weapon"]), kills, now_day))
 
     profile = h.store.update_profile(pid, change)
     h.store.log_battle(pid, int(session["stage"]), cleared, duration, holder["gold"])
@@ -816,6 +836,7 @@ def r_raid_result(h: Handler, body):
     weapon = row[0] if row else ""
     power = balance.power_level(int(profile.get("turret_level", 1)), int(profile["weapons"].get(weapon, {}).get("level", 1)))
     out = h.social.finish_attempt(pid, str(body.get("battle_id", "")), damage, duration, _now(h), power)
+    out["profile"] = h.store.update_profile(pid, lambda p: progression.track(p, "raid_attempts", 1, day_of(_now(h))))
     return HTTPStatus.OK, out
 
 
@@ -828,9 +849,43 @@ def r_raid_claim(h: Handler, body):
         p["gold"] = int(p.get("gold", 0)) + int(reward["gold"])
         p["gems"] = int(p.get("gems", 0)) + int(reward["gems"])
         add_items(p, reward["items"])
+        if reward.get("outcome") == "kill":
+            progression.track(p, "raid_kills", 1, day_of(_now(h)))
 
     profile = h.store.update_profile(pid, change)
     return HTTPStatus.OK, {"reward": reward, "new_weapons": new_weapons, "profile": profile}
+
+
+def r_missions(h: Handler, _body):
+    day = day_of(_now(h))
+    return HTTPStatus.OK, {"missions": progression.view(h.store.get_profile(h.player_id()), day, True)}
+
+
+def r_missions_claim(h: Handler, body):
+    """領任務、全勤、成就或登入獎勵 {kind: daily|bonus|achievement|login, id}。"""
+    kind = str(body.get("kind", ""))
+    mid = str(body.get("id", ""))
+    day = day_of(_now(h))
+    holder = {}
+
+    def change(p):
+        if kind == "daily":
+            out = progression.claim_daily(p, mid, day, True)
+        elif kind == "bonus":
+            out = progression.claim_bonus(p, day, True)
+        elif kind == "achievement":
+            out = progression.claim_achievement(p, mid, True)
+        elif kind == "login":
+            out = progression.claim_login(p, day)
+        else:
+            out = {"error": "bad_mission"}
+        if out["error"]:
+            raise ApiError(HTTPStatus.CONFLICT if out["error"] != "bad_mission" else HTTPStatus.BAD_REQUEST, out["error"], "不能領這個獎勵")
+        holder.update(out)
+
+    profile = h.store.update_profile(h.player_id(), change)
+    holder.pop("error", None)
+    return HTTPStatus.OK, {"claimed": holder, "profile": profile, "missions": progression.view(profile, day, True)}
 
 
 ROUTES = {
@@ -864,6 +919,8 @@ ROUTES = {
     ("POST", "/api/v1/raids/battle"): r_raid_battle,
     ("POST", "/api/v1/raids/result"): r_raid_result,
     ("POST", "/api/v1/raids/claim"): r_raid_claim,
+    ("GET", "/api/v1/missions"): r_missions,
+    ("POST", "/api/v1/missions/claim"): r_missions_claim,
 }
 
 
