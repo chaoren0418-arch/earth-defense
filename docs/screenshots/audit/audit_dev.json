@@ -654,7 +654,21 @@
       "shot": ""
     },
     {
-      "action": "顯示「疾風獵弓」的介紹",
+      "action": "打開「疾風獵弓」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器詳情：大圖、介紹、專長、碎片進度、裝上／升級",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_22_weapon_detail_cannon.png"
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -668,7 +682,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「比翼雙弩」的介紹",
+      "action": "打開「比翼雙弩」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -682,7 +703,21 @@
       "shot": ""
     },
     {
-      "action": "顯示「尋寶鷹弓」的介紹",
+      "action": "打開「尋寶鷹弓」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器詳情：大圖、介紹、專長、碎片進度、裝上／升級",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_23_weapon_detail_hunter.png"
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -696,7 +731,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「破甲重弩」的介紹",
+      "action": "打開「破甲重弩」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -710,7 +752,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「穿雲長弓」的介紹",
+      "action": "打開「穿雲長弓」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -724,7 +773,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「六連神弩」的介紹",
+      "action": "打開「六連神弩」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -738,7 +794,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「連珠神弩」的介紹",
+      "action": "打開「連珠神弩」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -752,7 +815,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「追魂弓」的介紹",
+      "action": "打開「追魂弓」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -766,7 +836,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「射日神弓」的介紹",
+      "action": "打開「射日神弓」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -780,18 +857,25 @@
       "shot": ""
     },
     {
-      "action": "顯示「破曉聖弓」的介紹",
+      "action": "打開「破曉聖弓」的詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：弓弩",
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_22_weapons_bow.png"
+      "shot": ""
+    },
+    {
+      "action": "武器：弓弩（上方出戰展示台、下方大卡片）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_24_weapons_bow.png"
     },
     {
       "action": "切到「暗器」",
@@ -808,7 +892,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「十字飛鏢」的介紹",
+      "action": "打開「十字飛鏢」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -822,7 +913,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「迴旋飛鏢」的介紹",
+      "action": "打開「迴旋飛鏢」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -836,7 +934,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「千針囊」的介紹",
+      "action": "打開「千針囊」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -850,7 +955,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「神射標槍」的介紹",
+      "action": "打開「神射標槍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -864,7 +976,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「追月飛梭」的介紹",
+      "action": "打開「追月飛梭」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -878,7 +997,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「散花飛袋」的介紹",
+      "action": "打開「散花飛袋」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -892,7 +1018,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「烈焰風輪」的介紹",
+      "action": "打開「烈焰風輪」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -906,7 +1039,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「影分身苦無」的介紹",
+      "action": "打開「影分身苦無」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -920,7 +1060,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「吞天葫蘆」的介紹",
+      "action": "打開「吞天葫蘆」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -934,18 +1081,25 @@
       "shot": ""
     },
     {
-      "action": "顯示「逆時苦無」的介紹",
+      "action": "打開「逆時苦無」的詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：暗器",
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_23_weapons_thrown.png"
+      "shot": ""
+    },
+    {
+      "action": "武器：暗器（上方出戰展示台、下方大卡片）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_25_weapons_thrown.png"
     },
     {
       "action": "切到「刀劍」",
@@ -962,7 +1116,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「柳葉雙刀」的介紹",
+      "action": "打開「柳葉雙刀」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -976,7 +1137,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「蛇信短劍」的介紹",
+      "action": "打開「蛇信短劍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -990,7 +1158,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「月牙寶刀」的介紹",
+      "action": "打開「月牙寶刀」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1004,7 +1179,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「寒霜劍」的介紹",
+      "action": "打開「寒霜劍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1018,7 +1200,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「居合太刀」的介紹",
+      "action": "打開「居合太刀」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1032,7 +1221,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「奔雷劍」的介紹",
+      "action": "打開「奔雷劍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1046,7 +1242,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「七星劍」的介紹",
+      "action": "打開「七星劍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1060,7 +1263,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「十字劍」的介紹",
+      "action": "打開「十字劍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1074,7 +1284,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「九天劍雨」的介紹",
+      "action": "打開「九天劍雨」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1088,18 +1305,25 @@
       "shot": ""
     },
     {
-      "action": "顯示「斬鐵神刀」的介紹",
+      "action": "打開「斬鐵神刀」的詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：刀劍",
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_24_weapons_sword.png"
+      "shot": ""
+    },
+    {
+      "action": "武器：刀劍（上方出戰展示台、下方大卡片）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_26_weapons_sword.png"
     },
     {
       "action": "切到「長兵」",
@@ -1116,7 +1340,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「開山戰斧」的介紹",
+      "action": "打開「開山戰斧」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1130,7 +1361,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「荊棘長矛」的介紹",
+      "action": "打開「荊棘長矛」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1144,7 +1382,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「九節龍鞭」的介紹",
+      "action": "打開「九節龍鞭」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1158,7 +1403,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「破軍長槍」的介紹",
+      "action": "打開「破軍長槍」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1172,7 +1424,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「月影長鐮」的介紹",
+      "action": "打開「月影長鐮」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1186,7 +1445,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「冰川長戟」的介紹",
+      "action": "打開「冰川長戟」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1200,7 +1466,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「鎮海神杵」的介紹",
+      "action": "打開「鎮海神杵」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1214,7 +1487,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「風神戟」的介紹",
+      "action": "打開「風神戟」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1228,7 +1508,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「雷霆神錘」的介紹",
+      "action": "打開「雷霆神錘」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1242,18 +1529,25 @@
       "shot": ""
     },
     {
-      "action": "顯示「永凍神槍」的介紹",
+      "action": "打開「永凍神槍」的詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：長兵",
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_25_weapons_polearm.png"
+      "shot": ""
+    },
+    {
+      "action": "武器：長兵（上方出戰展示台、下方大卡片）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_27_weapons_polearm.png"
     },
     {
       "action": "切到「法杖」",
@@ -1270,7 +1564,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「火球法杖」的介紹",
+      "action": "打開「火球法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1284,7 +1585,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「連爆法杖」的介紹",
+      "action": "打開「連爆法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1298,7 +1606,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「爆裂魔杖」的介紹",
+      "action": "打開「爆裂魔杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1312,7 +1627,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「雷雲法杖」的介紹",
+      "action": "打開「雷雲法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1326,7 +1648,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「聖光法杖」的介紹",
+      "action": "打開「聖光法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1340,7 +1669,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「地火符杖」的介紹",
+      "action": "打開「地火符杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1354,7 +1690,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「熔岩法杖」的介紹",
+      "action": "打開「熔岩法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1368,7 +1711,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「火鴉法杖」的介紹",
+      "action": "打開「火鴉法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1382,7 +1732,14 @@
       "shot": ""
     },
     {
-      "action": "顯示「金烏法杖」的介紹",
+      "action": "打開「金烏法杖」的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1396,18 +1753,25 @@
       "shot": ""
     },
     {
-      "action": "顯示「隕星法杖」的介紹",
+      "action": "打開「隕星法杖」的詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：法杖",
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_26_weapons_staff.png"
+      "shot": ""
+    },
+    {
+      "action": "武器：法杖（上方出戰展示台、下方大卡片）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_28_weapons_staff.png"
     },
     {
       "action": "回到弓弩",
@@ -1432,6 +1796,13 @@
     },
     {
       "action": "尋寶砲換成出戰武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1480,6 +1851,13 @@
       "shot": ""
     },
     {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
       "action": "點下方「商城」分頁",
       "detail": "",
       "ok": true,
@@ -1491,7 +1869,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_27_shop.png"
+      "shot": "dev_29_shop.png"
     },
     {
       "action": "買 s1（金幣 1334）",
@@ -1561,7 +1939,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_28_shop_gacha.png"
+      "shot": "dev_30_shop_gacha.png"
     },
     {
       "action": "切到「限時」",
@@ -1575,7 +1953,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_29_shop_limited.png"
+      "shot": "dev_31_shop_limited.png"
     },
     {
       "action": "買體力補給包（120 寶石）",
@@ -1617,7 +1995,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_30_shop_exchange.png"
+      "shot": "dev_32_shop_exchange.png"
     },
     {
       "action": "切到「儲值」",
@@ -1631,7 +2009,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_31_shop_topup.png"
+      "shot": "dev_33_shop_topup.png"
     },
     {
       "action": "點下方「角色」分頁",
@@ -1666,7 +2044,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_32_character_skin.png"
+      "shot": "dev_34_character_skin.png"
     },
     {
       "action": "點「用 300 寶石購買」",
@@ -1722,7 +2100,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_33_character_skin_p2.png"
+      "shot": "dev_35_character_skin_p2.png"
     },
     {
       "action": "回到造型第 1 頁",
@@ -1743,7 +2121,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_34_character_gear.png"
+      "shot": "dev_36_character_gear.png"
     },
     {
       "action": "點「3 件合成 1 件更高稀有度」",
@@ -1771,7 +2149,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_35_backpack.png"
+      "shot": "dev_37_backpack.png"
     },
     {
       "action": "點寶箱「開啟」",
@@ -1782,7 +2160,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"dart\": 8 }, \"new_weapons\": [\"dart\"] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"cannon\": 3, \"hunter\": 2 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -1803,7 +2181,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"peck_chick\"]",
+      "detail": "[\"scout_dog\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""
@@ -1813,7 +2191,7 @@
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_36_pet_detail.png"
+      "shot": "dev_38_pet_detail.png"
     },
     {
       "action": "點「升級」",
@@ -1837,11 +2215,11 @@
       "shot": ""
     },
     {
-      "action": "寵物：出戰位置、孵蛋、16 隻圖鑑",
+      "action": "寵物：出戰舞台（兩隻放大）、孵蛋、16 隻圖鑑大卡片",
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_37_pets.png"
+      "shot": "dev_39_pets.png"
     },
     {
       "action": "點下方「活動」分頁",
@@ -1855,7 +2233,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_38_events_dungeons.png"
+      "shot": "dev_40_events_dungeons.png"
     },
     {
       "action": "點金幣副本「挑戰」",
@@ -1876,7 +2254,7 @@
       "detail": "進度 100%／獲得金幣 2,223",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_39_dungeon_result.png"
+      "shot": "dev_41_dungeon_result.png"
     },
     {
       "action": "副本金幣入帳、今天剩 1 次",
@@ -1911,7 +2289,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_40_events_hall.png"
+      "shot": "dev_42_events_hall.png"
     },
     {
       "action": "點「入門」的「挑戰」",
@@ -1981,7 +2359,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_41_events.png"
+      "shot": "dev_43_events.png"
     },
     {
       "action": "點「開始挑戰」",
@@ -2002,7 +2380,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_42_challenge_battle.png"
+      "shot": "dev_44_challenge_battle.png"
     },
     {
       "action": "通過挑戰、寶石入帳",
@@ -2016,7 +2394,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_43_challenge_result.png"
+      "shot": "dev_45_challenge_result.png"
     },
     {
       "action": "回大廳",
@@ -2030,7 +2408,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_44_lobby_stage61.png"
+      "shot": "dev_46_lobby_stage61.png"
     },
     {
       "action": "開始戰鬥第 61 關",
@@ -2051,7 +2429,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_45_battle_s61.png"
+      "shot": "dev_47_battle_s61.png"
     },
     {
       "action": "暫停",
@@ -2079,7 +2457,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_46_battle_boss.png"
+      "shot": "dev_48_battle_boss.png"
     },
     {
       "action": "暫停",
@@ -2107,7 +2485,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_47_settings.png"
+      "shot": "dev_49_settings.png"
     },
     {
       "action": "音效點「50%」",
@@ -2170,7 +2548,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_48_delete_1.png"
+      "shot": "dev_50_delete_1.png"
     },
     {
       "action": "點「我確定要刪除」",
@@ -2184,7 +2562,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_49_delete_2.png"
+      "shot": "dev_51_delete_2.png"
     },
     {
       "action": "點「先不要」",
@@ -2275,7 +2653,7 @@
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
-      "shot": "dev_50_quit_confirm.png"
+      "shot": "dev_52_quit_confirm.png"
     },
     {
       "action": "點「繼續玩」",

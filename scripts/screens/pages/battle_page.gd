@@ -217,6 +217,7 @@ func _draw_big(p: Dictionary) -> void:
 	_big_name.text = I18n.t(name_key)
 	_big_name.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3) if kind == "boss" else Color.WHITE)
 	_big_desc.text = I18n.t("monster.%s.desc" % th["id"]) if String(th["id"]) != "" else ""
+	key += ":%d" % (p["kinds"] as Array).count(kind)
 	if key == _big_key:
 		return
 	_big_key = key
@@ -226,6 +227,17 @@ func _draw_big(p: Dictionary) -> void:
 	icon.stage = stage
 	icon.size = Vector2(BIG_SIZE, BIG_SIZE)
 	_big.add_child(icon)
+	# 怪物圖身體中間有一塊比較暗的區域（戰鬥中放血量數字用）；首頁大圖在那裡放這關有幾隻，和戰鬥中的樣子一致
+	var n := 0
+	for k in p["kinds"]:
+		if String(k) == kind:
+			n += 1
+	if kind == "boss":
+		return
+	var cnt := UiKit.label(_big, "×" + str(n), Rect2(0, BIG_SIZE * 0.615 - 40.0, BIG_SIZE, 80), 54, HORIZONTAL_ALIGNMENT_CENTER)
+	cnt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cnt.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.12))
+	cnt.add_theme_constant_override("outline_size", 10)
 
 
 ## 這一關會出現的怪物：每種畫一隻，下面是主題名稱、數量和特色（第十階段：REN 要每種怪物有自己的名字和特色）。
