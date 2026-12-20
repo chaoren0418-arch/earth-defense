@@ -54,7 +54,54 @@ const SKILLS := {
 	"burst": {"category": "area", "kind": "level", "values": [0, 10, 20, 35, 55], "max_picks": 4, "damage_type": "explosive"},
 	"frost": {"category": "control", "kind": "percent", "values": [4, 6, 8, 11, 15], "max_picks": 4},
 	"warp": {"category": "control", "kind": "percent", "values": [10, 15, 22, 30, 40], "max_picks": 3},
+	# 第九階段：強化手上武器的卡
+	"width": {"category": "ballistic", "kind": "percent", "values": [15, 22, 32, 45, 60], "max_picks": 4},
+	"range": {"category": "ballistic", "kind": "percent", "values": [15, 22, 32, 45, 60], "max_picks": 4},
 }
+
+## 第九階段（REN：寶箱的卡要對應手上的武器）：寶箱只出「強化你這把武器」的卡。
+## 召喚僚機、迴旋刃、連鎖閃電、爆裂彈頭、冰凍力場、時間扭曲這類和武器無關的卡不再出現（舊存檔的數值照算）。
+const RETIRED: Array[String] = ["blade", "drone", "lightning", "burst", "frost", "warp"]
+## 不是用「射子彈」攻擊的武器專長（散射、貫穿、彈速、彈道變寬這些子彈卡對它們沒有意義）。
+const NON_BULLET := ["shock", "pool", "lockon", "headshot", "bounce", "bomblets", "crescent", "quickdraw", "return", "rain",
+	"shockwave", "corona", "string", "storm", "cutter", "spin_zone", "minefield", "wall", "carpet", "twister", "sever",
+	"meteor", "glacier", "lash"]
+## 範圍卡（擴散場）有效的專長：有爆炸、區域、跳躍範圍。
+const AREA := ["shock", "pool", "gravity", "rain", "corona", "spin_zone", "minefield", "wall", "carpet", "meteor", "lash",
+	"thorns", "bomblets", "bounce", "string", "detonate", "lockon", "crescent", "shockwave", "impact", "cutter", "storm"]
+## 射程卡對子彈武器是「打越遠傷害越高」；對這些專長是觸及範圍、跳躍距離、飛行距離、目標數。
+const RANGE := ["shock", "return", "quickdraw", "lash", "sever", "minefield", "twister"]
+## 彈速卡也對拋射、飛行物有效。
+const VELOCITY_EXTRA := ["bounce", "bomblets", "pool", "string", "twister", "meteor", "return", "crescent", "headshot"]
+## 彈道變寬卡也對刀光、光束、迴旋區域有效。
+const WIDTH_EXTRA := ["crescent", "lockon", "cutter", "spin_zone"]
+
+
+## 這張卡對這把武器有沒有用（寶箱只出有用的卡）。
+static func applies(id: String, weapon_id: String) -> bool:
+	if is_signature(id):
+		return weapon_of(id) == weapon_id
+	if RETIRED.has(id):
+		return false
+	if weapon_id == "":
+		return true
+	var w := WeaponDB.info(weapon_id)
+	var sid := String(w.get("special", {}).get("id", ""))
+	var bullets := not NON_BULLET.has(sid)
+	match id:
+		"spread":
+			return bullets
+		"pierce":
+			return bullets and int(w["pierce"]) >= 0
+		"velocity":
+			return (bullets and float(w["bullet_speed"]) > 0.0) or VELOCITY_EXTRA.has(sid)
+		"width":
+			return bullets or WIDTH_EXTRA.has(sid)
+		"area":
+			return float(w["splash_radius"]) > 0.0 or AREA.has(sid)
+		"range":
+			return bullets or RANGE.has(sid)
+	return true
 
 ## 專屬卡出現的權重（一般卡是 1）。
 const SIGNATURE_WEIGHT := 2.5
@@ -147,7 +194,8 @@ static func offer(levels: Dictionary, count: int, weapon_id := "", stage := 1, b
 			held += 1
 	var pool: Array[String] = []
 	for id: String in SKILLS:
-		pool.append(id)
+		if applies(id, weapon_id):
+			pool.append(id)
 	if weapon_id != "":
 		pool.append(signature_for(weapon_id))
 	for id in pool:

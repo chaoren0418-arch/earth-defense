@@ -231,7 +231,7 @@ func _draw_exchange() -> void:
 	var offers: Array = Balance.config()["shop2"]["exchange"]
 	for i in offers.size():
 		var o: Dictionary = offers[i]
-		var rect := Rect2(24 + (i % 3) * 348, 90 + (i / 3) * 470, 336, 456)
+		var rect := Rect2(24 + (i % 3) * 348, 90 + (i / 3) * 450, 336, 440)
 		var card := UiKit.panel(_box, rect)
 		var title := ""
 		var owned := false

@@ -22,12 +22,13 @@ const DAMAGE_TYPES := {
 ## 第七階段：5 類 × 5 稀有度 = 25 把，每把功能都不一樣（見 docs/PHASE_REVIEW_07.md 的武器表）。
 ## 類別：firearm 槍械（單體）、pierce 穿透散射、blast 爆破投擲、blade 冷兵器（刀光劍影）、element 元素。
 const CATEGORIES: Array[String] = ["firearm", "pierce", "blast", "blade", "element"]
+## 第九階段：REN 要每個稀有度 10 把 → 5 類 × 5 稀有度 × 2 = 50 把，功能都不重複（見 docs/PHASE_REVIEW_09.md）。
 const ORDER: Array[String] = [
-	"cannon", "scatter", "knives", "grenade", "venom",
-	"hunter", "beam", "swordwave", "missile", "cryo",
-	"sniper", "lance", "iaido", "cluster", "arc",
-	"gatling", "prism", "chakram", "mortar", "quake",
-	"railgun", "orbital", "swordrain", "singularity", "sunflare",
+	"cannon", "scatter", "knives", "grenade", "venom", "twin", "dart", "axe", "firecracker", "thorn",
+	"hunter", "beam", "swordwave", "missile", "cryo", "shotgun", "javelin", "whip", "rocket", "cloud",
+	"sniper", "lance", "iaido", "cluster", "arc", "revolver", "laser", "scythe", "mine", "icewall",
+	"gatling", "prism", "chakram", "mortar", "quake", "smartgun", "grid", "phantom", "bomber", "tornado",
+	"railgun", "orbital", "swordrain", "singularity", "sunflare", "chrono", "holy", "zantetsu", "meteor", "glacier",
 ]
 
 ## 專長的數值：base 是沒抽卡時，per_lv 是每 1 級專屬卡加多少。
@@ -58,7 +59,7 @@ const WEAPONS := {
 	},
 	"missile": {
 		"pattern": "area", "damage_type": "explosive",
-		"damage": 36.0, "interval": 0.62, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 39.0, "interval": 0.62, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 120.0, "splash_ratio": 0.5, "bullet_speed": 1300.0,
 		"bullet_art": "bullet_missile", "color": Color(1.0, 0.55, 0.35), "sfx": "shot_missile",
 		# 誘爆：被飛彈打死的怪會再爆炸一次，可以連鎖
@@ -156,7 +157,7 @@ const WEAPONS := {
 	},
 	"grenade": {
 		"category": "blast", "pattern": "lob", "damage_type": "explosive",
-		"damage": 17.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 20.5, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 80.0, "splash_ratio": 0.6, "bullet_speed": 0.0,
 		"bullet_art": "bullet_grenade", "color": Color(0.6, 0.9, 0.4), "sfx": "shot_mortar",
 		# 彈跳：拋過岩石落在最前面的怪，爆炸後往後彈一次再炸（每級多彈 1 次）
@@ -196,7 +197,7 @@ const WEAPONS := {
 	},
 	"chakram": {
 		"category": "blade", "pattern": "boomerang", "damage_type": "kinetic",
-		"damage": 26.0, "interval": 0.9, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"damage": 29.0, "interval": 0.9, "shots": 1, "spread_deg": 0.0, "pierce": -1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1300.0,
 		"bullet_art": "bullet_chakram", "color": Color(1.0, 0.85, 0.5), "sfx": "shot_blade",
 		# 迴旋：飛輪飛出去再飛回來，去回各砍一次；覺醒後一次丟兩個
@@ -233,6 +234,212 @@ const WEAPONS := {
 		"bullet_art": "", "color": Color(1.0, 0.8, 0.3), "sfx": "shot_orbital",
 		# 日冕：在最前面的怪身上引爆小太陽，大範圍重傷並留下灼燒；覺醒後同時在第二危險處再爆一顆
 		"special": {"id": "corona", "burn": 0.25, "burn_lv": 0.12, "burn_time": 3.0},
+	},
+	# --- 第九階段新增（每個稀有度多 5 把）------------------------------------------
+	# 綠
+	"twin": {
+		"category": "firearm", "pattern": "direct", "damage_type": "kinetic",
+		"damage": 10.5, "interval": 0.2, "shots": 2, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2000.0,
+		"bullet_art": "bullet", "color": Color(1.0, 0.85, 0.45), "sfx": "shot_cannon",
+		# 雙槍：兩把槍同時射兩條平行彈道；每級暴擊率提高；覺醒後中間再多一發
+		"special": {"id": "twin", "gap": 46.0, "crit": 0.04, "crit_lv": 0.06},
+	},
+	"dart": {
+		"category": "pierce", "pattern": "ricochet", "damage_type": "kinetic",
+		"damage": 24.0, "interval": 0.26, "shots": 1, "spread_deg": 0.0, "pierce": 1,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1600.0,
+		"bullet_art": "bullet_dart", "color": Color(0.8, 1.0, 0.7), "sfx": "shot_scatter",
+		# 反彈：飛鏢斜斜射出，碰到畫面左右邊會反彈回來繼續打；覺醒後每反彈一次傷害 +30%
+		"special": {"id": "ricochet", "angle": 20.0, "bounces": 3, "bounces_lv": 1, "awaken_x": 0.3},
+	},
+	"axe": {
+		"category": "blade", "pattern": "direct", "damage_type": "kinetic",
+		"damage": 26.5, "interval": 0.42, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 125.0, "splash_ratio": 0.45, "bullet_speed": 1300.0,
+		"bullet_art": "bullet_axe", "color": Color(0.9, 0.85, 0.75), "sfx": "shot_blade",
+		# 劈砍：飛斧砍中一隻時，前後相鄰的怪也一起受傷；覺醒後被劈到的怪會流血
+		"special": {"id": "cleave", "ratio_lv": 0.15},
+	},
+	"firecracker": {
+		"category": "blast", "pattern": "lob", "damage_type": "explosive",
+		"damage": 15.0, "interval": 0.75, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 75.0, "splash_ratio": 0.6, "bullet_speed": 0.0,
+		"bullet_art": "bullet_firecracker", "color": Color(1.0, 0.35, 0.3), "sfx": "shot_mortar",
+		# 連環炮：落在最前面的怪，接著沿著怪物鏈往後一隻一隻劈哩啪啦炸下去；覺醒後每一響都把鏈往回推
+		"special": {"id": "string", "pops": 4, "pops_lv": 2, "ratio": 0.5, "knock": 3.0},
+	},
+	"thorn": {
+		"category": "element", "pattern": "direct", "damage_type": "kinetic",
+		"damage": 9.0, "interval": 0.26, "shots": 1, "spread_deg": 3.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1500.0,
+		"bullet_art": "bullet_seed", "color": Color(0.45, 0.85, 0.35), "sfx": "shot_cryo",
+		# 荊棘：種子落地長出荊棘叢，經過的怪持續受傷並變慢（最多同時 4 叢）；覺醒後減速上限更高
+		"special": {"id": "thorns", "radius": 85.0, "duration": 2.5, "duration_lv": 0.8, "tick": 0.22, "chill": 0.05, "cap": 0.2, "awaken_cap": 0.35, "max": 4},
+	},
+	# 藍
+	"shotgun": {
+		"category": "firearm", "pattern": "spread", "damage_type": "kinetic",
+		"damage": 11.0, "interval": 0.55, "shots": 6, "spread_deg": 8.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1900.0,
+		"bullet_art": "bullet_scatter", "color": Color(1.0, 0.7, 0.4), "sfx": "shot_scatter",
+		# 近距離：怪越靠近防線，彈丸傷害越高（最多 +x）；覺醒後彈丸貫穿 1 隻
+		"special": {"id": "pointblank", "near": 0.9, "near_lv": 0.35},
+	},
+	"javelin": {
+		"category": "pierce", "pattern": "pierce", "damage_type": "kinetic",
+		"damage": 30.0, "interval": 0.7, "shots": 1, "spread_deg": 0.0, "pierce": 2,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1700.0,
+		"bullet_art": "bullet_javelin", "color": Color(0.95, 0.85, 0.6), "sfx": "shot_beam",
+		# 釘住：標槍打中的那條怪物鏈停住一下（同一條鏈有冷卻）；覺醒後無限貫穿
+		"special": {"id": "pin", "stun": 0.25, "stun_lv": 0.1, "cd": 1.2},
+	},
+	"whip": {
+		"category": "blade", "pattern": "instant", "damage_type": "kinetic",
+		"damage": 28.0, "interval": 0.55, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(1.0, 0.75, 0.45), "sfx": "shot_blade",
+		# 橫掃：長鞭一甩，掃到指揮官前方一大片範圍內所有的怪（範圍內沒有怪時抽最前面那隻）；覺醒後掃到的鏈往回彈
+		"special": {"id": "lash", "radius": 430.0, "radius_lv": 60.0, "knock": 6.0},
+	},
+	"rocket": {
+		"category": "blast", "pattern": "area", "damage_type": "explosive",
+		"damage": 40.0, "interval": 0.78, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 130.0, "splash_ratio": 0.55, "bullet_speed": 1200.0,
+		"bullet_art": "bullet_missile", "color": Color(1.0, 0.5, 0.3), "sfx": "shot_missile",
+		# 衝擊：火箭爆炸把被打中的那條鏈往後推；覺醒後落點留下一片火
+		"special": {"id": "impact", "knock": 8.0, "knock_lv": 5.0, "fire": 0.12, "fire_time": 2.0},
+	},
+	"cloud": {
+		"category": "element", "pattern": "cloud", "damage_type": "energy",
+		"damage": 24.0, "interval": 2.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(0.75, 0.85, 1.0), "sfx": "zap",
+		# 雷雲：召喚一朵雷雲跟著最前面的怪，每 0.3 秒往下打雷；覺醒後每道雷再跳到旁邊 1 隻
+		"special": {"id": "storm", "duration": 3.0, "duration_lv": 0.6, "every": 0.3},
+	},
+	# 紅
+	"revolver": {
+		"category": "firearm", "pattern": "direct", "damage_type": "kinetic",
+		"damage": 30.0, "interval": 0.12, "shots": 1, "spread_deg": 1.5, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2400.0,
+		"bullet_art": "bullet", "color": Color(1.0, 0.9, 0.6), "sfx": "shot_cannon",
+		# 轉輪：連開 6 槍再裝填，第 6 槍是重擊（傷害 x 倍、貫穿）；覺醒後裝填快一半
+		"special": {"id": "cylinder", "rounds": 6, "reload": 1.0, "last_x": 3.0, "last_x_lv": 0.6},
+	},
+	"laser": {
+		"category": "pierce", "pattern": "laser", "damage_type": "energy",
+		"damage": 9.0, "interval": 0.1, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(1.0, 0.35, 0.45), "sfx": "",
+		# 切割：從指揮官往上的一道持續光線，光線上所有的怪都受傷（會被岩石擋）；指揮官移動，光線就跟著掃；覺醒後光線變粗
+		"special": {"id": "cutter", "width": 46.0, "width_lv": 14.0, "awaken_x": 1.6},
+	},
+	"scythe": {
+		"category": "blade", "pattern": "scythe", "damage_type": "kinetic",
+		"damage": 14.0, "interval": 1.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "bullet_scythe", "color": Color(0.75, 0.6, 1.0), "sfx": "shot_blade",
+		# 迴旋斬：鐮刀飛到最前面的怪身上原地旋轉，一直砍附近的怪；覺醒後同時丟兩把
+		"special": {"id": "spin_zone", "radius": 115.0, "duration": 1.6, "duration_lv": 0.3, "tick": 0.15},
+	},
+	"mine": {
+		"category": "blast", "pattern": "mine", "damage_type": "explosive",
+		"damage": 170.0, "interval": 0.9, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 125.0, "splash_ratio": 0.7, "bullet_speed": 0.0,
+		"bullet_art": "bullet_mine", "color": Color(1.0, 0.6, 0.2), "sfx": "shot_mortar",
+		# 地雷：在怪物鏈前面的路上埋地雷，怪一踩到就爆（同時最多 3 顆）；覺醒後爆炸會讓那條鏈停住一下
+		"special": {"id": "minefield", "max": 4, "max_lv": 1, "ahead": 170.0, "trigger": 90.0, "freeze": 0.4},
+	},
+	"icewall": {
+		"category": "element", "pattern": "icewall", "damage_type": "energy",
+		"damage": 24.0, "interval": 2.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 160.0, "splash_ratio": 1.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(0.65, 0.9, 1.0), "sfx": "shot_cryo",
+		# 冰牆：在最危險那條鏈的鏈頭前立一道冰牆擋住它，冰牆附近的怪一直被凍傷、受到的傷害提高；覺醒後每條鏈都擋
+		"special": {"id": "wall", "hold": 1.1, "hold_lv": 0.3, "vuln": 0.2, "tick": 0.35},
+	},
+	# 紫
+	"smartgun": {
+		"category": "firearm", "pattern": "seek", "damage_type": "kinetic",
+		"damage": 28.0, "interval": 0.16, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1800.0,
+		"bullet_art": "bullet_drone", "color": Color(0.5, 1.0, 0.85), "sfx": "shot_cannon",
+		# 補刀：子彈自動追向前段血最少的怪；打死怪立刻再開一槍；覺醒後補刀那槍傷害加倍
+		"special": {"id": "finisher", "front": 15},
+	},
+	"grid": {
+		"category": "pierce", "pattern": "grid", "damage_type": "energy",
+		"damage": 32.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2000.0,
+		"bullet_art": "bullet_beam", "color": Color(0.4, 1.0, 0.6), "sfx": "shot_beam",
+		# 十字光：打中第一隻後往左右兩邊各射出一道橫向光線，橫掃那一排；覺醒後也往上射一道
+		"special": {"id": "crossfire", "ratio": 0.5, "ratio_lv": 0.15},
+	},
+	"phantom": {
+		"category": "blade", "pattern": "spread", "damage_type": "kinetic",
+		"damage": 13.0, "interval": 0.3, "shots": 1, "spread_deg": 0.0, "pierce": 1,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1800.0,
+		"bullet_art": "bullet_knife", "color": Color(0.7, 0.6, 1.0), "sfx": "shot_scatter",
+		# 影分身：指揮官左右各站一個影子，跟著一起丟苦無；覺醒後變成 4 個影子
+		"special": {"id": "clones", "count": 2, "ratio": 0.6, "ratio_lv": 0.15, "offset": 250.0},
+	},
+	"bomber": {
+		"category": "blast", "pattern": "bomber", "damage_type": "explosive",
+		"damage": 34.0, "interval": 2.0, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 95.0, "splash_ratio": 1.0, "bullet_speed": 0.0,
+		"bullet_art": "bullet_grenade", "color": Color(1.0, 0.6, 0.3), "sfx": "shot_missile",
+		# 地毯轟炸：小飛機從畫面一側飛過最前面那一排，沿路丟下一整排炸彈；每級多 2 顆
+		"special": {"id": "carpet", "bombs": 7, "bombs_lv": 2},
+	},
+	"tornado": {
+		"category": "element", "pattern": "tornado", "damage_type": "kinetic",
+		"damage": 40.0, "interval": 2.2, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(0.8, 0.95, 0.9), "sfx": "gravity",
+		# 龍捲風：從鏈頭沿著怪物鏈往後捲過去，經過的每一隻都受傷、整條鏈往回推一點；覺醒後每條鏈各一個
+		"special": {"id": "twister", "distance": 1400.0, "distance_lv": 350.0, "speed": 1100.0, "knock": 0.8},
+	},
+	# 金
+	"chrono": {
+		"category": "firearm", "pattern": "direct", "damage_type": "energy",
+		"damage": 26.0, "interval": 0.17, "shots": 1, "spread_deg": 2.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2100.0,
+		"bullet_art": "bullet_beam", "color": Color(0.85, 0.75, 1.0), "sfx": "shot_beam",
+		# 倒轉：每發都讓所有怪物鏈往回倒退一點；累積命中 60 發時時間停止，所有鏈停住；覺醒後停得更久
+		"special": {"id": "rewind", "pull": 0.7, "pull_lv": 0.35, "stop_hits": 60, "stop": 1.5, "awaken_stop": 2.5},
+	},
+	"holy": {
+		"category": "pierce", "pattern": "pierce", "damage_type": "energy",
+		"damage": 34.0, "interval": 0.7, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1700.0,
+		"bullet_art": "bullet_beam", "color": Color(1.0, 0.95, 0.6), "sfx": "shot_orbital",
+		# 聖光：無限貫穿，被照到的怪 4 秒內受到所有傷害提高；覺醒後光變寬一倍
+		"special": {"id": "mark", "bonus": 0.25, "bonus_lv": 0.1, "duration": 4.0},
+	},
+	"zantetsu": {
+		"category": "blade", "pattern": "instant", "damage_type": "kinetic",
+		"damage": 58.0, "interval": 1.0, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(1.0, 0.9, 0.9), "sfx": "shot_blade",
+		# 斬鐵：一刀斬向前段血最多的怪，額外削掉牠目前血量的一定比例（對關主打折）；覺醒後一次斬兩隻
+		"special": {"id": "sever", "pct": 0.18, "pct_lv": 0.05, "boss_x": 0.35, "front": 8},
+	},
+	"meteor": {
+		"category": "blast", "pattern": "meteor", "damage_type": "explosive",
+		"damage": 95.0, "interval": 2.4, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 175.0, "splash_ratio": 0.8, "bullet_speed": 0.0,
+		"bullet_art": "bullet_meteor", "color": Color(1.0, 0.55, 0.25), "sfx": "explode",
+		# 隕石：砸向怪最密集的地方，大範圍爆炸並留下一個減速的坑；覺醒後再落 3 顆小隕石
+		"special": {"id": "meteor", "crater": 2.5, "crater_lv": 0.6, "chill": 0.06},
+	},
+	"glacier": {
+		"category": "element", "pattern": "glacier", "damage_type": "energy",
+		"damage": 900.0, "interval": 3.2, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
+		"bullet_art": "", "color": Color(0.7, 0.95, 1.0), "sfx": "shot_cryo",
+		# 冰河期：整個畫面結冰，所有怪物鏈停住、所有怪受傷，結冰期間受到的傷害提高；每級凍更久（凍太久後面的怪進不了畫面，所以凍結時間短）
+		"special": {"id": "glacier", "freeze": 0.8, "freeze_lv": 0.1, "vuln": 0.3},
 	},
 }
 

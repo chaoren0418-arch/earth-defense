@@ -1,6 +1,6 @@
 extends LobbyPage
 ## 武器分頁：5 類（槍械、穿透散射、爆破投擲、冷兵器、元素）× 5 稀有度（綠、藍、紅、紫、金）。
-## 上面選類別，中間是那一類的 5 把（依稀有度），下面是選中武器的說明、專長、升級和裝備。
+## 上面選類別，中間是那一類的 10 把（一欄一個稀有度），下面是選中武器的說明、專長、升級和裝備。
 
 var category := ""
 var view := ""
@@ -18,10 +18,10 @@ func build() -> void:
 	UiKit.label(self, I18n.t("weapons.collection", {"have": owned, "total": WeaponDB.ORDER.size()}), Rect2(40, 100, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	_grid = Control.new()
 	_grid.position = Vector2(0, 150)
-	_grid.size = Vector2(1080, 300)
+	_grid.size = Vector2(1080, 420)
 	add_child(_grid)
 	_detail = Control.new()
-	_detail.position = Vector2(0, 470)
+	_detail.position = Vector2(0, 580)
 	_detail.size = Vector2(1080, 1080)
 	add_child(_detail)
 
@@ -37,7 +37,8 @@ func refresh() -> void:
 	for i in ids.size():
 		var id := String(ids[i])
 		var level := PlayerData.weapon_level(id)
-		var rect := Rect2(24 + i * 208, 0, 196, 290)
+		# 第九階段：每類 10 把，一欄一個稀有度（綠藍紅紫金），每欄上下兩把
+		var rect := Rect2(24 + (i / 2) * 208, (i % 2) * 212, 196, 204)
 		var b := UiKit.button(_grid, "", rect, 24, "secondary")
 		b.flat = true
 		var box := UiKit.rarity_box(b, Rect2(0, 0, rect.size.x, rect.size.y), WeaponDB.rarity(id), id == view)
@@ -45,14 +46,14 @@ func refresh() -> void:
 		var ic := WeaponIcon.new()
 		ic.weapon_id = id
 		ic.dim = level <= 0
-		ic.position = Vector2(18, 16)
-		ic.size = Vector2(160, 160)
+		ic.position = Vector2(46, 6)
+		ic.size = Vector2(104, 104)
 		b.add_child(ic)
-		UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(8, 176, 180, 50), 28, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(id))
+		UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(4, 108, 188, 40), 25, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(id))
 		var sub := I18n.t("lobby.weapon_level", {"level": level}) if level > 0 else I18n.t("weapons.locked_at", {"n": Balance.weapon_unlock_stage(id)})
-		UiKit.label(b, sub, Rect2(8, 226, 180, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW if level > 0 else UiKit.COLOR_TEXT_DIM)
+		UiKit.label(b, sub, Rect2(4, 144, 188, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW if level > 0 else UiKit.COLOR_TEXT_DIM)
 		if id == PlayerData.selected_weapon():
-			UiKit.label(b, I18n.t("weapons.equipped"), Rect2(8, 258, 180, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+			UiKit.label(b, I18n.t("weapons.equipped"), Rect2(4, 172, 188, 28), 18, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
 		b.pressed.connect(_on_view.bind(id))
 	_draw_detail()
 
@@ -61,7 +62,7 @@ func _draw_detail() -> void:
 	clear(_detail)
 	var w := view
 	var info := WeaponDB.info(w)
-	UiKit.panel(_detail, Rect2(24, 0, 1032, 1050))
+	UiKit.panel(_detail, Rect2(24, 0, 1032, 930))
 	var ic := WeaponIcon.new()
 	ic.weapon_id = w
 	ic.dim = PlayerData.weapon_level(w) <= 0

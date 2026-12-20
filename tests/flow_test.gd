@@ -55,8 +55,8 @@ func _run() -> void:
 	_check(acc.logged_in, "登入成功")
 	_check(acc.mode == expect_mode, "模式正確（%s：%s）" % [acc.mode, acc.status_text()])
 	_check(pd.nickname() == "測試指揮官", "暱稱已存")
-	_check(pd.highest("normal") == 0 and pd.turret_level() == 1 and pd.owns("cannon") and not pd.owns("scatter"),
-		"新帳號：第 1 關、砲台 Lv1、只有機砲")
+	_check(pd.highest("normal") == 0 and pd.turret_level() == 1 and pd.owns("cannon") and pd.owns("scatter") and pd.owns("knives") and not pd.owns("twin"),
+		"新帳號：第 1 關、砲台 Lv1、三把綠色初始武器")
 
 	# 2. 大廳
 	flow.goto_lobby()

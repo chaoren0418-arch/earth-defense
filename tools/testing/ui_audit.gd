@@ -208,6 +208,9 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 			var opts: Array = battle.picker._options
 			var idx: int = TestBot.pick(opts, battle.skill_levels)
 			if shot_pick != "" and pick_shot == "":
+				# 卡片有彈出動畫（第九階段），等動畫跑完再截圖
+				for k in 40:
+					await process_frame
 				pick_shot = await _shot(shot_pick)
 			var cards: Array = []
 			for c in battle.picker._cards_box.get_children():
@@ -591,6 +594,11 @@ func _mid_game() -> void:
 	check((pd.character()["skins"] as Array).has("samurai") and gm0 - pd.gems() == 300, "買到武士皮膚")
 	await tap(T("character.wear"), "點「換上」")
 	check(String(pd.character()["skin"]) == "samurai", "穿上武士皮膚")
+	await tap(T("common.next_page"), "造型第 2 頁（第九階段：共 20 套）")
+	check(_find_with_label(lobby._page, T("skin.valkyrie.name")) != null, "第 2 頁看得到女武神")
+	await tap_node(_find_with_label(lobby._page, T("skin.valkyrie.name")), "點「女武神」皮膚")
+	await screen("character_skin_p2", "角色：造型第 2 頁（新 10 套歷史戰士）")
+	await tap(T("common.prev_page"), "回到造型第 1 頁")
 	await tap(T("character.tab_gear"), "切到「裝備」")
 	await screen("character_gear", "角色：裝備（4 個部位、背包、合成）")
 	var n_gear: int = (pd.profile["gear"]["bag"] as Array).size()

@@ -7,6 +7,7 @@ extends SceneTree
 ##   cases=12:cannon,150:arc,170:singularity   關卡:武器，逗號分隔
 ##   seconds=45   每場最多跑幾秒
 ##   out=結果 JSON 路徑
+##   shots=資料夾   在第 4、10 秒各存一張戰鬥截圖（<關卡>_<武器>_<秒>.png），看畫面用
 
 var _cfg := {"cases": "12:cannon,100:mortar,150:arc,170:singularity,190:orbital", "seconds": "45", "out": "user://perf.json"}
 var _results: Array = []
@@ -107,6 +108,8 @@ func _measure(battle, stage: int, weapon: String, touch: Dictionary) -> Dictiona
 	var last := Time.get_ticks_usec()
 	var limit := float(_cfg["seconds"])
 	var t0 := Time.get_ticks_msec()
+	var shot_dir := String(_cfg.get("shots", ""))
+	var shot_at: Array = [4.0, 10.0]
 	while (Time.get_ticks_msec() - t0) / 1000.0 < limit and not battle.is_cleared() and not battle.is_game_over():
 		TestBot.steer(battle)
 		await process_frame
@@ -118,6 +121,10 @@ func _measure(battle, stage: int, weapon: String, touch: Dictionary) -> Dictiona
 		draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 		nodes_max = maxi(nodes_max, int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)))
 		mem_max = maxi(mem_max, int(Performance.get_monitor(Performance.MEMORY_STATIC)))
+		if shot_dir != "" and not shot_at.is_empty() and (Time.get_ticks_msec() - t0) / 1000.0 >= float(shot_at[0]):
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("%s/%d_%s_%d.png" % [shot_dir, stage, weapon, int(shot_at[0])])
+			shot_at.pop_front()
 	var out := {
 		"stage": stage, "weapon": weapon, "layout": battle.params["layout"], "mechanics": battle.params["mechanics"],
 		"seconds": (Time.get_ticks_msec() - t0) / 1000.0, "frames": frames.size(),

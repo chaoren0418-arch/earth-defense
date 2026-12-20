@@ -384,6 +384,14 @@ msgstr "司令官"
 msgid "common.list_separator"
 msgstr "・"
 
+#. 換頁按鈕
+msgid "common.next_page"
+msgstr "下一頁"
+
+#. 換頁按鈕
+msgid "common.prev_page"
+msgstr "上一頁"
+
 #. 傷害屬性
 msgid "damage.energy"
 msgstr "エネルギー"
@@ -1507,12 +1515,20 @@ msgid "pattern.area"
 msgstr "範囲"
 
 #. 攻擊型態
+msgid "pattern.bomber"
+msgstr "轟炸"
+
+#. 攻擊型態
 msgid "pattern.boomerang"
 msgstr "迴旋"
 
 #. 攻擊型態
 msgid "pattern.chain"
 msgstr "連鎖"
+
+#. 攻擊型態
+msgid "pattern.cloud"
+msgstr "雷雲"
 
 #. 攻擊型態
 msgid "pattern.direct"
@@ -1527,16 +1543,40 @@ msgid "pattern.frost"
 msgstr "氷結"
 
 #. 攻擊型態
+msgid "pattern.glacier"
+msgstr "冰河"
+
+#. 攻擊型態
 msgid "pattern.gravity"
 msgstr "重力"
+
+#. 攻擊型態
+msgid "pattern.grid"
+msgstr "十字光"
+
+#. 攻擊型態
+msgid "pattern.icewall"
+msgstr "冰牆"
 
 #. 攻擊型態
 msgid "pattern.instant"
 msgstr "瞬斬"
 
 #. 攻擊型態
+msgid "pattern.laser"
+msgstr "雷射"
+
+#. 攻擊型態
 msgid "pattern.lob"
 msgstr "曲射"
+
+#. 攻擊型態
+msgid "pattern.meteor"
+msgstr "隕石"
+
+#. 攻擊型態
+msgid "pattern.mine"
+msgstr "地雷"
 
 #. 攻擊型態
 msgid "pattern.orbital"
@@ -1559,6 +1599,14 @@ msgid "pattern.rain"
 msgstr "天降"
 
 #. 攻擊型態
+msgid "pattern.ricochet"
+msgstr "反彈"
+
+#. 攻擊型態
+msgid "pattern.scythe"
+msgstr "迴旋斬"
+
+#. 攻擊型態
 msgid "pattern.seek"
 msgstr "追蹤"
 
@@ -1573,6 +1621,10 @@ msgstr "折射"
 #. 攻擊型態
 msgid "pattern.spread"
 msgstr "拡散"
+
+#. 攻擊型態
+msgid "pattern.tornado"
+msgstr "龍捲風"
 
 #. 攻擊型態
 msgid "pattern.wave"
@@ -2216,6 +2268,12 @@ msgstr "攻撃力 +{value}%（合計 +{total}%）"
 msgid "skill.power.name"
 msgstr "強化弾頭"
 
+msgid "skill.range.desc"
+msgstr "射程 +{value}%：子彈打越遠的怪傷害越高；跳躍、觸及、飛行距離變長"
+
+msgid "skill.range.name"
+msgstr "射程延伸"
+
 msgid "skill.rapid.desc"
 msgstr "連射速度 +{value}%（合計 +{total}%）"
 
@@ -2235,8 +2293,16 @@ msgid "skill.sig_arc.name"
 msgstr "感電コイル"
 
 #. 武器專屬卡
+msgid "skill.sig_axe.name"
+msgstr "開山斧刃"
+
+#. 武器專屬卡
 msgid "skill.sig_beam.name"
 msgstr "過負荷プリズム"
+
+#. 武器專屬卡
+msgid "skill.sig_bomber.name"
+msgstr "滿載彈艙"
 
 #. 武器專屬卡
 msgid "skill.sig_cannon.name"
@@ -2247,6 +2313,14 @@ msgid "skill.sig_chakram.name"
 msgstr "雙環刃"
 
 #. 武器專屬卡
+msgid "skill.sig_chrono.name"
+msgstr "時之沙漏"
+
+#. 武器專屬卡
+msgid "skill.sig_cloud.name"
+msgstr "積雨雲層"
+
+#. 武器專屬卡
 msgid "skill.sig_cluster.name"
 msgstr "子母彈艙"
 
@@ -2255,12 +2329,32 @@ msgid "skill.sig_cryo.name"
 msgstr "凍結コア"
 
 #. 武器專屬卡
+msgid "skill.sig_dart.name"
+msgstr "彈射手腕"
+
+#. 武器專屬卡
+msgid "skill.sig_firecracker.name"
+msgstr "百響長串"
+
+#. 武器專屬卡
 msgid "skill.sig_gatling.name"
 msgstr "高速軸承"
 
 #. 武器專屬卡
+msgid "skill.sig_glacier.name"
+msgstr "絕對零度"
+
+#. 武器專屬卡
 msgid "skill.sig_grenade.name"
 msgstr "彈力外殼"
+
+#. 武器專屬卡
+msgid "skill.sig_grid.name"
+msgstr "交叉火網"
+
+#. 武器專屬卡
+msgid "skill.sig_holy.name"
+msgstr "天使祝福"
 
 #. 武器專屬卡
 msgid "skill.sig_hunter.name"
@@ -2271,12 +2365,32 @@ msgid "skill.sig_iaido.name"
 msgstr "一閃之型"
 
 #. 武器專屬卡
+msgid "skill.sig_icewall.name"
+msgstr "永凍城牆"
+
+#. 武器專屬卡
+msgid "skill.sig_javelin.name"
+msgstr "釘地長槍"
+
+#. 武器專屬卡
 msgid "skill.sig_knives.name"
 msgstr "鋸齒刀鋒"
 
 #. 武器專屬卡
 msgid "skill.sig_lance.name"
 msgstr "疾風矛尖"
+
+#. 武器專屬卡
+msgid "skill.sig_laser.name"
+msgstr "聚焦透鏡"
+
+#. 武器專屬卡
+msgid "skill.sig_meteor.name"
+msgstr "星墜之核"
+
+#. 武器專屬卡
+msgid "skill.sig_mine.name"
+msgstr "連環雷區"
 
 #. 武器專屬卡
 msgid "skill.sig_missile.name"
@@ -2291,6 +2405,10 @@ msgid "skill.sig_orbital.name"
 msgstr "ロックオン衛星"
 
 #. 武器專屬卡
+msgid "skill.sig_phantom.name"
+msgstr "分身之術"
+
+#. 武器專屬卡
 msgid "skill.sig_prism.name"
 msgstr "七彩鏡片"
 
@@ -2303,12 +2421,32 @@ msgid "skill.sig_railgun.name"
 msgstr "破甲アクセラレータ"
 
 #. 武器專屬卡
+msgid "skill.sig_revolver.name"
+msgstr "神槍手轉輪"
+
+#. 武器專屬卡
+msgid "skill.sig_rocket.name"
+msgstr "重型彈頭"
+
+#. 武器專屬卡
 msgid "skill.sig_scatter.name"
 msgstr "衝撃シェル"
 
 #. 武器專屬卡
+msgid "skill.sig_scythe.name"
+msgstr "收割之刃"
+
+#. 武器專屬卡
+msgid "skill.sig_shotgun.name"
+msgstr "貼臉一發"
+
+#. 武器專屬卡
 msgid "skill.sig_singularity.name"
 msgstr "重力レンズ"
+
+#. 武器專屬卡
+msgid "skill.sig_smartgun.name"
+msgstr "戰術晶片"
 
 #. 武器專屬卡
 msgid "skill.sig_sniper.name"
@@ -2327,8 +2465,28 @@ msgid "skill.sig_swordwave.name"
 msgstr "劍氣心法"
 
 #. 武器專屬卡
+msgid "skill.sig_thorn.name"
+msgstr "蔓生之根"
+
+#. 武器專屬卡
+msgid "skill.sig_tornado.name"
+msgstr "風暴之眼"
+
+#. 武器專屬卡
+msgid "skill.sig_twin.name"
+msgstr "雙持默契"
+
+#. 武器專屬卡
 msgid "skill.sig_venom.name"
 msgstr "劇毒腺"
+
+#. 武器專屬卡
+msgid "skill.sig_whip.name"
+msgstr "千里鞭影"
+
+#. 武器專屬卡
+msgid "skill.sig_zantetsu.name"
+msgstr "無銘名刀"
 
 msgid "skill.spread.desc"
 msgstr "メイン武器の弾数 +{value}"
@@ -2347,6 +2505,12 @@ msgstr "激昂・突進の加速 -{value}%"
 
 msgid "skill.warp.name"
 msgstr "タイムワープ"
+
+msgid "skill.width.desc"
+msgstr "子彈、刀光、光束變寬 +{value}%，更容易一次打到好幾隻"
+
+msgid "skill.width.name"
+msgstr "彈道擴寬"
 
 #. 卡牌分類
 msgid "skillcat.area"
@@ -2381,6 +2545,14 @@ msgid "skin.archer.name"
 msgstr "長弓手"
 
 #. 皮膚說明
+msgid "skin.aztec.desc"
+msgstr "披著鷹羽的美洲古戰士，眼神像老鷹一樣銳利。"
+
+#. 皮膚名稱
+msgid "skin.aztec.name"
+msgstr "雄鷹戰士"
+
+#. 皮膚說明
 msgid "skin.cadet.desc"
 msgstr "圓滾滾的小見習兵，頭盔有點太大。"
 
@@ -2413,6 +2585,38 @@ msgid "skin.commander_f.name"
 msgstr "指揮官小晴"
 
 #. 皮膚說明
+msgid "skin.cossack.desc"
+msgstr "戴毛皮高帽的草原騎兵，馬刀又重又快。"
+
+#. 皮膚名稱
+msgid "skin.cossack.name"
+msgstr "哥薩克騎兵"
+
+#. 皮膚說明
+msgid "skin.general.desc"
+msgstr "揮著長刀的三國猛將，一聲大喝萬軍退散。"
+
+#. 皮膚名稱
+msgid "skin.general.name"
+msgstr "三國猛將"
+
+#. 皮膚說明
+msgid "skin.highlander.desc"
+msgstr "穿格子裙、揮大劍的蘇格蘭高地戰士，專挑大塊頭下手。"
+
+#. 皮膚名稱
+msgid "skin.highlander.name"
+msgstr "高地戰士"
+
+#. 皮膚說明
+msgid "skin.hwarang.desc"
+msgstr "新羅的少年劍士，劍法輕快得像花瓣飛舞。"
+
+#. 皮膚名稱
+msgid "skin.hwarang.name"
+msgstr "花郎劍士"
+
+#. 皮膚說明
 msgid "skin.knight.desc"
 msgstr "歐洲城堡的騎士，盔甲越硬的敵人越想打。"
 
@@ -2429,6 +2633,30 @@ msgid "skin.musketeer.name"
 msgstr "火槍手"
 
 #. 皮膚說明
+msgid "skin.ninja.desc"
+msgstr "來無影去無蹤的女忍者，手裡劍一出就是一串。"
+
+#. 皮膚名稱
+msgid "skin.ninja.name"
+msgstr "女忍者"
+
+#. 皮膚說明
+msgid "skin.persian.desc"
+msgstr "古波斯的精銳禁衛，隊伍永遠排得整整齊齊，出手又快又準。"
+
+#. 皮膚名稱
+msgid "skin.persian.name"
+msgstr "波斯不死軍"
+
+#. 皮膚說明
+msgid "skin.pharaoh_guard.desc"
+msgstr "守護金字塔寶庫的衛士，最懂得哪裡藏著寶箱。"
+
+#. 皮膚名稱
+msgid "skin.pharaoh_guard.name"
+msgstr "法老衛士"
+
+#. 皮膚說明
 msgid "skin.pirate.desc"
 msgstr "聞得到寶藏味道的海盜船長，專挑寶箱怪下手。"
 
@@ -2443,6 +2671,22 @@ msgstr "來自日本戰國的武士，刀光一閃就是暴擊。"
 #. 皮膚名稱
 msgid "skin.samurai.name"
 msgstr "武士"
+
+#. 皮膚說明
+msgid "skin.spartan.desc"
+msgstr "舉著大圓盾的古希臘戰士，越強的敵人越要正面迎擊。"
+
+#. 皮膚名稱
+msgid "skin.spartan.name"
+msgstr "斯巴達重裝兵"
+
+#. 皮膚說明
+msgid "skin.valkyrie.desc"
+msgstr "北歐神話的女武神，帶著翅膀頭盔從天而降。"
+
+#. 皮膚名稱
+msgid "skin.valkyrie.name"
+msgstr "女武神"
 
 #. 皮膚說明
 msgid "skin.viking.desc"
@@ -2653,6 +2897,16 @@ msgstr "アークコイル"
 msgid "weapon.arc.special"
 msgstr "感電：感電した敵は全ダメージ +12%。覚醒で減速も"
 
+msgid "weapon.axe.desc"
+msgstr "旋轉飛斧，砍中一隻連旁邊的也一起砍"
+
+msgid "weapon.axe.name"
+msgstr "飛斧"
+
+#. 武器專長
+msgid "weapon.axe.special"
+msgstr "劈砍：砍中的怪前後相鄰的怪也受傷，每級傷害比例提高；覺醒後被劈到的怪會流血"
+
 msgid "weapon.beam.desc"
 msgstr "エネルギー弾が2体を貫通。装甲に強い"
 
@@ -2662,6 +2916,16 @@ msgstr "ビーム砲"
 #. 武器專長
 msgid "weapon.beam.special"
 msgstr "オーバーチャージ：貫通ごとに +15%。覚醒で無限貫通"
+
+msgid "weapon.bomber.desc"
+msgstr "小飛機飛過最前面那一排，丟下一整排炸彈"
+
+msgid "weapon.bomber.name"
+msgstr "轟炸機"
+
+#. 武器專長
+msgid "weapon.bomber.special"
+msgstr "地毯轟炸：沿路丟下一排炸彈，每級多 2 顆"
 
 msgid "weapon.cannon.desc"
 msgstr "高速連射の単発弾。扱いやすい"
@@ -2683,6 +2947,26 @@ msgstr "飛輪"
 msgid "weapon.chakram.special"
 msgstr "迴旋：去回各砍一次；覺醒後一次丟兩個"
 
+msgid "weapon.chrono.desc"
+msgstr "每一發都讓所有怪物鏈往回倒退一點"
+
+msgid "weapon.chrono.name"
+msgstr "時光槍"
+
+#. 武器專長
+msgid "weapon.chrono.special"
+msgstr "倒轉：每發讓所有鏈倒退，累積 60 發時間停止，每級倒退更多；覺醒後停得更久"
+
+msgid "weapon.cloud.desc"
+msgstr "召喚一朵雷雲跟著最前面的怪一直打雷"
+
+msgid "weapon.cloud.name"
+msgstr "雷雲"
+
+#. 武器專長
+msgid "weapon.cloud.special"
+msgstr "雷雲：雷雲跟著最前面的怪，每 0.3 秒落雷，每級存在更久；覺醒後每道雷再跳到旁邊 1 隻"
+
 msgid "weapon.cluster.desc"
 msgstr "落地灑出一圈小炸彈，清一大片"
 
@@ -2703,6 +2987,26 @@ msgstr "クライオ砲"
 msgid "weapon.cryo.special"
 msgstr "凍結：最大 25% 減速。覚醒で最大まで冷えた列を 1 秒凍結"
 
+msgid "weapon.dart.desc"
+msgstr "斜斜射出，碰到畫面兩邊會彈回來"
+
+msgid "weapon.dart.name"
+msgstr "飛鏢"
+
+#. 武器專長
+msgid "weapon.dart.special"
+msgstr "反彈：碰到畫面左右邊反彈繼續打，每級多反彈 1 次；覺醒後每反彈一次傷害 +30%"
+
+msgid "weapon.firecracker.desc"
+msgstr "丟到最前面的怪，沿著怪物鏈一路炸下去"
+
+msgid "weapon.firecracker.name"
+msgstr "鞭炮"
+
+#. 武器專長
+msgid "weapon.firecracker.special"
+msgstr "連環炮：沿著怪物鏈往後一隻一隻炸，每級多炸 2 響；覺醒後每一響都把鏈往回推"
+
 msgid "weapon.gatling.desc"
 msgstr "站著不動越射越快，移動就慢下來"
 
@@ -2713,6 +3017,16 @@ msgstr "旋轉機槍"
 msgid "weapon.gatling.special"
 msgstr "轉速：站定 2.5 秒射速最高 ×1.8；覺醒後滿轉速時子彈貫穿 1 隻"
 
+msgid "weapon.glacier.desc"
+msgstr "整個畫面結冰，所有怪物鏈停住"
+
+msgid "weapon.glacier.name"
+msgstr "冰河期"
+
+#. 武器專長
+msgid "weapon.glacier.special"
+msgstr "冰河期：所有鏈停住、所有怪受傷，結冰期間受到的傷害提高，每級凍更久"
+
 msgid "weapon.grenade.desc"
 msgstr "拋過岩石炸最前面的怪，還會彈一次"
 
@@ -2722,6 +3036,26 @@ msgstr "手榴彈"
 #. 武器專長
 msgid "weapon.grenade.special"
 msgstr "彈跳：爆炸後往後面的怪彈一次再炸（每級多彈 1 次）"
+
+msgid "weapon.grid.desc"
+msgstr "打中後往左右各射出一道橫向光線"
+
+msgid "weapon.grid.name"
+msgstr "十字光槍"
+
+#. 武器專長
+msgid "weapon.grid.special"
+msgstr "十字光：命中後橫掃左右那一排，每級橫光更痛；覺醒後也往上射一道"
+
+msgid "weapon.holy.desc"
+msgstr "無限貫穿的聖光，照到的怪會受到更多傷害"
+
+msgid "weapon.holy.name"
+msgstr "聖光弓"
+
+#. 武器專長
+msgid "weapon.holy.special"
+msgstr "聖光：被照到的怪 4 秒內受到所有傷害提高，每級提高更多；覺醒後光變寬一倍"
 
 msgid "weapon.hunter.desc"
 msgstr "子彈會自動追向寶箱怪，抽卡更快"
@@ -2743,6 +3077,26 @@ msgstr "居合斬"
 msgid "weapon.iaido.special"
 msgstr "拔刀：瞬間斬中最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺"
 
+msgid "weapon.icewall.desc"
+msgstr "在最危險的鏈頭前立一道冰牆擋住它"
+
+msgid "weapon.icewall.name"
+msgstr "冰牆"
+
+#. 武器專長
+msgid "weapon.icewall.special"
+msgstr "冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；覺醒後每條鏈都擋"
+
+msgid "weapon.javelin.desc"
+msgstr "貫穿的標槍，打中的那條怪物鏈會停一下"
+
+msgid "weapon.javelin.name"
+msgstr "標槍"
+
+#. 武器專長
+msgid "weapon.javelin.special"
+msgstr "釘住：被打中的怪物鏈停住一下（同一條鏈有冷卻），每級停更久；覺醒後無限貫穿"
+
 #. 武器說明
 msgid "weapon.knives.desc"
 msgstr "一次扇形丟出 3 把刀，可以穿過 1 隻，劃到的怪會流血"
@@ -2763,6 +3117,36 @@ msgstr "光矛"
 #. 武器專長
 msgid "weapon.lance.special"
 msgstr "助跑：每飛 100 像素傷害 +8%；覺醒後光矛變寬"
+
+msgid "weapon.laser.desc"
+msgstr "一道持續的光線，跟著指揮官左右掃"
+
+msgid "weapon.laser.name"
+msgstr "雷射砲"
+
+#. 武器專長
+msgid "weapon.laser.special"
+msgstr "切割：光線上所有的怪持續受傷（會被岩石擋），每級光線變粗；覺醒後光線再粗一截"
+
+msgid "weapon.meteor.desc"
+msgstr "隕石砸向怪最密集的地方，留下減速的坑"
+
+msgid "weapon.meteor.name"
+msgstr "隕石召喚"
+
+#. 武器專長
+msgid "weapon.meteor.special"
+msgstr "隕石：大範圍爆炸並留下減速坑，每級坑存在更久；覺醒後再落 3 顆小隕石"
+
+msgid "weapon.mine.desc"
+msgstr "在怪物鏈前面的路上埋地雷，一踩就爆"
+
+msgid "weapon.mine.name"
+msgstr "地雷"
+
+#. 武器專長
+msgid "weapon.mine.special"
+msgstr "地雷：同時最多 3 顆，每級多 1 顆；覺醒後爆炸讓那條鏈停住一下"
 
 msgid "weapon.missile.desc"
 msgstr "連射は遅いが命中時に爆発し周囲を巻き込む。装甲もシールドも無視"
@@ -2794,6 +3178,16 @@ msgstr "軌道レーザー"
 msgid "weapon.orbital.special"
 msgstr "ロックオン：光柱が最も危険な敵を追う。覚醒で 2 本目"
 
+msgid "weapon.phantom.desc"
+msgstr "左右各多一個影子，跟著一起丟苦無"
+
+msgid "weapon.phantom.name"
+msgstr "影分身苦無"
+
+#. 武器專長
+msgid "weapon.phantom.special"
+msgstr "影分身：兩個影子跟著攻擊，每級影子更強；覺醒後變成 4 個影子"
+
 msgid "weapon.prism.desc"
 msgstr "打中後折射成好幾道光，往上斜射"
 
@@ -2824,6 +3218,26 @@ msgstr "レールガン"
 msgid "weapon.railgun.special"
 msgstr "破甲：装甲を無視し装甲の敵に +30%。覚醒で追撃"
 
+msgid "weapon.revolver.desc"
+msgstr "連開 6 槍再裝填，第 6 槍是重擊"
+
+msgid "weapon.revolver.name"
+msgstr "左輪槍"
+
+#. 武器專長
+msgid "weapon.revolver.special"
+msgstr "轉輪：第 6 槍傷害加倍並貫穿，每級更痛；覺醒後裝填快一半"
+
+msgid "weapon.rocket.desc"
+msgstr "火箭爆炸會把怪物鏈往後推"
+
+msgid "weapon.rocket.name"
+msgstr "火箭筒"
+
+#. 武器專長
+msgid "weapon.rocket.special"
+msgstr "衝擊：爆炸把打中的那條鏈往後推，每級推更遠；覺醒後落點留下一片火"
+
 msgid "weapon.scatter.desc"
 msgstr "扇状に4発発射。敵が多いときに"
 
@@ -2834,6 +3248,26 @@ msgstr "拡散砲"
 msgid "weapon.scatter.special"
 msgstr "衝撃：弾が当たった列を押し戻す。覚醒で倒した敵から破片が飛ぶ"
 
+msgid "weapon.scythe.desc"
+msgstr "鐮刀飛到怪身上原地旋轉，一直砍附近的怪"
+
+msgid "weapon.scythe.name"
+msgstr "死神鐮刀"
+
+#. 武器專長
+msgid "weapon.scythe.special"
+msgstr "迴旋斬：鐮刀在最前面的怪身上旋轉砍擊，每級轉更久；覺醒後同時丟兩把"
+
+msgid "weapon.shotgun.desc"
+msgstr "一次噴出一大把彈丸，怪越近越痛"
+
+msgid "weapon.shotgun.name"
+msgstr "霰彈槍"
+
+#. 武器專長
+msgid "weapon.shotgun.special"
+msgstr "近距離：怪越靠近防線，彈丸傷害越高；覺醒後彈丸貫穿 1 隻"
+
 msgid "weapon.singularity.desc"
 msgstr "命中地点にブラックホールを作り周囲にダメージ（爆発）"
 
@@ -2843,6 +3277,16 @@ msgstr "シンギュラリティ砲"
 #. 武器專長
 msgid "weapon.singularity.special"
 msgstr "重力井戸：ブラックホールが列を引き戻す。覚醒でより大きく長く"
+
+msgid "weapon.smartgun.desc"
+msgstr "子彈自動追向前段血最少的怪，打死立刻再開一槍"
+
+msgid "weapon.smartgun.name"
+msgstr "智慧步槍"
+
+#. 武器專長
+msgid "weapon.smartgun.special"
+msgstr "補刀：自動追向前段血最少的怪，擊殺立刻再開一槍；覺醒後補刀那槍傷害加倍"
 
 #. 武器說明
 msgid "weapon.sniper.desc"
@@ -2885,6 +3329,36 @@ msgstr "劍氣"
 msgid "weapon.swordwave.special"
 msgstr "劍氣：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道"
 
+msgid "weapon.thorn.desc"
+msgstr "種子落地長出荊棘叢，經過的怪受傷又變慢"
+
+msgid "weapon.thorn.name"
+msgstr "荊棘種子"
+
+#. 武器專長
+msgid "weapon.thorn.special"
+msgstr "荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；覺醒後減速上限更高"
+
+msgid "weapon.tornado.desc"
+msgstr "從鏈頭沿著怪物鏈往後捲過去"
+
+msgid "weapon.tornado.name"
+msgstr "龍捲風"
+
+#. 武器專長
+msgid "weapon.tornado.special"
+msgstr "龍捲風：經過的每一隻都受傷，整條鏈往回推一點，每級捲更遠；覺醒後每條鏈各一個"
+
+msgid "weapon.twin.desc"
+msgstr "兩把槍一起開火，射出兩條平行彈道"
+
+msgid "weapon.twin.name"
+msgstr "雙槍"
+
+#. 武器專長
+msgid "weapon.twin.special"
+msgstr "雙槍：兩條平行彈道，每級暴擊率提高；覺醒後中間再多一發"
+
 msgid "weapon.venom.desc"
 msgstr "每發疊一層毒，怪死了毒還會傳染"
 
@@ -2894,6 +3368,26 @@ msgstr "毒液槍"
 #. 武器專長
 msgid "weapon.venom.special"
 msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻"
+
+msgid "weapon.whip.desc"
+msgstr "一甩掃過前方一大片範圍內所有的怪"
+
+msgid "weapon.whip.name"
+msgstr "長鞭"
+
+#. 武器專長
+msgid "weapon.whip.special"
+msgstr "橫掃：掃到指揮官前方範圍內所有的怪，每級範圍變大；覺醒後掃到的鏈往回彈"
+
+msgid "weapon.zantetsu.desc"
+msgstr "一刀斬向前段血最多的怪，直接削掉牠一截血"
+
+msgid "weapon.zantetsu.name"
+msgstr "斬鐵劍"
+
+#. 武器專長
+msgid "weapon.zantetsu.special"
+msgstr "斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；覺醒後一次斬兩隻"
 
 #. 武器類別
 msgid "weaponcat.blade"

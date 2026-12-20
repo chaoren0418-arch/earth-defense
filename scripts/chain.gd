@@ -282,19 +282,7 @@ func _build_track_lines() -> void:
 	for l in _track_lines:
 		l.queue_free()
 	_track_lines.clear()
-	for t in tracks:
-		var pts := t.curve.tessellate_even_length(5, 24.0)
-		for spec in [[104.0, Color(0.08, 0.11, 0.22), false], [3.0, Color(0.3, 0.42, 0.7), true]]:
-			var line := Line2D.new()
-			line.points = pts
-			line.width = spec[0]
-			line.default_color = spec[1]
-			line.antialiased = spec[2]
-			line.joint_mode = Line2D.LINE_JOINT_ROUND
-			line.begin_cap_mode = Line2D.LINE_CAP_ROUND
-			line.end_cap_mode = Line2D.LINE_CAP_ROUND
-			add_child(line)
-			_track_lines.append(line)
+	# 第九階段：REN 要求不讓玩家看到軌道，怪物路線不再畫底色和邊線（只有怪物本身在走）。
 	if _deco:
 		_deco.queue_free()
 	_deco = Node2D.new()

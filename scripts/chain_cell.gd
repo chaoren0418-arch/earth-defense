@@ -14,7 +14,7 @@ signal died(cell: ChainCell)
 ## 每次受到傷害（含暴擊旗標），給傷害數字與音效用。
 signal damaged(cell: ChainCell, amount: int, crit: bool)
 
-const RADIUS := 34.0
+const RADIUS := 50.0
 const ART_IDS := {
 	"normal": "enemy_cell",
 	"armored": "enemy_armored",
@@ -24,7 +24,7 @@ const ART_IDS := {
 	"splitter": "enemy_splitter",
 	"mini": "enemy_mini",
 }
-const SIZES := {"boss": 54.0, "mini": 23.0}
+const SIZES := {"boss": 78.0, "mini": 34.0}
 const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
@@ -89,7 +89,7 @@ func _ready() -> void:
 	if not is_equal_approx(radius, RADIUS):
 		var shape := $CollisionShape2D as CollisionShape2D
 		var circle := CircleShape2D.new()
-		circle.radius = radius
+		circle.radius = radius * 1.2
 		shape.shape = circle
 
 
@@ -222,7 +222,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
-	var art_size := Vector2(radius, radius) * 2.4
+	var art_size := Vector2(radius, radius) * 2.5
 	if not Art.draw_centered(self, String(ART_IDS.get(kind, "enemy_cell")), art_size, tint):
 		_draw_placeholder()
 	elif _flash > 0.0:
@@ -243,11 +243,11 @@ func _draw() -> void:
 func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	var font := ThemeDB.fallback_font
 	var text := Art.format_number(hp)
-	var base := 28
+	var base := 36
 	if kind == "mini":
-		base = 20
+		base = 26
 	elif kind == "boss":
-		base = 40
+		base = 52
 	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
 	var pos := at + Vector2(-radius, size * 0.35)
 	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))

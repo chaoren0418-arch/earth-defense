@@ -142,20 +142,20 @@ class ApiTest(unittest.TestCase):
     def test_weapon_shards_unlock_and_upgrade(self):
         token, profile = self.login("device-weapon-02")
         store = self.httpd.RequestHandlerClass.store
-        # 散射砲還沒集滿碎片
-        status, data = self.call("POST", "/api/v1/weapon/select", {"weapon": "scatter"}, token)
+        # 雙槍還沒集滿碎片（新手只有三把綠色初始武器）
+        status, data = self.call("POST", "/api/v1/weapon/select", {"weapon": "twin"}, token)
         self.assertEqual(status, 409)
         status, data = self.call("POST", "/api/v1/weapon/select", {"weapon": "laser9000"}, token)
         self.assertEqual(status, 400)
-        # 一路過到第 10 關：第 3～10 關送散射砲碎片，集滿就得到
+        # 一路過到第 10 關：第 1～4 關送雙槍碎片，集滿就得到
         got = []
         for s in range(1, 11):
             status, data = self.play(token, s)
             self.assertEqual(status, 200, data)
             got += data["result"]["new_weapons"]
-        self.assertIn("scatter", got)
-        self.assertGreaterEqual(data["profile"]["weapons"]["scatter"]["level"], 1)
-        self.assertEqual(self.call("POST", "/api/v1/weapon/select", {"weapon": "scatter"}, token)[0], 200)
+        self.assertIn("twin", got)
+        self.assertGreaterEqual(data["profile"]["weapons"]["twin"]["level"], 1)
+        self.assertEqual(self.call("POST", "/api/v1/weapon/select", {"weapon": "twin"}, token)[0], 200)
         # 升級機砲：碎片夠就扣碎片
         p = store.get_profile(profile["player_id"])
         need = balance.weapon_upgrade_shards("cannon", p["weapons"]["cannon"]["level"])
@@ -231,7 +231,7 @@ class ApiTest(unittest.TestCase):
         status, data = self.call("GET", "/api/v1/shop", token=token)
         self.assertEqual(status, 200)
         offers = {o["slot"]: o for o in data["offers"]}
-        expect = balance.shop_offers(profile["player_id"], app.today(), 0, ["cannon"])
+        expect = balance.shop_offers(profile["player_id"], app.today(), 0, ["cannon", "scatter", "knives"])
         self.assertEqual([{k: v for k, v in o.items() if k != "bought"} for o in data["offers"]], expect)
         # 沒錢買不了
         status, d = self.call("POST", "/api/v1/shop/buy", {"slot": "s1"}, token)
@@ -249,7 +249,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(d["profile"]["items"], {"chest_epic": 1})
         status, d = self.call("POST", "/api/v1/items/open", {"item": "chest_epic"}, token)
         self.assertEqual(status, 200)
-        self.assertIn(balance.upcoming_weapon(["cannon"]), d["opened"]["shards"])
+        self.assertIn(balance.upcoming_weapon(["cannon", "scatter", "knives"]), d["opened"]["shards"])
         self.assertEqual(d["profile"]["items"], {})
         status, d = self.call("POST", "/api/v1/items/open", {"item": "chest_epic"}, token)
         self.assertEqual((status, d["error"]), (409, "no_item"))
