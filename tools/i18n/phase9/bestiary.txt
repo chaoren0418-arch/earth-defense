@@ -1,0 +1,42 @@
+monster.normal|怪物種類|一般
+monster.armored|怪物種類|石殼鬼
+monster.shielded|怪物種類|燈籠盾妖
+monster.chest|怪物種類|寶匣妖
+monster.splitter|怪物種類|分影狐
+monster.mini|怪物種類|小影狐
+monster.boss|怪物種類|關主
+monster.trait.normal|怪物特色（一般怪）|一般怪
+monster.trait.armored|怪物特色|子彈傷害減半
+monster.trait.shielded|怪物特色|能量傷害減半
+monster.trait.chest|怪物特色|打倒抽卡
+monster.trait.splitter|怪物特色|打倒裂成 2 隻
+monster.trait.boss|怪物特色|血超厚的關主
+stage.chapter|關卡卡片上的章節名稱，{n} 是第幾章、{boss} 是章節關主|第 {n} 章：{boss}來襲
+monster.tanuki.name|草原的一般怪（取材狸貓妖怪）|圓滾狸
+monster.kodama.name|森林的一般怪（取材樹靈）|苔苔木靈
+monster.kappa.name|海邊的一般怪（取材河童）|頂碗水童
+monster.ghoul.name|沙漠的一般怪（取材沙漠食屍鬼）|沙丘小鬼
+monster.water_monkey.name|瀑布的一般怪（取材水猴子）|瀑潭水猴
+monster.snowball.name|雪地的一般怪（取材雪精）|雪球精
+monster.salamander.name|火山的一般怪（取材火蜥蜴）|火蜥小鬼
+monster.poltergeist.name|城市的一般怪（取材搗蛋鬼）|霓虹幽靈
+monster.fox_lantern.name|第 10 關關主（取材九尾狐）|九尾燈狐
+monster.nian_lion.name|第 20 關關主（取材年獸）|爆竹年獅
+monster.crow_tengu.name|第 30 關關主（取材鴉天狗）|鴉羽山伏
+monster.hen_hut_hag.name|第 40 關關主（取材雞腳屋女巫）|雞腳屋婆婆
+monster.antler_king.name|第 50 關關主（取材森林之王）|鹿角林王
+monster.sea_monk.name|第 60 關關主（取材海坊主）|黑浪海僧
+monster.tentacle_lord.name|第 70 關關主（取材深海巨妖）|千觸海魔
+monster.riddle_sphinx.name|第 80 關關主（取材人面獅身）|謎語獅身
+monster.smoke_genie.name|第 90 關關主（取材燈神）|煙霧燈魔
+monster.jackal_envoy.name|第 100 關關主（取材胡狼頭冥神）|胡狼冥使
+monster.falls_jiao.name|第 110 關關主（取材蛟龍）|瀑底蛟王
+monster.mist_kelpie.name|第 120 關關主（取材水馬精靈）|霧水靈馬
+monster.icicle_princess.name|第 130 關關主（取材雪女）|冰簾雪姬
+monster.ridge_ape.name|第 140 關關主（取材雪人）|雪嶺巨猿
+monster.frost_wolf.name|第 150 關關主（取材巨狼）|霜牙巨狼
+monster.flame_djinn.name|第 160 關關主（取材火焰魔神）|烈焰魔神
+monster.eight_head_serpent.name|第 170 關關主（取材八頭大蛇）|八首火蛇
+monster.headless_rider.name|第 180 關關主（取材無頭騎士）|無頭機車騎士
+monster.night_count.name|第 190 關關主（取材吸血鬼伯爵）|夜城血伯爵
+monster.chaos_king.name|第 200 關關主（取材混沌巨獸）|無面混沌王

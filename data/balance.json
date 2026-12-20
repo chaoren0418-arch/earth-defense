@@ -162,252 +162,252 @@
     "cannon": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "firearm"
+      "category": "bow"
     },
     "twin": {
       "unlock_stage": 4,
       "rarity": "green",
-      "category": "firearm"
+      "category": "bow"
     },
     "scatter": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "pierce"
+      "category": "thrown"
     },
     "dart": {
       "unlock_stage": 8,
       "rarity": "green",
-      "category": "pierce"
+      "category": "thrown"
     },
     "knives": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "blade"
+      "category": "sword"
     },
     "axe": {
       "unlock_stage": 12,
       "rarity": "green",
-      "category": "blade"
+      "category": "polearm"
     },
     "grenade": {
       "unlock_stage": 16,
       "rarity": "green",
-      "category": "blast"
+      "category": "staff"
     },
     "firecracker": {
       "unlock_stage": 20,
       "rarity": "green",
-      "category": "blast"
+      "category": "staff"
     },
     "venom": {
       "unlock_stage": 24,
       "rarity": "green",
-      "category": "element"
+      "category": "sword"
     },
     "thorn": {
       "unlock_stage": 28,
       "rarity": "green",
-      "category": "element"
+      "category": "polearm"
     },
     "hunter": {
       "unlock_stage": 32,
       "rarity": "blue",
-      "category": "firearm"
+      "category": "bow"
     },
     "shotgun": {
       "unlock_stage": 36,
       "rarity": "blue",
-      "category": "firearm"
+      "category": "thrown"
     },
     "beam": {
       "unlock_stage": 40,
       "rarity": "blue",
-      "category": "pierce"
+      "category": "bow"
     },
     "javelin": {
       "unlock_stage": 44,
       "rarity": "blue",
-      "category": "pierce"
+      "category": "thrown"
     },
     "swordwave": {
       "unlock_stage": 48,
       "rarity": "blue",
-      "category": "blade"
+      "category": "sword"
     },
     "whip": {
       "unlock_stage": 52,
       "rarity": "blue",
-      "category": "blade"
+      "category": "polearm"
     },
     "missile": {
       "unlock_stage": 56,
       "rarity": "blue",
-      "category": "blast"
+      "category": "staff"
     },
     "rocket": {
       "unlock_stage": 60,
       "rarity": "blue",
-      "category": "blast"
+      "category": "polearm"
     },
     "cryo": {
       "unlock_stage": 64,
       "rarity": "blue",
-      "category": "element"
+      "category": "sword"
     },
     "cloud": {
       "unlock_stage": 68,
       "rarity": "blue",
-      "category": "element"
+      "category": "staff"
     },
     "sniper": {
       "unlock_stage": 72,
       "rarity": "red",
-      "category": "firearm"
+      "category": "bow"
     },
     "revolver": {
       "unlock_stage": 76,
       "rarity": "red",
-      "category": "firearm"
+      "category": "bow"
     },
     "lance": {
       "unlock_stage": 80,
       "rarity": "red",
-      "category": "pierce"
+      "category": "thrown"
     },
     "laser": {
       "unlock_stage": 84,
       "rarity": "red",
-      "category": "pierce"
+      "category": "staff"
     },
     "iaido": {
       "unlock_stage": 88,
       "rarity": "red",
-      "category": "blade"
+      "category": "sword"
     },
     "scythe": {
       "unlock_stage": 92,
       "rarity": "red",
-      "category": "blade"
+      "category": "polearm"
     },
     "cluster": {
       "unlock_stage": 96,
       "rarity": "red",
-      "category": "blast"
+      "category": "thrown"
     },
     "mine": {
       "unlock_stage": 100,
       "rarity": "red",
-      "category": "blast"
+      "category": "staff"
     },
     "arc": {
       "unlock_stage": 104,
       "rarity": "red",
-      "category": "element"
+      "category": "sword"
     },
     "icewall": {
       "unlock_stage": 108,
       "rarity": "red",
-      "category": "element"
+      "category": "polearm"
     },
     "gatling": {
       "unlock_stage": 112,
       "rarity": "purple",
-      "category": "firearm"
+      "category": "bow"
     },
     "smartgun": {
       "unlock_stage": 116,
       "rarity": "purple",
-      "category": "firearm"
+      "category": "bow"
     },
     "prism": {
       "unlock_stage": 120,
       "rarity": "purple",
-      "category": "pierce"
+      "category": "sword"
     },
     "grid": {
       "unlock_stage": 124,
       "rarity": "purple",
-      "category": "pierce"
+      "category": "sword"
     },
     "chakram": {
       "unlock_stage": 128,
       "rarity": "purple",
-      "category": "blade"
+      "category": "thrown"
     },
     "phantom": {
       "unlock_stage": 132,
       "rarity": "purple",
-      "category": "blade"
+      "category": "thrown"
     },
     "mortar": {
       "unlock_stage": 136,
       "rarity": "purple",
-      "category": "blast"
+      "category": "staff"
     },
     "bomber": {
       "unlock_stage": 140,
       "rarity": "purple",
-      "category": "blast"
+      "category": "staff"
     },
     "quake": {
       "unlock_stage": 144,
       "rarity": "purple",
-      "category": "element"
+      "category": "polearm"
     },
     "tornado": {
       "unlock_stage": 148,
       "rarity": "purple",
-      "category": "element"
+      "category": "polearm"
     },
     "railgun": {
       "unlock_stage": 152,
       "rarity": "gold",
-      "category": "firearm"
+      "category": "bow"
     },
     "chrono": {
       "unlock_stage": 156,
       "rarity": "gold",
-      "category": "firearm"
+      "category": "thrown"
     },
     "orbital": {
       "unlock_stage": 160,
       "rarity": "gold",
-      "category": "pierce"
+      "category": "polearm"
     },
     "holy": {
       "unlock_stage": 164,
       "rarity": "gold",
-      "category": "pierce"
+      "category": "bow"
     },
     "swordrain": {
       "unlock_stage": 168,
       "rarity": "gold",
-      "category": "blade"
+      "category": "sword"
     },
     "zantetsu": {
       "unlock_stage": 172,
       "rarity": "gold",
-      "category": "blade"
+      "category": "sword"
     },
     "singularity": {
       "unlock_stage": 176,
       "rarity": "gold",
-      "category": "blast"
+      "category": "thrown"
     },
     "meteor": {
       "unlock_stage": 180,
       "rarity": "gold",
-      "category": "blast"
+      "category": "staff"
     },
     "sunflare": {
       "unlock_stage": 184,
       "rarity": "gold",
-      "category": "element"
+      "category": "staff"
     },
     "glacier": {
       "unlock_stage": 188,
       "rarity": "gold",
-      "category": "element"
+      "category": "polearm"
     }
   },
   "weapon_levels": {
@@ -1747,16 +1747,19 @@
     "milestones": [
       25,
       50,
+      75,
       100
     ],
     "gold_x": [
-      0.25,
-      0.25,
+      0.15,
+      0.15,
+      0.2,
       0.0
     ],
     "gems": [
       0,
-      2,
+      1,
+      1,
       3
     ],
     "checkpoint_gems": 10,
@@ -1936,5 +1939,244 @@
         "skin": "hwarang"
       }
     ]
+  },
+  "bestiary": {
+    "normal_by_biome": {
+      "grassland": {
+        "id": "tanuki",
+        "tint": [
+          0.95,
+          0.7,
+          0.45
+        ]
+      },
+      "forest": {
+        "id": "kodama",
+        "tint": [
+          0.55,
+          0.9,
+          0.5
+        ]
+      },
+      "beach": {
+        "id": "kappa",
+        "tint": [
+          0.45,
+          0.85,
+          0.7
+        ]
+      },
+      "desert": {
+        "id": "ghoul",
+        "tint": [
+          1.0,
+          0.82,
+          0.45
+        ]
+      },
+      "waterfall": {
+        "id": "water_monkey",
+        "tint": [
+          0.45,
+          0.8,
+          1.0
+        ]
+      },
+      "snow": {
+        "id": "snowball",
+        "tint": [
+          0.85,
+          0.95,
+          1.0
+        ]
+      },
+      "volcano": {
+        "id": "salamander",
+        "tint": [
+          1.0,
+          0.5,
+          0.35
+        ]
+      },
+      "city": {
+        "id": "poltergeist",
+        "tint": [
+          0.8,
+          0.6,
+          1.0
+        ]
+      }
+    },
+    "bosses": [
+      {
+        "id": "fox_lantern",
+        "tint": [
+          1.0,
+          0.75,
+          0.45
+        ]
+      },
+      {
+        "id": "nian_lion",
+        "tint": [
+          1.0,
+          0.45,
+          0.4
+        ]
+      },
+      {
+        "id": "crow_tengu",
+        "tint": [
+          0.5,
+          0.5,
+          0.7
+        ]
+      },
+      {
+        "id": "hen_hut_hag",
+        "tint": [
+          0.8,
+          0.65,
+          0.5
+        ]
+      },
+      {
+        "id": "antler_king",
+        "tint": [
+          0.5,
+          0.85,
+          0.45
+        ]
+      },
+      {
+        "id": "sea_monk",
+        "tint": [
+          0.35,
+          0.45,
+          0.7
+        ]
+      },
+      {
+        "id": "tentacle_lord",
+        "tint": [
+          0.75,
+          0.45,
+          0.85
+        ]
+      },
+      {
+        "id": "riddle_sphinx",
+        "tint": [
+          0.95,
+          0.8,
+          0.45
+        ]
+      },
+      {
+        "id": "smoke_genie",
+        "tint": [
+          0.55,
+          0.6,
+          1.0
+        ]
+      },
+      {
+        "id": "jackal_envoy",
+        "tint": [
+          0.4,
+          0.4,
+          0.55
+        ]
+      },
+      {
+        "id": "falls_jiao",
+        "tint": [
+          0.4,
+          0.8,
+          1.0
+        ]
+      },
+      {
+        "id": "mist_kelpie",
+        "tint": [
+          0.6,
+          0.85,
+          0.85
+        ]
+      },
+      {
+        "id": "icicle_princess",
+        "tint": [
+          0.85,
+          0.95,
+          1.0
+        ]
+      },
+      {
+        "id": "ridge_ape",
+        "tint": [
+          0.9,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "id": "frost_wolf",
+        "tint": [
+          0.6,
+          0.75,
+          0.95
+        ]
+      },
+      {
+        "id": "flame_djinn",
+        "tint": [
+          1.0,
+          0.5,
+          0.3
+        ]
+      },
+      {
+        "id": "eight_head_serpent",
+        "tint": [
+          1.0,
+          0.35,
+          0.35
+        ]
+      },
+      {
+        "id": "headless_rider",
+        "tint": [
+          0.6,
+          0.6,
+          0.7
+        ]
+      },
+      {
+        "id": "night_count",
+        "tint": [
+          0.7,
+          0.3,
+          0.45
+        ]
+      },
+      {
+        "id": "chaos_king",
+        "tint": [
+          0.75,
+          0.45,
+          0.95
+        ]
+      }
+    ]
+  },
+  "melee": {
+    "categories": [
+      "sword",
+      "polearm"
+    ],
+    "range": 500.0,
+    "damage_x": 1.1,
+    "pierce_add": 1
   }
 }

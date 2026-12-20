@@ -71,6 +71,9 @@ var _zones: Array = []
 var _laser_vis := 0.0
 var _laser_top := 0.0
 var _finisher_bonus := false
+## 第十階段（REN）：近戰武器（刀劍、長兵）只打得到防線前方 reach 以內的怪，但傷害高、多穿透。
+var melee := false
+var reach := 0.0
 ## 角色養成（指揮官等級、裝備、造型）給的加成，Battle 開場由 Meta.battle_bonus() 設定。
 ## attack_x 攻擊倍率、crit 暴擊率加成、rate_x 射速倍率、elite_x 對菁英倍率、chest_x 對寶箱怪倍率。
 ## 指揮官造型（畫在砲台旁邊，冷兵器時由他揮刀）。
@@ -138,6 +141,13 @@ func _recompute() -> void:
 	velocity_x = 1.0 + pct("velocity")
 	width_x = 1.0 + pct("width")
 	range_x = 1.0 + pct("range")
+	var mcfg: Dictionary = Balance.config()["melee"]
+	melee = (mcfg["categories"] as Array).has(String(Balance.config()["weapons"].get(weapon_id, {}).get("category", "")))
+	reach = float(mcfg["range"]) * range_x if melee else 0.0
+	if melee:
+		main_damage *= float(mcfg["damage_x"])
+		if pierce >= 0:
+			pierce += int(mcfg["pierce_add"])
 	burst_ratio = 0.0 if lv("burst") == 0 else (0.2 + 0.1 * lv("burst")) * (1.0 + _bonus("burst"))
 	sig = mini(SkillDB.SIGNATURE_MAX, lv(SkillDB.signature_for(weapon_id)))
 	if chain:
@@ -337,6 +347,7 @@ func _fire_bullets(count: int) -> void:
 				bullet.burst_radius = 90.0 * area_x
 				bullet.burst_ratio = burst_ratio
 			bullet.art_id = String(weapon["bullet_art"])
+			bullet.placeholder_shape = int(weapon.get("shape", 0))
 			bullet.color = weapon["color"]
 			bullet.chain = chain
 			bullet.effects_parent = effects_parent
@@ -420,6 +431,8 @@ func _fire_bullets(count: int) -> void:
 						bullet.art_size = Vector2(64, 140)
 				"rewind":
 					bullet.art_size = Vector2(22, 70)
+			if melee:
+				bullet.max_travel = reach
 			bullet.far_bonus = range_x - 1.0
 			if width_x > 1.0:
 				bullet.radius *= width_x
@@ -556,7 +569,7 @@ func _fire_arc() -> void:
 		return
 	var arc_range := float(weapon["range_x"]) * area_x * range_x
 	var first: ChainCell = null
-	for c in chain.all_cells():
+	for c in _all_cells():
 		if c.is_targetable() and absf(c.position.x - position.x) < arc_range and c.position.y < position.y:
 			if first == null or c.position.y > first.position.y:
 				first = c
@@ -605,7 +618,7 @@ func _fire_arc() -> void:
 func _fire_mortar() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	var n := 2 if awakened() else 1
 	for i in mini(n, targets.size()):
 		var shell := MortarShell.new()
@@ -660,7 +673,7 @@ func _spawn_gravity(at: Vector2, hit_damage: float) -> void:
 func _fire_orbital() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	if targets.is_empty():
 		return
 	var n := 2 if awakened() else 1
@@ -698,7 +711,7 @@ func _seek_target() -> ChainCell:
 	if chain == null:
 		return null
 	var best: ChainCell = null
-	for c in chain.cells_from_front():
+	for c in _front_cells():
 		if c.is_chest and c.position.y < position.y - 60.0:
 			return c
 		if awakened() and best == null and c.kind == "boss":
@@ -715,7 +728,7 @@ func _fire_snipe() -> void:
 		return
 	var target: ChainCell = null
 	var seen := 0
-	for c in chain.cells_from_front():
+	for c in _front_cells():
 		if c.position.y > position.y - 60.0:
 			continue
 		seen += 1
@@ -774,7 +787,7 @@ func _refract(at: Vector2, dmg: float) -> void:
 func _fire_lob() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	if targets.is_empty():
 		return
 	var shell := MortarShell.new()
@@ -808,7 +821,7 @@ func _on_lob_landed(shell: MortarShell) -> void:
 	elif special["id"] == "bounce" and int(shell.data["bounces"]) > 0:
 		# 往後彈到後面一點的怪
 		var next: ChainCell = null
-		for c in chain.cells_from_front():
+		for c in _front_cells():
 			if c.position.distance_to(shell.position) > r * 0.8 and c.position.distance_to(shell.position) < 420.0:
 				next = c
 				break
@@ -859,6 +872,8 @@ func _fire_crescent() -> void:
 		b.art_id = String(weapon["bullet_art"])
 		b.art_size = Vector2(w + 30.0, 70.0)
 		b.placeholder_shape = 2
+		if melee:
+			b.max_travel = reach
 		b.color = weapon["color"]
 		b.chain = chain
 		b.effects_parent = effects_parent
@@ -873,7 +888,7 @@ func _fire_crescent() -> void:
 func _fire_quickdraw() -> void:
 	if chain == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	var n := mini(targets.size(), int(special["targets"]) + int(special["targets_lv"]) * sig + int(round((range_x - 1.0) * 5.0)))
 	if n == 0:
 		return
@@ -934,7 +949,7 @@ func _fire_chakram() -> void:
 func _fire_rain() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	if targets.is_empty():
 		return
 	var n := int(special["swords"]) + int(special["swords_lv"]) * sig
@@ -1005,7 +1020,7 @@ func _fire_quake() -> void:
 	src["weapon"] = weapon_id
 	src["crit"] = crit
 	var dmg := main_damage * (crit_mult if crit else 1.0)
-	for c in chain.all_cells():
+	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(dmg, "explosive", src)
 	var knock := float(special["knock"]) + float(special["knock_lv"]) * sig
@@ -1013,7 +1028,7 @@ func _fire_quake() -> void:
 		chain.knock_back(i, knock)
 		if awakened():
 			chain.freeze(i, float(special["stun"]))
-	_spawn_explosion(position + Vector2(0, -40), 900.0, weapon["color"], 0)
+	_spawn_explosion(position + Vector2(0, -40), reach if melee else 900.0, weapon["color"], 0)
 	_swing = 0.18
 	Battle.shake_current(6.0)
 
@@ -1022,7 +1037,7 @@ func _fire_quake() -> void:
 func _fire_flare() -> void:
 	if chain == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	if targets.is_empty():
 		return
 	var spots: Array[Vector2] = [targets[0].position]
@@ -1083,7 +1098,7 @@ func _drone_positions() -> Array[Vector2]:
 func _fire_drones() -> void:
 	if chain == null:
 		return
-	var target := chain.front_cell()
+	var target := _front_cell()
 	if target == null:
 		return
 	for p in _drone_positions():
@@ -1106,7 +1121,7 @@ func _fire_drones() -> void:
 func _cast_lightning() -> void:
 	if chain == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	var hits := mini(targets.size(), 2 + lv("lightning"))
 	if hits == 0:
 		return
@@ -1150,14 +1165,12 @@ func _draw() -> void:
 		draw_rect(Rect2(-w * 0.18, top, w * 0.36, -90.0 - top), Color(1, 1, 1, 0.85))
 		draw_circle(Vector2(0, -92), w * 0.7, Color(c.r, c.g, c.b, 0.7))
 	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
-	CharacterArt.draw_commander(self, skin, Vector2(0, 70), 200.0, _swing)
-	var icon := Art.texture("weapon_" + weapon_id)
-	if icon:
-		draw_texture_rect(icon, Rect2(Vector2(10, -70), Vector2(80, 80)), false)
-	elif String(Balance.config()["weapons"].get(weapon_id, {}).get("category", "")) != "blade":
-		var barrel: Color = weapon.get("color", Color(0.74, 0.96, 1.0))
-		draw_rect(Rect2(28, -78, 16, 56), CharacterArt.OUTLINE)
-		draw_rect(Rect2(31, -75, 10, 50), barrel)
+	# 第十階段（REN）：指揮官不揮武器，攻擊時只出現武器的特效。
+	CharacterArt.draw_commander(self, skin, Vector2(0, 70), 200.0, 0.0)
+	# 近戰射程：淡淡的一道弧線，讓玩家知道刀光打得到哪裡
+	if melee:
+		var rc: Color = weapon.get("color", Color.WHITE)
+		draw_arc(Vector2.ZERO, reach, -PI * 0.92, -PI * 0.08, 48, Color(rc.r, rc.g, rc.b, 0.16), 3.0)
 	# 砲口閃光
 	if _muzzle > 0.0:
 		var c: Color = weapon.get("color", Color.WHITE)
@@ -1197,7 +1210,7 @@ func _finisher_target() -> ChainCell:
 		return null
 	var best: ChainCell = null
 	var seen := 0
-	for c in chain.cells_from_front():
+	for c in _front_cells():
 		if c.position.y > position.y - 60.0:
 			continue
 		seen += 1
@@ -1289,7 +1302,7 @@ func _screen_flash(c: Color) -> void:
 func _firecracker_string(at: Vector2, dmg: float) -> void:
 	if chain == null or effects_parent == null:
 		return
-	var order := chain.cells_from_front()
+	var order := _front_cells()
 	var start := 0
 	var best_d := INF
 	for i in order.size():
@@ -1318,7 +1331,7 @@ func _firecracker_string(at: Vector2, dmg: float) -> void:
 func _fire_cloud() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	if targets.is_empty():
 		return
 	var cloud := ThunderCloud.new()
@@ -1345,7 +1358,7 @@ func _fire_laser() -> void:
 	_laser_vis = 0.12
 	var roll := _roll()
 	var src := _src(bool(roll[1]))
-	for c in chain.all_cells():
+	for c in _all_cells():
 		if c.is_targetable() and c.position.y < position.y - 40.0 and c.position.y > top \
 				and absf(c.position.x - position.x) < w * 0.5 + c.radius * 0.6:
 			c.take_damage(float(roll[0]), "energy", src)
@@ -1356,7 +1369,7 @@ func _fire_laser() -> void:
 func _fire_scythe() -> void:
 	if chain == null:
 		return
-	var targets := chain.cells_from_front()
+	var targets := _front_cells()
 	var n := mini(targets.size(), 2 if awakened() else 1)
 	for i in n:
 		var at := targets[i * 3 if i * 3 < targets.size() else 0].position
@@ -1373,7 +1386,7 @@ func _fire_mine() -> void:
 	var limit := int(special["max"]) + int(special["max_lv"]) * sig
 	if _live_zones("mine").size() >= limit:
 		return
-	var front := chain.front_cell()
+	var front := _front_cell()
 	if front == null:
 		return
 	var t: Chain.Track = chain.tracks[front.track]
@@ -1398,7 +1411,7 @@ func _fire_mine() -> void:
 func _fire_icewall() -> void:
 	if chain == null:
 		return
-	var front := chain.front_cell()
+	var front := _front_cell()
 	if front == null:
 		return
 	var tracks: Array[int] = [front.track]
@@ -1423,7 +1436,7 @@ func _fire_icewall() -> void:
 func _fire_bomber() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var front := chain.front_cell()
+	var front := _front_cell()
 	if front == null:
 		return
 	var n := int(special["bombs"]) + int(special["bombs_lv"]) * sig
@@ -1447,7 +1460,7 @@ func _fire_bomber() -> void:
 func _fire_tornado() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var front := chain.front_cell()
+	var front := _front_cell()
 	if front == null:
 		return
 	var tracks: Array[int] = [front.track]
@@ -1471,7 +1484,7 @@ func _fire_tornado() -> void:
 func _fire_sever() -> void:
 	if chain == null:
 		return
-	var front := chain.cells_from_front().slice(0, int(special["front"]) + int(round((range_x - 1.0) * 5.0)))
+	var front := _front_cells().slice(0, int(special["front"]) + int(round((range_x - 1.0) * 5.0)))
 	front.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.hp > b.hp)
 	var n := mini(front.size(), 2 if awakened() else 1)
 	for i in n:
@@ -1496,7 +1509,7 @@ func _fire_sever() -> void:
 func _fire_meteor() -> void:
 	if chain == null or effects_parent == null:
 		return
-	var cells := chain.cells_from_front()
+	var cells := _front_cells()
 	if cells.is_empty():
 		return
 	var best := cells[0].position
@@ -1554,7 +1567,7 @@ func _fire_glacier() -> void:
 		chain.freeze(i, t)
 	var roll := _roll()
 	var src := _src(bool(roll[1]))
-	for c in chain.all_cells():
+	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(float(roll[0]), "energy", src)
 			c.shock_until = maxf(c.shock_until, c.clock + t)
@@ -1572,7 +1585,7 @@ func _fire_whip() -> void:
 	var r := (float(special["radius"]) + float(special["radius_lv"]) * sig) * range_x * area_x
 	var hit := chain.cells_near(center, r)
 	if hit.is_empty():
-		var f := chain.front_cell()
+		var f := _front_cell()
 		if f:
 			hit = [f]
 	var tracks := {}
@@ -1596,3 +1609,37 @@ func _fire_whip() -> void:
 			sp.color = weapon["color"]
 			effects_parent.add_child(sp)
 	_swing = 0.18
+
+
+# --- 近戰射程（第十階段） --------------------------------------------------------
+
+## 這隻怪在不在近戰射程內（不是近戰武器時永遠是 true）。
+func in_reach(c: ChainCell) -> bool:
+	return not melee or c.position.distance_to(position) <= reach
+
+
+func _front_cells() -> Array[ChainCell]:
+	var out: Array[ChainCell] = []
+	if chain == null:
+		return out
+	for c in chain.cells_from_front():
+		if in_reach(c):
+			out.append(c)
+	return out
+
+
+func _all_cells() -> Array[ChainCell]:
+	var out: Array[ChainCell] = []
+	if chain == null:
+		return out
+	for c in chain.all_cells():
+		if in_reach(c):
+			out.append(c)
+	return out
+
+
+func _front_cell() -> ChainCell:
+	if chain == null:
+		return null
+	var f := chain.front_cell()
+	return f if f != null and in_reach(f) else null

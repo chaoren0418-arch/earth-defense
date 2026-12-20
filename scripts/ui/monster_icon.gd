@@ -5,12 +5,15 @@ extends Control
 const CELL_SCENE := preload("res://scenes/chain_cell.tscn")
 
 var kind := "normal"
+## 第十階段：給關卡就套那一關的主題造型（地區一般怪、章節關主）。
+var stage := 0
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(1, kind, 0.0, 0.5)
+	cell.apply_theme(stage)
 	cell.labels_by_chain = true
 	cell.monitoring = false
 	cell.monitorable = false

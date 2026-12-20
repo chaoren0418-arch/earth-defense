@@ -49,7 +49,7 @@ func build() -> void:
 	_info = UiKit.label(self, "", Rect2(48, 440, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER)
 	_mech = UiKit.label(self, "", Rect2(48, 480, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
 	_reward = UiKit.label(self, "", Rect2(48, 522, 984, 70), 25, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
-	# 進度寶箱：打到 25%、50%、100% 各可以領一次
+	# 進度寶箱：打到 25%、50%、75%、100% 各可以領一次
 	UiKit.label(self, I18n.t("home.progress_chests"), Rect2(48, 596, 360, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.07, 0.15)
@@ -104,7 +104,8 @@ func refresh() -> void:
 		state = I18n.t("stage.boss") + "  " + state
 	elif bool(p["checkpoint"]):
 		state = I18n.t("stage.checkpoint") + "  " + state
-	_sub.text = I18n.t("biome." + Meta.biome(stage)) + "  ·  " + state
+	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
+	_sub.text = I18n.t("stage.chapter", {"n": Balance.chapter(stage), "boss": boss_name}) + "  ·  " + I18n.t("biome." + Meta.biome(stage)) + "  ·  " + state
 	_draw_monsters(p)
 	var tracks: int = (Balance.layouts()[p["layout"]]["tracks"] as Array).size()
 	var parts: Array[String] = [I18n.tn("lobby.stage_chains", tracks), I18n.tn("lobby.stage_cells", int(p["cells"])), I18n.tn("lobby.stage_chests", (p["chests"] as Array).size())]
@@ -149,25 +150,34 @@ func refresh() -> void:
 		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
 
 
-## 這一關會出現的怪物種類（各畫一隻）和數量。
+## 這一關會出現的怪物：每種畫一隻，下面是主題名稱、數量和特色（第十階段：REN 要每種怪物有自己的名字和特色）。
 func _draw_monsters(p: Dictionary) -> void:
 	clear(_monsters)
 	var counts := {}
-	var order := ["boss", "normal", "armored", "shielded", "chest", "splitter"]
+	var order := ["boss", "normal", "armored", "shielded", "splitter", "chest"]
 	for k in p["kinds"]:
 		counts[k] = int(counts.get(k, 0)) + 1
-	var x := 0.0
+	var shown: Array = []
 	for k in order:
-		if not counts.has(k):
-			continue
+		if counts.has(k):
+			shown.append(k)
+	var w := minf(166.0, 1000.0 / maxf(1.0, shown.size()))
+	var x := 0.0
+	for k in shown:
 		var icon := MonsterIcon.new()
 		icon.kind = k
-		icon.position = Vector2(x + 20, 0)
-		icon.size = Vector2(110, 110)
+		icon.stage = stage
+		icon.position = Vector2(x + (w - 96.0) * 0.5, 0)
+		icon.size = Vector2(96, 96)
 		_monsters.add_child(icon)
-		var l := UiKit.label(_monsters, I18n.t("monster." + k) + " ×" + str(int(counts[k])), Rect2(x, 108, 150, 40), 22, HORIZONTAL_ALIGNMENT_CENTER)
-		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35) if k == "chest" or k == "boss" else Color.WHITE)
-		x += 160.0
+		var gold: bool = k == "chest" or k == "boss"
+		var text := I18n.t(Balance.monster_name_key(stage, k)) + " ×" + str(int(counts[k]))
+		# 名字長（例：無頭機車騎士 ×1）時字縮小，不超出這一格
+		var fs := clampi(int((w + 4.0) / maxf(1.0, text.length() * 0.82)), 18, 23)
+		var l := UiKit.label(_monsters, text, Rect2(x - 4, 94, w + 8, 32), fs, HORIZONTAL_ALIGNMENT_CENTER)
+		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
+		UiKit.label(_monsters, I18n.t("monster.trait." + k), Rect2(x - 4, 124, w + 8, 28), 19, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		x += w
 
 
 func _on_difficulty(d: String) -> void:

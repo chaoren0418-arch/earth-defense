@@ -56,6 +56,9 @@ var bounce_gain := 0.0
 var near_bonus := 0.0
 ## 「射程延伸」卡：打越遠的怪傷害越高（最多 +far_bonus）。
 var far_bonus := 0.0
+## 近戰刀光的射程（飛超過就消失）；0 = 不限。
+var max_travel := 0.0
+const TINTED_ART := ["proj_slash", "proj_crescent", "proj_thrust", "proj_magic"]
 ## 拖尾：飛行時在後面畫一條漸淡的光（特效加強）。
 var trail := true
 var _trail_pts: Array[Vector2] = []
@@ -88,6 +91,14 @@ func _physics_process(delta: float) -> void:
 			homing_target = null
 	position += velocity * delta
 	_traveled += velocity.length() * delta
+	if max_travel > 0.0 and _traveled >= max_travel and return_after <= 0.0:
+		if effects_parent:
+			var fx := HitSpark.new()
+			fx.position = position
+			fx.color = Color(color.r, color.g, color.b, 0.6)
+			effects_parent.add_child(fx)
+		queue_free()
+		return
 	if wall_bounces > 0 and ((position.x < 18.0 and velocity.x < 0.0) or (position.x > GameConfig.SCREEN_SIZE.x - 18.0 and velocity.x > 0.0)):
 		velocity.x = -velocity.x
 		wall_bounces -= 1
@@ -198,7 +209,34 @@ func _splash(center: Vector2, hit: ChainCell, radius_px: float, amount: float, t
 
 func _draw() -> void:
 	_draw_trail()
-	if Art.draw_centered(self, art_id, art_size):
+	# 刀光、槍芒、魔法光球用白色系畫，程式依武器染色
+	var mod := color.lightened(0.35) if TINTED_ART.has(art_id) else Color.WHITE
+	if Art.draw_centered(self, art_id, art_size, mod):
+		return
+	# 第十階段：冷兵器與法杖的暫代外形（Muse 交圖前）
+	if placeholder_shape == 5:
+		# 箭：箭桿 + 三角箭頭 + 羽毛
+		var L := maxf(art_size.y, radius * 5.0) * 0.5
+		draw_line(Vector2(0, L * 0.9), Vector2(0, -L * 0.6), Color(0.6, 0.42, 0.25), maxf(3.0, radius * 0.35))
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -L), Vector2(radius * 0.7, -L * 0.55), Vector2(-radius * 0.7, -L * 0.55)]), color)
+		draw_colored_polygon(PackedVector2Array([Vector2(0, L * 0.55), Vector2(radius * 0.6, L), Vector2(0, L * 0.8), Vector2(-radius * 0.6, L)]), color.lightened(0.4))
+		return
+	if placeholder_shape == 7:
+		# 法術球：外圈光暈 + 亮心
+		draw_circle(Vector2.ZERO, radius * 1.6, Color(color.r, color.g, color.b, 0.35))
+		draw_circle(Vector2.ZERO, radius, color)
+		draw_circle(Vector2(-radius * 0.25, -radius * 0.25), radius * 0.45, Color(1, 1, 1, 0.85))
+		return
+	if placeholder_shape == 8:
+		# 長兵刺出的光：細長尖三角
+		var L := maxf(art_size.y, radius * 6.0) * 0.5
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -L), Vector2(radius * 0.8, L * 0.6), Vector2(0, L), Vector2(-radius * 0.8, L * 0.6)]), Color(color.r, color.g, color.b, 0.85))
+		draw_line(Vector2(0, -L * 0.9), Vector2(0, L * 0.7), Color(1, 1, 1, 0.8), 2.0)
+		return
+	if placeholder_shape == 9:
+		# 斧刃：半月刃 + 短柄
+		draw_arc(Vector2.ZERO, radius * 1.2, -PI * 0.75, PI * 0.25, 16, color, radius * 0.7)
+		draw_line(Vector2(-radius * 0.9, radius * 0.9), Vector2(radius * 0.3, -radius * 0.3), Color(0.55, 0.35, 0.2), 4.0)
 		return
 	if placeholder_shape == 2:
 		# 月牙刀光（劍氣）：寬寬的弧形，凸面朝上

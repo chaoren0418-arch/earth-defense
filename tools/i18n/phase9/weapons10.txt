@@ -1,0 +1,207 @@
+weaponcat.bow|武器類別（第十階段）|弓弩
+weaponcat.thrown|武器類別（第十階段）|暗器
+weaponcat.sword|武器類別（第十階段）|刀劍
+weaponcat.polearm|武器類別（第十階段）|長兵
+weaponcat.staff|武器類別（第十階段）|法杖
+weapon.cannon.name||疾風獵弓
+weapon.cannon.desc||連續射出疾風箭，射得快、很穩定
+weapon.cannon.special|武器專長|集火：連續射同一隻，每箭傷害累加（最多 +50%）；覺醒後對關主與寶箱怪 +50%
+skill.sig_cannon.name|武器專屬卡|鷹眼指環
+weapon.twin.name||比翼雙弩
+weapon.twin.desc||左右兩把手弩一起發射，兩條平行箭道
+weapon.twin.special|武器專長|比翼：兩條平行箭道，每級暴擊率提高；覺醒後中間再多一箭
+skill.sig_twin.name|武器專屬卡|比翼之羽
+weapon.hunter.name||尋寶鷹弓
+weapon.hunter.desc||箭會自動飛向寶箱怪，抽卡更快
+weapon.hunter.special|武器專長|尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主
+skill.sig_hunter.name|武器專屬卡|金鷹之眼
+weapon.beam.name||破甲重弩
+weapon.beam.desc||重弩箭可以貫穿 2 隻怪
+weapon.beam.special|武器專長|破甲：每穿過一隻，後面的傷害 +15%；覺醒後無限貫穿
+skill.sig_beam.name|武器專屬卡|重弩機括
+weapon.sniper.name||穿雲長弓
+weapon.sniper.desc||射得慢，但一箭重擊前排血最多的怪
+weapon.sniper.special|武器專長|穿雲：瞄準最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後射倒怪立刻再搭一箭
+skill.sig_sniper.name|武器專屬卡|穿雲之弦
+weapon.revolver.name||六連神弩
+weapon.revolver.desc||連射 6 箭再上弦，第 6 箭是重擊
+weapon.revolver.special|武器專長|連弩：第 6 箭傷害加倍並貫穿，每級更痛；覺醒後上弦快一半
+skill.sig_revolver.name|武器專屬卡|六連機匣
+weapon.gatling.name||連珠神弩
+weapon.gatling.desc||站著不動越射越快，移動就慢下來
+weapon.gatling.special|武器專長|連珠：站定 2.5 秒射速最高 ×1.8；覺醒後最快時箭貫穿 1 隻
+skill.sig_gatling.name|武器專屬卡|連珠轉輪
+weapon.smartgun.name||追魂弓
+weapon.smartgun.desc||箭會自動追向前段血最少的怪，射倒就立刻再射
+weapon.smartgun.special|武器專長|追魂：自動追向前段血最少的怪，射倒立刻再射一箭；覺醒後補的那箭傷害加倍
+skill.sig_smartgun.name|武器專屬卡|追魂羽
+weapon.railgun.name||射日神弓
+weapon.railgun.desc||取材射日神話：很慢但很重的一箭，無限貫穿、穿過岩石
+weapon.railgun.special|武器專長|射日：無視石殼，對石殼鬼 +30%；覺醒後每次再補一箭
+skill.sig_railgun.name|武器專屬卡|烈日箭簇
+weapon.holy.name||破曉聖弓
+weapon.holy.desc||無限貫穿的晨光之箭，射中的怪會受到更多傷害
+weapon.holy.special|武器專長|破曉：被射中的怪 4 秒內受到所有傷害提高，每級提高更多；覺醒後光箭變寬一倍
+skill.sig_holy.name|武器專屬卡|晨星弓弦
+weapon.scatter.name||十字飛鏢
+weapon.scatter.desc||一次扇形丟出 4 支十字鏢，適合怪多的時候
+weapon.scatter.special|武器專長|衝擊：飛鏢把打中的那條長龍往後推；覺醒後射倒怪會炸出碎鏢
+skill.sig_scatter.name|武器專屬卡|千手鏢囊
+weapon.dart.name||迴旋飛鏢
+weapon.dart.desc||斜斜丟出，碰到畫面兩邊會彈回來
+weapon.dart.special|武器專長|反彈：碰到畫面左右邊反彈繼續打，每級多彈 1 次；覺醒後每彈一次傷害 +30%
+skill.sig_dart.name|武器專屬卡|燕返之技
+weapon.javelin.name||神射標槍
+weapon.javelin.desc||貫穿的標槍，打中的那條長龍會停一下
+weapon.javelin.special|武器專長|釘住：被打中的長龍停住一下（同一條有冷卻），每級停更久；覺醒後無限貫穿
+skill.sig_javelin.name|武器專屬卡|釘地之矛
+weapon.shotgun.name||千針囊
+weapon.shotgun.desc||一次撒出一大把飛針，怪越近越痛
+weapon.shotgun.special|武器專長|近身：怪越靠近防線，飛針傷害越高；覺醒後飛針貫穿 1 隻
+skill.sig_shotgun.name|武器專屬卡|暴雨針匣
+weapon.lance.name||追月飛梭
+weapon.lance.desc||無限貫穿的飛梭，飛得越遠越痛
+weapon.lance.special|武器專長|追月：每飛 100 像素傷害 +8%；覺醒後飛梭變寬
+skill.sig_lance.name|武器專屬卡|月光梭芯
+weapon.cluster.name||散花飛袋
+weapon.cluster.desc||拋過岩石，落地爆開灑出一圈小飛刃
+weapon.cluster.special|武器專長|散花：落地灑出 5 片小飛刃；覺醒後小飛刃落地再灑一次
+skill.sig_cluster.name|武器專屬卡|百花錦袋
+weapon.chakram.name||烈焰風輪
+weapon.chakram.desc||取材風火輪神話：飛出去再飛回來，去回都會砍到
+weapon.chakram.special|武器專長|迴旋：去回各砍一次；覺醒後一次丟兩個
+skill.sig_chakram.name|武器專屬卡|雙輪火印
+weapon.phantom.name||影分身苦無
+weapon.phantom.desc||左右各多一個影子，跟著一起丟苦無
+weapon.phantom.special|武器專長|影分身：兩個影子跟著攻擊，每級影子更強；覺醒後變成 4 個影子
+skill.sig_phantom.name|武器專屬卡|分身之印
+weapon.chrono.name||逆時苦無
+weapon.chrono.desc||每一支都讓所有長龍往回倒退一點
+weapon.chrono.special|武器專長|逆時：每支讓所有長龍倒退，累積 60 支時間停止，每級倒退更多；覺醒後停得更久
+skill.sig_chrono.name|武器專屬卡|時之沙漏
+weapon.singularity.name||吞天葫蘆
+weapon.singularity.desc||丟出的葫蘆在原地張開，把附近的怪吸進去
+weapon.singularity.special|武器專長|吞天：葫蘆把經過的長龍往回拉並持續傷害；覺醒後吸得更大、更久
+skill.sig_singularity.name|武器專屬卡|無底葫蘆
+weapon.knives.name||柳葉雙刀
+weapon.knives.desc||近戰：一刀揮出 3 道扇形刀光，劃到的怪會流血
+weapon.knives.special|武器專長|流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍
+skill.sig_knives.name|武器專屬卡|柳葉刀譜
+weapon.venom.name||蛇信短劍
+weapon.venom.desc||近戰：劍光帶毒，每次疊一層，怪死了毒還會傳染
+weapon.venom.special|武器專長|中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻
+skill.sig_venom.name|武器專屬卡|蛇牙劍穗
+weapon.swordwave.name||月牙寶刀
+weapon.swordwave.desc||近戰：揮出一道寬寬的月牙刀光，穿過岩石砍中一整排
+weapon.swordwave.special|武器專長|月牙：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道
+skill.sig_swordwave.name|武器專屬卡|新月刀譜
+weapon.cryo.name||寒霜劍
+weapon.cryo.desc||近戰：冰冷的劍光讓那條長龍變慢
+weapon.cryo.special|武器專長|寒霜：減速最多 25%；覺醒後減速滿了會把整條凍住 1 秒
+skill.sig_cryo.name|武器專屬卡|霜華劍鞘
+weapon.iaido.name||居合太刀
+weapon.iaido.desc||近戰：拔刀瞬斬射程內最前面的 3 隻，不怕岩石
+weapon.iaido.special|武器專長|拔刀：瞬間斬中射程內最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺
+skill.sig_iaido.name|武器專屬卡|居合心法
+weapon.arc.name||奔雷劍
+weapon.arc.desc||近戰：劍上的雷打中最近的怪，再往附近連鎖跳 3 隻
+weapon.arc.special|武器專長|感電：被電到的怪短時間受到所有傷害 +12%；覺醒後也會減速
+skill.sig_arc.name|武器專屬卡|雷紋劍柄
+weapon.prism.name||七星劍
+weapon.prism.desc||近戰：劍光打中後分成好幾道星光往上斜劈
+weapon.prism.special|武器專長|七星：打中第一隻後分成 3 道星光，各貫穿 1 隻；覺醒後多分 2 道
+skill.sig_prism.name|武器專屬卡|北斗劍訣
+weapon.grid.name||十字劍
+weapon.grid.desc||近戰：劍光打中後往左右各劈出一道橫向劍氣
+weapon.grid.special|武器專長|十字：命中後橫掃左右那一排，每級更痛；覺醒後也往上劈一道
+skill.sig_grid.name|武器專屬卡|十字劍訣
+weapon.swordrain.name||九天劍雨
+weapon.swordrain.desc||近戰：天上落下一陣劍，落在射程內的怪身上
+weapon.swordrain.special|武器專長|劍雨：每次落下 6 把劍，每級多 2 把，落地小範圍傷害
+skill.sig_swordrain.name|武器專屬卡|萬劍劍匣
+weapon.zantetsu.name||斬鐵神刀
+weapon.zantetsu.desc||近戰：一刀斬向射程內血最多的怪，直接削掉一截血
+weapon.zantetsu.special|武器專長|斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；覺醒後一次斬兩隻
+skill.sig_zantetsu.name|武器專屬卡|無銘刀魂
+weapon.axe.name||開山戰斧
+weapon.axe.desc||近戰：長柄戰斧劈下，砍中一隻連旁邊的也一起砍
+weapon.axe.special|武器專長|劈砍：砍中的怪前後相鄰的怪也受傷，每級比例提高；覺醒後被劈到的怪會流血
+skill.sig_axe.name|武器專屬卡|開山斧刃
+weapon.thorn.name||荊棘長矛
+weapon.thorn.desc||近戰：長矛刺中的地方長出荊棘叢，經過的怪受傷又變慢
+weapon.thorn.special|武器專長|荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；覺醒後減速上限更高
+skill.sig_thorn.name|武器專屬卡|蔓生矛尖
+weapon.whip.name||九節龍鞭
+weapon.whip.desc||近戰：一甩掃過前方一大片範圍內所有的怪
+weapon.whip.special|武器專長|橫掃：掃到前方範圍內所有的怪，每級範圍變大；覺醒後掃到的長龍往回彈
+skill.sig_whip.name|武器專屬卡|龍骨鞭節
+weapon.rocket.name||破軍長槍
+weapon.rocket.desc||近戰：長槍刺中後炸開，把那條長龍往後推
+weapon.rocket.special|武器專長|破軍：爆炸把打中的長龍往後推，每級推更遠；覺醒後落點留下一片火
+skill.sig_rocket.name|武器專屬卡|破軍槍纓
+weapon.scythe.name||月影長鐮
+weapon.scythe.desc||近戰：長鐮飛到射程內最前面的怪身上原地旋轉，一直砍附近的怪
+weapon.scythe.special|武器專長|迴旋斬：長鐮在怪身上旋轉砍擊，每級轉更久；覺醒後同時兩把
+skill.sig_scythe.name|武器專屬卡|月影鐮刃
+weapon.icewall.name||冰川長戟
+weapon.icewall.desc||近戰：長戟插地，在射程內最危險的鏈頭前立起冰牆
+weapon.icewall.special|武器專長|冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；覺醒後每條長龍都擋
+skill.sig_icewall.name|武器專屬卡|冰川戟尖
+weapon.quake.name||鎮海神杵
+weapon.quake.desc||近戰：神杵砸地，射程內所有怪受傷並後退
+weapon.quake.special|武器專長|震地：射程內所有怪受傷，所有長龍後退；覺醒後震暈 0.5 秒
+skill.sig_quake.name|武器專屬卡|鎮海杵頭
+weapon.tornado.name||風神戟
+weapon.tornado.desc||近戰：戟一轉捲起龍捲風，從鏈頭沿著長龍往後捲
+weapon.tornado.special|武器專長|龍捲：經過的每一隻都受傷，整條長龍往回推一點，每級捲更遠；覺醒後每條長龍各一個
+skill.sig_tornado.name|武器專屬卡|風神戟纓
+weapon.orbital.name||雷霆神錘
+weapon.orbital.desc||近戰：神錘召來雷柱，跟著射程內最危險的怪移動
+weapon.orbital.special|武器專長|雷柱：雷柱跟著射程內最危險的怪；覺醒後多一道雷柱
+skill.sig_orbital.name|武器專屬卡|雷霆錘頭
+weapon.glacier.name||永凍神槍
+weapon.glacier.desc||近戰：神槍插地讓整個畫面結冰，射程內的怪受重傷
+weapon.glacier.special|武器專長|永凍：所有長龍停住，射程內的怪受傷，結冰時受到的傷害提高，每級凍更久
+skill.sig_glacier.name|武器專屬卡|永凍槍尖
+weapon.grenade.name||火球法杖
+weapon.grenade.desc||施放火球術：火球拋過岩石炸最前面的怪，還會彈一次
+weapon.grenade.special|武器專長|火球術：爆炸後往後面的怪彈一次再炸（每級多彈 1 次）
+skill.sig_grenade.name|武器專屬卡|火靈寶珠
+weapon.firecracker.name||連爆法杖
+weapon.firecracker.desc||施放連爆術：火花落在最前面，沿著長龍一路炸下去
+weapon.firecracker.special|武器專長|連爆術：沿著長龍往後一隻一隻炸，每級多炸 2 響；覺醒後每一響都把長龍往回推
+skill.sig_firecracker.name|武器專屬卡|爆焰符文
+weapon.missile.name||爆裂魔杖
+weapon.missile.desc||施放爆裂術：魔彈命中爆炸，波及周圍的怪
+weapon.missile.special|武器專長|爆裂術：被魔彈打倒的怪會再爆炸，可以連鎖；覺醒後範圍更大
+skill.sig_missile.name|武器專屬卡|爆裂晶核
+weapon.cloud.name||雷雲法杖
+weapon.cloud.desc||施放雷雲術：一朵雷雲跟著最前面的怪一直落雷
+weapon.cloud.special|武器專長|雷雲術：每 0.3 秒落雷，每級存在更久；覺醒後每道雷再跳到旁邊 1 隻
+skill.sig_cloud.name|武器專屬卡|雷雲之羽
+weapon.laser.name||聖光法杖
+weapon.laser.desc||施放聖光術：一道持續的光束，跟著指揮官左右掃
+weapon.laser.special|武器專長|聖光術：光束上所有的怪持續受傷（會被岩石擋），每級光束變粗；覺醒後再粗一截
+skill.sig_laser.name|武器專屬卡|聖光水晶
+weapon.mine.name||地火符杖
+weapon.mine.desc||施放地火陣：在長龍前面的路上畫符陣，怪一踩就爆
+weapon.mine.special|武器專長|地火陣：同時最多 4 個符陣，每級多 1 個；覺醒後爆炸讓那條長龍停住一下
+skill.sig_mine.name|武器專屬卡|地火符紙
+weapon.mortar.name||熔岩法杖
+weapon.mortar.desc||施放熔岩術：岩漿球拋過岩石，落點留下熔岩池
+weapon.mortar.special|武器專長|熔岩術：熔岩池持續燒經過的怪；覺醒後一次拋兩顆
+skill.sig_mortar.name|武器專屬卡|熔岩之心
+weapon.bomber.name||火鴉法杖
+weapon.bomber.desc||施放火鴉術：一群火鴉飛過最前面那一排，沿路丟下火球
+weapon.bomber.special|武器專長|火鴉術：沿路落下一排火球，每級多 2 顆
+skill.sig_bomber.name|武器專屬卡|火鴉翎羽
+weapon.meteor.name||隕星法杖
+weapon.meteor.desc||施放隕星術：隕石砸向怪最密集的地方，留下減速的坑
+weapon.meteor.special|武器專長|隕星術：大範圍爆炸並留下減速坑，每級坑存在更久；覺醒後再落 3 顆小隕石
+skill.sig_meteor.name|武器專屬卡|星核碎片
+weapon.sunflare.name||金烏法杖
+weapon.sunflare.desc||取材金烏神話：在最前面引爆小太陽，大範圍重傷加灼燒
+weapon.sunflare.special|武器專長|金烏術：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在長龍中段再爆一顆
+skill.sig_sunflare.name|武器專屬卡|金烏之羽
+weapons.melee_note|武器頁：近戰武器的說明|近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻
+weapons.magic_note|武器頁：法杖的說明|法杖：施放魔法，多半是範圍傷害
