@@ -63,6 +63,7 @@ func login(nickname: String) -> void:
 		if not PlayerData.has_profile():
 			PlayerData.create_local(nickname)
 		logged_in = true
+		Rules.day_offset_hours = 0.0
 		_set_status("dev", "account.dev_mode", {})
 		return
 	_set_status("online", "account.connecting", {})
@@ -83,6 +84,7 @@ func login(nickname: String) -> void:
 	var data: Dictionary = res["data"]
 	api.token = String(data.get("token", ""))
 	PlayerData.replace(data.get("profile", {}))
+	_apply_region(data)
 	logged_in = true
 	_set_status("online", "account.online", {})
 
@@ -108,6 +110,7 @@ func login_google(nickname: String) -> String:
 	var data: Dictionary = res["data"]
 	api.token = String(data.get("token", ""))
 	PlayerData.replace(data.get("profile", {}))
+	_apply_region(data)
 	logged_in = true
 	_set_status("online", "account.online_google", {})
 	return ""
@@ -125,6 +128,7 @@ func reconnect() -> bool:
 		return false
 	api.token = String(res["data"].get("token", ""))
 	PlayerData.replace(res["data"].get("profile", {}))
+	_apply_region(res["data"])
 	_set_status("online", "account.online", {})
 	return true
 
@@ -637,6 +641,18 @@ func device_id() -> String:
 	if f:
 		f.store_string(id)
 	return id
+
+
+## 伺服器登入回應裡的區域：這一區的每日重置時間（見 data/regions.json、docs/MULTI_REGION.md）。
+func _apply_region(data: Dictionary) -> void:
+	var region: Variant = data.get("region", null)
+	if region is Dictionary:
+		Rules.day_offset_hours = float(region.get("day_offset_hours", 0.0))
+		server_region = String(region.get("id", ""))
+
+
+## 連線時這個帳號所在的區域（dev、asia…）；開發模式是空字串。
+var server_region := ""
 
 
 func _login_offline(nickname: String, key: String, args: Dictionary) -> void:

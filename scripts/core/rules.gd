@@ -45,10 +45,30 @@ static func max_playable(profile: Dictionary, difficulty: String) -> int:
 	return n
 
 
-## 今天的日期（UTC，商店每天 UTC 0 點、台灣時間早上 8 點換品項）。
+## 這一區的每日重置在 UTC 幾點（+8 = 台北午夜）。連線登入時由伺服器告訴遊戲（見 data/regions.json）；
+## 開發模式是 0（UTC 0 點、台灣時間早上 8 點換日），和伺服器的 dev 區一樣。
+static var day_offset_hours := 0.0
+
+
+## 今天的日期（依這一區的每日重置時間）：商店、每日任務、副本次數都用這個換日。
 static func today() -> String:
-	var d := Time.get_date_dict_from_system(true)
+	return day_at(int(Time.get_unix_time_from_system()))
+
+
+## 某個時間點在這一區是哪一天（和伺服器 server/regions.py 的 day_of 一樣）。
+static func day_at(unix: int) -> String:
+	var d := Time.get_date_dict_from_unix_time(unix + int(day_offset_hours * 3600.0))
 	return "%04d%02d%02d" % [d["year"], d["month"], d["day"]]
+
+
+## 距離下一次每日重置還有幾秒。
+static func seconds_to_daily_reset(now_unix: int) -> int:
+	return 86400 - posmod(now_unix + int(day_offset_hours * 3600.0), 86400)
+
+
+## 距離下一次每週重置（週一，依這一區的每日重置時間）還有幾秒。
+static func seconds_to_weekly_reset(now_unix: int) -> int:
+	return 604800 - posmod(now_unix + int(day_offset_hours * 3600.0) - 1767571200, 604800)
 
 
 static func apply_battle(profile: Dictionary, stage: int, difficulty: String, cleared: bool, weapon_id: String, kills := 0, day := "", now := -1) -> Dictionary:

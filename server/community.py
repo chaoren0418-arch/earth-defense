@@ -66,7 +66,7 @@ class Community:
         self.store = store
         self.social = social
         self.db = store._db
-        self.lock = store._lock
+        self.lock = store.group_lock  # SQLite：和存檔同一把鎖；PostgreSQL：所有伺服器行程共用的群組鎖
         with self.lock:
             self.db.executescript(SCHEMA)
             self.db.commit()
@@ -79,11 +79,12 @@ class Community:
         with self.lock:
             cur = self.db.execute(
                 "INSERT INTO mail (player_id, kind, title, body, title_key, body_key, params, rewards, created_at, expires_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
                 (player_id, kind, title, body, title_key, body_key, json.dumps(params or {}, ensure_ascii=False),
                  json.dumps(clean_rewards(rewards), ensure_ascii=False), now, now + days * 86400))
+            new_id = int(cur.fetchone()[0])
             self.db.commit()
-            return int(cur.lastrowid)
+            return new_id
 
     def _ensure_welcome(self, pid: str, now: float) -> None:
         if not self.db.execute("SELECT 1 FROM mail WHERE player_id = ? AND kind = 'welcome'", (pid,)).fetchone():
@@ -115,7 +116,7 @@ class Community:
         return {"mails": mails, "unread": unread}
 
     def _state(self, mail_id: int, pid: str, **fields) -> None:
-        self.db.execute("INSERT OR IGNORE INTO mail_state (mail_id, player_id) VALUES (?, ?)", (mail_id, pid))
+        self.db.execute("INSERT INTO mail_state (mail_id, player_id) VALUES (?, ?) ON CONFLICT DO NOTHING", (mail_id, pid))
         for k, v in fields.items():
             self.db.execute(f"UPDATE mail_state SET {k} = ? WHERE mail_id = ? AND player_id = ?", (v, mail_id, pid))
 
@@ -225,6 +226,39 @@ class Community:
         return {"board": "guild", "scope": "global", "top": top, "me": me, "total": len(rows)}
 
     # --- 刪除帳號 -------------------------------------------------------------
+
+    def export_player(self, pid: str) -> dict:
+        """玩家自己的所有資料（給「下載我的資料」用）。不含登入憑證和 Google 帳號本身，只標示有沒有綁定。"""
+        with self.lock:
+            db = self.db
+            row = db.execute("SELECT profile, created_at, updated_at FROM players WHERE id = ?", (pid,)).fetchone()
+            friends = [{"player_id": r[0], "state": r[1], "since": r[2]} for r in
+                       db.execute("SELECT b, state, created_at FROM friends WHERE a = ? ORDER BY created_at", (pid,)).fetchall()]
+            guild = db.execute("SELECT g.id, g.name, gm.joined_at FROM guild_members gm JOIN guilds g ON g.id = gm.guild_id "
+                               "WHERE gm.player_id = ?", (pid,)).fetchone()
+            battles = [{"stage": r[0], "cleared": bool(r[1]), "duration_sec": r[2], "reward": r[3], "at": r[4]} for r in
+                       db.execute("SELECT stage, cleared, duration_sec, reward, created_at FROM battles WHERE player_id = ? "
+                                  "ORDER BY created_at", (pid,)).fetchall()]
+            mails = [{"id": r[0], "kind": r[1], "title": r[2], "body": r[3], "created_at": r[4]} for r in
+                     db.execute("SELECT id, kind, title, body, created_at FROM mail WHERE player_id = ? ORDER BY created_at",
+                                (pid,)).fetchall()]
+            raids = [{"raid_id": r[0], "damage": r[1], "attempts": r[2]} for r in
+                     db.execute("SELECT raid_id, damage, attempts FROM raid_damage WHERE player_id = ?", (pid,)).fetchall()]
+            google = db.execute("SELECT linked_at FROM google_links WHERE player_id = ?", (pid,)).fetchone()
+            code = db.execute("SELECT code FROM codes WHERE player_id = ?", (pid,)).fetchone()
+        return {
+            "player_id": pid,
+            "created_at": row[1] if row else None,
+            "updated_at": row[2] if row else None,
+            "profile": json.loads(row[0]) if row else {},
+            "friend_code": code[0] if code else "",
+            "google_linked_at": google[0] if google else None,
+            "friends": friends,
+            "guild": {"id": guild[0], "name": guild[1], "joined_at": guild[2]} if guild else None,
+            "mail": mails,
+            "raids": raids,
+            "battles": battles,
+        }
 
     def delete_player(self, pid: str) -> None:
         with self.lock:

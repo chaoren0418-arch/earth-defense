@@ -22,6 +22,7 @@ import secrets
 import time
 
 import balance
+import regions
 
 FRIEND_MAX = 50
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # 不含容易看錯的 0/O、1/I
@@ -55,7 +56,7 @@ class SocialError(Exception):
 
 
 def day_of(ts: float) -> str:
-    return time.strftime("%Y%m%d", time.gmtime(ts))
+    return regions.day_of(ts)
 
 
 def _code(n: int) -> str:
@@ -74,7 +75,7 @@ class Social:
     def __init__(self, store):
         self.store = store
         self.db = store._db
-        self.lock = store._lock
+        self.lock = store.group_lock  # SQLite：和存檔同一把鎖；PostgreSQL：所有伺服器行程共用的群組鎖
         with self.lock:
             self.db.executescript(SCHEMA)
             self.db.commit()
@@ -144,7 +145,7 @@ class Social:
             if self._one("SELECT 1 FROM friends WHERE a = ? AND b = ? AND state = 'pending'", (other, pid)):
                 self._accept(pid, other, now)
             else:
-                self.db.execute("INSERT OR IGNORE INTO friends (a, b, state, created_at) VALUES (?, ?, 'pending', ?)", (pid, other, now))
+                self.db.execute("INSERT INTO friends (a, b, state, created_at) VALUES (?, ?, 'pending', ?) ON CONFLICT DO NOTHING", (pid, other, now))
             self.db.commit()
 
     def _accept(self, pid: str, other: str, now: float) -> None:
@@ -255,7 +256,8 @@ class Social:
             gid = self._guild_of(pid)
             if not (self._is_friend(pid, other) or (gid and self._guild_of(other) == gid)):
                 raise SocialError(403, "not_friend", "只能邀請好友或公會成員")
-            self.db.execute("INSERT OR REPLACE INTO party_invites (party_id, player_id, from_id, created_at) VALUES (?, ?, ?, ?)",
+            self.db.execute("INSERT INTO party_invites (party_id, player_id, from_id, created_at) VALUES (?, ?, ?, ?) "
+                            "ON CONFLICT (party_id, player_id) DO UPDATE SET from_id = excluded.from_id, created_at = excluded.created_at",
                             (party_id, other, pid, time.time()))
             self.db.commit()
 
@@ -361,14 +363,14 @@ class Social:
                 spend_gems(int(c["extra_attempt_gems"]))
             self.db.execute(
                 "INSERT INTO raid_daily (player_id, day, attempts) VALUES (?, ?, 1) "
-                "ON CONFLICT(player_id, day) DO UPDATE SET attempts = attempts + 1", (pid, day_of(now)))
+                "ON CONFLICT(player_id, day) DO UPDATE SET attempts = raid_daily.attempts + 1", (pid, day_of(now)))
             sid = "rb-" + secrets.token_hex(12)
             phase = self._phase(raid)
             self.db.execute("INSERT INTO raid_sessions (id, raid_id, player_id, weapon, phase, started_at) VALUES (?, ?, ?, ?, ?, ?)",
                             (sid, rid, pid, weapon, phase, now))
             self.db.execute(
                 "INSERT INTO raid_damage (raid_id, player_id, damage, attempts) VALUES (?, ?, 0, 1) "
-                "ON CONFLICT(raid_id, player_id) DO UPDATE SET attempts = attempts + 1", (rid, pid))
+                "ON CONFLICT(raid_id, player_id) DO UPDATE SET attempts = raid_damage.attempts + 1", (rid, pid))
             self.db.commit()
             info = balance.raid_info(raid["seed"], raid["level"], phase)
             return {"battle_id": sid, "raid": info}
