@@ -52,7 +52,7 @@ func _tick() -> void:
 
 
 func _timer_text() -> String:
-	var left := 86400 - AccountService.now_unix() % 86400
+	var left := Rules.seconds_to_daily_reset(AccountService.now_unix())
 	return I18n.t("shop.resets_in", {"time": "%d:%02d:%02d" % [left / 3600, (left / 60) % 60, left % 60]})
 
 

@@ -1,0 +1,30 @@
+{
+  "_comment": "伺服器區域（節點）清單，遊戲和伺服器共用。每個區域是一組獨立的伺服器＋資料庫，玩家帳號屬於一個「本區」。設計說明見 docs/MULTI_REGION.md。day_offset_hours：這一區的每日重置在 UTC 幾點（+8 = 台北、北京、新加坡的午夜）。countries：新玩家依裝置的國家／地區預設分到哪一區（ISO 3166 兩碼），不在清單裡的分到 default。status：live 已上線、planned 規劃中、dev 開發用。",
+  "default": "asia",
+  "regions": {
+    "dev": {
+      "name_key": "region.dev",
+      "day_offset_hours": 0,
+      "status": "dev",
+      "countries": []
+    },
+    "asia": {
+      "name_key": "region.asia",
+      "day_offset_hours": 8,
+      "status": "planned",
+      "countries": ["TW", "HK", "MO", "JP", "KR", "SG", "MY", "TH", "PH", "VN", "ID", "BN", "KH", "LA", "MM", "MN", "IN", "AU", "NZ"]
+    },
+    "americas": {
+      "name_key": "region.americas",
+      "day_offset_hours": -5,
+      "status": "planned",
+      "countries": ["US", "CA", "MX", "BR", "AR", "CL", "CO", "PE", "UY", "PY", "EC", "BO", "VE", "CR", "PA", "GT", "DO", "PR"]
+    },
+    "europe": {
+      "name_key": "region.europe",
+      "day_offset_hours": 1,
+      "status": "planned",
+      "countries": ["GB", "IE", "DE", "FR", "ES", "PT", "IT", "NL", "BE", "LU", "AT", "CH", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "SE", "NO", "DK", "FI", "IS", "EE", "LV", "LT", "SI", "HR", "CY", "MT", "TR", "UA", "IL", "AE", "SA", "QA", "KW", "BH", "OM", "EG", "MA", "ZA"]
+    }
+  }
+}

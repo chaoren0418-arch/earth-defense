@@ -1,0 +1,32 @@
+monster.tanuki.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：東亞的狸貓妖怪　特徵：頭上一片葉子＋大肚子
+monster.kodama.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：樹靈、森林小精靈　特徵：頭頂蘑菇＋木紋身體
+monster.kappa.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：河童　特徵：頭頂水碗
+monster.ghoul.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：沙漠的食屍鬼傳說　特徵：破布頭巾＋大耳朵
+monster.water_monkey.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：水猴子傳說　特徵：滴水的亂髮
+monster.snowball.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手
+monster.salamander.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：火蜥蜴、火精靈　特徵：尾巴火苗
+monster.poltergeist.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊
+monster.fox_lantern.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：九尾狐　特徵：九條尾巴＋燈籠
+monster.nian_lion.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：年獸　特徵：獨角＋爆竹項鍊
+monster.crow_tengu.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：鴉天狗　特徵：烏鴉嘴＋羽毛扇
+monster.hen_hut_hag.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：斯拉夫傳說的雞腳小屋女巫　特徵：雞腳小屋
+monster.antler_king.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：森林之王、林中精靈　特徵：長樹葉的鹿角
+monster.sea_monk.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：海坊主　特徵：光頭＋海浪下半身
+monster.tentacle_lord.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：深海巨妖傳說　特徵：觸手捲船錨
+monster.riddle_sphinx.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：人面獅身　特徵：頭巾＋趴姿
+monster.smoke_genie.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：神燈精靈　特徵：油燈＋煙霧下半身
+monster.jackal_envoy.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：胡狼頭的冥界守護者　特徵：胡狼長耳＋金項圈
+monster.falls_jiao.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：蛟龍　特徵：長鬍鬚＋水花
+monster.mist_kelpie.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：水馬精靈　特徵：水做的鬃毛
+monster.icicle_princess.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：雪女　特徵：冰柱簾子
+monster.ridge_ape.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：雪人傳說　特徵：抱大雪球
+monster.frost_wolf.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：北歐巨狼傳說　特徵：背上冰刺
+monster.flame_djinn.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：火焰魔神　特徵：火焰頭髮
+monster.eight_head_serpent.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：八頭大蛇傳說　特徵：8 顆小蛇頭
+monster.headless_rider.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：無頭騎士　特徵：手夾頭盔＋鬼火
+monster.night_count.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：吸血鬼伯爵　特徵：立領大斗篷
+monster.chaos_king.desc|首頁大圖的怪物介紹（取材與辨識特徵）|原型：混沌巨獸　特徵：沒有臉＋星空身體
+home.big_boss|首頁大圖：這一關是關主關時，名字前的標籤|關主
+home.big_main|首頁大圖：一般關，名字前的標籤|本關主角
+home.details_show|首頁：展開關卡詳情（長鏈數、機制、獎勵）的按鈕|詳情 ▼
+home.details_hide|首頁：收合關卡詳情的按鈕|收合 ▲

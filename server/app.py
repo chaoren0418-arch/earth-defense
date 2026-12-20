@@ -1,11 +1,12 @@
 """地球保衛戰 遊戲伺服器（帳號與存檔）。
 
-只用 Python 標準函式庫，不需要安裝套件：
+只用 Python 標準函式庫，不需要安裝套件（資料庫預設 SQLite；要接 PostgreSQL 才需要 psycopg，見 server/db.py）：
 
-    python3 server/app.py --port 8787
+    python3 server/app.py --port 8787 [--region asia] [--db postgresql://...]
 
 API（JSON）：
-    GET  /api/v1/health                  伺服器狀態
+    GET  /api/v1/health                  伺服器狀態（含這一區的區域代碼和每日重置時間）
+    GET  /api/v1/regions                 區域清單（遊戲選區用，見 data/regions.json、docs/MULTI_REGION.md）
     POST /api/v1/auth/guest              訪客登入 {device_id, nickname} → {token, profile}
     GET  /api/v1/profile                 取得存檔（需 Authorization: Bearer <token>）
     PUT  /api/v1/profile                 改暱稱／選用武器 {profile:{nickname, selected_weapon}} → {profile}
@@ -24,6 +25,7 @@ API（JSON）：
     POST /api/v1/mail/read|claim|delete  讀信 {id}、領獎 {ids}（不帶就全部領）、刪信 {id}
     GET  /api/v1/ranking?board=&scope=   排行榜 board: normal|hard|hell|guild，scope: global|friends|guild
     POST /api/v1/account/delete          刪除帳號 {confirm: "DELETE"}
+    GET  /api/v1/account/export          下載自己的所有資料（存檔、好友、公會、信件、近 90 天戰鬥紀錄）
     GET  /packs/manifest.json            語言包清單（檔名、大小、SHA-256）
     GET  /packs/<名稱>.pck               下載語言包（中日韓字型等，切換語言時才下載）
 
@@ -44,7 +46,6 @@ import json
 import os
 import random
 import secrets
-import sqlite3
 import threading
 import time
 import urllib.parse
@@ -54,14 +55,16 @@ from pathlib import Path
 
 import balance
 import community
+import db as dbmod
 import google_auth
 import ops
 import meta
 import progression
+import regions
 import social
 
 API_VERSION = "1"
-SERVER_VERSION = "0.10.0"
+SERVER_VERSION = "0.11.0"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
 DEFAULT_PACKS = Path(__file__).resolve().parent.parent / "dist" / "packs"
 MAX_BODY = 64 * 1024
@@ -116,15 +119,16 @@ def upgrade_profile(profile: dict) -> dict:
 
 
 def today() -> str:
-    return time.strftime("%Y%m%d", time.gmtime())
+    """這一區的「今天」（每日重置時間依區域設定，見 server/regions.py）。"""
+    return regions.today()
 
 
-# 每日挑戰的開戰憑證用這個當「難度」存起來；挑戰的日期以開戰時間（UTC）為準。
+# 每日挑戰的開戰憑證用這個當「難度」存起來；挑戰的日期以開戰時間為準（依這一區的每日重置時間）。
 CHALLENGE = "challenge"
 
 
 def day_of(ts: float) -> str:
-    return time.strftime("%Y%m%d", time.gmtime(ts))
+    return regions.day_of(ts)
 
 
 def session_day(session: dict) -> str:
@@ -137,20 +141,15 @@ def clean_nickname(name) -> str:
 
 
 class Store:
-    """SQLite 存檔。每個玩家一列，存檔整份以 JSON 存放。"""
+    """存檔（SQLite 或 PostgreSQL）。每個玩家一列，存檔整份以 JSON 存放。"""
 
     def __init__(self, path: str | Path):
+        # path 可以是 SQLite 檔案路徑、":memory:" 或 postgresql://...（見 server/db.py）
         self.path = str(path)
-        if self.path != ":memory:":
-            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.RLock()  # 社交模組（social.py）會在同一把鎖裡再讀寫存檔
-        self._db = sqlite3.connect(self.path, check_same_thread=False)
-        if self.path != ":memory:":
-            # WAL：讀寫可以同時進行；synchronous=NORMAL：每次寫入不用等硬碟同步，伺服器程式當掉不會遺失資料，
-            # 只有整台主機突然斷電時可能少掉最後幾筆（每天的備份另外保護）
-            self._db.execute("PRAGMA journal_mode=WAL")
-            self._db.execute("PRAGMA synchronous=NORMAL")
-        self._db.execute("PRAGMA busy_timeout=5000")
+        self._db = dbmod.connect(self.path)
+        # SQLite：一把行程內的鎖，社交模組（social.py）會在同一把鎖裡再讀寫存檔；PostgreSQL：不用鎖，資料庫處理同時寫入
+        self._lock = dbmod.new_lock(self._db)
+        self.group_lock = dbmod.new_group_lock(self._db, self._lock)
         self._db.executescript(
             """
             CREATE TABLE IF NOT EXISTS players (
@@ -201,14 +200,17 @@ class Store:
             """
         )
         self._db.executescript(ops.SCHEMA)
-        self._db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)", (str(ops.SCHEMA_VERSION),))
+        self._db.execute("INSERT INTO meta (key, value) VALUES ('schema_version', ?) "
+                         "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (str(ops.SCHEMA_VERSION),))
         self._db.commit()
 
     # --- 封鎖（營運工具 server/admin.py 使用）----------------------------------
 
     def ban(self, player_id: str, reason: str) -> None:
         with self._lock:
-            self._db.execute("INSERT OR REPLACE INTO bans (player_id, reason, created_at) VALUES (?, ?, ?)", (player_id, reason, time.time()))
+            self._db.execute("INSERT INTO bans (player_id, reason, created_at) VALUES (?, ?, ?) "
+                             "ON CONFLICT (player_id) DO UPDATE SET reason = excluded.reason, created_at = excluded.created_at",
+                             (player_id, reason, time.time()))
             self._db.execute("DELETE FROM tokens WHERE player_id = ?", (player_id,))
             self._db.commit()
 
@@ -220,6 +222,18 @@ class Store:
     def is_banned(self, player_id: str) -> bool:
         with self._lock:
             return self._db.execute("SELECT 1 FROM bans WHERE player_id = ?", (player_id,)).fetchone() is not None
+
+    def begin_request(self) -> None:
+        self._db.begin_request()
+
+    def end_request(self, ok: bool) -> None:
+        """每個請求結束時呼叫：中途出錯而沒有 commit 的寫入一律丟掉，不會混進下一個請求的 commit。
+        PostgreSQL 版在這裡才真正寫入；撞到同時修改時丟出 db.Retry，整個請求重做。"""
+        with self._lock:
+            self._db.end_request(ok)
+
+    def retryable(self, exc: BaseException) -> bool:
+        return self._db.is_postgres and self._db.retryable(exc)
 
     def ping(self) -> bool:
         with self._lock:
@@ -238,7 +252,7 @@ class Store:
                 if self.is_banned(player_id):
                     raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
             else:
-                player_id = "p-" + secrets.token_hex(8)
+                player_id = regions.new_player_id()
                 profile = default_profile(player_id, clean_nickname(nickname))
                 self._db.execute(
                     "INSERT INTO players (id, device_id, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?)",
@@ -288,7 +302,7 @@ class Store:
     def update_profile(self, player_id: str, change) -> dict:
         """change(profile) 直接修改 profile；整段在同一把鎖內完成，避免同時兩個請求互相覆蓋。"""
         with self._lock:
-            row = self._db.execute("SELECT profile FROM players WHERE id = ?", (player_id,)).fetchone()
+            row = self._db.execute("SELECT profile FROM players WHERE id = ?" + self._db.lock_row(), (player_id,)).fetchone()
             profile = upgrade_profile(json.loads(row[0]))
             result = change(profile)
             profile["revision"] = int(profile.get("revision", 0)) + 1
@@ -327,13 +341,14 @@ class Store:
     def take_battle(self, player_id: str, battle_id: str) -> dict | None:
         """取出一張還沒用過的開戰憑證並標記為已用（每張只能回報一次）。"""
         with self._lock:
+            # 一個陳述式完成「還沒用過才標記為已用」，同時兩個請求回報同一張憑證時只有一個拿得到
             row = self._db.execute(
-                "SELECT stage, difficulty, weapon, started_at, used FROM battle_sessions WHERE id = ? AND player_id = ?",
+                "UPDATE battle_sessions SET used = 1 WHERE id = ? AND player_id = ? AND used = 0 "
+                "RETURNING stage, difficulty, weapon, started_at",
                 (battle_id, player_id),
             ).fetchone()
-            if row is None or row[4]:
+            if row is None:
                 return None
-            self._db.execute("UPDATE battle_sessions SET used = 1 WHERE id = ?", (battle_id,))
             self._db.commit()
             return {"stage": row[0], "difficulty": row[1], "weapon": row[2], "started_at": row[3]}
 
@@ -695,7 +710,7 @@ class Handler(BaseHTTPRequestHandler):
             if route is None:
                 raise ApiError(HTTPStatus.NOT_FOUND, "not_found", "沒有這個 API")
             body = self._read_body() if method in ("POST", "PUT") else {}
-            status, payload = route(self, body)
+            status, payload = self._run(route, body)
             self._send(status, payload)
         except ApiError as e:
             self._send(e.status, {"error": e.code, "message": e.message})
@@ -714,6 +729,35 @@ class Handler(BaseHTTPRequestHandler):
             if log and path not in ("/api/v1/health", "/api/v1/ready"):
                 log.write(method=method, path=path, status=self._status, ms=round((time.monotonic() - started) * 1000, 1),
                           player=ops.short_hash(self._pid))
+
+    # 撞到別的請求同時改同一筆資料時（只有 PostgreSQL 會發生），最多重做幾次
+    RETRIES = 8
+
+    def _run(self, route, body):
+        """一個請求 = 資料庫的一段交易：成功就寫入；出錯就丟掉沒 commit 的部分；PostgreSQL 撞到同時修改就整個重做。"""
+        for attempt in range(self.RETRIES + 1):
+            self.store.begin_request()
+            try:
+                result = route(self, body)
+            except BaseException as e:
+                retry = self.store.retryable(e)
+                try:
+                    self.store.end_request(False)
+                except dbmod.Retry:
+                    retry = True
+                if retry and attempt < self.RETRIES:
+                    time.sleep(0.002 * (attempt + 1) * random.random())
+                    continue
+                raise
+            try:
+                self.store.end_request(True)
+            except dbmod.Retry:
+                if attempt < self.RETRIES:
+                    time.sleep(0.002 * (attempt + 1) * random.random())
+                    continue
+                raise
+            return result
+        raise ApiError(HTTPStatus.SERVICE_UNAVAILABLE, "busy", "伺服器忙碌，請稍後再試")
 
     def _send_pack(self, name: str):
         # 只允許 manifest.json 和 <英數字>.pck，避免讀到資料夾外的檔案
@@ -774,7 +818,13 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def r_health(h: Handler, _body):
-    return HTTPStatus.OK, {"ok": True, "api_version": API_VERSION, "max_stage": balance.max_stage(), "version": SERVER_VERSION}
+    return HTTPStatus.OK, {"ok": True, "api_version": API_VERSION, "max_stage": balance.max_stage(), "version": SERVER_VERSION,
+                           "region": regions.info()}
+
+
+def r_regions(h: Handler, _body):
+    """遊戲選區用：有哪些區域、這台伺服器是哪一區。"""
+    return HTTPStatus.OK, regions.public_catalog()
 
 
 def r_ready(h: Handler, _body):
@@ -789,7 +839,7 @@ def r_guest(h: Handler, body):
     if not (8 <= len(device_id) <= 128):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_device", "裝置 ID 不正確")
     token, profile = h.store.login_guest(device_id, body.get("nickname", ""))
-    return HTTPStatus.OK, {"token": token, "profile": profile}
+    return HTTPStatus.OK, {"token": token, "profile": profile, "region": regions.info()}
 
 
 def r_get_profile(h: Handler, _body):
@@ -1007,7 +1057,7 @@ def r_google(h: Handler, body):
     if h.store.is_banned(pid):
         raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
     token = h.store.issue_token(pid)
-    return HTTPStatus.OK, {"token": token, "profile": h.store.get_profile(pid), "created": created}
+    return HTTPStatus.OK, {"token": token, "profile": h.store.get_profile(pid), "created": created, "region": regions.info()}
 
 
 def r_test_progress(h: Handler, body):
@@ -1161,6 +1211,11 @@ def r_ranking(h: Handler, _body):
     return HTTPStatus.OK, h.community.ranking(h.player_id(), str(q.get("board", "normal")), str(q.get("scope", "global")))
 
 
+def r_account_export(h: Handler, _body):
+    """下載自己的所有資料（各國個資法給玩家的「查閱／可攜」權利）：存檔、好友、公會、信件、近 90 天戰鬥紀錄。"""
+    return HTTPStatus.OK, {"export": h.community.export_player(h.player_id()), "region": regions.info()}
+
+
 def r_account_delete(h: Handler, body):
     """刪除帳號：要帶 {"confirm": "DELETE"}，避免誤觸。刪掉後這個登入就失效。"""
     if body.get("confirm") != "DELETE":
@@ -1172,6 +1227,8 @@ def r_account_delete(h: Handler, body):
 ROUTES = {
     ("GET", "/api/v1/health"): r_health,
     ("GET", "/api/v1/ready"): r_ready,
+    ("GET", "/api/v1/regions"): r_regions,
+    ("GET", "/api/v1/account/export"): r_account_export,
     ("POST", "/api/v1/auth/guest"): r_guest,
     ("GET", "/api/v1/profile"): r_get_profile,
     ("PUT", "/api/v1/profile"): r_put_profile,
@@ -1213,12 +1270,19 @@ ROUTES = {
 }
 
 
+class GameHTTPServer(ThreadingHTTPServer):
+    # 同時連進來的連線可以排隊多少個。Python 預設只有 5，很多玩家同一瞬間連線時，多出來的會被直接斷線
+    # （壓力測試同時 40 個登入時發生過）。
+    request_queue_size = 512
+    daemon_threads = True
+
+
 def make_server(host: str, port: int, db_path: str | Path, verbose: bool = False,
                 packs_dir: str | Path = DEFAULT_PACKS) -> ThreadingHTTPServer:
     store = Store(db_path)
     soc = social.Social(store)
     handler = type("BoundHandler", (Handler,), {"store": store, "social": soc, "community": community.Community(store, soc)})
-    httpd = ThreadingHTTPServer((host, port), handler)
+    httpd = GameHTTPServer((host, port), handler)
     # Google 登入：允許的 OAuth 用戶端 ID（REN 的 Google Cloud 專案建立後填入）；金鑰快取可在測試時替換
     httpd.google_client_ids = [x.strip() for x in os.environ.get("EARTH_DEFENSE_GOOGLE_CLIENT_IDS", "").split(",") if x.strip()]
     httpd.google_jwks = google_auth.JwksCache()
@@ -1257,10 +1321,13 @@ def main():
     parser.add_argument("--log", choices=["json", "off"], default=os.environ.get("EARTH_DEFENSE_LOG", "json"),
                         help="請求記錄：json（每個請求一行，印到標準輸出）或 off")
     parser.add_argument("--auth-per-min", type=float, default=float(os.environ.get("EARTH_DEFENSE_AUTH_PER_MIN", "30")))
+    parser.add_argument("--region", default=os.environ.get("EARTH_DEFENSE_REGION", "dev"),
+                        help="這台伺服器屬於哪一區（data/regions.json）：決定每日重置時間和新玩家 ID 的區域代碼")
     parser.add_argument("--api-per-sec", type=float, default=float(os.environ.get("EARTH_DEFENSE_API_PER_SEC", "20")))
     args = parser.parse_args()
     if args.test_hooks or args.trust_client_time or args.google_test_jwks:
         print("警告：開了測試用旗標（--test-hooks／--trust-client-time／--google-test-jwks），正式環境不要開", flush=True)
+    regions.configure(args.region)
     httpd = make_server(args.host, args.port, args.db, args.verbose, args.packs)
     httpd.trust_client_time = args.trust_client_time
     httpd.test_hooks = args.test_hooks
@@ -1270,7 +1337,8 @@ def main():
     if args.google_test_jwks:
         jwks = json.loads(Path(args.google_test_jwks).read_text(encoding="utf-8"))
         httpd.google_jwks = google_auth.JwksCache(fetch=lambda: (jwks, 3600.0))
-    print(f"地球保衛戰伺服器啟動：http://{args.host}:{args.port}  資料庫：{args.db}", flush=True)
+    print(f"地球保衛戰伺服器啟動：http://{args.host}:{args.port}  區域：{regions.current()}（每日重置 UTC{regions.day_offset_hours():+g} 時）"
+          f"  資料庫：{dbmod.redact(args.db)}", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

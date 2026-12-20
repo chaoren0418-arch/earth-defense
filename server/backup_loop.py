@@ -15,9 +15,10 @@ import admin  # noqa: E402
 
 
 def run_once(db: str, dest: str, keep: int) -> Path:
-    out = Path(dest) / time.strftime("earth_defense-%Y%m%d-%H%M%S.db", time.gmtime())
+    ext = "dump" if admin.dbmod.is_postgres_url(db) else "db"  # PostgreSQL 的備份用 pg_restore 還原
+    out = Path(dest) / time.strftime(f"earth_defense-%Y%m%d-%H%M%S.{ext}", time.gmtime())
     admin.backup(db, str(out))
-    files = sorted(Path(dest).glob("earth_defense-*.db"))
+    files = sorted(Path(dest).glob(f"earth_defense-*.{ext}"))
     for old in files[:-keep] if keep > 0 else []:
         old.unlink()
     return out
@@ -32,7 +33,7 @@ def main() -> None:
     ap.add_argument("--once", action="store_true")
     args = ap.parse_args()
     while True:
-        if Path(args.db).exists():
+        if admin.dbmod.is_postgres_url(args.db) or Path(args.db).exists():
             print("備份完成：", run_once(args.db, args.dest, args.keep), flush=True)
         else:
             print("資料庫還不存在，下次再備份", flush=True)

@@ -1,4 +1,4 @@
-# 地球保衛戰 遊戲伺服器（只用 Python 標準函式庫，沒有第三方套件）
+# 地球保衛戰 遊戲伺服器（只用 Python 標準函式庫；接 PostgreSQL 時加裝 psycopg，見 WITH_POSTGRES）
 # 在專案根目錄建置：docker build -f deploy/Dockerfile -t earth-defense-server .
 FROM python:3.13-slim
 
@@ -10,6 +10,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     EARTH_DEFENSE_PACKS=/app/dist/packs
 
 WORKDIR /app
+# 接 PostgreSQL 時（docker-compose.postgres.yml）才裝資料庫套件和 pg_dump；預設的 SQLite 版不用
+ARG WITH_POSTGRES=0
+RUN if [ "$WITH_POSTGRES" = "1" ]; then \
+      pip install --no-cache-dir "psycopg[binary]>=3.2,<4" && \
+      apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/*; \
+    fi
 # 伺服器程式、共用數值、語言包（data/ 是遊戲和伺服器共用的數值檔）
 COPY server/*.py server/
 COPY data/ data/

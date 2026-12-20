@@ -1,0 +1,82 @@
+# 一個區域節點（PostgreSQL 版）：遊戲伺服器 N 份 + PostgreSQL + Caddy（HTTPS、分流到每一份伺服器）+ 每天備份。
+# 人多時把 server 開多份（--scale server=3），全部共用同一個資料庫；設計說明見 docs/MULTI_REGION.md。
+# 用法（在專案根目錄）：
+#   cp deploy/env.example deploy/.env   # 填網域、Google 用戶端 ID、REGION、PG_PASSWORD
+#   docker compose -f deploy/docker-compose.postgres.yml --env-file deploy/.env up -d --build --scale server=3
+# 從 SQLite 版搬過來：先停 SQLite 版，再用
+#   docker compose -f deploy/docker-compose.postgres.yml --env-file deploy/.env up -d db
+#   docker compose -f deploy/docker-compose.postgres.yml --env-file deploy/.env run --rm -v deploy_gamedata:/old server \
+#     python3 server/admin.py --db /old/earth_defense.db migrate --to postgresql://earth:<密碼>@db:5432/earth
+# （deploy_gamedata 是 SQLite 版 docker-compose.yml 存檔的 volume；docker volume ls 可以看到實際名稱）
+# 正式上線建議改用雲端的「代管 PostgreSQL」（自動備份、主從切換），把 EARTH_DEFENSE_DB 指過去、拿掉 db 服務。
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: earth
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?請在 .env 設定 PG_PASSWORD}
+      POSTGRES_DB: earth
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U earth -d earth"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_POSTGRES: "1"
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      EARTH_DEFENSE_DB: postgresql://earth:${PG_PASSWORD}@db:5432/earth
+      EARTH_DEFENSE_REGION: ${REGION:-asia}
+      EARTH_DEFENSE_PG_POOL: ${PG_POOL:-10}
+      EARTH_DEFENSE_TRUST_PROXY: "1"
+      EARTH_DEFENSE_GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      EARTH_DEFENSE_AUTH_PER_MIN: ${AUTH_PER_MIN:-30}
+      EARTH_DEFENSE_API_PER_SEC: ${API_PER_SEC:-20}
+    expose:
+      - "8787"
+    logging:
+      driver: json-file
+      options: {max-size: "50m", max-file: "5"}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [server]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?請在 .env 設定 DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+
+  backup:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_POSTGRES: "1"
+    restart: unless-stopped
+    user: "0:0"
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
+    # 每天用 pg_dump 備份一次，保留最近 14 份（還原：pg_restore --clean -d <網址> <備份檔>）
+    entrypoint: ["python3", "server/backup_loop.py", "--db", "postgresql://earth:${PG_PASSWORD}@db:5432/earth",
+                 "--dest", "/backups", "--keep", "14", "--every-hours", "24"]
+
+volumes:
+  pgdata:
+  caddydata:

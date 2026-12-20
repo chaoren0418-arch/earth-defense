@@ -234,21 +234,27 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 
 ## 離開戰鬥：已經打完就按結算的「回大廳」，還在打就暫停後「放棄並回大廳」。
 func _leave_battle(battle) -> void:
-	# 剛好打倒寶箱怪時，三選一的卡牌會蓋住暫停鍵：先選一張再暫停
-	if battle.picker.visible:
-		var cards: Array = []
-		for c in battle.picker._cards_box.get_children():
-			if c is Button and not c.is_queued_for_deletion():
-				cards.append(c)
-		if cards.size() > 0:
-			await tap_node(cards[0], "剛好開到寶箱：先選一張卡")
+	# 剛好打倒寶箱怪時，三選一的卡牌會蓋住暫停鍵：先選一張再暫停。
+	# 按暫停的那幾格也可能剛好打倒寶箱怪（卡牌蓋住暫停選單），所以找不到「放棄」就再處理一次。
+	for attempt in 3:
 		if battle.picker.visible:
-			battle.picker.choose(0)
-		await _frames(10)
-	if battle.hud.is_overlay_visible():
-		await tap(T("battle.lobby"), "已經打完：點「回大廳」")
-		return
-	await tap("II", "暫停")
+			var cards: Array = []
+			for c in battle.picker._cards_box.get_children():
+				if c is Button and not c.is_queued_for_deletion():
+					cards.append(c)
+			if cards.size() > 0:
+				await tap_node(cards[0], "剛好開到寶箱：先選一張卡")
+			if battle.picker.visible:
+				battle.picker.choose(0)
+			await _frames(10)
+		if battle.hud.is_overlay_visible():
+			await tap(T("battle.lobby"), "已經打完：點「回大廳」")
+			return
+		if _find(T("battle.give_up"), true, false) == null:
+			await tap("II", "暫停")
+		await _frames(3)
+		if _find(T("battle.give_up"), true, false) != null and not battle.picker.visible:
+			break
 	await tap(T("battle.give_up"), "放棄回大廳", true)
 
 
@@ -514,12 +520,16 @@ func _mid_game() -> void:
 			if String(Balance.config()["weapons"][id].get("category", "")) != String(cat):
 				continue
 			await tap_node(_find_with_label(lobby._page._grid, T(WeaponDB.name_key(id))), "點武器「%s」" % T(WeaponDB.name_key(id)))
-			check(wp.view == id, "顯示「%s」的介紹" % T(WeaponDB.name_key(id)))
-		await screen("weapons_" + String(cat), "武器：%s" % T("weaponcat." + String(cat)))
+			check(wp.view == id and lobby.has_sheet(), "打開「%s」的詳情" % T(WeaponDB.name_key(id)))
+			if id == "cannon" or id == "hunter":
+				await screen("weapon_detail_" + id, "武器詳情：大圖、介紹、專長、碎片進度、裝上／升級")
+			await tap(T("common.close"), "關閉詳情")
+		await screen("weapons_" + String(cat), "武器：%s（上方出戰展示台、下方大卡片）" % T("weaponcat." + String(cat)))
 	await tap(T("weaponcat.bow"), "回到弓弩")
 	await tap_node(_find_with_label(lobby._page._grid, T("weapon.hunter.name")), "點尋寶砲")
 	await tap(T("weapons.equip"), "點「裝上」")
 	check(pd.selected_weapon() == "hunter", "尋寶砲換成出戰武器")
+	await tap(T("common.close"), "關閉詳情")
 	await tap_node(_find_with_label(lobby._page._grid, T("weapon.cannon.name")), "點機砲")
 	await tap(T("weapons.equip"), "換回機砲")
 	var wl: int = pd.weapon_level("cannon")
@@ -529,11 +539,14 @@ func _mid_game() -> void:
 	check(pd.weapon_level("cannon") == wl + 1 and sh0 - pd.weapon_shards("cannon") == need, "機砲升 1 級、扣碎片", "Lv%d→Lv%d，-%d 碎片" % [wl, pd.weapon_level("cannon"), need])
 	pd.profile["weapons"]["cannon"]["shards"] = 0
 	lobby.refresh()
+	lobby._page._open_detail("cannon")
+	await _frames(3)
 	var g0: int = pd.gold()
 	var wl2: int = pd.weapon_level("cannon")
 	var price := Rules.weapon_upgrade_price(pd.profile, "cannon")
 	await tap(T("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), "碎片不夠時點「金幣補足」")
 	check(pd.weapon_level("cannon") == wl2 + 1 and pd.gold() < g0, "用金幣補足碎片升級", "-%d 金幣" % (g0 - pd.gold()))
+	await tap(T("common.close"), "關閉詳情")
 
 	_section = "商城"
 	await tap(T("tab.shop"), "點下方「商城」分頁")
@@ -625,7 +638,7 @@ func _mid_game() -> void:
 	await tap(T("pets.level_up", {"cost": Art.format_number(Meta.pet_level_cost(plv))}), "點「升級」")
 	check(int(owned[pid]["level"]) == plv + 1, "寵物升 1 級")
 	await tap(T("common.close"), "關閉寵物詳情")
-	await screen("pets", "寵物：出戰位置、孵蛋、16 隻圖鑑")
+	await screen("pets", "寵物：出戰舞台（兩隻放大）、孵蛋、16 隻圖鑑大卡片")
 
 	_section = "活動：副本、挑戰大廳、每日挑戰"
 	await tap(T("tab.events"), "點下方「活動」分頁")
