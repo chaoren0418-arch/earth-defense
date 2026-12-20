@@ -126,6 +126,10 @@ msgstr "防線失守"
 msgid "battle.defeat_tip"
 msgstr "到「角色」升級攻擊、帶上寵物，或換把武器再試試"
 
+#. 戰鬥畫面：怪物路線終點的標記（怪物走到這裡就輸）
+msgid "battle.end_mark"
+msgstr "怪物終點"
+
 msgid "battle.first_clear"
 msgstr "首次通關獎勵！"
 
@@ -980,9 +984,17 @@ msgstr "傳說"
 msgid "hall.title"
 msgstr "挑戰大廳"
 
+#. 首頁關卡橫幅：{n} 是第幾關、{boss} 是章節關主
+msgid "home.banner"
+msgstr "第 {n} 關．{boss}來襲"
+
 #. {n} 是最佳進度百分比
 msgid "home.best"
 msgstr "最佳 {n}%"
+
+#. 首頁：這一關最高打到幾 %
+msgid "home.best_progress"
+msgstr "最高生存進度：{n}%"
 
 #. 首頁大圖：這一關是關主關時，名字前的標籤
 msgid "home.big_boss"
@@ -995,6 +1007,18 @@ msgstr "本關主角"
 #. {list} 是獎勵清單
 msgid "home.chest_got"
 msgstr "領到：{list}"
+
+#. 開始戰鬥按鈕下方：要花的體力
+msgid "home.cost_energy"
+msgstr "體力 ×{n}"
+
+#. 開始戰鬥按鈕下方：這一關不花體力
+msgid "home.cost_free"
+msgstr "不花體力"
+
+#. 首頁：打開本關詳情（怪物、長鏈、機制、獎勵）
+msgid "home.details"
+msgstr "詳情"
 
 #. 首頁：收合關卡詳情的按鈕
 msgid "home.details_hide"
@@ -1023,6 +1047,10 @@ msgstr "前面的關卡"
 #. 首頁：打到 25%、50%、100% 各領一次
 msgid "home.progress_chests"
 msgstr "進度寶箱"
+
+#. 首頁：寵物位已開放但沒放寵物
+msgid "home.slot_empty"
+msgstr "到寵物頁放入"
 
 #. 選關按鈕與選關視窗標題
 msgid "home.stage_list"
@@ -3119,6 +3147,10 @@ msgstr "關主關"
 #. 關卡卡片上的章節名稱，{n} 是第幾章、{boss} 是章節關主
 msgid "stage.chapter"
 msgstr "第 {n} 章：{boss}來襲"
+
+#. 首頁橫幅：第幾章
+msgid "stage.chapter_short"
+msgstr "第 {n} 章"
 
 #. 每 10 關一次的檢定關
 msgid "stage.checkpoint"

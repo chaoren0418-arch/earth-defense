@@ -1,0 +1,8 @@
+home.banner|首頁關卡橫幅：{n} 是第幾關、{boss} 是章節關主|第 {n} 關．{boss}來襲
+home.details|首頁：打開本關詳情（怪物、長鏈、機制、獎勵）|詳情
+home.best_progress|首頁：這一關最高打到幾 %|最高生存進度：{n}%
+home.cost_energy|開始戰鬥按鈕下方：要花的體力|體力 ×{n}
+home.cost_free|開始戰鬥按鈕下方：這一關不花體力|不花體力
+home.slot_empty|首頁：寵物位已開放但沒放寵物|到寵物頁放入
+stage.chapter_short|首頁橫幅：第幾章|第 {n} 章
+battle.end_mark|戰鬥畫面：怪物路線終點的標記（怪物走到這裡就輸）|怪物終點

@@ -584,11 +584,60 @@
       "shot": ""
     },
     {
-      "action": "中期存檔首頁（第 64 關：怪物外形、獎勵、進度寶箱、指揮官與寵物）",
+      "action": "中期存檔首頁（第 64 關：關卡橫幅、本關怪物小圖、中間大怪物、指揮官與兩隻寵物同一排、生存進度與 4 個寶箱、開始戰鬥兩側的挑戰大廳和副本）",
       "detail": "",
       "ok": true,
       "section": "大廳（中期存檔）",
       "shot": "dev_19_lobby_mid.png"
+    },
+    {
+      "action": "點橫幅下方的「詳情」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "打開本關詳情（每種怪物、長鏈、機制、獎勵）",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "本關詳情：每種怪物的名字、數量、特色，長鏈數、機制、獎勵",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": "dev_20_stage_details.png"
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "點開始戰鬥右邊的「副本」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "跳到活動分頁的副本",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
+    },
+    {
+      "action": "回到「戰鬥」分頁",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（中期存檔）",
+      "shot": ""
     },
     {
       "action": "點「選關」",
@@ -602,7 +651,7 @@
       "detail": "",
       "ok": true,
       "section": "大廳（中期存檔）",
-      "shot": "dev_20_stage_list.png"
+      "shot": "dev_21_stage_list.png"
     },
     {
       "action": "點「前面的關卡」換頁",
@@ -630,7 +679,7 @@
       "detail": "",
       "ok": true,
       "section": "大廳（中期存檔）",
-      "shot": "dev_21_lobby_stage60.png"
+      "shot": "dev_22_lobby_stage60.png"
     },
     {
       "action": "點下方「武器」分頁",
@@ -665,7 +714,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_22_weapon_detail_cannon.png"
+      "shot": "dev_23_weapon_detail_cannon.png"
     },
     {
       "action": "關閉詳情",
@@ -714,7 +763,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_23_weapon_detail_hunter.png"
+      "shot": "dev_24_weapon_detail_hunter.png"
     },
     {
       "action": "關閉詳情",
@@ -875,7 +924,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_24_weapons_bow.png"
+      "shot": "dev_25_weapons_bow.png"
     },
     {
       "action": "切到「暗器」",
@@ -1099,7 +1148,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_25_weapons_thrown.png"
+      "shot": "dev_26_weapons_thrown.png"
     },
     {
       "action": "切到「刀劍」",
@@ -1323,7 +1372,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_26_weapons_sword.png"
+      "shot": "dev_27_weapons_sword.png"
     },
     {
       "action": "切到「長兵」",
@@ -1547,7 +1596,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_27_weapons_polearm.png"
+      "shot": "dev_28_weapons_polearm.png"
     },
     {
       "action": "切到「法杖」",
@@ -1771,7 +1820,7 @@
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_28_weapons_staff.png"
+      "shot": "dev_29_weapons_staff.png"
     },
     {
       "action": "回到弓弩",
@@ -1869,10 +1918,10 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_29_shop.png"
+      "shot": "dev_30_shop.png"
     },
     {
-      "action": "買 s1（金幣 1334）",
+      "action": "買 s1（金幣 1112）",
       "detail": "",
       "ok": true,
       "section": "商城",
@@ -1880,7 +1929,7 @@
     },
     {
       "action": "扣款正確",
-      "detail": "gold -1334",
+      "detail": "gold -1112",
       "ok": true,
       "section": "商城",
       "shot": ""
@@ -1939,7 +1988,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_30_shop_gacha.png"
+      "shot": "dev_31_shop_gacha.png"
     },
     {
       "action": "切到「限時」",
@@ -1953,7 +2002,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_31_shop_limited.png"
+      "shot": "dev_32_shop_limited.png"
     },
     {
       "action": "買體力補給包（120 寶石）",
@@ -1995,7 +2044,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_32_shop_exchange.png"
+      "shot": "dev_33_shop_exchange.png"
     },
     {
       "action": "切到「儲值」",
@@ -2009,7 +2058,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_33_shop_topup.png"
+      "shot": "dev_34_shop_topup.png"
     },
     {
       "action": "點下方「角色」分頁",
@@ -2044,7 +2093,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_34_character_skin.png"
+      "shot": "dev_35_character_skin.png"
     },
     {
       "action": "點「用 300 寶石購買」",
@@ -2100,7 +2149,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_35_character_skin_p2.png"
+      "shot": "dev_36_character_skin_p2.png"
     },
     {
       "action": "回到造型第 1 頁",
@@ -2121,7 +2170,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_36_character_gear.png"
+      "shot": "dev_37_character_gear.png"
     },
     {
       "action": "點「3 件合成 1 件更高稀有度」",
@@ -2132,7 +2181,7 @@
     },
     {
       "action": "3 件綠手套合成 1 件藍手套",
-      "detail": "4 件 → 2 件",
+      "detail": "5 件 → 3 件",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2149,7 +2198,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_37_backpack.png"
+      "shot": "dev_38_backpack.png"
     },
     {
       "action": "點寶箱「開啟」",
@@ -2160,7 +2209,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"cannon\": 3, \"hunter\": 2 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"twin\": 3, \"cannon\": 4 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2181,7 +2230,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"scout_dog\"]",
+      "detail": "[\"flame_dog\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""
@@ -2191,7 +2240,7 @@
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_38_pet_detail.png"
+      "shot": "dev_39_pet_detail.png"
     },
     {
       "action": "點「升級」",
@@ -2219,7 +2268,7 @@
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_39_pets.png"
+      "shot": "dev_40_pets.png"
     },
     {
       "action": "點下方「活動」分頁",
@@ -2233,7 +2282,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_40_events_dungeons.png"
+      "shot": "dev_41_events_dungeons.png"
     },
     {
       "action": "點金幣副本「挑戰」",
@@ -2254,7 +2303,7 @@
       "detail": "進度 100%／獲得金幣 2,223",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_41_dungeon_result.png"
+      "shot": "dev_42_dungeon_result.png"
     },
     {
       "action": "副本金幣入帳、今天剩 1 次",
@@ -2289,7 +2338,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_42_events_hall.png"
+      "shot": "dev_43_events_hall.png"
     },
     {
       "action": "點「入門」的「挑戰」",
@@ -2359,7 +2408,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_43_events.png"
+      "shot": "dev_44_events.png"
     },
     {
       "action": "點「開始挑戰」",
@@ -2380,7 +2429,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_44_challenge_battle.png"
+      "shot": "dev_45_challenge_battle.png"
     },
     {
       "action": "通過挑戰、寶石入帳",
@@ -2394,7 +2443,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_45_challenge_result.png"
+      "shot": "dev_46_challenge_result.png"
     },
     {
       "action": "回大廳",
@@ -2408,7 +2457,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_46_lobby_stage61.png"
+      "shot": "dev_47_lobby_stage61.png"
     },
     {
       "action": "開始戰鬥第 61 關",
@@ -2429,7 +2478,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_47_battle_s61.png"
+      "shot": "dev_48_battle_s61.png"
     },
     {
       "action": "暫停",
@@ -2457,7 +2506,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_48_battle_boss.png"
+      "shot": "dev_49_battle_boss.png"
     },
     {
       "action": "暫停",
@@ -2485,7 +2534,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_49_settings.png"
+      "shot": "dev_50_settings.png"
     },
     {
       "action": "音效點「50%」",
@@ -2548,7 +2597,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_50_delete_1.png"
+      "shot": "dev_51_delete_1.png"
     },
     {
       "action": "點「我確定要刪除」",
@@ -2562,7 +2611,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_51_delete_2.png"
+      "shot": "dev_52_delete_2.png"
     },
     {
       "action": "點「先不要」",
@@ -2653,7 +2702,7 @@
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
-      "shot": "dev_52_quit_confirm.png"
+      "shot": "dev_53_quit_confirm.png"
     },
     {
       "action": "點「繼續玩」",

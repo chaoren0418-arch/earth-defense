@@ -499,8 +499,17 @@ func _mid_game() -> void:
 		Meta.gear_add(pd.profile, "gloves", "green")
 	flow.goto_lobby()
 	var lobby := await _wait_scene("Lobby", null, 1200)
-	await screen("lobby_mid", "中期存檔首頁（第 64 關：怪物外形、獎勵、進度寶箱、指揮官與寵物）")
+	await screen("lobby_mid", "中期存檔首頁（第 64 關：關卡橫幅、本關怪物小圖、中間大怪物、指揮官與兩隻寵物同一排、生存進度與 4 個寶箱、開始戰鬥兩側的挑戰大廳和副本）")
 	var bp = lobby._page
+	await tap(T("home.details"), "點橫幅下方的「詳情」")
+	await _frames(5)
+	check(lobby.has_sheet(), "打開本關詳情（每種怪物、長鏈、機制、獎勵）")
+	await screen("stage_details", "本關詳情：每種怪物的名字、數量、特色，長鏈數、機制、獎勵")
+	await tap(T("common.close"), "關閉詳情")
+	await tap(T("events.tab_dungeons"), "點開始戰鬥右邊的「副本」")
+	check(lobby.current_tab == "events" and lobby._page.sub == "dungeons", "跳到活動分頁的副本")
+	await tap(T("tab.battle"), "回到「戰鬥」分頁")
+	bp = lobby._page
 	await tap(T("home.stage_list"), "點「選關」")
 	await _frames(5)
 	await screen("stage_list", "選關列表（每頁 10 關、最佳進度）")
