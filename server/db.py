@@ -227,6 +227,8 @@ class PgDatabase:
 
     def executescript(self, script: str) -> None:
         conn = self._conn()
+        # 好幾個伺服器行程同時啟動時，建表要排隊（不然同時 CREATE TABLE IF NOT EXISTS 會撞名）；鎖到這個交易 commit 為止
+        conn.execute("SELECT pg_advisory_xact_lock(%s)", (SCHEMA_LOCK_KEY,))
         for stmt in ddl(script, "postgres").split(";"):
             if stmt.strip():
                 conn.execute(stmt)
@@ -301,6 +303,7 @@ class AdvisoryLock:
 
 
 SOCIAL_LOCK_KEY = 7301
+SCHEMA_LOCK_KEY = 7300
 
 
 def new_lock(database):

@@ -121,6 +121,65 @@ class DatabaseAdapterTest(unittest.TestCase):
         d.close()
 
 
+@unittest.skipUnless(os.environ.get(dbmod.TEST_POSTGRES_ENV), "需要 EARTH_DEFENSE_TEST_POSTGRES（PostgreSQL 網址）")
+class MigrateToPostgresTest(unittest.TestCase):
+    """營運工具把 SQLite 整個搬到 PostgreSQL：玩家用同一台裝置登入拿回同一個帳號，信件編號接得上。"""
+
+    def test_migrate(self):
+        import tempfile
+        import psycopg
+        import admin
+        base = os.environ[dbmod.TEST_POSTGRES_ENV]
+        schema = "mig_" + os.urandom(4).hex()
+        with psycopg.connect(base, autocommit=True) as c:
+            c.execute(f'CREATE SCHEMA "{schema}"')
+        dest = base + ("&" if "?" in base else "?") + f"options=-csearch_path%3D{schema}"
+        with tempfile.TemporaryDirectory() as tmp:
+            src = str(Path(tmp) / "old.db")
+            httpd = app.make_server("127.0.0.1", 0, src)
+            url = f"http://127.0.0.1:{httpd.server_address[1]}"
+            threading.Thread(target=httpd.serve_forever, daemon=True).start()
+            _, a = _call(url, "POST", "/api/v1/auth/guest", {"device_id": "migrate-dev-0001", "nickname": "搬家"})
+            _, b = _call(url, "POST", "/api/v1/auth/guest", {"device_id": "migrate-dev-0002", "nickname": "鄰居"})
+            _call(url, "GET", "/api/v1/mail", token=a["token"])  # 產生歡迎信
+            _call(url, "POST", "/api/v1/guilds/create", {"name": "搬家公會"}, a["token"])
+            _call(url, "POST", "/api/v1/weapon/select", {"weapon": "scatter"}, a["token"])
+            httpd.shutdown()
+            httpd.server_close()
+            counts = admin.migrate(src, dest)
+        self.assertEqual(counts["players"], 2)
+        self.assertGreaterEqual(counts["mail"], 1)
+        httpd = app.make_server("127.0.0.1", 0, dest)
+        url = f"http://127.0.0.1:{httpd.server_address[1]}"
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            _, again = _call(url, "POST", "/api/v1/auth/guest", {"device_id": "migrate-dev-0001", "nickname": ""})
+            self.assertEqual(again["profile"]["player_id"], a["profile"]["player_id"])
+            self.assertEqual(again["profile"]["selected_weapon"], "scatter")
+            _, soc = _call(url, "GET", "/api/v1/social", token=again["token"])
+            self.assertEqual(soc["guild"]["name"], "搬家公會")
+            # 新信件的編號接在搬過來的後面，不會撞號
+            comm = httpd.RequestHandlerClass.community
+            new_id = comm.send(b["profile"]["player_id"], "notice", title="搬家完成")
+            self.assertGreater(new_id, counts["mail"])
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+
+def _call(url, method, path, body=None, token=None):
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(url + path, data=data, method=method)
+    req.add_header("Content-Type", "application/json")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
 class RegionApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

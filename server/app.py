@@ -1270,12 +1270,19 @@ ROUTES = {
 }
 
 
+class GameHTTPServer(ThreadingHTTPServer):
+    # 同時連進來的連線可以排隊多少個。Python 預設只有 5，很多玩家同一瞬間連線時，多出來的會被直接斷線
+    # （壓力測試同時 40 個登入時發生過）。
+    request_queue_size = 512
+    daemon_threads = True
+
+
 def make_server(host: str, port: int, db_path: str | Path, verbose: bool = False,
                 packs_dir: str | Path = DEFAULT_PACKS) -> ThreadingHTTPServer:
     store = Store(db_path)
     soc = social.Social(store)
     handler = type("BoundHandler", (Handler,), {"store": store, "social": soc, "community": community.Community(store, soc)})
-    httpd = ThreadingHTTPServer((host, port), handler)
+    httpd = GameHTTPServer((host, port), handler)
     # Google 登入：允許的 OAuth 用戶端 ID（REN 的 Google Cloud 專案建立後填入）；金鑰快取可在測試時替換
     httpd.google_client_ids = [x.strip() for x in os.environ.get("EARTH_DEFENSE_GOOGLE_CLIENT_IDS", "").split(",") if x.strip()]
     httpd.google_jwks = google_auth.JwksCache()

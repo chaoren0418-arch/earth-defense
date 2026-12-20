@@ -6,7 +6,11 @@
     python3 server/admin.py --db ... ban <玩家 ID> --reason "外掛"
     python3 server/admin.py --db ... unban <玩家 ID>
     python3 server/admin.py --db ... cleanup          清掉過期的登入、用過或超過一天的開戰憑證、過期信件、90 天前的戰鬥紀錄
-    python3 server/admin.py --db ... backup <目的檔>   線上備份（不用停伺服器）
+    python3 server/admin.py --db ... backup <目的檔>   線上備份（不用停伺服器；PostgreSQL 用 pg_dump）
+
+    python3 server/admin.py --db <SQLite 檔> migrate --to postgresql://...   整個資料庫從 SQLite 搬到 PostgreSQL（先停伺服器）
+
+--db 可以是 SQLite 檔案或 postgresql://...（也可以設環境變數 EARTH_DEFENSE_DB）。
 
 --to "*" 是全服信。寄信前會先印出內容，要加 --yes 才真的寄出（避免手誤）。
 """
@@ -16,6 +20,7 @@ import argparse
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -23,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import app  # noqa: E402
+import db as dbmod  # noqa: E402
 import community  # noqa: E402
 import social  # noqa: E402
 
@@ -140,8 +146,12 @@ def cmd_cleanup(store, _soc, _comm, _args) -> None:
 
 
 def backup(src_db: str, dest: str) -> None:
-    """sqlite 的線上備份：伺服器開著也能安全複製一份完整的資料庫。"""
+    """線上備份：伺服器開著也能安全複製一份完整的資料庫。
+    SQLite：複製成另一個 .db 檔；PostgreSQL：用 pg_dump 存成一個壓縮的備份檔（用 pg_restore 還原）。"""
     Path(dest).parent.mkdir(parents=True, exist_ok=True)
+    if dbmod.is_postgres_url(src_db):
+        subprocess.run(["pg_dump", "--format=custom", "--no-owner", "--file", dest, src_db], check=True)
+        return
     src = sqlite3.connect(src_db)
     dst = sqlite3.connect(dest)
     with dst:
@@ -154,6 +164,52 @@ def cmd_backup(_store, _soc, _comm, args) -> None:
     backup(args.db, args.dest)
     size = os.path.getsize(args.dest)
     print(f"已備份到 {args.dest}（{size / 1024:.0f} KB）")
+
+
+# 搬家時要搬的表格（全部）；有自動編號的表格搬完要把編號接上
+AUTO_ID_TABLES = ("battles", "mail")
+
+
+def migrate(src: str, dest: str) -> dict:
+    """把整個 SQLite 資料庫搬到 PostgreSQL（目的地要是空的）。回傳每個表格搬了幾列。
+    搬之前先停伺服器（或至少先備份），搬完用 --db postgresql://... 重新啟動。"""
+    if dbmod.is_postgres_url(src) or not dbmod.is_postgres_url(dest):
+        raise SystemExit("migrate 只支援 SQLite 檔案 → postgresql://...")
+    if not Path(src).exists():
+        raise SystemExit(f"找不到資料庫 {src}")
+    old = sqlite3.connect(src)
+    tables = [r[0] for r in old.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+    store, _soc, _comm = open_all(dest)  # 在目的地建好所有表格
+    db = store._db
+    for t in tables:
+        if t != "meta" and db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]:
+            raise SystemExit(f"目的地的 {t} 已經有資料，請用空的資料庫")
+    counts = {}
+    for t in tables:
+        if t == "meta":
+            continue  # 版本資訊由 Store 自己寫
+        cols = [r[1] for r in old.execute(f"PRAGMA table_info({t})")]
+        rows = old.execute(f"SELECT {', '.join(cols)} FROM {t}").fetchall()
+        sql = f"INSERT INTO {t} ({', '.join(cols)}) VALUES ({', '.join('?' for _ in cols)})"
+        for row in rows:
+            db.execute(sql, row)
+        counts[t] = len(rows)
+    for t in AUTO_ID_TABLES:
+        if t in tables:
+            db.execute(f"SELECT setval(pg_get_serial_sequence('{t}', 'id'), COALESCE((SELECT MAX(id) FROM {t}), 0) + 1, false)")
+    db.commit()
+    for t, n in counts.items():
+        got = db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+        if got != n:
+            raise SystemExit(f"{t} 搬了 {n} 列，目的地卻有 {got} 列")
+    store._db.close()
+    old.close()
+    return counts
+
+
+def cmd_migrate(_store, _soc, _comm, args) -> None:
+    counts = migrate(args.db, args.to)
+    print(f"已搬到 {dbmod.redact(args.to)}：" + "、".join(f"{t} {n} 列" for t, n in counts.items() if n))
 
 
 def main(argv=None) -> None:
@@ -180,14 +236,16 @@ def main(argv=None) -> None:
     sub.add_parser("cleanup")
     k = sub.add_parser("backup")
     k.add_argument("dest")
+    g = sub.add_parser("migrate")
+    g.add_argument("--to", required=True, help="postgresql://...（空的資料庫）")
     args = ap.parse_args(argv)
-    if args.cmd != "backup" and not Path(args.db).exists():
+    if args.cmd != "backup" and not dbmod.is_postgres_url(args.db) and not Path(args.db).exists():
         print(f"找不到資料庫 {args.db}")
         sys.exit(1)
-    store, soc, comm = open_all(args.db) if args.cmd != "backup" else (None, None, None)
+    store, soc, comm = open_all(args.db) if args.cmd not in ("backup", "migrate") else (None, None, None)
     try:
         {"stats": cmd_stats, "player": cmd_player, "mail": cmd_mail, "ban": cmd_ban, "unban": cmd_unban,
-         "cleanup": cmd_cleanup, "backup": cmd_backup}[args.cmd](store, soc, comm, args)
+         "cleanup": cmd_cleanup, "backup": cmd_backup, "migrate": cmd_migrate}[args.cmd](store, soc, comm, args)
     finally:
         if store is not None:
             store._db.close()
