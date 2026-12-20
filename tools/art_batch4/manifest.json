@@ -1,0 +1,456 @@
+{
+ "format": "webp q85, base64 .b64 files; decode each .b64 to path in manifest",
+ "count": 50,
+ "files": [
+  {
+   "path": "assets/art/bullet_axe.webp",
+   "sha256": "0f2c348c0fb87b90a9b3fc3c0033e67d99accba4286a401dd3870d7b1b9577ca",
+   "bytes": 4036,
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "path": "assets/art/bullet_dart.webp",
+   "sha256": "ebb180bd3a66dc870dd7de8c914e82e076c7f4e1276d3ff3a22b0cdc92b3142b",
+   "bytes": 1694,
+   "size": [
+    64,
+    112
+   ]
+  },
+  {
+   "path": "assets/art/bullet_firecracker.webp",
+   "sha256": "1fc64db534458c79c84650786f314459a8c50f0bdda2f0d711d3316453bb05e8",
+   "bytes": 3168,
+   "size": [
+    96,
+    96
+   ]
+  },
+  {
+   "path": "assets/art/bullet_javelin.webp",
+   "sha256": "4596c16c6d4bca131708de90852011e488df4b28bd3b848eeaa20fa37fb3a3cf",
+   "bytes": 5464,
+   "size": [
+    64,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/bullet_meteor.webp",
+   "sha256": "00ee891a840ec88ac554e0560fc70c786426d4a14f99f1bc4856705b3cdab662",
+   "bytes": 8388,
+   "size": [
+    192,
+    192
+   ]
+  },
+  {
+   "path": "assets/art/bullet_mine.webp",
+   "sha256": "aab83b48d64f990ace89e850e23b9e2b224fc08c22c68399422e0183ae65e354",
+   "bytes": 4244,
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "path": "assets/art/bullet_scythe.webp",
+   "sha256": "d0c84b458af0c0bdb86e6a40513d65f903fe91cadf310cba6406f7fc5bc60f72",
+   "bytes": 13494,
+   "size": [
+    220,
+    220
+   ]
+  },
+  {
+   "path": "assets/art/bullet_seed.webp",
+   "sha256": "0b6d33e1ead3af69e2b35fb80d136cbb2d274a59c05ad1337992f5b7464777ec",
+   "bytes": 1548,
+   "size": [
+    64,
+    80
+   ]
+  },
+  {
+   "path": "assets/art/card_frame_blue.webp",
+   "sha256": "60342d1051783e565f25b59d68e8ac28bcdcf855aa7b74ed710d818336b8a8f8",
+   "bytes": 10180,
+   "size": [
+    620,
+    1120
+   ]
+  },
+  {
+   "path": "assets/art/card_frame_gold.webp",
+   "sha256": "ee1665fac21f42eed3f04a58734c9aad5c763fbc582ac95ef2da7cca1053a50b",
+   "bytes": 23548,
+   "size": [
+    620,
+    1120
+   ]
+  },
+  {
+   "path": "assets/art/card_frame_green.webp",
+   "sha256": "7ee57eb09911861e0a3bd9cdb655ce275ea304a15130a0157ba3355a73b5a0db",
+   "bytes": 8270,
+   "size": [
+    620,
+    1120
+   ]
+  },
+  {
+   "path": "assets/art/card_frame_purple.webp",
+   "sha256": "3ca643fe85ec30e41a7de2fb09b0fad1b6630bb558861a5fb5d8e8c0555450ee",
+   "bytes": 18586,
+   "size": [
+    620,
+    1120
+   ]
+  },
+  {
+   "path": "assets/art/card_frame_red.webp",
+   "sha256": "4f3094a5b6a7ce6774b318502b05276d64de811c13e2bbe1f1bf0897082f13ed",
+   "bytes": 11584,
+   "size": [
+    620,
+    1120
+   ]
+  },
+  {
+   "path": "assets/art/icon_range.webp",
+   "sha256": "d75d809632c2390261995f5bf58f7c852f779a1e71c48a52edd069f8f60f5b10",
+   "bytes": 5138,
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "path": "assets/art/icon_width.webp",
+   "sha256": "ab337cd5d2f8befe7351aca1259c7ef00c9fe8b1c58afd63fcdaffef40ab0ec7",
+   "bytes": 5204,
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "path": "assets/art/skin_aztec.webp",
+   "sha256": "7ce427cad988dd16af0caf7d3b8dc217a651fca19d45622668e56f6c7878123c",
+   "bytes": 39290,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_cossack.webp",
+   "sha256": "cfbc96940d7c90a70b49c1f649d1ad770abf847d350426210a2dce998d51bfc3",
+   "bytes": 26976,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_general.webp",
+   "sha256": "a5b98a77be129d27d3db5c5677e77b921212b4f0f467ac1958738007290dd803",
+   "bytes": 37380,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_highlander.webp",
+   "sha256": "b6136c91c0f4a18bfd73604cf9c13eee4101e7dabddaa1581787afe5d8f6064e",
+   "bytes": 30196,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_hwarang.webp",
+   "sha256": "dad758ca5384de3af5c42dbff628b7d199911ef251b80ca47469ab364c17fe1a",
+   "bytes": 28602,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_ninja.webp",
+   "sha256": "9410fc500ab48ceebf3b1494446bec9d6a6916deda80a15f648bea6ebba6a59d",
+   "bytes": 33234,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_persian.webp",
+   "sha256": "8a3ada7324a9417b47f30c15f99e7c37c6af0bce3129190e1f490778c4660d31",
+   "bytes": 32658,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_pharaoh_guard.webp",
+   "sha256": "74f5c6ade12e47ebc34417dc2f7f71220ddf6ea8c217295b2c7c0e8dd726f45b",
+   "bytes": 32934,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_spartan.webp",
+   "sha256": "575e858320dcbf29b35f1f4a2ae02b10cac9fe0650039c7941e01f1f02cd6f3e",
+   "bytes": 31566,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/skin_valkyrie.webp",
+   "sha256": "74bf37eacc4c7b4c671f1192dde9732426457b912a24d9caf42141331dd6c393",
+   "bytes": 34892,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path": "assets/art/weapon_axe.webp",
+   "sha256": "063f0fbbfe7b2b9d6473504435654f63e1e2afb503caef0ae60e373a6844bc30",
+   "bytes": 16172,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_bomber.webp",
+   "sha256": "ff1a4ce7ce83ef9a4e818d0e56a9956fcb27609c5beec98bbd3e90f0e86c9bda",
+   "bytes": 13642,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_chrono.webp",
+   "sha256": "a5cace120bba438f5da4556c9c33df489f37813fc87b505cc0fcb06616ae033e",
+   "bytes": 14020,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_cloud.webp",
+   "sha256": "f19bac57576d76dba9bc70cfcd1d22840dc5561d5330c9dd104060cb53d69ace",
+   "bytes": 6998,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_dart.webp",
+   "sha256": "e6d8316fd07f69f4ef6db0f35ddb65113996779cb35e03afd3e35eda7ac57d57",
+   "bytes": 11962,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_firecracker.webp",
+   "sha256": "66077db1ac8ba307cd48f8996bb6a3a48bba6db423c041fa8cd8256e64b75039",
+   "bytes": 12534,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_glacier.webp",
+   "sha256": "804ad3dd0b2c9f1e406f08207847ae44bcc8b381e5999fe667d9cae1a27c1433",
+   "bytes": 20360,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_grid.webp",
+   "sha256": "aad814f2a5afefc934be92289005bbe97e713f0728f1a6c93d3b5420dbfd27e2",
+   "bytes": 10804,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_holy.webp",
+   "sha256": "af82b3233ba9b48b950f46649c2b2a5039ee277141cbdf3ad04a143ef774b56e",
+   "bytes": 15602,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_icewall.webp",
+   "sha256": "95eb42741ece1d709a80fc78afb43969eb4af6f18b3b67f43226642901378ffa",
+   "bytes": 12912,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_javelin.webp",
+   "sha256": "b6d954f974e34e3b29d3b22dbe3b79a6cca181726118b532a09c8237e5e06418",
+   "bytes": 10170,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_laser.webp",
+   "sha256": "51a768718cacd36f3b9385543d05e3208e94151b6d651f29d9d4655de0f3fcdb",
+   "bytes": 12484,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_meteor.webp",
+   "sha256": "964987737117b96a4ec236ee3ee80f4db49e73a92b17704176457008fbea119e",
+   "bytes": 14928,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_mine.webp",
+   "sha256": "5141043a6aa4a91dc96960973b2c617f387a1578737013edcb4a7b88f9c0f0c7",
+   "bytes": 14544,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_phantom.webp",
+   "sha256": "1fab5b6775fea859e729523a18cf6d1aa25152e7519a56bec318b7897603fdff",
+   "bytes": 9810,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_revolver.webp",
+   "sha256": "dfefb286cb17bd1fe185cb33b503f044440b1ed5216c6c5551fec2d1f66cb792",
+   "bytes": 13064,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_rocket.webp",
+   "sha256": "d10c61ef40691d1031431ae702449836e3c8cb10ea3f668d8f96cc579479b47a",
+   "bytes": 10998,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_scythe.webp",
+   "sha256": "16aa983357a1271b562d73aa2e75d4554d0647c2a822ee00e6d2e6463a2ec239",
+   "bytes": 11244,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_shotgun.webp",
+   "sha256": "f27ef7fdae5210b51ea496ef242a53b52d2e0a5f3ca02fe00aa081e1e2ba99bc",
+   "bytes": 9510,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_smartgun.webp",
+   "sha256": "b37c6b06e025db127df4c786a4a784accb7991218d93c51c1c2e9c28e9e3e8dc",
+   "bytes": 12798,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_thorn.webp",
+   "sha256": "479b889e6ab78956c68688cccfc5bf4296803d44d277c29e9e70d1e7a4de67e7",
+   "bytes": 10822,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_tornado.webp",
+   "sha256": "26d24a1363d467fdbcacfdb820ccebf3dad57c664df20bcd4a20bd9ccc24a262",
+   "bytes": 15854,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_twin.webp",
+   "sha256": "da14e8e174c1a4186d73f318111b47829e60aed9adad455daf0dd3a60e929a11",
+   "bytes": 11306,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_whip.webp",
+   "sha256": "83d54da375eb4138c84fc3bb0436572e85cacaf6ae1093fdc233b87385336832",
+   "bytes": 13492,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "path": "assets/art/weapon_zantetsu.webp",
+   "sha256": "164cd486d095df7e5b010ae7450a488cf06982c83611ac8f388e1ee26e6289a8",
+   "bytes": 12858,
+   "size": [
+    256,
+    256
+   ]
+  }
+ ]
+}
