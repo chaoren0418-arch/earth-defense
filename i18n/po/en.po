@@ -984,9 +984,25 @@ msgstr "挑戰大廳"
 msgid "home.best"
 msgstr "最佳 {n}%"
 
+#. 首頁大圖：這一關是關主關時，名字前的標籤
+msgid "home.big_boss"
+msgstr "關主"
+
+#. 首頁大圖：一般關，名字前的標籤
+msgid "home.big_main"
+msgstr "本關主角"
+
 #. {list} 是獎勵清單
 msgid "home.chest_got"
 msgstr "領到：{list}"
+
+#. 首頁：收合關卡詳情的按鈕
+msgid "home.details_hide"
+msgstr "收合 ▲"
+
+#. 首頁：展開關卡詳情（長鏈數、機制、獎勵）的按鈕
+msgid "home.details_show"
+msgstr "詳情 ▼"
 
 #. 首頁：這一關會出現的怪物
 msgid "home.monsters"
@@ -1489,6 +1505,10 @@ msgstr "{item} ×{n}"
 msgid "mode.progress"
 msgstr "進度 {n}%"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.antler_king.desc"
+msgstr "原型：森林之王、林中精靈　特徵：長樹葉的鹿角"
+
 #. 第 50 關關主（取材森林之王）
 msgid "monster.antler_king.name"
 msgstr "鹿角林王"
@@ -1501,6 +1521,10 @@ msgstr "石殼鬼"
 msgid "monster.boss"
 msgstr "關主"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.chaos_king.desc"
+msgstr "原型：混沌巨獸　特徵：沒有臉＋星空身體"
+
 #. 第 200 關關主（取材混沌巨獸）
 msgid "monster.chaos_king.name"
 msgstr "無面混沌王"
@@ -1509,53 +1533,105 @@ msgstr "無面混沌王"
 msgid "monster.chest"
 msgstr "寶匣妖"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.crow_tengu.desc"
+msgstr "原型：鴉天狗　特徵：烏鴉嘴＋羽毛扇"
+
 #. 第 30 關關主（取材鴉天狗）
 msgid "monster.crow_tengu.name"
 msgstr "鴉羽山伏"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.eight_head_serpent.desc"
+msgstr "原型：八頭大蛇傳說　特徵：8 顆小蛇頭"
 
 #. 第 170 關關主（取材八頭大蛇）
 msgid "monster.eight_head_serpent.name"
 msgstr "八首火蛇"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.falls_jiao.desc"
+msgstr "原型：蛟龍　特徵：長鬍鬚＋水花"
+
 #. 第 110 關關主（取材蛟龍）
 msgid "monster.falls_jiao.name"
 msgstr "瀑底蛟王"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.flame_djinn.desc"
+msgstr "原型：火焰魔神　特徵：火焰頭髮"
 
 #. 第 160 關關主（取材火焰魔神）
 msgid "monster.flame_djinn.name"
 msgstr "烈焰魔神"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.fox_lantern.desc"
+msgstr "原型：九尾狐　特徵：九條尾巴＋燈籠"
+
 #. 第 10 關關主（取材九尾狐）
 msgid "monster.fox_lantern.name"
 msgstr "九尾燈狐"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.frost_wolf.desc"
+msgstr "原型：北歐巨狼傳說　特徵：背上冰刺"
 
 #. 第 150 關關主（取材巨狼）
 msgid "monster.frost_wolf.name"
 msgstr "霜牙巨狼"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.ghoul.desc"
+msgstr "原型：沙漠的食屍鬼傳說　特徵：破布頭巾＋大耳朵"
+
 #. 沙漠的一般怪（取材沙漠食屍鬼）
 msgid "monster.ghoul.name"
 msgstr "沙丘小鬼"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.headless_rider.desc"
+msgstr "原型：無頭騎士　特徵：手夾頭盔＋鬼火"
 
 #. 第 180 關關主（取材無頭騎士）
 msgid "monster.headless_rider.name"
 msgstr "無頭機車騎士"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.hen_hut_hag.desc"
+msgstr "原型：斯拉夫傳說的雞腳小屋女巫　特徵：雞腳小屋"
+
 #. 第 40 關關主（取材雞腳屋女巫）
 msgid "monster.hen_hut_hag.name"
 msgstr "雞腳屋婆婆"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.icicle_princess.desc"
+msgstr "原型：雪女　特徵：冰柱簾子"
 
 #. 第 130 關關主（取材雪女）
 msgid "monster.icicle_princess.name"
 msgstr "冰簾雪姬"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.jackal_envoy.desc"
+msgstr "原型：胡狼頭的冥界守護者　特徵：胡狼長耳＋金項圈"
+
 #. 第 100 關關主（取材胡狼頭冥神）
 msgid "monster.jackal_envoy.name"
 msgstr "胡狼冥使"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.kappa.desc"
+msgstr "原型：河童　特徵：頭頂水碗"
+
 #. 海邊的一般怪（取材河童）
 msgid "monster.kappa.name"
 msgstr "頂碗水童"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.kodama.desc"
+msgstr "原型：樹靈、森林小精靈　特徵：頭頂蘑菇＋木紋身體"
 
 #. 森林的一般怪（取材樹靈）
 msgid "monster.kodama.name"
@@ -1565,13 +1641,25 @@ msgstr "苔苔木靈"
 msgid "monster.mini"
 msgstr "小影狐"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.mist_kelpie.desc"
+msgstr "原型：水馬精靈　特徵：水做的鬃毛"
+
 #. 第 120 關關主（取材水馬精靈）
 msgid "monster.mist_kelpie.name"
 msgstr "霧水靈馬"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.nian_lion.desc"
+msgstr "原型：年獸　特徵：獨角＋爆竹項鍊"
+
 #. 第 20 關關主（取材年獸）
 msgid "monster.nian_lion.name"
 msgstr "爆竹年獅"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.night_count.desc"
+msgstr "原型：吸血鬼伯爵　特徵：立領大斗篷"
 
 #. 第 190 關關主（取材吸血鬼伯爵）
 msgid "monster.night_count.name"
@@ -1581,21 +1669,41 @@ msgstr "夜城血伯爵"
 msgid "monster.normal"
 msgstr "一般"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.poltergeist.desc"
+msgstr "原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊"
+
 #. 城市的一般怪（取材搗蛋鬼）
 msgid "monster.poltergeist.name"
 msgstr "霓虹幽靈"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.riddle_sphinx.desc"
+msgstr "原型：人面獅身　特徵：頭巾＋趴姿"
 
 #. 第 80 關關主（取材人面獅身）
 msgid "monster.riddle_sphinx.name"
 msgstr "謎語獅身"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.ridge_ape.desc"
+msgstr "原型：雪人傳說　特徵：抱大雪球"
+
 #. 第 140 關關主（取材雪人）
 msgid "monster.ridge_ape.name"
 msgstr "雪嶺巨猿"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.salamander.desc"
+msgstr "原型：火蜥蜴、火精靈　特徵：尾巴火苗"
+
 #. 火山的一般怪（取材火蜥蜴）
 msgid "monster.salamander.name"
 msgstr "火蜥小鬼"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.sea_monk.desc"
+msgstr "原型：海坊主　特徵：光頭＋海浪下半身"
 
 #. 第 60 關關主（取材海坊主）
 msgid "monster.sea_monk.name"
@@ -1605,9 +1713,17 @@ msgstr "黑浪海僧"
 msgid "monster.shielded"
 msgstr "燈籠盾妖"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.smoke_genie.desc"
+msgstr "原型：神燈精靈　特徵：油燈＋煙霧下半身"
+
 #. 第 90 關關主（取材燈神）
 msgid "monster.smoke_genie.name"
 msgstr "煙霧燈魔"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.snowball.desc"
+msgstr "原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手"
 
 #. 雪地的一般怪（取材雪精）
 msgid "monster.snowball.name"
@@ -1617,9 +1733,17 @@ msgstr "雪球精"
 msgid "monster.splitter"
 msgstr "分影狐"
 
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.tanuki.desc"
+msgstr "原型：東亞的狸貓妖怪　特徵：頭上一片葉子＋大肚子"
+
 #. 草原的一般怪（取材狸貓妖怪）
 msgid "monster.tanuki.name"
 msgstr "圓滾狸"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.tentacle_lord.desc"
+msgstr "原型：深海巨妖傳說　特徵：觸手捲船錨"
 
 #. 第 70 關關主（取材深海巨妖）
 msgid "monster.tentacle_lord.name"
@@ -1648,6 +1772,10 @@ msgstr "法術傷害減半"
 #. 怪物特色
 msgid "monster.trait.splitter"
 msgstr "打倒裂成 2 隻"
+
+#. 首頁大圖的怪物介紹（取材與辨識特徵）
+msgid "monster.water_monkey.desc"
+msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
 
 #. 瀑布的一般怪（取材水猴子）
 msgid "monster.water_monkey.name"
@@ -1905,6 +2033,10 @@ msgstr "牛角放雷，讓整條鏈停住一下。"
 msgid "pets.battle_slots"
 msgstr "出戰寵物"
 
+#. 寵物圖鑑卡片角落：這隻在出戰位置
+msgid "pets.battle_tag"
+msgstr "出戰"
+
 #. {have}/{total}
 msgid "pets.collection"
 msgstr "寵物圖鑑 {have}/{total}"
@@ -1936,6 +2068,10 @@ msgstr "升級　{cost} 金幣"
 #. 還沒擁有
 msgid "pets.not_owned"
 msgstr "還沒擁有。孵寵物蛋有機會得到。"
+
+#. 寵物圖鑑卡片：還沒擁有
+msgid "pets.not_owned_short"
+msgstr "未擁有"
 
 #. {x} 是戰力倍率
 msgid "pets.power"
@@ -3573,9 +3709,17 @@ msgstr "刀劍"
 msgid "weaponcat.thrown"
 msgstr "暗器"
 
+#. 武器頁上方展示台的標題
+msgid "weapons.battle_title"
+msgstr "出戰武器"
+
 #. {have}/{total} 是武器收集數
 msgid "weapons.collection"
 msgstr "已收集 {have}/{total}"
+
+#. 武器頁展示台的按鈕：打開詳情
+msgid "weapons.details"
+msgstr "詳情・升級"
 
 #. 出戰按鈕
 msgid "weapons.equip"
@@ -3593,9 +3737,21 @@ msgstr "普通第 {n} 關開放"
 msgid "weapons.magic_note"
 msgstr "法杖：施放魔法，多半是範圍傷害"
 
+#. 碎片進度條：已滿級
+msgid "weapons.max_short"
+msgstr "已滿級"
+
 #. 武器頁：近戰武器的說明
 msgid "weapons.melee_note"
 msgstr "近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻"
+
+#. {have}/{total} 是這一類已擁有的數量
+msgid "weapons.owned_count"
+msgstr "已擁有 {have}/{total}"
+
+#. 碎片進度條，{have}/{need}
+msgid "weapons.shard_bar"
+msgstr "碎片 {have}/{need}"
 
 #. {n} 是招牌技能解鎖等級
 msgid "weapons.sig_hint"

@@ -1,0 +1,7 @@
+weapons.battle_title|武器頁上方展示台的標題|出戰武器
+weapons.details|武器頁展示台的按鈕：打開詳情|詳情・升級
+weapons.owned_count|{have}/{total} 是這一類已擁有的數量|已擁有 {have}/{total}
+weapons.shard_bar|碎片進度條，{have}/{need}|碎片 {have}/{need}
+weapons.max_short|碎片進度條：已滿級|已滿級
+pets.battle_tag|寵物圖鑑卡片角落：這隻在出戰位置|出戰
+pets.not_owned_short|寵物圖鑑卡片：還沒擁有|未擁有

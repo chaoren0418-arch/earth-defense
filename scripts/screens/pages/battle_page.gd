@@ -1,6 +1,7 @@
 extends LobbyPage
-## 首頁（戰鬥分頁）：目前關卡卡片（難度、關卡、怪物外形預覽、機制、獎勵、進度寶箱）、
-## 指揮官和兩隻出戰寵物、開始戰鬥（顯示體力消耗）、選關列表；左邊一排任務、信箱、排行榜、社交。
+## 首頁（戰鬥分頁）：上方半透明的關卡卡片（難度、關卡、本關怪物小圖；長鏈數、機制、獎勵點「詳情」展開）、
+## 中間這一關主角怪物的大圖（關主關是關主）、右邊一直排進度寶箱、下方指揮官和兩隻出戰寵物、開始戰鬥（顯示體力消耗）；
+## 左邊一排選關、任務、信箱、排行榜、社交。
 
 var stage := 1
 var difficulty := "normal"
@@ -21,73 +22,126 @@ var _start: Button
 var _stage_view: StageView
 var _list_page := 0
 var _side_badges: Dictionary = {}
+var _card: Panel
+var _details_btn: Button
+var _details_open := false
+var _big: Control
+var _big_key := ""
+var _big_tag: Label
+var _big_name: Label
+var _big_desc: Label
+var _bar_bg: ColorRect
+var _chest_label: Label
+
+const CARD_H := 384.0
+const CARD_H_OPEN := 530.0
+const BIG_SIZE := 520.0
+const BIG_X := 280.0
+const BIG_Y := 350.0
+const CHEST_X := 930.0
+const CHEST_TOP := 450.0
+const CHEST_SPAN := 380.0
+const SIDE_TOP := 400.0
 
 
 func build() -> void:
 	stage = PlayerData.max_playable_stage("normal")
-	# 關卡卡片
-	UiKit.panel(self, Rect2(24, 12, 1032, 760))
+	# 關卡卡片（第十一階段：縮小、半透明，讓後面的景色和中間的大怪物露出來；長鏈數、機制、獎勵點「詳情」才展開）
+	_card = UiKit.panel(self, Rect2(24, 12, 1032, CARD_H))
+	_card.modulate = Color(1, 1, 1, 0.78)
 	var i := 0
 	for d in Balance.difficulties():
-		var b := UiKit.button(self, I18n.t("difficulty." + String(d)), Rect2(48 + i * 330, 28, 316, 70), 30, "secondary")
+		var b := UiKit.button(self, I18n.t("difficulty." + String(d)), Rect2(48 + i * 330, 26, 316, 58), 26, "secondary")
 		b.pressed.connect(_on_difficulty.bind(String(d)))
 		_diff_buttons[d] = b
 		i += 1
-	_prev = UiKit.button(self, "<", Rect2(44, 112, 110, 120), 64, "secondary")
-	_next = UiKit.button(self, ">", Rect2(926, 112, 110, 120), 64, "secondary")
+	_prev = UiKit.button(self, "<", Rect2(44, 94, 100, 96), 56, "secondary")
+	_next = UiKit.button(self, ">", Rect2(936, 94, 100, 96), 56, "secondary")
 	_prev.pressed.connect(func() -> void: _change(-1))
 	_next.pressed.connect(func() -> void: _change(1))
-	_title = UiKit.label(self, "", Rect2(160, 106, 760, 86), 66, HORIZONTAL_ALIGNMENT_CENTER)
-	_sub = UiKit.label(self, "", Rect2(160, 190, 760, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
-	# 怪物外形預覽
-	UiKit.label(self, I18n.t("home.monsters"), Rect2(48, 244, 400, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_title = UiKit.label(self, "", Rect2(150, 90, 780, 70), 56, HORIZONTAL_ALIGNMENT_CENTER)
+	_sub = UiKit.label(self, "", Rect2(150, 158, 780, 36), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	# 本關怪物：每種一個小圖、名字 ×數量、特色
 	_monsters = Control.new()
-	_monsters.position = Vector2(40, 286)
-	_monsters.size = Vector2(1000, 150)
+	_monsters.position = Vector2(40, 200)
+	_monsters.size = Vector2(1000, 136)
 	_monsters.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_monsters)
-	_info = UiKit.label(self, "", Rect2(48, 440, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER)
-	_mech = UiKit.label(self, "", Rect2(48, 480, 984, 40), 25, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
-	_reward = UiKit.label(self, "", Rect2(48, 522, 984, 70), 25, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
-	# 進度寶箱：打到 25%、50%、75%、100% 各可以領一次
-	UiKit.label(self, I18n.t("home.progress_chests"), Rect2(48, 596, 360, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_details_btn = UiKit.button(self, I18n.t("home.details_show"), Rect2(860, 330, 180, 50), 22, "secondary")
+	_details_btn.pressed.connect(_toggle_details)
+	_info = UiKit.label(self, "", Rect2(48, 384, 984, 36), 23, HORIZONTAL_ALIGNMENT_CENTER)
+	_mech = UiKit.label(self, "", Rect2(48, 420, 984, 36), 23, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
+	_reward = UiKit.label(self, "", Rect2(48, 456, 984, 64), 23, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	# 中間：這一關的主角怪物大圖（關主關放關主，一般關放這一區的小妖怪），名字和特色
+	_big = Control.new()
+	_big.position = Vector2(BIG_X, BIG_Y)
+	_big.size = Vector2(BIG_SIZE, BIG_SIZE)
+	_big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_big)
+	var bob := create_tween().set_loops()
+	bob.tween_property(_big, "position:y", BIG_Y - 14.0, 1.1).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(_big, "position:y", BIG_Y, 1.1).set_trans(Tween.TRANS_SINE)
+	_big_tag = UiKit.label(self, "", Rect2(240, 830, 600, 36), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	_big_name = UiKit.label(self, "", Rect2(190, 862, 700, 64), 50, HORIZONTAL_ALIGNMENT_CENTER)
+	_big_desc = UiKit.label(self, "", Rect2(190, 926, 700, 34), 23, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0))
+	for l in [_big_tag, _big_name, _big_desc]:
+		l.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
+		l.add_theme_constant_override("outline_size", 10)
+	# 進度寶箱：右邊一直排，打到 25%、50%、75%、100% 各可以領一次（下面 25%、上面 100%）
 	var bg := ColorRect.new()
-	bg.color = Color(0.05, 0.07, 0.15)
-	bg.position = Vector2(60, 676)
-	bg.size = Vector2(860, 24)
+	bg.color = Color(0.05, 0.07, 0.15, 0.85)
+	bg.position = Vector2(CHEST_X + 50, CHEST_TOP)
+	bg.size = Vector2(16, CHEST_SPAN)
 	add_child(bg)
+	_bar_bg = bg
 	_bar_fill = ColorRect.new()
 	_bar_fill.color = UiKit.COLOR_CONFIRM
-	_bar_fill.position = bg.position
-	_bar_fill.size = Vector2(0, 24)
+	_bar_fill.position = Vector2(CHEST_X + 50, CHEST_TOP + CHEST_SPAN)
+	_bar_fill.size = Vector2(16, 0)
 	add_child(_bar_fill)
 	for m in Meta.ints(Balance.config()["stage_chests"]["milestones"]):
-		var x := 60.0 + 860.0 * float(m) / 100.0 - 60.0
-		var b := UiKit.button(self, "%d%%" % m, Rect2(x, 610, 120, 120), 24, "secondary")
+		var y := CHEST_TOP + CHEST_SPAN * (1.0 - float(m) / 100.0) - 50.0
+		var b := UiKit.button(self, "%d%%" % m, Rect2(CHEST_X, y, 116, 108), 22, "secondary")
 		var text := b.get_node("Text") as Label
-		UiKit.place(text, b, Rect2(0, 84, 120, 34))
-		UiKit.icon(b, "item_progress_chest", Rect2(20, 8, 80, 76), Color(1.0, 0.7, 0.3))
+		UiKit.place(text, b, Rect2(0, 74, 116, 32))
+		UiKit.icon(b, "item_progress_chest", Rect2(24, 6, 68, 66), Color(1.0, 0.7, 0.3))
 		b.pressed.connect(_on_chest.bind(m))
 		_chest_buttons[m] = b
-	# 指揮官和寵物
+	_chest_label = UiKit.label(self, I18n.t("home.progress_chests"), Rect2(CHEST_X - 30, CHEST_TOP + CHEST_SPAN + 56, 176, 32), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	# 指揮官和寵物：縮小放在大怪物下面
 	_stage_view = StageView.new()
-	_stage_view.position = Vector2(180, 790)
-	_stage_view.size = Vector2(720, 520)
+	_stage_view.position = Vector2(250, 960)
+	_stage_view.size = Vector2(580, 340)
+	_stage_view.compact = true
 	add_child(_stage_view)
-	# 左邊一排：任務、信箱、排行榜、社交
+	# 左邊一排：選關、任務、信箱、排行榜、社交
+	var pick := UiKit.button(self, I18n.t("home.stage_list"), Rect2(20, SIDE_TOP, 150, 100), 26, "secondary")
+	pick.pressed.connect(_open_stage_list)
 	var side := [["lobby.missions", "open_missions"], ["lobby.mail", "open_mail"], ["lobby.ranking", "open_ranking"], ["lobby.social", "open_social"]]
 	for k in side.size():
-		var sb := UiKit.button(self, I18n.t(String(side[k][0])), Rect2(20, 800 + k * 122, 150, 110), 26, "secondary")
+		var sb := UiKit.button(self, I18n.t(String(side[k][0])), Rect2(20, SIDE_TOP + 112 + k * 112, 150, 100), 26, "secondary")
 		sb.pressed.connect(Callable(lobby, String(side[k][1])))
 		var badge := UiKit.label(sb, "", Rect2(100, -8, 56, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
 		badge.add_theme_constant_override("outline_size", 14)
 		_side_badges[String(side[k][1])] = badge
-	var pick := UiKit.button(self, I18n.t("home.stage_list"), Rect2(910, 800, 150, 110), 26, "secondary")
-	pick.pressed.connect(_open_stage_list)
-	_power = UiKit.label(self, "", Rect2(60, 1310, 960, 44), 26, HORIZONTAL_ALIGNMENT_CENTER)
-	_start = UiKit.button(self, "", Rect2(150, 1360, 780, 150), 56, "confirm")
+	_power = UiKit.label(self, "", Rect2(60, 1306, 960, 44), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	_start = UiKit.button(self, "", Rect2(150, 1356, 780, 150), 56, "confirm")
 	_start.pressed.connect(_on_start)
+	_apply_details()
+
+
+## 關卡卡片的「詳情」：展開時卡片變長，顯示長鏈數、怪物數、機制、獎勵。
+func _toggle_details() -> void:
+	_details_open = not _details_open
+	_apply_details()
+
+
+func _apply_details() -> void:
+	for l in [_info, _mech, _reward]:
+		l.visible = _details_open
+	UiKit.set_text(_details_btn, I18n.t("home.details_hide" if _details_open else "home.details_show"))
+	UiKit.place(_card, self, Rect2(24, 12, 1032, CARD_H_OPEN if _details_open else CARD_H))
 
 
 func refresh() -> void:
@@ -122,7 +176,8 @@ func refresh() -> void:
 	# 進度寶箱（只有普通難度）
 	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
 	var claimed: Array = Meta.ints(PlayerData.profile.get("stage_claims", {}).get(str(stage), []))
-	_bar_fill.size.x = 860.0 * best / 100.0
+	_bar_fill.size.y = CHEST_SPAN * best / 100.0
+	_bar_fill.position.y = CHEST_TOP + CHEST_SPAN - _bar_fill.size.y
 	for m in _chest_buttons:
 		var b: Button = _chest_buttons[m]
 		b.visible = difficulty == "normal"
@@ -131,8 +186,10 @@ func refresh() -> void:
 		UiKit.set_button_style(b, "yellow" if ready else ("selected" if done else "secondary"))
 		b.disabled = not ready or lobby.busy or not AccountService.can_progress()
 		b.modulate = Color(1, 1, 1, 0.55) if done else Color.WHITE
-	_bar_fill.get_parent().get_child(_bar_fill.get_index() - 1).visible = difficulty == "normal"
+	_bar_bg.visible = difficulty == "normal"
 	_bar_fill.visible = difficulty == "normal"
+	_chest_label.visible = difficulty == "normal"
+	_draw_big(p)
 	var need := Balance.recommended_power(stage, difficulty)
 	var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
 	_power.text = I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)})
@@ -148,6 +205,27 @@ func refresh() -> void:
 	(_side_badges["open_mail"] as Label).text = str(AccountService.mail_unread) if AccountService.mail_unread > 0 else ""
 	if offline_locked:
 		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
+
+
+## 中間的大怪物：關主關放章節關主，其他放這一區的小妖怪。換關時才重建。
+func _draw_big(p: Dictionary) -> void:
+	var kind := "boss" if (p["kinds"] as Array).has("boss") else "normal"
+	var th := Balance.monster_theme(stage, kind)
+	var key := "%s:%s:%d" % [kind, th["id"], stage if kind == "normal" else 0]
+	var name_key := Balance.monster_name_key(stage, kind)
+	_big_tag.text = I18n.t("home.big_boss" if kind == "boss" else "home.big_main")
+	_big_name.text = I18n.t(name_key)
+	_big_name.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3) if kind == "boss" else Color.WHITE)
+	_big_desc.text = I18n.t("monster.%s.desc" % th["id"]) if String(th["id"]) != "" else ""
+	if key == _big_key:
+		return
+	_big_key = key
+	clear(_big)
+	var icon := MonsterIcon.new()
+	icon.kind = kind
+	icon.stage = stage
+	icon.size = Vector2(BIG_SIZE, BIG_SIZE)
+	_big.add_child(icon)
 
 
 ## 這一關會出現的怪物：每種畫一隻，下面是主題名稱、數量和特色（第十階段：REN 要每種怪物有自己的名字和特色）。
@@ -167,16 +245,16 @@ func _draw_monsters(p: Dictionary) -> void:
 		var icon := MonsterIcon.new()
 		icon.kind = k
 		icon.stage = stage
-		icon.position = Vector2(x + (w - 96.0) * 0.5, 0)
-		icon.size = Vector2(96, 96)
+		icon.position = Vector2(x + (w - 78.0) * 0.5, 0)
+		icon.size = Vector2(78, 78)
 		_monsters.add_child(icon)
 		var gold: bool = k == "chest" or k == "boss"
 		var text := I18n.t(Balance.monster_name_key(stage, k)) + " ×" + str(int(counts[k]))
 		# 名字長（例：無頭機車騎士 ×1）時字縮小，不超出這一格
 		var fs := clampi(int((w + 4.0) / maxf(1.0, text.length() * 0.82)), 18, 23)
-		var l := UiKit.label(_monsters, text, Rect2(x - 4, 94, w + 8, 32), fs, HORIZONTAL_ALIGNMENT_CENTER)
+		var l := UiKit.label(_monsters, text, Rect2(x - 4, 78, w + 8, 30), fs, HORIZONTAL_ALIGNMENT_CENTER)
 		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
-		UiKit.label(_monsters, I18n.t("monster.trait." + k), Rect2(x - 4, 124, w + 8, 28), 19, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		UiKit.label(_monsters, I18n.t("monster.trait." + k), Rect2(x - 4, 106, w + 8, 26), 18, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		x += w
 
 

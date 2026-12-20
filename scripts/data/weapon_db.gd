@@ -208,7 +208,7 @@ const WEAPONS := {
 		"pattern": "rain", "damage_type": "kinetic",
 		"damage": 40.0, "interval": 1.3, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 60.0, "splash_ratio": 0.5, "bullet_speed": 0.0,
-		"bullet_art": "proj_sword", "shape": 3, "color": Color(0.85, 0.95, 1.0), "sfx": "shot_blade",
+		"bullet_art": "fx_sword", "shape": 3, "color": Color(0.85, 0.95, 1.0), "sfx": "shot_blade",
 		# 劍雨：天上落下一陣劍，偏向前半段的怪，每把劍落地小範圍傷害；每級多落 2 把
 		"special": {"id": "rain", "swords": 6, "swords_lv": 2},
 	},

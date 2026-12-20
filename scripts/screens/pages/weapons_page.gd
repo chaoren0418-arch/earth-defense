@@ -1,116 +1,251 @@
 extends LobbyPage
-## 武器分頁：5 類（槍械、穿透散射、爆破投擲、冷兵器、元素）× 5 稀有度（綠、藍、紅、紫、金）。
-## 上面選類別，中間是那一類的 10 把（一欄一個稀有度），下面是選中武器的說明、專長、升級和裝備。
+## 武器分頁（第十一階段改版）：
+##   上面「出戰武器」展示台：出戰中的那把放大（光芒、地面光盤、上下浮動），旁邊是名字、等級、傷害、碎片進度條。
+##   中間 5 個類別（弓弩、暗器、刀劍、長兵、法杖）。
+##   下面「已擁有」大卡片：一類 10 把，一排 4 張，已擁有的排前面；每張有大圖、名字、等級、碎片進度條。
+##   點卡片（或展示台的「詳情・升級」）打開整頁詳情：大圖、介紹、專長、數值、裝上、升級。
+
+const HERO_H := 470.0
+const TABS_Y := 486.0
+const GRID_Y := 630.0
+const CARD_W := 250.0
+const CARD_H := 300.0
+const CARD_GAP := 10.0
 
 var category := ""
 var view := ""
 
 var _cat_tabs: Dictionary = {}
+var _hero: Control
+var _count_label: Label
 var _grid: Control
-var _detail: Control
+var _tweens: Array[Tween] = []
 
 
 func build() -> void:
 	view = PlayerData.selected_weapon()
 	category = String(Balance.config()["weapons"].get(view, {}).get("category", "bow"))
-	_cat_tabs = sub_tabs(WeaponDB.CATEGORIES, 10, _on_category, "weaponcat.")
-	var owned := PlayerData.owned_weapons().size()
-	UiKit.label(self, I18n.t("weapons.collection", {"have": owned, "total": WeaponDB.ORDER.size()}), Rect2(40, 100, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	_hero = Control.new()
+	_hero.position = Vector2.ZERO
+	_hero.size = Vector2(1080, HERO_H)
+	add_child(_hero)
+	_cat_tabs = sub_tabs(WeaponDB.CATEGORIES, TABS_Y, _on_category, "weaponcat.")
+	_count_label = UiKit.label(self, "", Rect2(40, TABS_Y + 92, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	_grid = Control.new()
-	_grid.position = Vector2(0, 150)
-	_grid.size = Vector2(1080, 420)
+	_grid.position = Vector2(0, GRID_Y)
+	_grid.size = Vector2(1080, 1562 - GRID_Y)
 	add_child(_grid)
-	_detail = Control.new()
-	_detail.position = Vector2(0, 580)
-	_detail.size = Vector2(1080, 1080)
-	add_child(_detail)
 
 
 func refresh() -> void:
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	_tweens.clear()
 	mark_tabs(_cat_tabs, category)
+	_draw_hero()
+	_draw_grid()
+
+
+## 出戰武器展示台。
+func _draw_hero() -> void:
+	clear(_hero)
+	var w := PlayerData.selected_weapon()
+	var rarity := WeaponDB.rarity(w)
+	var col := WeaponDB.rarity_color(w)
+	var box := UiKit.panel(_hero, Rect2(24, 0, 1032, HERO_H))
+	UiKit.label(box, I18n.t("weapons.battle_title"), Rect2(28, 12, 500, 48), 34, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	var glow := ShowcaseGlow.new()
+	glow.color = col
+	glow.strength = _glow_strength(rarity)
+	glow.position = Vector2(20, 50)
+	glow.size = Vector2(420, 410)
+	box.add_child(glow)
+	var ic := WeaponIcon.new()
+	ic.weapon_id = w
+	ic.position = Vector2(70, 80)
+	ic.size = Vector2(320, 320)
+	box.add_child(ic)
+	_bob(ic, 10.0)
+	var badge := UiKit.label(box, I18n.t("weapons.equipped"), Rect2(36, 400, 180, 40), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	badge.add_theme_constant_override("outline_size", 6)
+	var x := 460.0
+	var level := PlayerData.weapon_level(w)
+	UiKit.label(box, I18n.t(WeaponDB.name_key(w)), Rect2(x, 56, 560, 70), 54, HORIZONTAL_ALIGNMENT_LEFT, col)
+	UiKit.label(box, _tags(w), Rect2(x, 128, 560, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+	var info := WeaponDB.info(w)
+	var dmg := float(info["damage"]) * Balance.weapon_multiplier(maxi(1, level))
+	UiKit.label(box, I18n.t("weapons.stats", {"level": level, "max": Balance.weapon_level_max(), "damage": "%.1f" % dmg, "rate": "%.2f" % (1.0 / float(info["interval"]))}),
+		Rect2(x, 176, 560, 44), 27, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_shard_bar(box, w, Rect2(x, 232, 540, 40), 24)
+	UiKit.label(box, I18n.t(WeaponDB.desc_key(w)), Rect2(x, 284, 560, 80), 24, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+	var b := UiKit.button(box, I18n.t("weapons.details"), Rect2(x, 372, 540, 78), 30, "primary")
+	b.pressed.connect(_on_view.bind(w))
+
+
+## 一類 10 把的大卡片。
+func _draw_grid() -> void:
 	clear(_grid)
 	var ids: Array = []
+	var have := 0
 	for id in WeaponDB.ORDER:
 		if String(Balance.config()["weapons"][id].get("category", "")) == category:
 			ids.append(id)
-	ids.sort_custom(func(a, b): return Balance.rarity_index(WeaponDB.rarity(a)) < Balance.rarity_index(WeaponDB.rarity(b)))
+			if PlayerData.weapon_level(id) > 0:
+				have += 1
+	ids.sort_custom(func(a, b):
+		var oa := PlayerData.weapon_level(a) > 0
+		var ob := PlayerData.weapon_level(b) > 0
+		if oa != ob:
+			return oa
+		return Balance.rarity_index(WeaponDB.rarity(a)) < Balance.rarity_index(WeaponDB.rarity(b)))
+	UiKit.set_text(_count_label, I18n.t("weapons.owned_count", {"have": have, "total": ids.size()}) + "　" +
+		I18n.t("weapons.collection", {"have": PlayerData.owned_weapons().size(), "total": WeaponDB.ORDER.size()}))
 	for i in ids.size():
 		var id := String(ids[i])
 		var level := PlayerData.weapon_level(id)
-		# 第九階段：每類 10 把，一欄一個稀有度（綠藍紅紫金），每欄上下兩把
-		var rect := Rect2(24 + (i / 2) * 208, (i % 2) * 212, 196, 204)
+		var rect := Rect2(25 + (i % 4) * (CARD_W + CARD_GAP), (i / 4) * (CARD_H + CARD_GAP), CARD_W, CARD_H)
 		var b := UiKit.button(_grid, "", rect, 24, "secondary")
 		b.flat = true
-		var box := UiKit.rarity_box(b, Rect2(0, 0, rect.size.x, rect.size.y), WeaponDB.rarity(id), id == view)
+		var box := UiKit.rarity_box(b, Rect2(0, 0, rect.size.x, rect.size.y), WeaponDB.rarity(id), id == PlayerData.selected_weapon())
 		box.show_behind_parent = true
+		if level > 0 and Balance.rarity_index(WeaponDB.rarity(id)) >= 3:
+			var g := ShowcaseGlow.new()
+			g.color = WeaponDB.rarity_color(id)
+			g.strength = 0.45
+			g.floor_disc = false
+			g.position = Vector2(25, 8)
+			g.size = Vector2(200, 190)
+			b.add_child(g)
 		var ic := WeaponIcon.new()
 		ic.weapon_id = id
 		ic.dim = level <= 0
-		ic.position = Vector2(46, 6)
-		ic.size = Vector2(104, 104)
+		ic.position = Vector2(30, 14)
+		ic.size = Vector2(190, 180)
 		b.add_child(ic)
-		UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(4, 108, 188, 40), 25, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(id))
-		var sub := I18n.t("lobby.weapon_level", {"level": level}) if level > 0 else I18n.t("weapons.locked_at", {"n": Balance.weapon_unlock_stage(id)})
-		UiKit.label(b, sub, Rect2(4, 144, 188, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW if level > 0 else UiKit.COLOR_TEXT_DIM)
 		if id == PlayerData.selected_weapon():
-			UiKit.label(b, I18n.t("weapons.equipped"), Rect2(4, 172, 188, 28), 18, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+			var tag := UiKit.label(b, I18n.t("weapons.equipped"), Rect2(65, 160, 120, 34), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+			tag.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+			tag.add_theme_constant_override("outline_size", 5)
+		UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(6, 194, 238, 40), 27, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(id))
+		var sub := I18n.t("lobby.weapon_level", {"level": level}) if level > 0 else I18n.t("weapons.locked_at", {"n": Balance.weapon_unlock_stage(id)})
+		UiKit.label(b, sub, Rect2(6, 230, 238, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW if level > 0 else UiKit.COLOR_TEXT_DIM)
+		_shard_bar(b, id, Rect2(18, 262, 214, 26), 18)
 		b.pressed.connect(_on_view.bind(id))
-	_draw_detail()
 
 
-func _draw_detail() -> void:
-	clear(_detail)
-	var w := view
+## 碎片進度條：還沒擁有時是「集滿解鎖」，擁有後是「下一級要的碎片」；滿級顯示「已滿級」。
+func _shard_bar(parent: Control, w: String, rect: Rect2, font: int) -> void:
+	var level := PlayerData.weapon_level(w)
+	var have := PlayerData.weapon_shards(w)
+	var need := Balance.weapon_unlock_shards(w) if level <= 0 else (Balance.weapon_upgrade_shards(w, level) if level < Balance.weapon_level_max() else 0)
+	var bg := Panel.new()
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.03, 0.08, 0.9)
+	sb.border_color = Color(1, 1, 1, 0.25)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(int(rect.size.y * 0.5))
+	bg.add_theme_stylebox_override("panel", sb)
+	parent.add_child(bg)
+	UiKit.place(bg, parent, rect)
+	var ratio := 1.0 if need <= 0 else clampf(float(have) / float(need), 0.0, 1.0)
+	if ratio > 0.0:
+		var fill := Panel.new()
+		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var fs := StyleBoxFlat.new()
+		fs.bg_color = UiKit.COLOR_CONFIRM if ratio >= 1.0 else Color(0.35, 0.65, 1.0)
+		fs.set_corner_radius_all(int(rect.size.y * 0.5))
+		fill.add_theme_stylebox_override("panel", fs)
+		bg.add_child(fill)
+		fill.position = Vector2(3, 3)
+		fill.size = Vector2(maxf(rect.size.y - 6, (rect.size.x - 6) * ratio), rect.size.y - 6)
+	var text := I18n.t("weapons.max_short") if need <= 0 else I18n.t("weapons.shard_bar", {"have": have, "need": need})
+	var l := UiKit.label(bg, text, Rect2(0, 0, rect.size.x, rect.size.y), font, HORIZONTAL_ALIGNMENT_CENTER)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	l.add_theme_constant_override("outline_size", 4)
+
+
+func _tags(w: String) -> String:
 	var info := WeaponDB.info(w)
-	UiKit.panel(_detail, Rect2(24, 0, 1032, 930))
+	return " · ".join([I18n.t("rarity." + WeaponDB.rarity(w)), I18n.t("weaponcat." + String(Balance.config()["weapons"][w].get("category", ""))),
+		I18n.t("damage." + String(info["damage_type"])), I18n.t("pattern." + String(info["pattern"]))])
+
+
+static func _glow_strength(rarity: String) -> float:
+	return [0.45, 0.55, 0.7, 0.85, 1.0][clampi(Balance.rarity_index(rarity), 0, 4)]
+
+
+func _bob(node: Control, amount: float) -> void:
+	var y0 := node.position.y
+	var t := node.create_tween().set_loops()
+	t.tween_property(node, "position:y", y0 - amount, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(node, "position:y", y0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tweens.append(t)
+
+
+## 整頁詳情。
+func _open_detail(w: String) -> void:
+	view = w
+	var info := WeaponDB.info(w)
+	var col := WeaponDB.rarity_color(w)
+	var sheet: Control = lobby.make_sheet(I18n.t(WeaponDB.name_key(w)))
+	sheet.get_child(0).add_theme_color_override("font_color", col)
+	var level := PlayerData.weapon_level(w)
+	var glow := ShowcaseGlow.new()
+	glow.color = col
+	glow.strength = _glow_strength(WeaponDB.rarity(w))
+	glow.position = Vector2(230, 250)
+	glow.size = Vector2(620, 600)
+	sheet.add_child(glow)
 	var ic := WeaponIcon.new()
 	ic.weapon_id = w
-	ic.dim = PlayerData.weapon_level(w) <= 0
-	ic.position = Vector2(50, 30)
-	ic.size = Vector2(220, 220)
-	_detail.add_child(ic)
-	UiKit.label(_detail, I18n.t(WeaponDB.name_key(w)), Rect2(290, 24, 740, 70), 52, HORIZONTAL_ALIGNMENT_LEFT, WeaponDB.rarity_color(w))
-	var tags := [I18n.t("rarity." + WeaponDB.rarity(w)), I18n.t("weaponcat." + String(Balance.config()["weapons"][w].get("category", ""))),
-		I18n.t("damage." + String(info["damage_type"])), I18n.t("pattern." + String(info["pattern"]))]
-	UiKit.label(_detail, " · ".join(tags), Rect2(290, 96, 740, 44), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
-	UiKit.label(_detail, I18n.t(WeaponDB.desc_key(w)), Rect2(290, 142, 740, 100), 28, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	var sp := UiKit.label(_detail, I18n.t("lobby.weapon_special", {"special": I18n.t(WeaponDB.special_key(w))}), Rect2(50, 270, 980, 150), 27, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM, true)
+	ic.dim = level <= 0
+	ic.position = Vector2(300, 300)
+	ic.size = Vector2(480, 480)
+	sheet.add_child(ic)
+	var t := ic.create_tween().set_loops()
+	t.tween_property(ic, "position:y", 286.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(ic, "position:y", 300.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	UiKit.label(sheet, _tags(w), Rect2(40, 860, 1000, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, col)
+	UiKit.label(sheet, I18n.t(WeaponDB.desc_key(w)), Rect2(80, 908, 920, 84), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
 	var wcat := String(Balance.config()["weapons"][w].get("category", ""))
+	var note := ""
 	if (Balance.config()["melee"]["categories"] as Array).has(wcat):
-		UiKit.label(_detail, I18n.t("weapons.melee_note"), Rect2(50, 236, 980, 34), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.7, 0.5))
+		note = I18n.t("weapons.melee_note")
 	elif wcat == "staff":
-		UiKit.label(_detail, I18n.t("weapons.magic_note"), Rect2(50, 236, 980, 34), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(0.7, 0.8, 1.0))
+		note = I18n.t("weapons.magic_note")
+	if note != "":
+		UiKit.label(sheet, note, Rect2(80, 994, 920, 64), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.75, 0.55) if wcat != "staff" else Color(0.7, 0.8, 1.0), true)
+	var sp := UiKit.label(sheet, I18n.t("lobby.weapon_special", {"special": I18n.t(WeaponDB.special_key(w))}), Rect2(80, 1062, 920, 110), 25, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
 	sp.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	var level := PlayerData.weapon_level(w)
-	var shards := PlayerData.weapon_shards(w)
-	var y := 440.0
+	_shard_bar(sheet, w, Rect2(190, 1236, 700, 44), 26)
 	if level <= 0:
-		UiKit.label(_detail, I18n.t("lobby.weapon_collect", {"have": shards, "need": Balance.weapon_unlock_shards(w)}), Rect2(50, y, 980, 60), 32, HORIZONTAL_ALIGNMENT_CENTER)
-		UiKit.label(_detail, I18n.t("lobby.weapon_get_at", {"n": Balance.weapon_unlock_stage(w)}), Rect2(50, y + 70, 980, 60), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		UiKit.label(sheet, I18n.t("lobby.weapon_get_at", {"n": Balance.weapon_unlock_stage(w)}), Rect2(80, 1180, 920, 50), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		return
 	var dmg := float(info["damage"]) * Balance.weapon_multiplier(level)
-	UiKit.label(_detail, I18n.t("weapons.stats", {"level": level, "max": Balance.weapon_level_max(), "damage": "%.1f" % dmg, "rate": "%.2f" % (1.0 / float(info["interval"]))}),
-		Rect2(50, y, 980, 50), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
-	if level >= Balance.weapon_level_max():
-		UiKit.label(_detail, I18n.t("lobby.weapon_max"), Rect2(50, y + 60, 980, 50), 30)
-	else:
-		UiKit.label(_detail, I18n.t("lobby.weapon_shards", {"have": shards, "need": Balance.weapon_upgrade_shards(w, level)}), Rect2(50, y + 60, 980, 50), 28)
-	var equip := UiKit.button(_detail, I18n.t("weapons.equip") if w != PlayerData.selected_weapon() else I18n.t("weapons.equipped"), Rect2(50, 580, 460, 120), 40, "confirm" if w != PlayerData.selected_weapon() else "selected")
-	equip.disabled = w == PlayerData.selected_weapon() or lobby.busy
-	equip.pressed.connect(_on_equip)
+	UiKit.label(sheet, I18n.t("weapons.stats", {"level": level, "max": Balance.weapon_level_max(), "damage": "%.1f" % dmg, "rate": "%.2f" % (1.0 / float(info["interval"]))}),
+		Rect2(80, 1180, 920, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	var equipped := w == PlayerData.selected_weapon()
+	var equip := UiKit.button(sheet, I18n.t("weapons.equipped") if equipped else I18n.t("weapons.equip"), Rect2(80, 1300, 440, 120), 40, "selected" if equipped else "confirm")
+	equip.disabled = equipped or lobby.busy
+	equip.pressed.connect(_on_equip.bind(w))
 	if level < Balance.weapon_level_max():
 		var price := Rules.weapon_upgrade_price(PlayerData.profile, w)
-		var up := UiKit.button(_detail, I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), Rect2(530, 580, 480, 120), 34, "primary")
+		var up := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), Rect2(560, 1300, 440, 120), 34, "primary")
 		up.disabled = lobby.busy or int(price["missing"]) > 0 or not AccountService.can_progress()
-		up.pressed.connect(_on_upgrade.bind(false))
+		up.pressed.connect(_on_upgrade.bind(w, false))
 		if int(price["missing"]) > 0:
-			var gold := UiKit.button(_detail, I18n.t("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), Rect2(530, 712, 480, 100), 28, "yellow")
+			var gold := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), Rect2(560, 1432, 440, 100), 28, "yellow")
 			gold.disabled = lobby.busy or PlayerData.gold() < int(price["gold"]) or not AccountService.can_progress()
-			gold.pressed.connect(_on_upgrade.bind(true))
-	if level >= int(Balance.config()["weapon_levels"]["sig_start_level"]):
-		UiKit.label(_detail, I18n.t("weapons.sig_ready"), Rect2(50, 840, 980, 60), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM, true)
+			gold.pressed.connect(_on_upgrade.bind(w, true))
 	else:
-		UiKit.label(_detail, I18n.t("weapons.sig_hint", {"n": int(Balance.config()["weapon_levels"]["sig_start_level"])}), Rect2(50, 840, 980, 60), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		UiKit.label(sheet, I18n.t("lobby.weapon_max"), Rect2(560, 1330, 440, 60), 30, HORIZONTAL_ALIGNMENT_CENTER)
+	var sig := int(Balance.config()["weapon_levels"]["sig_start_level"])
+	UiKit.label(sheet, I18n.t("weapons.sig_ready") if level >= sig else I18n.t("weapons.sig_hint", {"n": sig}), Rect2(80, 1556, 920, 60), 24, HORIZONTAL_ALIGNMENT_CENTER,
+		UiKit.COLOR_CONFIRM if level >= sig else UiKit.COLOR_TEXT_DIM, true)
 
 
 func _on_category(c: String) -> void:
@@ -120,16 +255,17 @@ func _on_category(c: String) -> void:
 
 func _on_view(id: String) -> void:
 	Sfx.play("ui_click")
-	view = id
 	Settings.mark_tutorial("lobby_weapons")
-	refresh()
+	_open_detail(id)
 
 
-func _on_equip() -> void:
-	var w := view
+func _on_equip(w: String) -> void:
 	await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_click")
+	if lobby.has_sheet():
+		_open_detail(w)
 
 
-func _on_upgrade(use_gold: bool) -> void:
-	var w := view
+func _on_upgrade(w: String, use_gold: bool) -> void:
 	await lobby.act(func() -> String: return await AccountService.upgrade_weapon(w, use_gold))
+	if lobby.has_sheet():
+		_open_detail(w)

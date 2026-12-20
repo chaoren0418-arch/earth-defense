@@ -223,8 +223,8 @@ static func full_rect_control(parent: Node) -> Control:
 	return c
 
 
-## 一個有顏色外框的格子（武器、寵物、裝備、道具卡片用）。有 Muse 的 frame_<稀有度>.png 就用圖框。
-static func rarity_box(parent: Node, rect: Rect2, rarity: String, selected := false) -> Panel:
+## 一個有顏色外框的格子（武器、寵物、裝備、道具卡片用）。有 Muse 的 frame_<稀有度>.png 就用圖框（直式圖框；橫式卡片傳 use_art = false 只畫色框）。
+static func rarity_box(parent: Node, rect: Rect2, rarity: String, selected := false, use_art := true) -> Panel:
 	var p := Panel.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var flat := StyleBoxFlat.new()
@@ -235,7 +235,7 @@ static func rarity_box(parent: Node, rect: Rect2, rarity: String, selected := fa
 	p.add_theme_stylebox_override("panel", flat)
 	parent.add_child(p)
 	place(p, parent, rect)
-	var frame := Art.texture("frame_" + rarity)
+	var frame: Texture2D = Art.texture("frame_" + rarity) if use_art else null
 	if frame:
 		var tr := TextureRect.new()
 		tr.texture = frame
