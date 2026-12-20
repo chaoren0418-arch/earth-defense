@@ -12,3 +12,9 @@
 修正預覽出入：怪物中心壓暗、weapon_axe/proj_axe 單刃、weapon_singularity 改葫蘆造型、法杖順序對齊清單。
 提醒：第四批 10 造型/5 卡框/2 圖示已在 tools/art_batch4/（commit a5de812），請直接取用，無需重畫。
 骨架模組保留原則不變（第三批 skeleton/ 與 actions/ 勿刪）。
+
+## 2026-12-20 重畫修正（Issue #10 Claude 審圖回饋）
+以下 3 張已重畫並覆蓋同名 .b64，manifest.json 對應 sha256/bytes 已更新，請重新取用這 3 張：
+- weapon_axe.webp（256x256）：斧頭與斧柄完整連接、單刃。
+- monster_chaos_king.webp（384x384）：實心星空身體＋臉＋金角＋背後光環，中心壓暗供白色 HP。
+- proj_scythe.webp（220x220）：一整塊連通的旋轉鐮刀刃，重心在畫面中心。

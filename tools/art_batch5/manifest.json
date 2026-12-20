@@ -8,8 +8,8 @@
  },
  {
   "path": "assets/art/monster_chaos_king.webp",
-  "sha256": "fce7d14d069138c93a1be5b3b524c92c62a1032c02f1000d70d2730158d1d95c",
-  "bytes": 30564,
+  "sha256": "f3fd6167ac165614fcb235f261c58f97cfb628db1da5c139fd830e17fa0c8db4",
+  "bytes": 44712,
   "width": 384,
   "height": 384
  },
@@ -302,8 +302,8 @@
  },
  {
   "path": "assets/art/proj_scythe.webp",
-  "sha256": "592a840979aa12cc8d6d1f5f40f1047f2008ed4f2395de43001ff903f69f71aa",
-  "bytes": 9834,
+  "sha256": "7f7410a2195eb905d60461dbe1e147f2ec7beee4abce0dfc818740fe788c982a",
+  "bytes": 17794,
   "width": 220,
   "height": 220
  },
@@ -379,8 +379,8 @@
  },
  {
   "path": "assets/art/weapon_axe.webp",
-  "sha256": "a22e50719e227e9153c3a2ee6f3c5896ed50ba4a044fc94d6a869c09ecbb1244",
-  "bytes": 8710,
+  "sha256": "54de1274f4a1d4d7ea92e6d63726216c1a908edea093dc9d2184280ce72065c3",
+  "bytes": 11976,
   "width": 256,
   "height": 256
  },
