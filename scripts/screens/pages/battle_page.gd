@@ -170,10 +170,13 @@ func _draw_monsters(p: Dictionary) -> void:
 		icon.position = Vector2(x + (w - 96.0) * 0.5, 0)
 		icon.size = Vector2(96, 96)
 		_monsters.add_child(icon)
-		var gold := k == "chest" or k == "boss"
-		var l := UiKit.label(_monsters, I18n.t(Balance.monster_name_key(stage, k)) + " ×" + str(int(counts[k])), Rect2(x - 4, 94, w + 8, 32), 21, HORIZONTAL_ALIGNMENT_CENTER)
+		var gold: bool = k == "chest" or k == "boss"
+		var text := I18n.t(Balance.monster_name_key(stage, k)) + " ×" + str(int(counts[k]))
+		# 名字長（例：無頭機車騎士 ×1）時字縮小，不超出這一格
+		var fs := clampi(int((w + 4.0) / maxf(1.0, text.length() * 0.82)), 18, 23)
+		var l := UiKit.label(_monsters, text, Rect2(x - 4, 94, w + 8, 32), fs, HORIZONTAL_ALIGNMENT_CENTER)
 		l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
-		UiKit.label(_monsters, I18n.t("monster.trait." + k), Rect2(x - 4, 122, w + 8, 26), 17, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		UiKit.label(_monsters, I18n.t("monster.trait." + k), Rect2(x - 4, 124, w + 8, 28), 19, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		x += w
 
 

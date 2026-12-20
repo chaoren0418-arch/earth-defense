@@ -235,7 +235,7 @@
     },
     {
       "action": "第 1 關結算（首通）",
-      "detail": "獲得金幣 20／雙槍碎片 +2／首次通關獎勵！",
+      "detail": "獲得金幣 20／比翼雙弩碎片 +2／首次通關獎勵！",
       "ok": true,
       "section": "第 1 關",
       "shot": "dev_10_result_s1.png"
@@ -640,567 +640,259 @@
       "shot": ""
     },
     {
-      "action": "切到「槍械」",
+      "action": "切到「弓弩」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「機砲」",
+      "action": "點武器「疾風獵弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「機砲」的介紹",
+      "action": "顯示「疾風獵弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「雙槍」",
+      "action": "點武器「比翼雙弩」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「雙槍」的介紹",
+      "action": "顯示「比翼雙弩」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「尋寶砲」",
+      "action": "點武器「尋寶鷹弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「尋寶砲」的介紹",
+      "action": "顯示「尋寶鷹弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「霰彈槍」",
+      "action": "點武器「破甲重弩」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「霰彈槍」的介紹",
+      "action": "顯示「破甲重弩」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「狙擊砲」",
+      "action": "點武器「穿雲長弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「狙擊砲」的介紹",
+      "action": "顯示「穿雲長弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「左輪槍」",
+      "action": "點武器「六連神弩」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「左輪槍」的介紹",
+      "action": "顯示「六連神弩」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「旋轉機槍」",
+      "action": "點武器「連珠神弩」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「旋轉機槍」的介紹",
+      "action": "顯示「連珠神弩」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「智慧步槍」",
+      "action": "點武器「追魂弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「智慧步槍」的介紹",
+      "action": "顯示「追魂弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「磁軌砲」",
+      "action": "點武器「射日神弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「磁軌砲」的介紹",
+      "action": "顯示「射日神弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「時光槍」",
+      "action": "點武器「破曉聖弓」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「時光槍」的介紹",
+      "action": "顯示「破曉聖弓」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：槍械",
+      "action": "武器：弓弩",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_22_weapons_firearm.png"
+      "shot": "dev_22_weapons_bow.png"
     },
     {
-      "action": "切到「穿透散射」",
+      "action": "切到「暗器」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「散射砲」",
+      "action": "點武器「十字飛鏢」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「散射砲」的介紹",
+      "action": "顯示「十字飛鏢」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「飛鏢」",
+      "action": "點武器「迴旋飛鏢」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「飛鏢」的介紹",
+      "action": "顯示「迴旋飛鏢」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「光束砲」",
+      "action": "點武器「千針囊」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「光束砲」的介紹",
+      "action": "顯示「千針囊」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「標槍」",
+      "action": "點武器「神射標槍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「標槍」的介紹",
+      "action": "顯示「神射標槍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「光矛」",
+      "action": "點武器「追月飛梭」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「光矛」的介紹",
+      "action": "顯示「追月飛梭」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「雷射砲」",
+      "action": "點武器「散花飛袋」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「雷射砲」的介紹",
+      "action": "顯示「散花飛袋」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「稜鏡砲」",
+      "action": "點武器「烈焰風輪」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「稜鏡砲」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「十字光槍」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「十字光槍」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「軌道雷射」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「軌道雷射」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「聖光弓」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「聖光弓」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "武器：穿透散射",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": "dev_23_weapons_pierce.png"
-    },
-    {
-      "action": "切到「爆破投擲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「手榴彈」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「手榴彈」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「鞭炮」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「鞭炮」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「飛彈莢艙」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「飛彈莢艙」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「火箭筒」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「火箭筒」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「集束炸彈」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「集束炸彈」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「地雷」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「地雷」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「電漿迫擊砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「電漿迫擊砲」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「轟炸機」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「轟炸機」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「奇點砲」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「奇點砲」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「隕石召喚」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「隕石召喚」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "武器：爆破投擲",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": "dev_24_weapons_blast.png"
-    },
-    {
-      "action": "切到「冷兵器」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「飛刀」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「飛刀」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「飛斧」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「飛斧」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「劍氣」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「劍氣」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「長鞭」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「長鞭」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「居合斬」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「居合斬」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「死神鐮刀」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「死神鐮刀」的介紹",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「飛輪」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "顯示「飛輪」的介紹",
+      "action": "顯示「烈焰風輪」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1221,196 +913,504 @@
       "shot": ""
     },
     {
-      "action": "點武器「劍雨」",
+      "action": "點武器「吞天葫蘆」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「劍雨」的介紹",
+      "action": "顯示「吞天葫蘆」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「斬鐵劍」",
+      "action": "點武器「逆時苦無」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「斬鐵劍」的介紹",
+      "action": "顯示「逆時苦無」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：冷兵器",
+      "action": "武器：暗器",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_25_weapons_blade.png"
+      "shot": "dev_23_weapons_thrown.png"
     },
     {
-      "action": "切到「元素」",
-      "detail": "",
-      "ok": true,
-      "section": "武器",
-      "shot": ""
-    },
-    {
-      "action": "點武器「毒液槍」",
+      "action": "切到「刀劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「毒液槍」的介紹",
+      "action": "點武器「柳葉雙刀」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「荊棘種子」",
+      "action": "顯示「柳葉雙刀」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「荊棘種子」的介紹",
+      "action": "點武器「蛇信短劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「冰晶砲」",
+      "action": "顯示「蛇信短劍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「冰晶砲」的介紹",
+      "action": "點武器「月牙寶刀」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「雷雲」",
+      "action": "顯示「月牙寶刀」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「雷雲」的介紹",
+      "action": "點武器「寒霜劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「電弧砲」",
+      "action": "顯示「寒霜劍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「電弧砲」的介紹",
+      "action": "點武器「居合太刀」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「冰牆」",
+      "action": "顯示「居合太刀」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「冰牆」的介紹",
+      "action": "點武器「奔雷劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「地震錘」",
+      "action": "顯示「奔雷劍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「地震錘」的介紹",
+      "action": "點武器「七星劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「龍捲風」",
+      "action": "顯示「七星劍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「龍捲風」的介紹",
+      "action": "點武器「十字劍」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「日冕」",
+      "action": "顯示「十字劍」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「日冕」的介紹",
+      "action": "點武器「九天劍雨」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "點武器「冰河期」",
+      "action": "顯示「九天劍雨」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "顯示「冰河期」的介紹",
+      "action": "點武器「斬鐵神刀」",
       "detail": "",
       "ok": true,
       "section": "武器",
       "shot": ""
     },
     {
-      "action": "武器：元素",
+      "action": "顯示「斬鐵神刀」的介紹",
       "detail": "",
       "ok": true,
       "section": "武器",
-      "shot": "dev_26_weapons_element.png"
+      "shot": ""
     },
     {
-      "action": "回到槍械",
+      "action": "武器：刀劍",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_24_weapons_sword.png"
+    },
+    {
+      "action": "切到「長兵」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「開山戰斧」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「開山戰斧」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「荊棘長矛」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「荊棘長矛」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「九節龍鞭」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「九節龍鞭」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「破軍長槍」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「破軍長槍」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「月影長鐮」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「月影長鐮」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「冰川長戟」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「冰川長戟」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「鎮海神杵」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「鎮海神杵」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「風神戟」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「風神戟」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「雷霆神錘」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「雷霆神錘」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「永凍神槍」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「永凍神槍」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：長兵",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_25_weapons_polearm.png"
+    },
+    {
+      "action": "切到「法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「火球法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「火球法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「連爆法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「連爆法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「爆裂魔杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「爆裂魔杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「雷雲法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「雷雲法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「聖光法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「聖光法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「地火符杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「地火符杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「熔岩法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「熔岩法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「火鴉法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「火鴉法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「金烏法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「金烏法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點武器「隕星法杖」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "顯示「隕星法杖」的介紹",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器：法杖",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_26_weapons_staff.png"
+    },
+    {
+      "action": "回到弓弩",
       "detail": "",
       "ok": true,
       "section": "武器",
@@ -1494,7 +1494,7 @@
       "shot": "dev_27_shop.png"
     },
     {
-      "action": "買 s1（金幣 1112）",
+      "action": "買 s1（金幣 1334）",
       "detail": "",
       "ok": true,
       "section": "商城",
@@ -1502,7 +1502,7 @@
     },
     {
       "action": "扣款正確",
-      "detail": "gold -1112",
+      "detail": "gold -1334",
       "ok": true,
       "section": "商城",
       "shot": ""
@@ -1782,7 +1782,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 4, \"knives\": 4 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"dart\": 8 }, \"new_weapons\": [\"dart\"] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -1803,7 +1803,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"flame_dog\"]",
+      "detail": "[\"peck_chick\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""

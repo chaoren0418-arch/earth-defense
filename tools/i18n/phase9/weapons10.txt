@@ -203,5 +203,5 @@ weapon.sunflare.name||金烏法杖
 weapon.sunflare.desc||取材金烏神話：在最前面引爆小太陽，大範圍重傷加灼燒
 weapon.sunflare.special|武器專長|金烏術：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在長龍中段再爆一顆
 skill.sig_sunflare.name|武器專屬卡|金烏之羽
-weapons.melee_note|武器頁：近戰武器的說明|近戰：只打得到防線前方一段距離內的怪，但傷害高、多穿透 2 隻
+weapons.melee_note|武器頁：近戰武器的說明|近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻
 weapons.magic_note|武器頁：法杖的說明|法杖：施放魔法，多半是範圍傷害

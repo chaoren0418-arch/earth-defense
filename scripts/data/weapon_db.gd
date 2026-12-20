@@ -68,7 +68,7 @@ const WEAPONS := {
 	},
 	"arc": {
 		"pattern": "chain", "damage_type": "energy",
-		"damage": 14.0, "interval": 0.42, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 20.0, "interval": 0.42, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 2, "color": Color(0.6, 0.85, 1.0), "sfx": "shot_arc",
 		"range_x": 170.0, "jump_range": 190.0, "jumps": 3, "jump_decay": 0.85,
@@ -150,7 +150,7 @@ const WEAPONS := {
 	},
 	"prism": {
 		"pattern": "split", "damage_type": "energy",
-		"damage": 30.0, "interval": 0.55, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 26.0, "interval": 0.55, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1900.0,
 		"bullet_art": "proj_slash", "shape": 2, "color": Color(0.9, 0.7, 1.0), "sfx": "shot_beam",
 		# 折射：打中第一隻後分成幾道光往上斜射，每道貫穿 1 隻；覺醒後多分 2 道
@@ -182,7 +182,7 @@ const WEAPONS := {
 	},
 	"swordwave": {
 		"pattern": "wave", "damage_type": "kinetic",
-		"damage": 18.0, "interval": 0.85, "shots": 1, "spread_deg": 0.0, "pierce": -1,
+		"damage": 36.0, "interval": 0.85, "shots": 1, "spread_deg": 0.0, "pierce": -1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1050.0,
 		"bullet_art": "proj_crescent", "shape": 2, "color": Color(0.7, 0.95, 1.0), "sfx": "shot_blade",
 		# 劍氣：指揮官揮劍，一道月牙刀光往上飛，穿過岩石、砍中一路上所有怪；覺醒後一次揮出兩道
@@ -190,7 +190,7 @@ const WEAPONS := {
 	},
 	"iaido": {
 		"pattern": "instant", "damage_type": "kinetic",
-		"damage": 55.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 80.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 2, "color": Color(1.0, 1.0, 1.0), "sfx": "shot_blade",
 		# 拔刀：不用飛行，瞬間斬中最前面的幾隻怪（無視岩石）；覺醒後血量低於 15% 的一般怪直接斬殺
@@ -222,7 +222,7 @@ const WEAPONS := {
 	},
 	"quake": {
 		"pattern": "quake", "damage_type": "explosive",
-		"damage": 22.0, "interval": 1.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 60.0, "interval": 1.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 8, "color": Color(0.85, 0.65, 0.4), "sfx": "explode",
 		# 震波：重錘敲地，畫面上所有怪都受傷並被往回推；覺醒後震暈（短暫停住）
@@ -272,7 +272,7 @@ const WEAPONS := {
 	},
 	"thorn": {
 		"pattern": "direct", "damage_type": "kinetic",
-		"damage": 9.0, "interval": 0.26, "shots": 1, "spread_deg": 3.0, "pierce": 0,
+		"damage": 12.0, "interval": 0.26, "shots": 1, "spread_deg": 3.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1500.0,
 		"bullet_art": "proj_thrust", "shape": 8, "color": Color(0.45, 0.85, 0.35), "sfx": "shot_cryo",
 		# 荊棘：種子落地長出荊棘叢，經過的怪持續受傷並變慢（最多同時 4 叢）；覺醒後減速上限更高
@@ -297,7 +297,7 @@ const WEAPONS := {
 	},
 	"whip": {
 		"pattern": "instant", "damage_type": "kinetic",
-		"damage": 28.0, "interval": 0.55, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 22.0, "interval": 0.55, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 8, "color": Color(1.0, 0.75, 0.45), "sfx": "shot_blade",
 		# 橫掃：長鞭一甩，掃到指揮官前方一大片範圍內所有的怪（範圍內沒有怪時抽最前面那隻）；覺醒後掃到的鏈往回彈
@@ -305,7 +305,7 @@ const WEAPONS := {
 	},
 	"rocket": {
 		"pattern": "area", "damage_type": "explosive",
-		"damage": 40.0, "interval": 0.78, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 32.0, "interval": 0.78, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 130.0, "splash_ratio": 0.55, "bullet_speed": 1200.0,
 		"bullet_art": "proj_thrust", "shape": 8, "color": Color(1.0, 0.5, 0.3), "sfx": "shot_missile",
 		# 衝擊：火箭爆炸把被打中的那條鏈往後推；覺醒後落點留下一片火
@@ -338,7 +338,7 @@ const WEAPONS := {
 	},
 	"scythe": {
 		"pattern": "scythe", "damage_type": "kinetic",
-		"damage": 14.0, "interval": 1.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 12.0, "interval": 1.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "proj_scythe", "shape": 4, "color": Color(0.75, 0.6, 1.0), "sfx": "shot_blade",
 		# 迴旋斬：鐮刀飛到最前面的怪身上原地旋轉，一直砍附近的怪；覺醒後同時丟兩把
@@ -346,7 +346,7 @@ const WEAPONS := {
 	},
 	"mine": {
 		"pattern": "mine", "damage_type": "explosive",
-		"damage": 170.0, "interval": 0.9, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 230.0, "interval": 0.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 125.0, "splash_ratio": 0.7, "bullet_speed": 0.0,
 		"bullet_art": "proj_rune", "shape": 7, "color": Color(1.0, 0.6, 0.2), "sfx": "shot_mortar",
 		# 地雷：在怪物鏈前面的路上埋地雷，怪一踩到就爆（同時最多 3 顆）；覺醒後爆炸會讓那條鏈停住一下
@@ -371,7 +371,7 @@ const WEAPONS := {
 	},
 	"grid": {
 		"pattern": "grid", "damage_type": "energy",
-		"damage": 32.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 27.0, "interval": 0.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2000.0,
 		"bullet_art": "proj_slash", "shape": 2, "color": Color(0.4, 1.0, 0.6), "sfx": "shot_beam",
 		# 十字光：打中第一隻後往左右兩邊各射出一道橫向光線，橫掃那一排；覺醒後也往上射一道
@@ -420,11 +420,11 @@ const WEAPONS := {
 	},
 	"zantetsu": {
 		"pattern": "instant", "damage_type": "kinetic",
-		"damage": 58.0, "interval": 1.0, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 80.0, "interval": 1.0, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 2, "color": Color(1.0, 0.9, 0.9), "sfx": "shot_blade",
 		# 斬鐵：一刀斬向前段血最多的怪，額外削掉牠目前血量的一定比例（對關主打折）；覺醒後一次斬兩隻
-		"special": {"id": "sever", "pct": 0.18, "pct_lv": 0.05, "boss_x": 0.35, "front": 8},
+		"special": {"id": "sever", "pct": 0.24, "pct_lv": 0.05, "boss_x": 0.6, "front": 8},
 	},
 	"meteor": {
 		"pattern": "meteor", "damage_type": "explosive",

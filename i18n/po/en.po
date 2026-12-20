@@ -2786,11 +2786,11 @@ msgstr "騎士"
 
 #. 皮膚說明
 msgid "skin.musketeer.desc"
-msgstr "宮廷火槍手，帽子上的羽毛是招牌。"
+msgstr "宮廷裡的劍士，帽子上的羽毛是招牌，細劍出手又快又準。"
 
-#. 皮膚名稱
+#. 皮膚名稱（第十階段：不用槍，改拿細劍）
 msgid "skin.musketeer.name"
-msgstr "火槍手"
+msgstr "宮廷劍士"
 
 #. 皮膚說明
 msgid "skin.ninja.desc"
@@ -3595,7 +3595,7 @@ msgstr "法杖：施放魔法，多半是範圍傷害"
 
 #. 武器頁：近戰武器的說明
 msgid "weapons.melee_note"
-msgstr "近戰：只打得到防線前方一段距離內的怪，但傷害高、多穿透 2 隻"
+msgstr "近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻"
 
 #. {n} 是招牌技能解鎖等級
 msgid "weapons.sig_hint"

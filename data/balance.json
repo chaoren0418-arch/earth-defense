@@ -2175,8 +2175,8 @@
       "sword",
       "polearm"
     ],
-    "range": 800.0,
-    "damage_x": 1.5,
-    "pierce_add": 2
+    "range": 500.0,
+    "damage_x": 1.1,
+    "pierce_add": 1
   }
 }
