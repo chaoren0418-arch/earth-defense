@@ -1,0 +1,24 @@
+damage.kinetic|傷害類型|物理
+damage.energy|傷害類型|法術
+skillcat.ballistic|卡片分類|招式類
+skill.power.name|卡名（第十階段改成冷兵器主題）|神力護符
+skill.rapid.name|卡名|疾風護符
+skill.rapid.desc|卡片效果|攻擊速度 +{value}%（累積 +{total}%）
+skill.crit.name|卡名|會心之眼
+skill.critdmg.name|卡名|致命一擊
+skill.area.name|卡名|擴散法陣
+skill.elite.name|卡名|屠龍印記
+skill.spread.name|卡名|分影之術
+skill.spread.desc|卡片效果|每次多 {value} 道攻擊（箭、暗器、刀光）
+skill.pierce.name|卡名|破甲之力
+skill.pierce.desc|卡片效果|攻擊多穿透 {value} 隻怪
+skill.velocity.name|卡名|疾風之翼
+skill.velocity.desc|卡片效果|箭、暗器、法術飛行速度 +{value}%
+skill.width.name|卡名|寬刃之術
+skill.width.desc|卡片效果|箭、刀光、光束變寬 +{value}%，更容易一次打到好幾隻
+skill.range.name|卡名|遠射之術
+skill.range.desc|卡片效果|射程 +{value}%：遠程打越遠的怪越痛；近戰打得更遠；跳躍、觸及距離變長
+monster.trait.armored|怪物特色|物理傷害減半
+monster.trait.shielded|怪物特色|法術傷害減半
+skin.musketeer.name|皮膚名稱（第十階段：不用槍，改拿細劍）|宮廷劍士
+skin.musketeer.desc|皮膚說明|宮廷裡的劍士，帽子上的羽毛是招牌，細劍出手又快又準。

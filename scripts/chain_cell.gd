@@ -34,6 +34,9 @@ var last_effective := 0
 var max_hp := 1
 var hp := 1
 var kind := "normal"
+## 第十階段：一般怪依地區、關主依章節有自己的造型（theme_id），Muse 交圖前用主題色染色暫代。
+var theme_id := ""
+var theme_tint := Color.WHITE
 var radius := RADIUS
 ## 抗性屬性受到的傷害倍率（例：0.5 = 減半）。
 var resist_multiplier := 0.5
@@ -73,6 +76,14 @@ var _punch := 0.0
 var _since_hit := 99.0
 var _dying := false
 var _regen_accum := 0.0
+
+
+## 依關卡套用主題造型（一般怪、關主）。
+func apply_theme(stage: int) -> void:
+	var th := Balance.monster_theme(stage, kind)
+	theme_id = String(th["id"])
+	var t: Array = th["tint"]
+	theme_tint = Color(float(t[0]), float(t[1]), float(t[2]))
 
 
 func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float) -> void:
@@ -223,7 +234,13 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
 	var art_size := Vector2(radius, radius) * 2.5
-	if not Art.draw_centered(self, String(ART_IDS.get(kind, "enemy_cell")), art_size, tint):
+	var art_id := String(ART_IDS.get(kind, "enemy_cell"))
+	if theme_id != "":
+		if Art.texture("monster_" + theme_id):
+			art_id = "monster_" + theme_id
+		else:
+			tint *= theme_tint
+	if not Art.draw_centered(self, art_id, art_size, tint):
 		_draw_placeholder()
 	elif _flash > 0.0:
 		draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))

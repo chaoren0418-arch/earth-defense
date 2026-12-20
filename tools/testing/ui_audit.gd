@@ -516,7 +516,7 @@ func _mid_game() -> void:
 			await tap_node(_find_with_label(lobby._page._grid, T(WeaponDB.name_key(id))), "點武器「%s」" % T(WeaponDB.name_key(id)))
 			check(wp.view == id, "顯示「%s」的介紹" % T(WeaponDB.name_key(id)))
 		await screen("weapons_" + String(cat), "武器：%s" % T("weaponcat." + String(cat)))
-	await tap(T("weaponcat.firearm"), "回到槍械")
+	await tap(T("weaponcat.bow"), "回到弓弩")
 	await tap_node(_find_with_label(lobby._page._grid, T("weapon.hunter.name")), "點尋寶砲")
 	await tap(T("weapons.equip"), "點「裝上」")
 	check(pd.selected_weapon() == "hunter", "尋寶砲換成出戰武器")

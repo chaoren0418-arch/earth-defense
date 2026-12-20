@@ -31,6 +31,7 @@ def scenario() -> list:
           {"op": "energy", "now": T0 + 2000},
           {"op": "meta", "action": "stage_chest", "args": {"stage": 13, "milestone": 25}},
           {"op": "meta", "action": "stage_chest", "args": {"stage": 13, "milestone": 50}},
+          {"op": "meta", "action": "stage_chest", "args": {"stage": 13, "milestone": 75}},
           {"op": "meta", "action": "stage_chest", "args": {"stage": 10, "milestone": 100}},
           {"op": "meta", "action": "stage_chest", "args": {"stage": 10, "milestone": 100}},
           {"op": "meta", "action": "energy_refill", "now": T0 + 2100},

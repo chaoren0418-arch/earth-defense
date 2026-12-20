@@ -748,3 +748,33 @@ static func raid_rewards(level: int, outcome: String, top: bool, progress := 1.0
 			items[k] = int(items.get(k, 0)) + int(r["top"]["items"][k])
 	var ratio := 1.0 if outcome == "kill" else clampf(progress, 0.2, 1.0)
 	return {"gold": _round_half_even(first_clear_gold(level) * float(base["gold_x"]) * ratio), "gems": int(base.get("gems", 0)), "items": items}
+
+
+# --- 怪物圖鑑（第十階段：每種怪物有主題名稱和特色） ---------------------------
+
+## 第幾章（每 10 關一章，第 10、20…關是那一章的關主）。
+static func chapter(stage: int) -> int:
+	return maxi(1, (maxi(1, stage) - 1) / 10 + 1)
+
+
+## 那一章的關主：{"id", "tint"}。
+static func chapter_boss(stage: int) -> Dictionary:
+	var bosses: Array = config()["bestiary"]["bosses"]
+	return bosses[clampi(chapter(stage) - 1, 0, bosses.size() - 1)]
+
+
+## 這一關某種怪物的主題：一般怪依地區、關主依章節；其他種類沒有變化（回傳空 id）。
+static func monster_theme(stage: int, kind: String) -> Dictionary:
+	if stage <= 0:
+		return {"id": "", "tint": [1.0, 1.0, 1.0]}
+	if kind == "normal":
+		return config()["bestiary"]["normal_by_biome"].get(Meta.biome(stage), {"id": "", "tint": [1.0, 1.0, 1.0]})
+	if kind == "boss":
+		return chapter_boss(stage)
+	return {"id": "", "tint": [1.0, 1.0, 1.0]}
+
+
+## 怪物的顯示名稱 key：有主題用主題名，沒有用種類名。
+static func monster_name_key(stage: int, kind: String) -> String:
+	var th := monster_theme(stage, kind)
+	return "monster.%s.name" % th["id"] if String(th["id"]) != "" else "monster." + kind

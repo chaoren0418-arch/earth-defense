@@ -55,6 +55,8 @@ var speed_multiplier := 1.0
 var warp := 0.0
 var total_cells := 0
 var killed := 0
+## 第十階段：怪物主題用的關卡（副本、挑戰等沒有關卡的是 0 = 不套主題）。
+var theme_stage := 0
 var mechanics: Array = []
 var enraged := false
 ## 岩石：Vector3(x, y, 半徑)。
@@ -125,6 +127,7 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	var t := tracks[track_index]
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(hp, kind, offset, resist)
+	cell.apply_theme(theme_stage)
 	cell.track = track_index
 	cell.position = t.curve.sample_baked(0.0)
 	if mechanics.has("regen"):

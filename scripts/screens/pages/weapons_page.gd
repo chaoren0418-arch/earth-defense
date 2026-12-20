@@ -12,7 +12,7 @@ var _detail: Control
 
 func build() -> void:
 	view = PlayerData.selected_weapon()
-	category = String(Balance.config()["weapons"].get(view, {}).get("category", "firearm"))
+	category = String(Balance.config()["weapons"].get(view, {}).get("category", "bow"))
 	_cat_tabs = sub_tabs(WeaponDB.CATEGORIES, 10, _on_category, "weaponcat.")
 	var owned := PlayerData.owned_weapons().size()
 	UiKit.label(self, I18n.t("weapons.collection", {"have": owned, "total": WeaponDB.ORDER.size()}), Rect2(40, 100, 1000, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
@@ -75,6 +75,11 @@ func _draw_detail() -> void:
 	UiKit.label(_detail, " · ".join(tags), Rect2(290, 96, 740, 44), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
 	UiKit.label(_detail, I18n.t(WeaponDB.desc_key(w)), Rect2(290, 142, 740, 100), 28, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
 	var sp := UiKit.label(_detail, I18n.t("lobby.weapon_special", {"special": I18n.t(WeaponDB.special_key(w))}), Rect2(50, 270, 980, 150), 27, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM, true)
+	var wcat := String(Balance.config()["weapons"][w].get("category", ""))
+	if (Balance.config()["melee"]["categories"] as Array).has(wcat):
+		UiKit.label(_detail, I18n.t("weapons.melee_note"), Rect2(50, 236, 980, 34), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.7, 0.5))
+	elif wcat == "staff":
+		UiKit.label(_detail, I18n.t("weapons.magic_note"), Rect2(50, 236, 980, 34), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(0.7, 0.8, 1.0))
 	sp.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	var level := PlayerData.weapon_level(w)
 	var shards := PlayerData.weapon_shards(w)
