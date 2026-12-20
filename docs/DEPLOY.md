@@ -52,7 +52,10 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 | 變數 | 預設 | 說明 |
 |---|---|---|
 | `EARTH_DEFENSE_HOST`／`EARTH_DEFENSE_PORT` | 127.0.0.1／8787 | Docker 裡是 0.0.0.0 |
-| `EARTH_DEFENSE_DB` | `server/data/earth_defense.db` | 資料庫檔案 |
+| `EARTH_DEFENSE_DB` | `server/data/earth_defense.db` | 資料庫：SQLite 檔案路徑，或 `postgresql://帳號:密碼@主機:5432/資料庫`（要裝 psycopg） |
+| `EARTH_DEFENSE_REGION` | dev | 這台伺服器屬於哪一區（`data/regions.json`）：決定每日重置時間和新帳號的區域代碼 |
+| `EARTH_DEFENSE_PG_POOL` | 10 | PostgreSQL 版每份伺服器的連線數 |
+| `EARTH_DEFENSE_PG_SYNC` | 0 | 設 1：PostgreSQL 每次寫入都等硬碟同步（較慢；預設和 SQLite 版一樣不等） |
 | `EARTH_DEFENSE_GOOGLE_CLIENT_IDS` | 空白 | 沒填時 Google 登入會回「伺服器還沒設定」 |
 | `EARTH_DEFENSE_TRUST_PROXY` | 0 | 在 Caddy／nginx 後面時設 1，限流才看得到玩家真正的 IP |
 | `EARTH_DEFENSE_AUTH_PER_MIN` | 30 | 每個 IP 每分鐘最多登入幾次 |
@@ -101,7 +104,21 @@ docker compose -f deploy/docker-compose.yml start server
 | 200 | 約 850（已滿載） | 160 ms／506 ms |
 
 真人玩一場約 60～90 秒，連打關、看任務加起來大約每 10 秒一個請求，換算一台主機大約可以同時服務數千人。
-超過時的升級方向：資料庫換 PostgreSQL、開多個伺服器程式放在負載平衡後面、限流改用 Redis 共用。
+
+2026-12-20 重測（`docs/balance/phase11_load_*.json`，200 個假玩家）：SQLite 單一程式每秒約 770～840 個請求；
+PostgreSQL 單一程式約 340～380；**PostgreSQL 開 3 份伺服器程式共用一個資料庫約 1,090**（人多就加份數、加主機）。
+
+## 7.1 換成 PostgreSQL、開多份伺服器
+
+正式上架前建議換（一台壞了不會停、可以加機器、用代管資料庫的備份和備援）。完整設計見 `docs/MULTI_REGION.md`。
+
+1. `deploy/.env` 填 `PG_PASSWORD`（長一點的亂數）、`REGION`（例如 `asia`）。
+2. 從 SQLite 版搬資料（先停 SQLite 版）：見 `deploy/docker-compose.postgres.yml` 開頭的指令（`server/admin.py migrate`）。
+3. 啟動：`docker compose -f deploy/docker-compose.postgres.yml --env-file deploy/.env up -d --build --scale server=3`
+4. 改用雲端代管 PostgreSQL 時：把 `EARTH_DEFENSE_DB` 指到代管資料庫的網址，拿掉 `db` 服務。
+5. 備份：`backup` 服務每天用 pg_dump；還原用 `pg_restore --clean -d <網址> <備份檔>`。
+
+注意：限流是每份伺服器各算各的，開 3 份時同一個玩家的上限等於 3 倍；人多時改用 Redis 或雲端負載平衡的限流。
 
 ## 8. 上線前的檢查清單
 

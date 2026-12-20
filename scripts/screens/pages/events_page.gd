@@ -102,7 +102,7 @@ func _draw_hall() -> void:
 		return
 	var week := Meta.week_of(Rules.today())
 	var h := Meta.hall_state(PlayerData.profile, week)
-	var left := 604800 - (AccountService.now_unix() - 1767571200) % 604800
+	var left := Rules.seconds_to_weekly_reset(AccountService.now_unix())
 	UiKit.label(_box, I18n.t("hall.note", {"days": left / 86400, "hours": (left / 3600) % 24}), Rect2(40, 0, 1000, 80), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW, true)
 	var tiers: Array = c["tiers"]
 	var ms := Meta.ints(c["milestones"])
