@@ -105,8 +105,8 @@ docker compose -f deploy/docker-compose.yml start server
 
 真人玩一場約 60～90 秒，連打關、看任務加起來大約每 10 秒一個請求，換算一台主機大約可以同時服務數千人。
 
-2026-12-20 重測（`docs/balance/phase11_load_*.json`，200 個假玩家）：SQLite 單一程式每秒約 820 個請求；
-PostgreSQL 單一程式約 340；**PostgreSQL 開 3 份伺服器程式共用一個資料庫約 1,090**（人多就加份數、加主機）。
+2026-12-20 重測（`docs/balance/phase11_load_*.json`，200 個假玩家）：SQLite 單一程式每秒約 770～840 個請求；
+PostgreSQL 單一程式約 340～380；**PostgreSQL 開 3 份伺服器程式共用一個資料庫約 1,090**（人多就加份數、加主機）。
 
 ## 7.1 換成 PostgreSQL、開多份伺服器
 
