@@ -45,7 +45,7 @@ static func is_rtl() -> bool:
 	return n != null and n.is_rtl()
 
 
-## 0.11.2 標題字效（REN：字體要有特色）：粗黑體、深色粗描邊、往下的立體陰影，gradient 是 "gold"（標題，白→金）、
+## 0.11.2 標題字效（REN：照參考素材的字體）：粗圓體、深咖啡粗描邊、往下的立體陰影，gradient 是 "gold"（標題，白→金）、
 ## "soft"（大按鈕，白→奶油）或 ""（不加漸層）。漸層只染字本體（見 title_gradient.gdshader）。
 const TITLE_GRADIENTS := {
 	"gold": [Color(1.0, 0.99, 0.82), Color(1.0, 0.7, 0.16)],
@@ -58,11 +58,12 @@ static func style_title(l: Label, font_size: int, gradient := "") -> void:
 	var n := i18n()
 	if n and n.has_method("title_font"):
 		l.add_theme_font_override("font", n.title_font())
-	var outline := clampi(int(font_size * 0.22), 6, 16)
+	# 參考素材的字效：很粗的深咖啡描邊＋往下的厚陰影（像字的側面）
+	var outline := clampi(int(font_size * (0.26 if font_size >= 40 else 0.19)), 5, 20)
 	l.add_theme_constant_override("outline_size", outline)
-	l.add_theme_color_override("font_outline_color", Color(0.12, 0.06, 0.04, 0.95))
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
-	l.add_theme_constant_override("shadow_offset_y", clampi(int(font_size * 0.09), 2, 6))
+	l.add_theme_color_override("font_outline_color", Color(0.2, 0.08, 0.03, 1.0))
+	l.add_theme_color_override("font_shadow_color", Color(0.08, 0.02, 0.0, 0.85))
+	l.add_theme_constant_override("shadow_offset_y", clampi(int(font_size * 0.11), 2, 8))
 	l.add_theme_constant_override("shadow_offset_x", 0)
 	l.add_theme_constant_override("shadow_outline_size", outline)
 	if gradient == "" or not TITLE_GRADIENTS.has(gradient):

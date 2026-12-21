@@ -29,7 +29,7 @@ var pseudo := false
 
 var _loaded_packs: Dictionary = {}
 var _font: FontFile
-## 標題、按鈕用的粗體（0.11.2：昭源黑體 Black 裁切版，只有繁中；缺字退回 _font）
+## 標題、按鈕用的粗圓體（0.11.2：M+ 圓體 Black 裁切版；缺字退回加粗的粉圓）
 var _title_font: Font
 
 
@@ -314,18 +314,24 @@ func _rebuild_font() -> void:
 	var project_theme := ThemeDB.get_project_theme()
 	if project_theme:
 		project_theme.default_font = _font
-	# 標題字：繁中用粗黑體（字少，缺的字退回圓體）；其他語系先用同一套字
+	# 標題、按鈕字（0.11.2，照 REN 的參考素材）：繁中用 M+ 圓體 Black；它是日文字型，少數繁體字沒有，
+	# 缺的字退回「加粗的粉圓」（同樣是圓體，粗細接近），再退回一般字型。其他語系先用同一套圓體加粗。
+	var bold_rounded := FontVariation.new()
+	bold_rounded.base_font = _font
+	bold_rounded.variation_embolden = TITLE_EMBOLDEN
 	var title := load(TITLE_FONT) as FontFile if pack == "hant" and ResourceLoader.exists(TITLE_FONT) else null
 	if title:
 		var tf := title.duplicate() as FontFile
-		tf.fallbacks = [_font] as Array[Font]
+		tf.fallbacks = [bold_rounded, _font] as Array[Font]
 		_title_font = tf
 	else:
-		_title_font = _font
+		_title_font = bold_rounded
 
 
 const UI_FONT := "res://i18n/fonts/ui_rounded.woff2"
 const TITLE_FONT := "res://i18n/fonts/ui_title.woff2"
+## 標題缺字時，粉圓加粗的程度（和 M+ 圓體 Black 的粗細對齊）
+const TITLE_EMBOLDEN := 0.75
 
 
 func font() -> Font:
