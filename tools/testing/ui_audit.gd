@@ -317,6 +317,15 @@ func _new_player() -> void:
 
 	_section = "大廳（新帳號）"
 	await screen("lobby_new", "新帳號大廳（第一次會有新手提示）")
+	# 0.12.2：頂部只有體力、金幣、鑽石三個資源膠囊，沒有指揮官名稱、大頭貼、挑戰券、設定鍵
+	var tops := ["TopEnergy", "TopGold", "TopGems"].map(func(n: String) -> Node: return lobby.get_node_or_null(n))
+	check(not tops.has(null), "頂部是體力、金幣、鑽石三個資源")
+	check(not _has_label(lobby, pd.nickname()), "頂部不再顯示指揮官名稱")
+	await tap_node(lobby.get_node("TopGems") as Button, "點頂部鑽石的「＋」")
+	await _frames(5)
+	check(lobby.current_tab == "shop" and lobby._page.sub == "topup", "打開商店的「儲值」", "%s/%s" % [lobby.current_tab, lobby._page.get("sub")])
+	await tap(T("tab.battle"), "回到戰鬥分頁")
+	await _frames(5)
 	await tap(T("lobby.missions"), "點右上「任務」")
 	await _frames(10)
 	await screen("missions_daily", "任務：每日任務與七日登入")
@@ -757,7 +766,10 @@ func _mid_game() -> void:
 	await tap_node(battle.hud.speed_button(), "再點一次回到原速")
 	check(Engine.time_scale == 1.0 and root.get_node("Settings").battle_speed == 1 and btn_text(battle.hud.speed_button()) == T("battle.speed_normal"), "回到原速（下次開戰會記住選擇）")
 	var multi_shot := false
-	for i in 60 * 12:
+	# 至少打 12 秒；還沒開到寶箱就繼續打（最多 40 秒），一定要驗到三把武器的三選一
+	for i in 60 * 40:
+		if multi_shot and i >= 60 * 12:
+			break
 		TestBot.steer(battle)
 		await physics_frame
 		if battle.picker.visible:
@@ -784,6 +796,7 @@ func _mid_game() -> void:
 				check(int((battle.skill_levels.get(pw, {}) as Dictionary).get(pick_id, 0)) == before + 1, "選的卡只強化那把武器", "%s：%s" % [pw, pick_id])
 				continue
 			battle.picker.choose(TestBot.pick(battle.picker._options, battle.skill_levels))
+	check(multi_shot, "這場有開到寶箱、驗過三把武器的三選一")
 	await screen("battle_s61", "第 61 關戰鬥中（指揮官兩旁是副武器，下方是每把武器拿到的卡）")
 	await _leave_battle(battle)
 	lobby = await _wait_scene("Lobby", null, 1200)
@@ -806,7 +819,7 @@ func _mid_game() -> void:
 	_section = "設定"
 	var s := root.get_node("Settings")
 	s.sfx_volume = 1.0  # 之前跑過的審查可能把音量存成 50%，先還原，「50%」按鈕才會是可以按的
-	await tap(T("lobby.settings"), "點右上「設定」")
+	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await screen("settings", "設定")
 	await tap_node(_find_in(lobby._sheet, "50%"), "音效點「50%」")
 	check(is_equal_approx(s.sfx_volume, 0.5), "音效音量變 50%")
@@ -848,7 +861,7 @@ func _mid_game() -> void:
 	check(_find(T("lobby.quit_no")) != null, "返回鍵：問要不要離開遊戲")
 	await screen("quit_confirm", "返回鍵：離開確認")
 	await tap(T("lobby.quit_no"), "點「繼續玩」")
-	await tap(T("lobby.settings"), "點右上「設定」")
+	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await tap(T("lobby.logout"), "點「登出」")
 	check(await _wait_scene("Login", null, 1200) != null, "回到登入畫面")
 	_parts_done += 1

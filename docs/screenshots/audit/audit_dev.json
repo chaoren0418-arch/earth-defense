@@ -73,6 +73,41 @@
       "shot": "dev_03_lobby_new.png"
     },
     {
+      "action": "頂部是體力、金幣、鑽石三個資源",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "頂部不再顯示指揮官名稱",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點頂部鑽石的「＋」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "打開商店的「儲值」",
+      "detail": "shop/topup",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "回到戰鬥分頁",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
       "action": "點右上「任務」",
       "detail": "",
       "ok": true,
@@ -2475,7 +2510,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"swordwave\": 5 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"dart\": 4, \"twin\": 2 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2496,7 +2531,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"scout_dog\"]",
+      "detail": "[\"rush_ox\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""
@@ -2804,7 +2839,7 @@
     },
     {
       "action": "寶箱三張卡各強化一把上陣武器",
-      "detail": "[\"knives\", \"cannon\", \"hunter\"]",
+      "detail": "[\"knives\", \"hunter\", \"cannon\"]",
       "ok": true,
       "section": "中期關卡戰鬥",
       "shot": ""
@@ -2825,7 +2860,14 @@
     },
     {
       "action": "選的卡只強化那把武器",
-      "detail": "knives：critdmg",
+      "detail": "knives：power",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "這場有開到寶箱、驗過三把武器的三選一",
+      "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
       "shot": ""
@@ -2880,7 +2922,7 @@
       "shot": ""
     },
     {
-      "action": "點右上「設定」",
+      "action": "點首頁右側的「設定」圖示",
       "detail": "",
       "ok": true,
       "section": "設定",
@@ -3069,7 +3111,7 @@
       "shot": ""
     },
     {
-      "action": "點右上「設定」",
+      "action": "點首頁右側的「設定」圖示",
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
