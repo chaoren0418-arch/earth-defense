@@ -1,0 +1,72 @@
+[
+ {
+  "path": "assets/art/home_daily.webp",
+  "sha256": "45a122b255af5a04ceef8398b6634c33d6070f95355cdf3db6f825536871d86a",
+  "bytes": 15140,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_dungeons.webp",
+  "sha256": "71d5f43039adeb75fea4ad628db0c5ac714a22f5a457aa1c1d9cf699c20be3b2",
+  "bytes": 14826,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_hall.webp",
+  "sha256": "317e1013ff90ae54b23b9391332a74666aedc3fb2974e0df7ce05025592b7929",
+  "bytes": 14428,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_mail.webp",
+  "sha256": "dbb402812b38cf90393a1c01e17baa2aa609d7462c2f6b55ee6db3a257d13b93",
+  "bytes": 13516,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_missions.webp",
+  "sha256": "40ce51e05168c34a9ce3282cf5c50f899db0270836468ea6322e71b27cf347ca",
+  "bytes": 14956,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_raid.webp",
+  "sha256": "47127d99262fdc269e535abc8c0dfdb16e94a6f0720b2e46e487a8d5ba2075c3",
+  "bytes": 20224,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_ranking.webp",
+  "sha256": "906519ddda93394edc8c325db15c9972c1dcc04a84224e52f3f606ce98c83382",
+  "bytes": 14972,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_shop.webp",
+  "sha256": "cbc8cca09fd33a662e7cca2477a56deb21dab882785235e023e67c072d14010c",
+  "bytes": 15952,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_social.webp",
+  "sha256": "e826f882424e8d48555986bddab66d778273a08875034396ce73b493ab4e977d",
+  "bytes": 15142,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/home_stage_list.webp",
+  "sha256": "28db800bbe5cc292a847e099c17e64a558c01adfd38fdd7f77716260573578fe",
+  "bytes": 16582,
+  "width": 256,
+  "height": 256
+ }
+]

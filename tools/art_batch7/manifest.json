@@ -1,0 +1,121 @@
+[
+ {
+  "path": "assets/art/battle_speed_1.webp",
+  "sha256": "4c6af28ab4751ba51c771d4889f8e21c040061c44adaac8072299dc288c1d867",
+  "bytes": 13726,
+  "width": 192,
+  "height": 192
+ },
+ {
+  "path": "assets/art/battle_speed_2.webp",
+  "sha256": "d109516b9ebee824c52fd2814a165cdfba38d90b81f5b42186494a6908e03178",
+  "bytes": 12614,
+  "width": 192,
+  "height": 192
+ },
+ {
+  "path": "assets/art/battle_speed_3.webp",
+  "sha256": "ebd5fc3e8e83061043f68b3ae70fd3df01ac9c7414980be35dfab410b64e5155",
+  "bytes": 15614,
+  "width": 192,
+  "height": 192
+ },
+ {
+  "path": "assets/art/chain_seg.webp",
+  "sha256": "6111119815085d7e2d6474deca40b087207870537b9a7d7814157267b3ba91b9",
+  "bytes": 9914,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_armored.webp",
+  "sha256": "b0558f7320b24eacc0895f23a0fcb8216cbad4355649ab6c484340a19d592023",
+  "bytes": 19034,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_ghoul.webp",
+  "sha256": "b35c8e914605c604f6c43a79860b683b8fd063e9afa7748ccbc0f6a2e7e2ecb2",
+  "bytes": 13338,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_kappa.webp",
+  "sha256": "2155423863c2a382deb8c7deb4508b2eee28a7ad65d90b65ae1c16f55208c9c5",
+  "bytes": 13476,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_kodama.webp",
+  "sha256": "d72303345def73e4631282594601131a32a8801b31262c241318800f89ae57ce",
+  "bytes": 13658,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_mini.webp",
+  "sha256": "f59f32dc52bd22b4eef6ce69529f4d0f69fd172a59893ab21f5108bae294375a",
+  "bytes": 9552,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_poltergeist.webp",
+  "sha256": "12c56ff69ce58bb649569423bf7152bf9093def459ffa770e61aa8be7b1d45c1",
+  "bytes": 11528,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_salamander.webp",
+  "sha256": "d64ae8dcd6c977e2e0b8c5680cf9108cadfe7314cadab52be91d292208f4c82b",
+  "bytes": 13918,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_shielded.webp",
+  "sha256": "a11f11bd10a7d43cc72899f25469b86dfbedc7f5a8e9ab3fac5a582bcdf73692",
+  "bytes": 12506,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_snowball.webp",
+  "sha256": "bbbf919c807163af69674f4f49f2483f7733760cfc0b6823468f051afa61e4d3",
+  "bytes": 11162,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_splitter.webp",
+  "sha256": "da35df86aea56c7d32786e1a7d34aac2a5078d736e62b4306a154d5c05d96af1",
+  "bytes": 14776,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_tanuki.webp",
+  "sha256": "459ad8557598d09f2debbb97045f847982a2ba9df07fdb74c065e7facdbf27b0",
+  "bytes": 12258,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/chain_seg_water_monkey.webp",
+  "sha256": "5403bf602d9c7669d56bd884de6e2cf95357cc036c66e5302d3ae0a797616c6e",
+  "bytes": 14438,
+  "width": 344,
+  "height": 160
+ },
+ {
+  "path": "assets/art/enemy_chest.webp",
+  "sha256": "bd6c36b19fadc13f951c8d71c0075c65ebdad3ee6c1978b3cb66938ae3f5ce08",
+  "bytes": 57734,
+  "width": 512,
+  "height": 512
+ }
+]
