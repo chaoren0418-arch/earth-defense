@@ -120,7 +120,7 @@ class MetaApiTest(unittest.TestCase):
         status, data = self.call("/api/v1/battles/start", {"mode": "hall", "tier": "t2", "weapon": "cannon"}, token)
         self.assertEqual(status, 200, data)
         self.clock[0] += 200
-        status, data = self.call("/api/v1/battles/result", {"battle_id": data["battle_id"], "cleared": False, "duration_sec": 200, "kills": 45}, token)
+        status, data = self.call("/api/v1/battles/result", {"battle_id": data["battle_id"], "cleared": False, "duration_sec": 200, "kills": 30}, token)
         self.assertEqual(data["result"]["best"], 50)
         status, data = self.call("/api/v1/meta", {"action": "hall_claim", "args": {"tier": "t2", "milestone": 40}}, token)
         self.assertEqual(status, 200, data)

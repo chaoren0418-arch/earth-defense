@@ -15,6 +15,7 @@ func _ready() -> void:
 	cell.setup(1, kind, 0.0, 0.5)
 	cell.apply_theme(stage)
 	cell.labels_by_chain = true
+	cell.portrait = true
 	cell.monitoring = false
 	cell.monitorable = false
 	add_child(cell)

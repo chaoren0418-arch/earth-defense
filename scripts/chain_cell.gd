@@ -26,6 +26,8 @@ const ART_IDS := {
 	"mini": "enemy_mini",
 }
 const SIZES := {"boss": 92.0, "mini": 42.0}
+## 一隻怪的鏈身畫幾圈（0.12.1 起 3 圈，血量數字只有一個）。
+const RINGS := 3
 const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
@@ -41,7 +43,11 @@ var theme_tint := Color.WHITE
 ## 0.12 鏈身（一圈一圈的節點）：顏色跟這區一般怪的主題色；is_head = 這條鏈最前面那隻（畫妖怪頭）；facing = 前進方向。
 var body_tint := Color(0.92, 0.72, 0.5)
 var body_art := ""
+## 0.12.1：鏈頭一律畫這區的妖怪（裝甲、護盾等特殊怪當頭時，用外圈特效表示種類）。
+var head_theme := ""
 var is_head := false
+## 0.12.1：大廳、圖鑑等預覽圖用（MonsterIcon）：一般怪也畫整隻妖怪，不畫鏈身節點。
+var portrait := false
 var facing := 0.0
 ## 鏈身節點沿路線的厚度（Chain 依間距設定），畫出來剛好一節接一節。
 var seg_len := 100.0
@@ -96,6 +102,7 @@ func apply_theme(stage: int) -> void:
 	var bt: Array = body["tint"]
 	body_tint = Color(float(bt[0]), float(bt[1]), float(bt[2])) if String(body["id"]) != "" else Color(0.92, 0.72, 0.5)
 	body_art = "chain_seg_" + String(body["id"]) if String(body["id"]) != "" else ""
+	head_theme = String(body["id"])
 
 
 func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float) -> void:
@@ -109,10 +116,14 @@ func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float)
 
 
 func _ready() -> void:
-	if not is_equal_approx(radius, RADIUS):
+	# 0.12.1：一隻怪變成 3 圈、間距變大，打擊範圍跟著蓋滿自己那一段（相鄰的怪之間沒有空隙）
+	var want := radius * 1.2
+	if kind != "boss" and kind != "mini":
+		want = maxf(want, seg_len * 0.5)
+	if not is_equal_approx(want, 72.0):
 		var shape := $CollisionShape2D as CollisionShape2D
 		var circle := CircleShape2D.new()
-		circle.radius = radius * 1.2
+		circle.radius = want
 		shape.shape = circle
 
 
@@ -246,23 +257,45 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
 	# 0.12：鏈頭、關主、寶箱畫整隻（妖怪頭、寶箱圖）；其他是一圈一圈的鏈身節點
-	var whole := is_head or kind == "boss" or kind == "chest"
+	var whole := portrait or is_head or kind == "boss" or kind == "chest"
 	if not whole:
 		_draw_segment()
 	else:
-		if kind == "chest":
+		if kind == "chest" and not portrait:
 			_draw_segment()
-		var art_size := Vector2(radius, radius) * (2.7 if kind == "chest" else 3.1)
+		var head := is_head and kind != "chest" and not portrait
+		var fwd := Vector2.RIGHT.rotated(facing)
+		if head:
+			_draw_collar()
+		# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R），稍微往前、往前進方向歪頭，往左走時左右翻面
+		var art_size := Vector2(radius, radius) * (2.7 if kind == "chest" else (4.0 if head and kind != "boss" else 3.1))
 		var art_id := String(ART_IDS.get(kind, "enemy_cell"))
-		if theme_id != "":
+		if head and kind != "boss" and head_theme != "" and Art.texture("monster_" + head_theme):
+			art_id = "monster_" + head_theme
+		elif theme_id != "":
 			if Art.texture("monster_" + theme_id):
 				art_id = "monster_" + theme_id
 			else:
 				tint *= theme_tint
+		if head:
+			var lean := deg_to_rad(22.0) * cos(facing)
+			var flip := -1.0 if cos(facing) < -0.2 else 1.0
+			draw_set_transform(fwd * seg_len * 0.12, lean, Vector2(flip, 1.0))
 		if not Art.draw_centered(self, art_id, art_size, tint):
 			_draw_placeholder()
 		elif _flash > 0.0:
 			draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
+		draw_set_transform(Vector2.ZERO)
+		if head:
+			var hc := fwd * seg_len * 0.12
+			if kind == "shielded":
+				draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(0.6, 0.85, 1.0, 0.9), 8.0)
+				draw_arc(hc, radius * 1.75, PI * 1.15, PI * 1.6, 12, Color(1, 1, 1, 0.8), 5.0)
+			elif kind == "armored":
+				for j in 8:
+					draw_circle(hc + Vector2.RIGHT.rotated(TAU * (j + 0.5) / 8.0) * radius * 1.7, 11.0, Color(0.88, 0.9, 0.95))
+			elif kind == "splitter":
+				draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(1.0, 0.6, 0.25, 0.9), 7.0)
 	for d in dots:
 		var dc: Color = DOT_COLORS.get(d["tag"], Color(1, 0.5, 0.3))
 		draw_arc(Vector2.ZERO, radius + 3, 0.0, TAU, 24, dc, 3.0)
@@ -274,13 +307,45 @@ func _draw() -> void:
 		draw_label(self, Vector2.ZERO)
 
 
+## 鏈頭下面的「領圈」：比身體節點大一號的兩圈，接在頭後面，讓頭和身體自然接起來。
+func _draw_collar() -> void:
+	var fwd := Vector2.RIGHT.rotated(facing)
+	var rot := facing + PI * 0.5
+	var across := radius * 1.4
+	var along := seg_len * 0.26
+	var col := body_tint
+	var tex: Texture2D = Art.texture(body_art) if body_art != "" else null
+	if tex == null:
+		tex = Art.texture("chain_seg")
+	for k in 2:
+		var c := -fwd * seg_len * (0.42 if k == 0 else 0.2)
+		var a := across * (0.92 if k == 0 else 1.0)
+		if tex:
+			draw_set_transform(c, rot, Vector2.ONE)
+			draw_texture_rect(tex, Rect2(-a, -along, a * 2.0, along * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
+			continue
+		var squash := Vector2(1.0, along / a)
+		draw_set_transform(c + Vector2(6, 10), rot, squash)
+		draw_circle(Vector2.ZERO, a, Color(0, 0, 0, 0.22))
+		draw_set_transform(c, rot, squash)
+		draw_circle(Vector2.ZERO, a, col.darkened(0.65))
+		draw_circle(Vector2.ZERO, a - 7.0, col.darkened(0.3))
+		draw_circle(Vector2(0, -a * 0.14), a - 15.0, col.darkened(0.05))
+		draw_arc(Vector2(0, -a * 0.08), a - 13.0, PI * 1.1, PI * 1.9, 20, col.lightened(0.5), 10.0)
+	draw_set_transform(Vector2.ZERO)
+	# 頭底下的影子
+	draw_set_transform(fwd * seg_len * 0.12 + Vector2(10, radius * 1.45), 0.0, Vector2(1.0, 0.32))
+	draw_circle(Vector2.ZERO, radius * 1.45, Color(0, 0, 0, 0.25))
+	draw_set_transform(Vector2.ZERO)
+
+
 ## 鏈身節點（一圈一圈）：垂直於前進方向的扁圓環，深色描邊、主題色、上緣亮邊。
 ## 有 Muse 的 chain_seg_<主題>.png（或通用的 chain_seg.png）就用圖，圖的「前進方向」朝上，程式會轉到路線方向。
 func _draw_segment() -> void:
-	var across := radius * 1.34
+	var across := radius * 1.2
 	# 沿路線的厚度比間距大：一節壓著一節（鏈頭那側畫在上面），看起來是一條一圈一圈的身體
-	# 一隻怪畫成前後兩圈（間距一半），整條鏈看起來是密密的一圈一圈
-	var along := seg_len * 0.36
+	# 0.12.1：一隻怪 = 前、中、後三圈（間距 1/3），只有中間那圈上面顯示一個血量數字
+	var along := seg_len * 0.24
 	var col := body_tint
 	match kind:
 		"armored":
@@ -304,17 +369,17 @@ func _draw_segment() -> void:
 	var rot := facing + PI * 0.5
 	if tex:
 		var fw := Vector2.RIGHT.rotated(facing)
-		for k in 2:
-			draw_set_transform(fw * seg_len * (-0.25 if k == 0 else 0.25), rot, Vector2.ONE)
+		for k in RINGS:
+			draw_set_transform(fw * seg_len * _ring_at(k), rot, Vector2.ONE)
 			draw_texture_rect(tex, Rect2(-across, -along, across * 2.0, along * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
 		draw_set_transform(Vector2.ZERO)
 		return
 	var squash := Vector2(1.0, along / across)
 	var ol := col.darkened(0.65)
 	var fwd := Vector2.RIGHT.rotated(facing)
-	for k in 2:
-		var c := fwd * seg_len * (-0.25 if k == 0 else 0.25)
-		var shade := col.darkened(0.08) if k == 0 else col
+	for k in RINGS:
+		var c := fwd * seg_len * _ring_at(k)
+		var shade := col.darkened(0.08 * (RINGS - 1 - k))
 		# 影子、深色外圈、本體、前緣的亮邊（朝鏈頭方向）、後緣的暗紋
 		draw_set_transform(c + Vector2(6, 10), rot, squash)
 		draw_circle(Vector2.ZERO, across, Color(0, 0, 0, 0.22))
@@ -328,10 +393,15 @@ func _draw_segment() -> void:
 				draw_circle(Vector2.RIGHT.rotated(PI + PI * (j + 0.5) / 5.0) * across * 0.8, 8.0, Color(0.88, 0.9, 0.95))
 		elif kind == "shielded":
 			draw_arc(Vector2.ZERO, across + 5.0, 0.0, TAU, 32, Color(0.6, 0.85, 1.0, 0.95), 7.0)
-		elif kind == "splitter" and k == 1:
+		elif kind == "splitter" and k == RINGS - 1:
 			draw_line(Vector2(-across * 0.45, -across * 0.3), Vector2(across * 0.05, across * 0.25), col.darkened(0.6), 7.0)
 			draw_line(Vector2(across * 0.05, across * 0.25), Vector2(across * 0.4, -across * 0.05), col.darkened(0.6), 7.0)
 	draw_set_transform(Vector2.ZERO)
+
+
+## 第 k 圈（0 = 最後面）在沿路線方向的位置，以 seg_len 為單位：-1/3、0、+1/3。
+func _ring_at(k: int) -> float:
+	return (float(k) - float(RINGS - 1) * 0.5) / float(RINGS)
 
 
 ## 血量數字。平常由 Chain 的文字層一次畫完所有怪物的數字（同一張字型貼圖可以合併成少數幾次繪圖呼叫，
@@ -346,6 +416,9 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 		base = 52
 	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
 	var pos := at + Vector2(-radius, size * 0.35)
+	if is_head and kind != "boss" and kind != "chest":
+		# 鏈頭的數字放在妖怪肚子（圖的深色區），跟著頭往前的位移
+		pos += Vector2.RIGHT.rotated(facing) * seg_len * 0.12 + Vector2(0, radius * 0.62)
 	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
 

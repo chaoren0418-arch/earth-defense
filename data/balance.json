@@ -26,6 +26,8 @@
     "cells_base": 40,
     "cells_per_stage": 0.4,
     "cells_max": 120,
+    "cell_merge": 1.5,
+    "cell_merge_hp_x": 1.6,
     "speed_base": 66.0,
     "speed_per_stage": 0.1,
     "speed_max": 88.0,
@@ -874,7 +876,7 @@
       {
         "id": "d_kills",
         "stat": "kills",
-        "goal": 150,
+        "goal": 100,
         "reward": {
           "gold_x": 0.15,
           "gems": 2
@@ -1018,10 +1020,10 @@
         "id": "a_kills",
         "stat": "kills",
         "goals": [
-          1000,
-          5000,
-          20000,
-          100000
+          700,
+          3300,
+          13000,
+          66000
         ],
         "gems": [
           10,
