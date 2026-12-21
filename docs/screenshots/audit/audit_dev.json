@@ -2447,7 +2447,7 @@
     },
     {
       "action": "3 件綠手套合成 1 件藍手套",
-      "detail": "5 件 → 3 件",
+      "detail": "4 件 → 2 件",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2475,7 +2475,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 2, \"scatter\": 4 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"swordwave\": 5 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2804,7 +2804,7 @@
     },
     {
       "action": "寶箱三張卡各強化一把上陣武器",
-      "detail": "[\"knives\", \"hunter\", \"cannon\"]",
+      "detail": "[\"knives\", \"cannon\", \"hunter\"]",
       "ok": true,
       "section": "中期關卡戰鬥",
       "shot": ""
@@ -2825,7 +2825,7 @@
     },
     {
       "action": "選的卡只強化那把武器",
-      "detail": "knives：sig_knives",
+      "detail": "knives：critdmg",
       "ok": true,
       "section": "中期關卡戰鬥",
       "shot": ""

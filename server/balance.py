@@ -186,6 +186,9 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
     cells = min(int(c["cells_max"]), int(c["cells_base"]) + int(math.floor(float(c["cells_per_stage"]) * (s - 1))))
     # 副本、挑戰大廳：固定隻數、另外的血量倍率、沒有關主
     cells = int(variant.get("cells", cells))
+    # 0.12.1：一隻怪 = 3 圈節點、一個血量數字（和 scripts/data/balance.gd 一致）
+    merge = float(c.get("cell_merge", 1.0))
+    cells = max(1, int(math.floor(cells / merge + 0.5)))
     speed = min(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
     speed *= float(difficulty_info(difficulty)["speed_x"])
     hp_head = float(c["hp_base"]) * float(c["hp_growth_per_stage"]) ** (s - 1)
@@ -213,7 +216,9 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
         hp = hp_head * (1.0 + growth * i / max(1, cells - 1))
         if kind == "chest":
             hp *= float(c["chest_hp_x"])
-        elif kind == "boss":
+        elif kind != "boss":
+            hp *= float(c.get("cell_merge_hp_x", merge))
+        if kind == "boss":
             hp = hp_head * (float(c["boss_hp_x"]) + float(c.get("boss_hp_x_per_stage", 0.0)) * s)
         hps.append(max(1, int(round(hp))))
         kinds.append(kind)
@@ -231,7 +236,7 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
         "boss": has_boss(s) and "cells" not in variant,
         "layout": str(variant.get("layout", layout_id(s))),
         "mechanics": mechs,
-        "spacing": float(config()["layouts"]["spacing"]),
+        "spacing": float(config()["layouts"]["spacing"]) * merge,
     }
 
 

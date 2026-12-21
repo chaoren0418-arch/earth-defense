@@ -76,5 +76,14 @@ func _go() -> void:
 	sorted[0].take_damage(sorted[0].hp * 10, "explosive")
 	await physics_frame
 	check(absf((t.head - second.offset) - second_d) < sp * 0.1, "打掉最前面一隻，第二隻原地變成鏈頭")
+	# 0.12.1：大廳、圖鑑的怪物預覽要畫整隻妖怪（0.12.0 曾誤畫成鏈身圓環）
+	var icon := MonsterIcon.new()
+	icon.size = Vector2(200, 200)
+	icon.stage = 1
+	root.add_child(icon)
+	await process_frame
+	var pc := icon.get_child(0) as ChainCell
+	check(pc != null and pc.portrait, "怪物預覽畫整隻妖怪，不畫鏈身節點")
+	icon.queue_free()
 	print("chain_test fails=", _fails)
 	quit(1 if _fails > 0 else 0)

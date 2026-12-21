@@ -189,6 +189,10 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 	var cells := mini(int(c["cells_max"]), int(c["cells_base"]) + int(floor(float(c["cells_per_stage"]) * (s - 1))))
 	## 副本、挑戰大廳：固定隻數、另外的血量倍率、沒有關主
 	cells = int(variant.get("cells", cells))
+	## 0.12.1（REN：血量數字太密）：一隻怪 = 3 圈節點、一個血量數字。原本每隻 2 圈，
+	## 所以隻數 ÷ 1.5、間距 × 1.5（整條鏈一樣長）、一般怪血量 × 1.5（總血量不變）；寶箱、關主照舊。
+	var merge := float(c.get("cell_merge", 1.0))
+	cells = maxi(1, int(floor(float(cells) / merge + 0.5)))
 	var speed := minf(float(c["speed_max"]), float(c["speed_base"]) + float(c["speed_per_stage"]) * (s - 1))
 	speed *= float(difficulty_info(difficulty)["speed_x"])
 	var hp_head := float(c["hp_base"]) * pow(float(c["hp_growth_per_stage"]), s - 1)
@@ -219,6 +223,8 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 		var hp := hp_head * (1.0 + growth * float(i) / float(maxi(1, cells - 1)))
 		if kind == "chest":
 			hp *= float(c["chest_hp_x"])
+		elif kind != "boss":
+			hp *= float(c.get("cell_merge_hp_x", merge))
 		elif kind == "boss":
 			hp = hp_head * (float(c["boss_hp_x"]) + float(c.get("boss_hp_x_per_stage", 0.0)) * s)
 		hps.append(maxi(1, _round_half_even(hp)))
@@ -238,7 +244,7 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 		"resist_multiplier": float(c["resist_multiplier"]),
 		"layout": String(variant.get("layout", layout_id(s))),
 		"mechanics": mechs,
-		"spacing": float(config()["layouts"]["spacing"]),
+		"spacing": float(config()["layouts"]["spacing"]) * merge,
 	}
 
 
