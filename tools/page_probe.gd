@@ -65,4 +65,11 @@ func _run() -> void:
 				await process_frame
 			root.get_viewport().get_texture().get_image().save_png("%s/%s_detail.png" % [_cfg["out"], tab])
 			lobby.close_sheet()
+		if tab == "battle" and _cfg.get("diffmenu", "0") == "1":
+			var bp = lobby.get("_page")
+			bp._toggle_diff_menu()
+			for i in 10:
+				await process_frame
+			root.get_viewport().get_texture().get_image().save_png("%s/battle_diffmenu.png" % _cfg["out"])
+			bp._toggle_diff_menu()
 	quit()
