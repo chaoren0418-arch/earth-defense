@@ -2181,7 +2181,7 @@
     },
     {
       "action": "3 件綠手套合成 1 件藍手套",
-      "detail": "5 件 → 3 件",
+      "detail": "4 件 → 2 件",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2209,7 +2209,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"twin\": 3, \"cannon\": 4 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"swordwave\": 5 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2230,7 +2230,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"flame_dog\"]",
+      "detail": "[\"rush_ox\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""
