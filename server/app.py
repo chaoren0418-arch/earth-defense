@@ -64,7 +64,7 @@ import regions
 import social
 
 API_VERSION = "1"
-SERVER_VERSION = "0.11.3"
+SERVER_VERSION = "0.12.0"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
 DEFAULT_PACKS = Path(__file__).resolve().parent.parent / "dist" / "packs"
 MAX_BODY = 64 * 1024
@@ -417,6 +417,10 @@ def check_challenge_start(profile: dict, day: str, weapon: str) -> dict:
     return info
 
 
+def game_speed_max() -> float:
+    return float(balance.config()["anti_cheat"].get("max_game_speed", 1))
+
+
 def check_battle_result(profile: dict, session: dict, cleared: bool, duration: float, elapsed: float) -> None:
     """過關的合理性檢查：時間夠長、戰力不能低太多。"""
     if not cleared:
@@ -431,7 +435,8 @@ def check_battle_result(profile: dict, session: dict, cleared: bool, duration: f
     else:
         min_secs = balance.min_clear_seconds(stage, difficulty)
     # 伺服器自己量的時間（含網路延遲，只會比實際長）和遊戲回報的秒數都不能短於理論最快
-    if elapsed < min_secs or duration < min_secs:
+    # 0.12 戰鬥可以加速（最多 max_game_speed 倍）：真實經過時間乘上倍數再比；遊戲內時間照原本比
+    if elapsed * game_speed_max() < min_secs or duration < min_secs:
         raise ApiError(HTTPStatus.UNPROCESSABLE_ENTITY, "too_fast", "過關時間不合理")
     wlevel = int(profile["weapons"].get(session["weapon"], {}).get("level", 1))
     power = balance.power_level(int(profile.get("turret_level", 1)), wlevel)
@@ -548,6 +553,7 @@ def apply_weapon(profile: dict, weapon: str) -> None:
     if weapon not in owned(profile):
         raise ApiError(HTTPStatus.CONFLICT, "weapon_locked", "武器還沒解鎖")
     profile["selected_weapon"] = weapon
+    meta.drop_from_loadout(profile, weapon)
 
 
 def shop_today(profile: dict, day: str) -> list:
@@ -638,6 +644,7 @@ def apply_profile_edit(profile: dict, incoming: dict) -> None:
     weapon = incoming.get("selected_weapon")
     if weapon in owned(profile):
         profile["selected_weapon"] = weapon
+        meta.drop_from_loadout(profile, weapon)
 
 
 # --- HTTP --------------------------------------------------------------------
@@ -911,7 +918,7 @@ def _mode_percent(profile: dict, session: dict, kills: int, cleared: bool, elaps
     pct = 100 if cleared else min(99, max(0, int(kills) * 100 // max(1, cells)))
     min_secs = balance.min_clear_seconds(int(session["stage"]), "normal", variant)
     if min_secs > 0:
-        allowed = int(100 * min(elapsed, duration) / min_secs)
+        allowed = int(100 * min(elapsed * game_speed_max(), duration) / min_secs)
         pct = min(pct, max(0, allowed))
     return mode, key, pct
 

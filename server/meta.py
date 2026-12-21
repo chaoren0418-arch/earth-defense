@@ -51,6 +51,8 @@ def ensure(profile: dict) -> None:
         pets["owned"] = {}
     if not isinstance(pets.get("slots"), list):
         pets["slots"] = ["", ""]
+    if not isinstance(profile.get("loadout"), list):
+        profile["loadout"] = ["", ""]
     if not isinstance(profile.get("gear"), dict):
         profile["gear"] = {}
     gear = profile["gear"]
@@ -310,6 +312,56 @@ def set_pet_slot(profile: dict, slot: int, pet: str) -> dict:
             slots[i] = ""
     slots[slot] = pet
     return {"error": ""}
+
+
+# --- 副武器（0.12：多武器上陣，和 scripts/core/meta.gd 一致）--------------------
+
+def weapon_slots_open(profile: dict) -> int:
+    best = int(profile.get("progress", {}).get("normal", 0))
+    return sum(1 for s in cfg("weapon_slots")["stages"] if best >= int(s))
+
+
+def owns_weapon(profile: dict, weapon: str) -> bool:
+    return int(profile.get("weapons", {}).get(weapon, {}).get("level", 0)) > 0
+
+
+def set_weapon_slot(profile: dict, slot: int, weapon: str) -> dict:
+    ensure(profile)
+    if slot < 0 or slot >= weapon_slots_open(profile):
+        return {"error": "slot_locked"}
+    if weapon != "" and not owns_weapon(profile, weapon):
+        return {"error": "weapon_locked"}
+    if weapon != "" and weapon == str(profile.get("selected_weapon", "")):
+        return {"error": "is_main"}
+    slots = profile["loadout"]
+    while len(slots) < 2:
+        slots.append("")
+    for i in range(len(slots)):
+        if weapon != "" and str(slots[i]) == weapon:
+            slots[i] = ""
+    slots[slot] = weapon
+    return {"error": ""}
+
+
+def drop_from_loadout(profile: dict, weapon: str) -> None:
+    ensure(profile)
+    slots = profile["loadout"]
+    for i in range(len(slots)):
+        if str(slots[i]) == weapon:
+            slots[i] = ""
+
+
+def battle_subs(profile: dict) -> list:
+    ensure(profile)
+    out = []
+    main = str(profile.get("selected_weapon", ""))
+    slots = profile["loadout"]
+    for i in range(min(len(slots), weapon_slots_open(profile))):
+        wid = str(slots[i])
+        if wid == "" or wid == main or not owns_weapon(profile, wid):
+            continue
+        out.append({"id": wid, "level": int(profile["weapons"][wid]["level"])})
+    return out
 
 
 # --- 裝備 -------------------------------------------------------------------
@@ -687,7 +739,7 @@ def hall_unlocked(profile: dict) -> bool:
 def hall_params(profile: dict, tier: str, week: str) -> dict:
     c = cfg("challenge_hall")
     t = hall_tier(tier)
-    layouts = ["wander_a", "wander_b", "wander_c", "wander_d", "wander_e", "wander_f"]
+    layouts = ["coil_zig_l", "coil_zig_r", "coil_pin_l", "coil_pin_r", "coil_spiral_cw", "coil_spiral_ccw", "coil_loop_l", "coil_loop_r"]
     layout = layouts[balance.fnv1a32(week + "|" + tier) % len(layouts)]
     mechs = ["enrage", "regen", "surge", "evolve"]
     mech = mechs[balance.fnv1a32(week + "#" + tier) % len(mechs)]
@@ -951,6 +1003,8 @@ def dispatch(profile: dict, action: str, args: dict, now: int, day: str, rng) ->
         return star_up_pet(profile, str(a.get("pet", "")))
     if action == "pet_slot":
         return set_pet_slot(profile, _int("slot", -1), str(a.get("pet", "")))
+    if action == "weapon_slot":
+        return set_weapon_slot(profile, _int("slot", -1), str(a.get("weapon", "")))
     if action == "upgrade_gear":
         return upgrade_gear(profile, _int("uid"))
     if action == "equip_gear":

@@ -1,0 +1,49 @@
+# 0.12：卡綁定武器、多武器上陣
+card.held|選卡畫面：上方標題|這場每把武器的強化
+card.sig_tag|卡片：專屬卡右下角的小牌子|專長
+card.sig.desc|專屬卡說明，{special} 是專長說明|專長強化：{special}
+card.sig.awaken|第 3 級專屬卡|覺醒！專長完全解放：{special}
+card.power.name|卡名（0.12 改成直白名稱）|攻擊力
+card.power.desc|{value} 這張卡、{total} 這把武器累積|攻擊力 +{value}%（累積 +{total}%）
+card.rapid.name|卡名|攻擊速度
+card.rapid.desc|卡片效果|攻擊速度 +{value}%（累積 +{total}%）
+card.crit.name|卡名|暴擊率
+card.crit.desc|卡片效果|暴擊率 +{value}%（累積 {total}%）
+card.critdmg.name|卡名|暴擊傷害
+card.critdmg.desc|卡片效果|暴擊傷害 +{value}%（基本 200%）
+card.area.name|卡名|範圍擴大
+card.area.desc|卡片效果|爆炸、範圍、跳躍距離 +{value}%
+card.elite.name|卡名|打王加成
+card.elite.desc|卡片效果|對關主和寶箱怪傷害 +{value}%
+card.spread.name|卡名|多重攻擊
+card.spread.bow|弓弩的多重攻擊|每次多射 {value} 支箭
+card.spread.thrown|暗器的多重攻擊|每次多丟 {value} 把暗器
+card.spread.sword|刀劍的多重攻擊|每次多 {value} 道刀光
+card.spread.polearm|長兵的多重攻擊|每次多 {value} 道槍芒
+card.spread.staff|法杖的多重攻擊|每次多放 {value} 道法術
+card.pierce.name|卡名|穿透
+card.pierce.desc|卡片效果|每次攻擊多穿透 {value} 隻怪
+card.velocity.name|卡名|飛行速度
+card.velocity.desc|卡片效果|攻擊飛得更快 +{value}%，比較不會打空
+card.width.name|卡名|攻擊加寬
+card.width.desc|卡片效果|攻擊變寬 +{value}%，一次打到更多怪
+card.range.name|卡名|射程
+card.range.desc|卡片效果|射程 +{value}%：遠程打越遠越痛、近戰打得更遠
+weapons.slot_main_short|戰鬥下方、選卡畫面：主武器的小標|主
+weapons.slot_main|武器頁：上陣欄位第一格|主武器
+weapons.slot_sub|武器頁：上陣欄位副武器格，{n} 是 1 或 2|副武器 {n}
+weapons.slot_locked|武器頁：還沒開放的副武器格|普通第 {n} 關開放
+weapons.slot_empty|武器頁：空的副武器格|點武器放進來
+weapons.loadout_note|武器頁：上陣欄位說明|副武器跟著指揮官一起攻擊（傷害 ×60%），寶箱的卡會隨機強化其中一把
+weapons.equip|詳情頁按鈕（0.12 有副武器後改名）|設為主武器
+weapons.battle_title|武器頁上方展示台的標題（0.12）|上陣武器
+weapons.set_sub|詳情頁按鈕，{n} 是 1 或 2|放副武器 {n}
+weapons.unequip_sub|詳情頁按鈕：從副武器卸下|卸下副武器
+weapons.pick_hint|武器頁：點了空的副武器格|點下面的武器打開詳情，按「放副武器 {n}」
+weapons.sub_tag|武器卡片上的小標：這把是副武器|副武器
+weapons.is_main|詳情頁：這把已是主武器|主武器
+weapons.in_sub|詳情頁：這把在副武器格|副武器 {n}
+error.is_main|錯誤：主武器不能放副武器格|這把已經是主武器了
+battle.progress|戰鬥上方：怪物已消滅的百分比|進度 {pct}%
+battle.speed_normal|戰鬥加速按鈕：1 倍|原速
+battle.speed_x|戰鬥加速按鈕：{n} 倍|倍速 ×{n}

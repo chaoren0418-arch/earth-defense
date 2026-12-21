@@ -51,6 +51,14 @@ def scenario() -> list:
         s.append({"op": "meta", "action": "upgrade_pet", "args": {"pet": pid}})
         s.append({"op": "meta", "action": "star_pet", "args": {"pet": pid}})
         s.append({"op": "meta", "action": "pet_slot", "args": {"slot": 1, "pet": pid}})
+    # 0.12 副武器格（第 40 關時兩格都開）
+    s += [{"op": "meta", "action": "weapon_slot", "args": {"slot": 0, "weapon": "scatter"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 1, "weapon": "scatter"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 0, "weapon": "knives"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 1, "weapon": "cannon"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 2, "weapon": "knives"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 0, "weapon": "railgun"}},
+          {"op": "meta", "action": "weapon_slot", "args": {"slot": 1, "weapon": ""}}]
     s += [{"op": "meta", "action": "pet_slot", "args": {"slot": 3, "pet": "mud_pig"}},
           {"op": "bonus"},
           {"op": "battle", "stage": 41, "difficulty": "normal", "cleared": True, "weapon": "cannon", "kills": 60, "now": T0 + 5000},
@@ -120,7 +128,7 @@ def run_python(steps: list) -> list:
         elif op == "hall":
             r = meta.apply_hall(p, st["tier"], st["percent"], meta.week_of(day))
         elif op == "bonus":
-            r = {"bonus": meta.battle_bonus(p), "pets": meta.battle_pets(p)}
+            r = {"bonus": meta.battle_bonus(p), "pets": meta.battle_pets(p), "subs": meta.battle_subs(p)}
         elif op == "offers":
             stage = st.get("stage", 10)
             r = {"extra": meta.extra_offers(p, day), "key": meta.shop_key(p, day), "week": meta.week_of(day),

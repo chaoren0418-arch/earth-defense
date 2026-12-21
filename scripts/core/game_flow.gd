@@ -10,6 +10,8 @@ var battle_stage := 1
 var battle_weapon := "cannon"
 var battle_turret_level := 1
 var battle_weapon_level := 1
+## 0.12：副武器 [{"id", "level"}]（Meta.battle_subs），主武器之外最多 2 把。
+var battle_subs: Array = []
 var battle_difficulty := "normal"
 ## 每日挑戰時是挑戰內容（Balance.challenge_info），一般關卡是空字典。
 var battle_challenge: Dictionary = {}
@@ -71,6 +73,7 @@ func start_battle(stage: int, difficulty := "normal") -> void:
 	battle_weapon = PlayerData.selected_weapon()
 	battle_turret_level = PlayerData.turret_level()
 	battle_weapon_level = PlayerData.weapon_level(battle_weapon)
+	battle_subs = Meta.battle_subs(PlayerData.profile)
 	battle_challenge = {}
 	battle_raid = {}
 	battle_mode = "stage"

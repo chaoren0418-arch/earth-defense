@@ -63,6 +63,8 @@ static func ensure(profile: Dictionary) -> void:
 		pets["owned"] = {}
 	if typeof(pets.get("slots")) != TYPE_ARRAY:
 		pets["slots"] = ["", ""]
+	if typeof(profile.get("loadout")) != TYPE_ARRAY:
+		profile["loadout"] = ["", ""]
 	if typeof(profile.get("gear")) != TYPE_DICTIONARY:
 		profile["gear"] = {}
 	var gear: Dictionary = profile["gear"]
@@ -343,6 +345,65 @@ static func set_pet_slot(profile: Dictionary, slot: int, pet: String) -> Diction
 			slots[i] = ""
 	slots[slot] = pet
 	return {"error": ""}
+
+
+# --- 副武器（0.12：多武器上陣）-------------------------------------------------
+# 主武器是 profile.selected_weapon；副武器放在 profile.loadout（兩格，空字串 = 空格）。
+# 副武器格照普通難度進度開放（balance.json weapon_slots.stages），傷害乘 sub_damage_x。
+
+static func weapon_slots_open(profile: Dictionary) -> int:
+	var n := 0
+	var best := int(profile.get("progress", {}).get("normal", 0))
+	for s in cfg("weapon_slots")["stages"]:
+		if best >= int(s):
+			n += 1
+	return n
+
+
+static func owns_weapon(profile: Dictionary, weapon: String) -> bool:
+	return int(profile.get("weapons", {}).get(weapon, {}).get("level", 0)) > 0
+
+
+## 把武器放進副武器第 slot 格（0 或 1；weapon 空字串 = 卸下）。主武器不能放；同一把不能放兩格。
+static func set_weapon_slot(profile: Dictionary, slot: int, weapon: String) -> Dictionary:
+	ensure(profile)
+	if slot < 0 or slot >= weapon_slots_open(profile):
+		return {"error": "slot_locked"}
+	if weapon != "" and not owns_weapon(profile, weapon):
+		return {"error": "weapon_locked"}
+	if weapon != "" and weapon == String(profile.get("selected_weapon", "")):
+		return {"error": "is_main"}
+	var slots: Array = profile["loadout"]
+	while slots.size() < 2:
+		slots.append("")
+	for i in slots.size():
+		if weapon != "" and String(slots[i]) == weapon:
+			slots[i] = ""
+	slots[slot] = weapon
+	return {"error": ""}
+
+
+## 換主武器時：如果新的主武器原本在副武器格，就把那格空出來（同一把不會同時是主和副）。
+static func drop_from_loadout(profile: Dictionary, weapon: String) -> void:
+	ensure(profile)
+	var slots: Array = profile["loadout"]
+	for i in slots.size():
+		if String(slots[i]) == weapon:
+			slots[i] = ""
+
+
+## 這場戰鬥要帶的副武器：[{"id", "level"}]（只算已開放的格子、已擁有、不是主武器的）。
+static func battle_subs(profile: Dictionary) -> Array:
+	ensure(profile)
+	var out: Array = []
+	var main := String(profile.get("selected_weapon", ""))
+	var slots: Array = profile["loadout"]
+	for i in mini(slots.size(), weapon_slots_open(profile)):
+		var id := String(slots[i])
+		if id == "" or id == main or not owns_weapon(profile, id):
+			continue
+		out.append({"id": id, "level": int(profile["weapons"][id]["level"])})
+	return out
 
 
 # --- 裝備 -------------------------------------------------------------------
@@ -743,7 +804,7 @@ static func hall_unlocked(profile: Dictionary) -> bool:
 static func hall_params(profile: Dictionary, tier: String, week: String) -> Dictionary:
 	var c: Dictionary = cfg("challenge_hall")
 	var t := hall_tier(tier)
-	var layouts: Array = ["wander_a", "wander_b", "wander_c", "wander_d", "wander_e", "wander_f"]
+	var layouts: Array = ["coil_zig_l", "coil_zig_r", "coil_pin_l", "coil_pin_r", "coil_spiral_cw", "coil_spiral_ccw", "coil_loop_l", "coil_loop_r"]
 	var layout := String(layouts[Balance.fnv1a32(week + "|" + tier) % layouts.size()])
 	var mechs: Array = ["enrage", "regen", "surge", "evolve"]
 	var mech := String(mechs[Balance.fnv1a32(week + "#" + tier) % mechs.size()])
@@ -1027,6 +1088,8 @@ static func dispatch(profile: Dictionary, action: String, args: Dictionary, now:
 			return star_up_pet(profile, String(args.get("pet", "")))
 		"pet_slot":
 			return set_pet_slot(profile, int(args.get("slot", -1)), String(args.get("pet", "")))
+		"weapon_slot":
+			return set_weapon_slot(profile, int(args.get("slot", -1)), String(args.get("weapon", "")))
 		"upgrade_gear":
 			return upgrade_gear(profile, int(args.get("uid", 0)))
 		"equip_gear":

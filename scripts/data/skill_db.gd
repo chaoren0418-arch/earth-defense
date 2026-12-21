@@ -183,46 +183,71 @@ static func roll_rarity(stage: int, boss_floor := false) -> String:
 	return RARITIES[RARITIES.size() - 1]
 
 
-## 隨機挑出最多 count 張可選的卡，每張帶稀有度：[{"id":…, "rarity":…}]。
-## 已滿級的不出；持有種類已滿時只出已持有的。weapon_id 有給時，那把武器的專屬卡也會加入候選（權重較高、稀有度＝武器稀有度）。
-static func offer(levels: Dictionary, count: int, weapon_id := "", stage := 1, boss_floor := false) -> Array:
-	var ids: Array[String] = []
-	var weights: Array[float] = []
+## 某把武器這場可以抽的卡（已滿級的不出；那把武器持有種類已滿時只出已持有的）。
+static func pool_for(weapon_id: String, levels: Dictionary) -> Array[String]:
+	var out: Array[String] = []
 	var held := 0
 	for id in levels:
 		if int(levels[id]) > 0:
 			held += 1
-	var pool: Array[String] = []
+	var cands: Array[String] = []
 	for id: String in SKILLS:
 		if applies(id, weapon_id):
-			pool.append(id)
-	if weapon_id != "":
-		pool.append(signature_for(weapon_id))
-	for id in pool:
+			cands.append(id)
+	cands.append(signature_for(weapon_id))
+	for id in cands:
 		var lv := int(levels.get(id, 0))
 		if lv >= max_level(id):
 			continue
 		if lv == 0 and held >= GameConfig.MAX_SKILLS:
 			continue
-		ids.append(id)
-		weights.append(SIGNATURE_WEIGHT if is_signature(id) else 1.0)
+		out.append(id)
+	return out
+
+
+## 0.12（REN：抽卡要對應帶上陣的武器）：每張卡都綁定一把這場帶上陣的武器，只強化那把武器。
+## levels_by_weapon：{武器: {卡: 等級}}。weapons：這場的武器（第一把是主武器）。
+## 回傳 [{"id": 卡, "rarity": 稀有度, "weapon": 武器}]。
+## 抽法：每張先抽一把「還有卡可抽」的武器（每把武器輪流各出一張），再依權重抽那把武器的卡（專屬卡權重較高）；同一把武器的同一張卡不會重複出現。
+static func offer(levels_by_weapon: Dictionary, count: int, weapons: Array, stage := 1, boss_floor := false) -> Array:
+	var pools := {}
+	for w in weapons:
+		var wid := String(w)
+		if wid == "" or pools.has(wid):
+			continue
+		var p := pool_for(wid, levels_by_weapon.get(wid, {}))
+		if not p.is_empty():
+			pools[wid] = p
 	var out: Array = []
-	while out.size() < count and not ids.is_empty():
+	var used: Array = []
+	while out.size() < count and not pools.is_empty():
+		# 先讓每把武器各出一張（三把武器 = 三張各強化一把），武器比卡少時才重複
+		var keys: Array = []
+		for k in pools.keys():
+			if not used.has(k):
+				keys.append(k)
+		if keys.is_empty():
+			used.clear()
+			keys = pools.keys()
+		var wid := String(keys[randi() % keys.size()])
+		used.append(wid)
+		var ids: Array[String] = pools[wid]
 		var total := 0.0
-		for w in weights:
-			total += w
+		for id in ids:
+			total += SIGNATURE_WEIGHT if is_signature(id) else 1.0
 		var roll := randf() * total
 		var pick := ids.size() - 1
 		for i in ids.size():
-			roll -= weights[i]
+			roll -= SIGNATURE_WEIGHT if is_signature(ids[i]) else 1.0
 			if roll <= 0.0:
 				pick = i
 				break
 		var id := ids[pick]
+		ids.remove_at(pick)
+		if ids.is_empty():
+			pools.erase(wid)
 		var rarity := roll_rarity(stage, boss_floor)
 		if is_signature(id):
 			rarity = Balance.weapon_rarity(weapon_of(id))
-		out.append({"id": id, "rarity": rarity})
-		ids.remove_at(pick)
-		weights.remove_at(pick)
+		out.append({"id": id, "rarity": rarity, "weapon": wid})
 	return out

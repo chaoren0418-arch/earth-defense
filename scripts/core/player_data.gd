@@ -143,6 +143,15 @@ func selected_weapon() -> String:
 	return String(profile.get("selected_weapon", "cannon"))
 
 
+## 0.12：副武器兩格（空字串 = 空格；還沒開放的格子也是空字串）。
+func loadout() -> Array:
+	var l: Variant = profile.get("loadout", [])
+	var out: Array = []
+	for i in 2:
+		out.append(String(l[i]) if typeof(l) == TYPE_ARRAY and i < (l as Array).size() else "")
+	return out
+
+
 func weapon_level(id: String) -> int:
 	return int((profile.get("weapons", {}) as Dictionary).get(id, {}).get("level", 0))
 
@@ -241,6 +250,7 @@ func select_weapon_local(weapon_id: String) -> bool:
 	if not owns(weapon_id):
 		return false
 	profile["selected_weapon"] = weapon_id
+	Meta.drop_from_loadout(profile, weapon_id)
 	_touch()
 	return true
 

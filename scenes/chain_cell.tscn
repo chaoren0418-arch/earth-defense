@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/chain_cell.gd" id="1_cell"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cell"]
-radius = 60.0
+radius = 72.0
 
 [node name="ChainCell" type="Area2D"]
 collision_layer = 2

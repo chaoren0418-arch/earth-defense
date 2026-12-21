@@ -37,7 +37,7 @@ func _initialize() -> void:
 			"hall":
 				r = Meta.apply_hall(p, String(st["tier"]), int(st["percent"]), Meta.week_of(day))
 			"bonus":
-				r = {"bonus": Meta.battle_bonus(p), "pets": Meta.battle_pets(p)}
+				r = {"bonus": Meta.battle_bonus(p), "pets": Meta.battle_pets(p), "subs": Meta.battle_subs(p)}
 			"offers":
 				r = {"extra": Meta.extra_offers(p, day), "key": Meta.shop_key(p, day), "week": Meta.week_of(day),
 					"preview": Meta.dungeon_reward_preview(p, "gold"), "chest": Meta.stage_chest_reward(int(st.get("stage", 10)), 100),

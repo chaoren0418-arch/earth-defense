@@ -14,7 +14,8 @@ signal died(cell: ChainCell)
 ## 每次受到傷害（含暴擊旗標），給傷害數字與音效用。
 signal damaged(cell: ChainCell, amount: int, crit: bool)
 
-const RADIUS := 50.0
+## 0.12（REN：怪物畫大一點）：50 → 60。
+const RADIUS := 60.0
 const ART_IDS := {
 	"normal": "enemy_cell",
 	"armored": "enemy_armored",
@@ -24,7 +25,7 @@ const ART_IDS := {
 	"splitter": "enemy_splitter",
 	"mini": "enemy_mini",
 }
-const SIZES := {"boss": 78.0, "mini": 34.0}
+const SIZES := {"boss": 92.0, "mini": 42.0}
 const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
@@ -37,6 +38,13 @@ var kind := "normal"
 ## 第十階段：一般怪依地區、關主依章節有自己的造型（theme_id），Muse 交圖前用主題色染色暫代。
 var theme_id := ""
 var theme_tint := Color.WHITE
+## 0.12 鏈身（一圈一圈的節點）：顏色跟這區一般怪的主題色；is_head = 這條鏈最前面那隻（畫妖怪頭）；facing = 前進方向。
+var body_tint := Color(0.92, 0.72, 0.5)
+var body_art := ""
+var is_head := false
+var facing := 0.0
+## 鏈身節點沿路線的厚度（Chain 依間距設定），畫出來剛好一節接一節。
+var seg_len := 100.0
 var radius := RADIUS
 ## 抗性屬性受到的傷害倍率（例：0.5 = 減半）。
 var resist_multiplier := 0.5
@@ -84,6 +92,10 @@ func apply_theme(stage: int) -> void:
 	theme_id = String(th["id"])
 	var t: Array = th["tint"]
 	theme_tint = Color(float(t[0]), float(t[1]), float(t[2]))
+	var body := Balance.monster_theme(stage, "normal")
+	var bt: Array = body["tint"]
+	body_tint = Color(float(bt[0]), float(bt[1]), float(bt[2])) if String(body["id"]) != "" else Color(0.92, 0.72, 0.5)
+	body_art = "chain_seg_" + String(body["id"]) if String(body["id"]) != "" else ""
 
 
 func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float) -> void:
@@ -233,17 +245,24 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
-	var art_size := Vector2(radius, radius) * 2.5
-	var art_id := String(ART_IDS.get(kind, "enemy_cell"))
-	if theme_id != "":
-		if Art.texture("monster_" + theme_id):
-			art_id = "monster_" + theme_id
-		else:
-			tint *= theme_tint
-	if not Art.draw_centered(self, art_id, art_size, tint):
-		_draw_placeholder()
-	elif _flash > 0.0:
-		draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
+	# 0.12：鏈頭、關主、寶箱畫整隻（妖怪頭、寶箱圖）；其他是一圈一圈的鏈身節點
+	var whole := is_head or kind == "boss" or kind == "chest"
+	if not whole:
+		_draw_segment()
+	else:
+		if kind == "chest":
+			_draw_segment()
+		var art_size := Vector2(radius, radius) * (2.7 if kind == "chest" else 3.1)
+		var art_id := String(ART_IDS.get(kind, "enemy_cell"))
+		if theme_id != "":
+			if Art.texture("monster_" + theme_id):
+				art_id = "monster_" + theme_id
+			else:
+				tint *= theme_tint
+		if not Art.draw_centered(self, art_id, art_size, tint):
+			_draw_placeholder()
+		elif _flash > 0.0:
+			draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
 	for d in dots:
 		var dc: Color = DOT_COLORS.get(d["tag"], Color(1, 0.5, 0.3))
 		draw_arc(Vector2.ZERO, radius + 3, 0.0, TAU, 24, dc, 3.0)
@@ -253,6 +272,66 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
 	if not labels_by_chain:
 		draw_label(self, Vector2.ZERO)
+
+
+## 鏈身節點（一圈一圈）：垂直於前進方向的扁圓環，深色描邊、主題色、上緣亮邊。
+## 有 Muse 的 chain_seg_<主題>.png（或通用的 chain_seg.png）就用圖，圖的「前進方向」朝上，程式會轉到路線方向。
+func _draw_segment() -> void:
+	var across := radius * 1.34
+	# 沿路線的厚度比間距大：一節壓著一節（鏈頭那側畫在上面），看起來是一條一圈一圈的身體
+	# 一隻怪畫成前後兩圈（間距一半），整條鏈看起來是密密的一圈一圈
+	var along := seg_len * 0.36
+	var col := body_tint
+	match kind:
+		"armored":
+			col = Color(0.62, 0.64, 0.7)
+		"shielded":
+			col = col.lerp(Color(0.45, 0.7, 1.0), 0.55)
+		"splitter":
+			col = col.lerp(Color(1.0, 0.55, 0.2), 0.55)
+		"mini":
+			col = col.lerp(Color(1.0, 0.7, 0.35), 0.4)
+	if _flash > 0.0:
+		col = col.lerp(Color.WHITE, 0.7)
+	# 圖：特殊怪先找 chain_seg_<種類>，再找這區的 chain_seg_<主題>，最後通用的 chain_seg（一張圖 = 一圈）
+	var tex: Texture2D = null
+	if kind in ["armored", "shielded", "splitter", "mini"]:
+		tex = Art.texture("chain_seg_" + kind)
+	if tex == null and body_art != "":
+		tex = Art.texture(body_art)
+	if tex == null:
+		tex = Art.texture("chain_seg")
+	var rot := facing + PI * 0.5
+	if tex:
+		var fw := Vector2.RIGHT.rotated(facing)
+		for k in 2:
+			draw_set_transform(fw * seg_len * (-0.25 if k == 0 else 0.25), rot, Vector2.ONE)
+			draw_texture_rect(tex, Rect2(-across, -along, across * 2.0, along * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
+		draw_set_transform(Vector2.ZERO)
+		return
+	var squash := Vector2(1.0, along / across)
+	var ol := col.darkened(0.65)
+	var fwd := Vector2.RIGHT.rotated(facing)
+	for k in 2:
+		var c := fwd * seg_len * (-0.25 if k == 0 else 0.25)
+		var shade := col.darkened(0.08) if k == 0 else col
+		# 影子、深色外圈、本體、前緣的亮邊（朝鏈頭方向）、後緣的暗紋
+		draw_set_transform(c + Vector2(6, 10), rot, squash)
+		draw_circle(Vector2.ZERO, across, Color(0, 0, 0, 0.22))
+		draw_set_transform(c, rot, squash)
+		draw_circle(Vector2.ZERO, across, ol)
+		draw_circle(Vector2.ZERO, across - 7.0, shade.darkened(0.25))
+		draw_circle(Vector2(0, -across * 0.14), across - 15.0, shade)
+		draw_arc(Vector2(0, -across * 0.08), across - 13.0, PI * 1.1, PI * 1.9, 20, shade.lightened(0.5), 10.0)
+		if kind == "armored":
+			for j in 5:
+				draw_circle(Vector2.RIGHT.rotated(PI + PI * (j + 0.5) / 5.0) * across * 0.8, 8.0, Color(0.88, 0.9, 0.95))
+		elif kind == "shielded":
+			draw_arc(Vector2.ZERO, across + 5.0, 0.0, TAU, 32, Color(0.6, 0.85, 1.0, 0.95), 7.0)
+		elif kind == "splitter" and k == 1:
+			draw_line(Vector2(-across * 0.45, -across * 0.3), Vector2(across * 0.05, across * 0.25), col.darkened(0.6), 7.0)
+			draw_line(Vector2(across * 0.05, across * 0.25), Vector2(across * 0.4, -across * 0.05), col.darkened(0.6), 7.0)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## 血量數字。平常由 Chain 的文字層一次畫完所有怪物的數字（同一張字型貼圖可以合併成少數幾次繪圖呼叫，

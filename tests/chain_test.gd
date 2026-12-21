@@ -30,7 +30,7 @@ func _gaps(chain: Chain, ti: int) -> Array:
 func _go() -> void:
 	var params := Balance.stage_params(20, "normal")
 	params["mechanics"] = []
-	params["layout"] = "wander_a"
+	params["layout"] = "coil_pin_l"
 	var chain := Chain.new()
 	root.add_child(chain)
 	chain.start(params)
