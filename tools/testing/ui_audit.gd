@@ -766,7 +766,10 @@ func _mid_game() -> void:
 	await tap_node(battle.hud.speed_button(), "再點一次回到原速")
 	check(Engine.time_scale == 1.0 and root.get_node("Settings").battle_speed == 1 and btn_text(battle.hud.speed_button()) == T("battle.speed_normal"), "回到原速（下次開戰會記住選擇）")
 	var multi_shot := false
-	for i in 60 * 12:
+	# 至少打 12 秒；還沒開到寶箱就繼續打（最多 40 秒），一定要驗到三把武器的三選一
+	for i in 60 * 40:
+		if multi_shot and i >= 60 * 12:
+			break
 		TestBot.steer(battle)
 		await physics_frame
 		if battle.picker.visible:
@@ -793,6 +796,7 @@ func _mid_game() -> void:
 				check(int((battle.skill_levels.get(pw, {}) as Dictionary).get(pick_id, 0)) == before + 1, "選的卡只強化那把武器", "%s：%s" % [pw, pick_id])
 				continue
 			battle.picker.choose(TestBot.pick(battle.picker._options, battle.skill_levels))
+	check(multi_shot, "這場有開到寶箱、驗過三把武器的三選一")
 	await screen("battle_s61", "第 61 關戰鬥中（指揮官兩旁是副武器，下方是每把武器拿到的卡）")
 	await _leave_battle(battle)
 	lobby = await _wait_scene("Lobby", null, 1200)
