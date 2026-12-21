@@ -14,6 +14,7 @@ extends SceneTree
 ##   difficulties  normal／hard／hell，可多個；困難、地獄的砲台等級會再加上建議戰力差
 ##   bot      chase = 追著最前面的怪打；still = 站在中間不動
 ##   max_sec  單場最長模擬秒數（預設 400）
+##   subs     0.12 副武器（逗號分隔，傷害照 balance.json weapon_slots.sub_damage_x）
 ##   meta     1 = 套用「照進度正常養成的玩家」的角色能力、裝備、皮膚、寵物（expected_profile）；0 = 全部不算
 ## 結果行以 "SIM " 開頭，方便 tools/run_balance.py 收集。
 
@@ -87,6 +88,11 @@ func _next_job() -> void:
 	flow.battle_weapon = _job["weapon"]
 	flow.battle_turret_level = _job["level"]
 	flow.battle_weapon_level = _job["wlevel"]
+	# 0.12 副武器：-- subs=scatter,knives（等級用該關的預期武器等級）
+	flow.battle_subs = []
+	for sw in String(_cfg.get("subs", "")).split(",", false):
+		if sw != _job["weapon"]:
+			flow.battle_subs.append({"id": sw, "level": int(_job["wlevel"])})
 	# 團隊討伐模擬：-- raid=1 時每關改打同等級的討伐（固定秒數，記錄總傷害）
 	flow.battle_raid = Balance.raid_info("sim-%d-%d" % [_job["stage"], _job["seed"]], _job["stage"]) if _cfg.get("raid", "") == "1" else {}
 	flow.battle_challenge = {}

@@ -1977,6 +1977,202 @@
       "shot": ""
     },
     {
+      "action": "點尋寶鷹弓",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點「放副武器 1」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "尋寶鷹弓放進副武器 1",
+      "detail": "[\"hunter\", \"\"]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器詳情：設為主武器、放副武器 1／2",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_31_weapon_detail_sub.png"
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "切到刀劍",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點柳葉雙刀",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點「放副武器 2」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "柳葉雙刀放進副武器 2",
+      "detail": "[\"hunter\", \"knives\"]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "這場會帶 3 把武器上陣（主＋2 副）",
+      "detail": "[{ \"id\": \"hunter\", \"level\": 3 }, { \"id\": \"knives\", \"level\": 2 }]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "武器頁：上陣武器（主武器＋兩格副武器）",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": "dev_32_weapons_loadout.png"
+    },
+    {
+      "action": "點副武器 1 的格子",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "打開副武器（尋寶鷹弓）的詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點「卸下副武器」",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "副武器 1 空出來",
+      "detail": "[\"\", \"knives\"]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "再點「放副武器 1」放回去",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "把尋寶鷹弓設為主武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "設為主武器後自動離開副武器格（同一把不會重複）",
+      "detail": "[\"\", \"knives\"]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "回到弓弩",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點疾風獵弓",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "疾風獵弓設回主武器",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "點尋寶鷹弓",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "尋寶鷹弓放回副武器 1",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "關閉詳情",
+      "detail": "",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
+      "action": "上陣：疾風獵弓＋尋寶鷹弓＋柳葉雙刀",
+      "detail": "[\"hunter\", \"knives\"]",
+      "ok": true,
+      "section": "武器",
+      "shot": ""
+    },
+    {
       "action": "點下方「商城」分頁",
       "detail": "",
       "ok": true,
@@ -1988,7 +2184,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_31_shop.png"
+      "shot": "dev_33_shop.png"
     },
     {
       "action": "買 s1（金幣 1334）",
@@ -2058,7 +2254,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_32_shop_gacha.png"
+      "shot": "dev_34_shop_gacha.png"
     },
     {
       "action": "切到「限時」",
@@ -2072,7 +2268,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_33_shop_limited.png"
+      "shot": "dev_35_shop_limited.png"
     },
     {
       "action": "買體力補給包（120 寶石）",
@@ -2114,7 +2310,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_34_shop_exchange.png"
+      "shot": "dev_36_shop_exchange.png"
     },
     {
       "action": "切到「儲值」",
@@ -2128,7 +2324,7 @@
       "detail": "",
       "ok": true,
       "section": "商城",
-      "shot": "dev_35_shop_topup.png"
+      "shot": "dev_37_shop_topup.png"
     },
     {
       "action": "點下方「角色」分頁",
@@ -2163,7 +2359,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_36_character_skin.png"
+      "shot": "dev_38_character_skin.png"
     },
     {
       "action": "點「用 300 寶石購買」",
@@ -2219,7 +2415,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_37_character_skin_p2.png"
+      "shot": "dev_39_character_skin_p2.png"
     },
     {
       "action": "回到造型第 1 頁",
@@ -2240,7 +2436,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_38_character_gear.png"
+      "shot": "dev_40_character_gear.png"
     },
     {
       "action": "點「3 件合成 1 件更高稀有度」",
@@ -2251,7 +2447,7 @@
     },
     {
       "action": "3 件綠手套合成 1 件藍手套",
-      "detail": "4 件 → 2 件",
+      "detail": "5 件 → 3 件",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2268,7 +2464,7 @@
       "detail": "",
       "ok": true,
       "section": "角色",
-      "shot": "dev_39_backpack.png"
+      "shot": "dev_41_backpack.png"
     },
     {
       "action": "點寶箱「開啟」",
@@ -2279,7 +2475,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 2, \"swordwave\": 4 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"hunter\": 2, \"scatter\": 4 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2310,7 +2506,7 @@
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_40_pet_detail.png"
+      "shot": "dev_42_pet_detail.png"
     },
     {
       "action": "點「升級」",
@@ -2338,7 +2534,7 @@
       "detail": "",
       "ok": true,
       "section": "寵物",
-      "shot": "dev_41_pets.png"
+      "shot": "dev_43_pets.png"
     },
     {
       "action": "點下方「活動」分頁",
@@ -2352,7 +2548,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_42_events_dungeons.png"
+      "shot": "dev_44_events_dungeons.png"
     },
     {
       "action": "點金幣副本「挑戰」",
@@ -2373,7 +2569,7 @@
       "detail": "進度 100%／獲得金幣 2,223",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_43_dungeon_result.png"
+      "shot": "dev_45_dungeon_result.png"
     },
     {
       "action": "副本金幣入帳、今天剩 1 次",
@@ -2408,7 +2604,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_44_events_hall.png"
+      "shot": "dev_46_events_hall.png"
     },
     {
       "action": "點「入門」的「挑戰」",
@@ -2478,7 +2674,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_45_events.png"
+      "shot": "dev_47_events.png"
     },
     {
       "action": "點「開始挑戰」",
@@ -2499,7 +2695,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_46_challenge_battle.png"
+      "shot": "dev_48_challenge_battle.png"
     },
     {
       "action": "通過挑戰、寶石入帳",
@@ -2513,7 +2709,7 @@
       "detail": "",
       "ok": true,
       "section": "活動：副本、挑戰大廳、每日挑戰",
-      "shot": "dev_47_challenge_result.png"
+      "shot": "dev_49_challenge_result.png"
     },
     {
       "action": "回大廳",
@@ -2527,7 +2723,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_48_lobby_stage61.png"
+      "shot": "dev_50_lobby_stage61.png"
     },
     {
       "action": "開始戰鬥第 61 關",
@@ -2544,11 +2740,102 @@
       "shot": ""
     },
     {
-      "action": "第 61 關戰鬥中（海邊背景、指揮官和寵物、命中與傷害數字）",
+      "action": "主武器和兩把副武器一起上陣",
+      "detail": "[\"cannon\", \"hunter\", \"knives\"]",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "上方只顯示關卡、難度、消滅進度",
+      "detail": "進度 0%",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "點左上的加速按鈕",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_49_battle_s61.png"
+      "shot": ""
+    },
+    {
+      "action": "戰鬥加速成 2 倍，按鈕寫「倍速 ×2」",
+      "detail": "倍速 ×2",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "再點一次",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "加速成 3 倍",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "加速 3 倍（左上暫停鍵下面的按鈕）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_51_battle_speed3.png"
+    },
+    {
+      "action": "再點一次回到原速",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "回到原速（下次開戰會記住選擇）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "寶箱三張卡各強化一把上陣武器",
+      "detail": "[\"knives\", \"hunter\", \"cannon\"]",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "三把武器上陣時的寶箱三選一：中間圓形是那張卡強化的武器",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_52_card_pick_multi.png"
+    },
+    {
+      "action": "點選一張卡",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "選的卡只強化那把武器",
+      "detail": "knives：sig_knives",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": ""
+    },
+    {
+      "action": "第 61 關戰鬥中（指揮官兩旁是副武器，下方是每把武器拿到的卡）",
+      "detail": "",
+      "ok": true,
+      "section": "中期關卡戰鬥",
+      "shot": "dev_53_battle_s61.png"
     },
     {
       "action": "暫停",
@@ -2576,7 +2863,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_50_battle_boss.png"
+      "shot": "dev_54_battle_boss.png"
     },
     {
       "action": "暫停",
@@ -2604,7 +2891,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_51_settings.png"
+      "shot": "dev_55_settings.png"
     },
     {
       "action": "音效點「50%」",
@@ -2667,7 +2954,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_52_delete_1.png"
+      "shot": "dev_56_delete_1.png"
     },
     {
       "action": "點「我確定要刪除」",
@@ -2681,7 +2968,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_53_delete_2.png"
+      "shot": "dev_57_delete_2.png"
     },
     {
       "action": "點「先不要」",
@@ -2772,7 +3059,7 @@
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
-      "shot": "dev_54_quit_confirm.png"
+      "shot": "dev_58_quit_confirm.png"
     },
     {
       "action": "點「繼續玩」",

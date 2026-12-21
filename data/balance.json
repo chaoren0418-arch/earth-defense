@@ -49,7 +49,10 @@
       "side_r": 0.8,
       "twin": 0.55,
       "pincer": 0.55,
-      "triple": 0.55
+      "triple": 0.55,
+      "coil_twin_pin": 0.55,
+      "coil_twin_loop": 0.55,
+      "coil_triple": 0.55
     },
     "checkpoint_second_hp_x": 0.9,
     "chain_growth_base": 1.8,
@@ -569,102 +572,83 @@
       {
         "from": 1,
         "pool": [
-          "snake_l"
+          "coil_zig_l"
         ]
       },
       {
         "from": 3,
         "pool": [
-          "snake_l",
-          "wander_a",
-          "wander_b"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l"
         ]
       },
       {
         "from": 8,
         "pool": [
-          "snake_l",
-          "snake_r",
-          "wander_a",
-          "wander_b",
-          "wander_c"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l",
+          "coil_pin_r",
+          "coil_spiral_cw"
         ]
       },
       {
         "from": 12,
         "pool": [
-          "wander_a",
-          "wander_b",
-          "wander_c",
-          "wander_d",
-          "wander_e",
-          "wander_f",
-          "side_r",
-          "rocks_a"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l",
+          "coil_pin_r",
+          "coil_spiral_cw",
+          "coil_spiral_ccw",
+          "coil_loop_l",
+          "coil_loop_r"
         ]
       },
       {
         "from": 25,
         "pool": [
-          "wander_a",
-          "wander_b",
-          "wander_c",
-          "wander_d",
-          "wander_e",
-          "wander_f",
-          "rocks_a",
-          "twin",
-          "wander_twin_a"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l",
+          "coil_pin_r",
+          "coil_spiral_cw",
+          "coil_spiral_ccw",
+          "coil_loop_l",
+          "coil_loop_r",
+          "coil_twin_pin"
         ]
       },
       {
         "from": 45,
         "pool": [
-          "wander_a",
-          "wander_b",
-          "wander_c",
-          "wander_d",
-          "wander_e",
-          "wander_f",
-          "twin",
-          "pincer",
-          "canyon",
-          "wander_twin_a",
-          "wander_twin_b"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l",
+          "coil_pin_r",
+          "coil_spiral_cw",
+          "coil_spiral_ccw",
+          "coil_loop_l",
+          "coil_loop_r",
+          "coil_twin_pin",
+          "coil_twin_loop"
         ]
       },
       {
         "from": 70,
         "pool": [
-          "wander_a",
-          "wander_b",
-          "wander_c",
-          "wander_d",
-          "wander_e",
-          "wander_f",
-          "pincer",
-          "canyon",
-          "triple",
-          "wander_twin_a",
-          "wander_twin_b",
-          "wander_triple"
-        ]
-      },
-      {
-        "from": 110,
-        "pool": [
-          "wander_a",
-          "wander_b",
-          "wander_c",
-          "wander_d",
-          "wander_e",
-          "wander_f",
-          "rocks_b",
-          "pincer",
-          "triple",
-          "wander_twin_a",
-          "wander_twin_b",
-          "wander_triple"
+          "coil_zig_l",
+          "coil_zig_r",
+          "coil_pin_l",
+          "coil_pin_r",
+          "coil_spiral_cw",
+          "coil_spiral_ccw",
+          "coil_loop_l",
+          "coil_loop_r",
+          "coil_twin_pin",
+          "coil_twin_loop",
+          "coil_triple"
         ]
       }
     ],
@@ -672,37 +656,37 @@
       {
         "from": 10,
         "pool": [
-          "snake_l",
-          "wander_a"
+          "coil_spiral_cw",
+          "coil_pin_l"
         ]
       },
       {
         "from": 30,
         "pool": [
-          "wander_b",
-          "side_r",
-          "wander_c"
+          "coil_spiral_ccw",
+          "coil_loop_l",
+          "coil_pin_r"
         ]
       },
       {
         "from": 50,
         "pool": [
-          "twin",
-          "wander_twin_a",
-          "wander_d"
+          "coil_twin_pin",
+          "coil_loop_r",
+          "coil_spiral_cw"
         ]
       },
       {
         "from": 80,
         "pool": [
-          "twin",
-          "pincer",
-          "triple",
-          "wander_twin_b",
-          "wander_triple"
+          "coil_twin_pin",
+          "coil_twin_loop",
+          "coil_triple",
+          "coil_loop_l"
         ]
       }
-    ]
+    ],
+    "_note_012": "0.12：REN 要急彎、髮夾彎、繞圈、交叉的路線，全部換成 tools/layouts/make_coil.py 產生的 coil_*（長度對齊舊路線）"
   },
   "challenge": {
     "unlock_stage": 5,
@@ -711,21 +695,23 @@
     "gems": 5,
     "shards": 4,
     "layouts": [
-      "snake_l",
-      "snake_r",
-      "side_r",
-      "rocks_a",
-      "rocks_b",
-      "canyon",
-      "twin",
-      "pincer",
-      "triple"
+      "coil_zig_l",
+      "coil_zig_r",
+      "coil_pin_l",
+      "coil_pin_r",
+      "coil_spiral_cw",
+      "coil_spiral_ccw",
+      "coil_loop_l",
+      "coil_loop_r",
+      "coil_twin_pin"
     ]
   },
   "anti_cheat": {
     "min_time_ratio": 0.7,
     "power_margin_levels": 25,
-    "max_speed_x": 4.0
+    "max_speed_x": 4.0,
+    "max_game_speed": 3,
+    "_note_game_speed": "0.12 戰鬥加速最多 3 倍：伺服器量的真實經過時間 × 這個倍數才和最短過關時間比（遊戲回報的遊戲內時間照原本比）"
   },
   "rarities": {
     "order": [
@@ -2178,5 +2164,13 @@
     "range": 500.0,
     "damage_x": 1.1,
     "pierce_add": 1
+  },
+  "weapon_slots": {
+    "_note": "0.12 多武器上陣：副武器格在普通難度打到第幾關開放；副武器傷害倍率",
+    "stages": [
+      10,
+      40
+    ],
+    "sub_damage_x": 0.4
   }
 }

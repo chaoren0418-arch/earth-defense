@@ -25,8 +25,11 @@ static var current: Battle = null
 var stage := 1
 var difficulty := "normal"
 var params: Dictionary = {}
+## 0.12：卡綁定武器，{武器: {卡: 等級}}、{武器: {卡: 累積數值}}。
 var skill_levels: Dictionary = {}
 var skill_values: Dictionary = {}
+## 這場上陣的武器：gunners[0] 是主角（主武器），後面是副武器（跟著主角移動）。
+var gunners: Array[Player] = []
 var state := State.PLAYING
 var cards_drawn := 0
 var elapsed := 0.0
@@ -84,6 +87,30 @@ func _ready() -> void:
 		player.meta = GameFlow.battle_bonus.duplicate()
 	player.skin = GameFlow.battle_skin
 	player.setup(GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level, stage)
+	gunners = [player]
+	var subs: Array = GameFlow.battle_subs
+	var offsets := [-104.0, 104.0]
+	for i in mini(subs.size(), 2):
+		var sid := String(subs[i].get("id", ""))
+		if sid == "" or sid == player.weapon_id or not WeaponDB.ORDER.has(sid):
+			continue
+		var g := Player.new()
+		g.support = true
+		g.leader = player
+		g.follow_offset = offsets[gunners.size() - 1]
+		g.loadout_x = float(Balance.config()["weapon_slots"]["sub_damage_x"])
+		g.projectile_parent = projectiles
+		g.effects_parent = effects
+		g.chain = chain
+		g.meta = player.meta.duplicate()
+		g.skin = player.skin
+		g.position = player.position + Vector2(g.follow_offset, 0)
+		player.add_sibling(g)
+		g.setup(sid, GameFlow.battle_turret_level, int(subs[i].get("level", 1)), stage)
+		gunners.append(g)
+	for g in gunners:
+		skill_levels[g.weapon_id] = {}
+		skill_values[g.weapon_id] = {}
 	_spawn_pets()
 	var bg := get_node_or_null("Background")
 	if bg and "biome" in bg:
@@ -101,20 +128,25 @@ func _ready() -> void:
 	hud.retry_requested.connect(_on_retry)
 	hud.pause_requested.connect(_on_pause)
 	hud.resume_requested.connect(_on_resume)
+	# 0.12 加速按鈕：1／2／3 倍（模擬和自動測試固定 1 倍）
+	hud.speed_changed.connect(_set_speed)
+	_set_speed(1 if GameFlow.simulation else Settings.battle_speed)
 	if raid.is_empty() and challenge.is_empty() and GameFlow.battle_mode != "dungeon" and GameFlow.battle_mode != "hall":
 		chain.theme_stage = stage
 	chain.start(params)
 	# 武器等級夠高：開場就自帶 1 級專屬卡（啟用專長加成）
-	if player.starts_with_signature():
-		skill_levels[SkillDB.signature_for(player.weapon_id)] = 1
-		player.apply_cards(skill_levels, skill_values)
+	for g in gunners:
+		if g.starts_with_signature():
+			skill_levels[g.weapon_id][SkillDB.signature_for(g.weapon_id)] = 1
+		g.apply_cards(skill_levels[g.weapon_id], skill_values[g.weapon_id])
+	_sync_chain()
 	hud.set_stage(stage, difficulty, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level)
 	if not challenge.is_empty():
 		hud.set_challenge(stage)
 	if not raid.is_empty():
 		hud.set_raid(int(raid["level"]), int(raid.get("phase", 1)))
 	hud.set_mechanics(params["mechanics"])
-	hud.set_skills(skill_levels)
+	hud.set_skills(weapon_ids(), skill_levels)
 	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
 	if GameFlow.battle_mode == "dungeon":
 		banner = I18n.t("dungeon.%s.name" % GameFlow.battle_key)
@@ -196,6 +228,7 @@ func _apply_sim_overrides(o: Dictionary) -> void:
 
 
 func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 	if current == self:
 		current = null
 
@@ -355,7 +388,7 @@ func _on_chest_opened(_cell: ChainCell) -> void:
 func _open_next_pick() -> void:
 	if state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
 		return
-	var options := SkillDB.offer(skill_levels, 3, player.weapon_id, stage, bool(params["boss"]))
+	var options := SkillDB.offer(skill_levels, 3, weapon_ids(), stage, bool(params["boss"]))
 	if options.is_empty():
 		# 卡都滿級了，沒卡可抽。
 		_pending_picks = 0
@@ -364,17 +397,25 @@ func _open_next_pick() -> void:
 	_pending_picks -= 1
 	get_tree().paused = true
 	Sfx.play("card_open")
-	picker.open(options, skill_levels, skill_values)
+	picker.open(options, skill_levels, skill_values, weapon_ids())
 	if auto_pick.is_valid():
 		picker.choose(int(auto_pick.call(options)))
 
 
-func _on_card_chosen(skill_id: String, rarity: String) -> void:
-	skill_levels[skill_id] = int(skill_levels.get(skill_id, 0)) + 1
-	skill_values[skill_id] = float(skill_values.get(skill_id, 0.0)) + SkillDB.value_of(skill_id, rarity)
+func _on_card_chosen(skill_id: String, rarity: String, weapon: String) -> void:
+	var g := gunner(weapon)
+	if g == null:
+		g = player
+	var lv: Dictionary = skill_levels.get(g.weapon_id, {})
+	var vals: Dictionary = skill_values.get(g.weapon_id, {})
+	lv[skill_id] = int(lv.get(skill_id, 0)) + 1
+	vals[skill_id] = float(vals.get(skill_id, 0.0)) + SkillDB.value_of(skill_id, rarity)
+	skill_levels[g.weapon_id] = lv
+	skill_values[g.weapon_id] = vals
 	cards_drawn += 1
-	player.apply_cards(skill_levels, skill_values)
-	hud.set_skills(skill_levels)
+	g.apply_cards(lv, vals)
+	_sync_chain()
+	hud.set_skills(weapon_ids(), skill_levels)
 	Sfx.play("card_pick")
 	if _pending_picks > 0:
 		_open_next_pick.call_deferred()
@@ -450,3 +491,31 @@ func _finish(cleared: bool) -> void:
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")
 	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())
+
+
+## 這場上陣的武器（第一把是主武器）。
+func weapon_ids() -> Array:
+	var out: Array = []
+	for g in gunners:
+		out.append(g.weapon_id)
+	return out
+
+
+func gunner(weapon: String) -> Player:
+	for g in gunners:
+		if g.weapon_id == weapon:
+			return g
+	return null
+
+
+## 多把武器時，擊退上限取最大的那把（主角的 _recompute 只知道自己）。
+func _sync_chain() -> void:
+	var kc := 0.0
+	for g in gunners:
+		kc = maxf(kc, g.knock_cap)
+	chain.knock_cap_per_sec = kc
+
+
+func _set_speed(x: int) -> void:
+	Engine.time_scale = float(clampi(x, 1, 3))
+

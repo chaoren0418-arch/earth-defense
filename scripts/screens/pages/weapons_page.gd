@@ -47,7 +47,7 @@ func refresh() -> void:
 	_draw_grid()
 
 
-## 出戰武器展示台。
+## 上陣武器展示台（0.12）：左邊主武器放大；右邊名字、等級、碎片、詳情，下面兩格副武器。
 func _draw_hero() -> void:
 	clear(_hero)
 	var w := PlayerData.selected_weapon()
@@ -67,21 +67,56 @@ func _draw_hero() -> void:
 	ic.size = Vector2(320, 320)
 	box.add_child(ic)
 	_bob(ic, 10.0)
-	var badge := UiKit.label(box, I18n.t("weapons.equipped"), Rect2(36, 400, 180, 40), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+	var badge := UiKit.label(box, I18n.t("weapons.slot_main"), Rect2(36, 400, 180, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
 	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	badge.add_theme_constant_override("outline_size", 6)
 	var x := 460.0
 	var level := PlayerData.weapon_level(w)
-	UiKit.label(box, I18n.t(WeaponDB.name_key(w)), Rect2(x, 56, 560, 70), 54, HORIZONTAL_ALIGNMENT_LEFT, col)
-	UiKit.label(box, _tags(w), Rect2(x, 128, 560, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+	UiKit.label(box, I18n.t(WeaponDB.name_key(w)), Rect2(x, 50, 560, 62), 48, HORIZONTAL_ALIGNMENT_LEFT, col)
 	var info := WeaponDB.info(w)
 	var dmg := float(info["damage"]) * Balance.weapon_multiplier(maxi(1, level))
 	UiKit.label(box, I18n.t("weapons.stats", {"level": level, "max": Balance.weapon_level_max(), "damage": "%.1f" % dmg, "rate": "%.2f" % (1.0 / float(info["interval"]))}),
-		Rect2(x, 176, 560, 44), 27, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
-	_shard_bar(box, w, Rect2(x, 232, 540, 40), 24)
-	UiKit.label(box, I18n.t(WeaponDB.desc_key(w)), Rect2(x, 284, 560, 80), 24, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
-	var b := UiKit.button(box, I18n.t("weapons.details"), Rect2(x, 372, 540, 78), 30, "primary")
+		Rect2(x, 112, 560, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_shard_bar(box, w, Rect2(x, 158, 540, 36), 22)
+	var b := UiKit.button(box, I18n.t("weapons.details"), Rect2(x, 204, 540, 70), 28, "primary")
 	b.pressed.connect(_on_view.bind(w))
+	# 兩格副武器
+	var subs := PlayerData.loadout()
+	var open := Meta.weapon_slots_open(PlayerData.profile)
+	var unlocks := Meta.ints(Balance.config()["weapon_slots"]["stages"])
+	for i in 2:
+		_sub_slot(box, i, String(subs[i]) if i < open else "", i < open, unlocks[i], Rect2(x + i * 276, 290, 264, 160))
+
+
+func _sub_slot(parent: Control, i: int, wid: String, is_open: bool, unlock: int, rect: Rect2) -> void:
+	var b := UiKit.button(parent, "", rect, 22, "secondary")
+	b.flat = true
+	b.name = "SubSlot%d" % i
+	var r := WeaponDB.rarity(wid) if wid != "" else "green"
+	var box := UiKit.rarity_box(b, Rect2(0, 0, rect.size.x, rect.size.y), r, false)
+	box.show_behind_parent = true
+	if wid == "":
+		box.modulate = Color(0.6, 0.65, 0.75, 0.8)
+	UiKit.label(b, I18n.t("weapons.slot_sub", {"n": i + 1}), Rect2(0, 8, rect.size.x, 32), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	if not is_open:
+		UiKit.label(b, I18n.t("weapons.slot_locked", {"n": unlock}), Rect2(8, 60, rect.size.x - 16, 70), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		b.pressed.connect(func() -> void: lobby.show_note(I18n.t("weapons.slot_locked", {"n": unlock}), UiKit.COLOR_TEXT_DIM))
+		return
+	if wid == "":
+		UiKit.label(b, "+", Rect2(0, 34, rect.size.x, 70), 64, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75))
+		UiKit.label(b, I18n.t("weapons.slot_empty"), Rect2(6, 108, rect.size.x - 12, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		b.pressed.connect(func() -> void:
+			Sfx.play("ui_click")
+			lobby.show_note(I18n.t("weapons.pick_hint", {"n": i + 1}), UiKit.COLOR_YELLOW))
+		return
+	var badge := WeaponBadge.new()
+	badge.position = Vector2(12, 44)
+	badge.size = Vector2(100, 100)
+	b.add_child(badge)
+	badge.set_weapon(wid)
+	UiKit.label(b, I18n.t(WeaponDB.name_key(wid)), Rect2(116, 54, rect.size.x - 124, 56), 26, HORIZONTAL_ALIGNMENT_LEFT, WeaponDB.rarity_color(wid), true)
+	UiKit.label(b, I18n.t("lobby.weapon_level", {"level": PlayerData.weapon_level(wid)}), Rect2(116, 110, rect.size.x - 124, 32), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	b.pressed.connect(_on_view.bind(wid))
 
 
 ## 一類 10 把的大卡片。
@@ -124,8 +159,13 @@ func _draw_grid() -> void:
 		ic.position = Vector2(30, 14)
 		ic.size = Vector2(190, 180)
 		b.add_child(ic)
+		var slot_tag := ""
 		if id == PlayerData.selected_weapon():
-			var tag := UiKit.label(b, I18n.t("weapons.equipped"), Rect2(65, 160, 120, 34), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
+			slot_tag = I18n.t("weapons.slot_main")
+		elif PlayerData.loadout().has(id):
+			slot_tag = I18n.t("weapons.sub_tag")
+		if slot_tag != "":
+			var tag := UiKit.label(b, slot_tag, Rect2(55, 160, 140, 34), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
 			tag.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 			tag.add_theme_constant_override("outline_size", 5)
 		UiKit.label(b, I18n.t(WeaponDB.name_key(id)), Rect2(6, 194, 238, 40), 27, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(id))
@@ -228,23 +268,39 @@ func _open_detail(w: String) -> void:
 	var dmg := float(info["damage"]) * Balance.weapon_multiplier(level)
 	UiKit.label(sheet, I18n.t("weapons.stats", {"level": level, "max": Balance.weapon_level_max(), "damage": "%.1f" % dmg, "rate": "%.2f" % (1.0 / float(info["interval"]))}),
 		Rect2(80, 1180, 920, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	# 上陣：設為主武器、放副武器 1、放副武器 2（0.12）
 	var equipped := w == PlayerData.selected_weapon()
-	var equip := UiKit.button(sheet, I18n.t("weapons.equipped") if equipped else I18n.t("weapons.equip"), Rect2(80, 1300, 440, 120), 40, "selected" if equipped else "confirm")
+	var equip := UiKit.button(sheet, I18n.t("weapons.is_main") if equipped else I18n.t("weapons.equip"), Rect2(60, 1296, 310, 110), 32, "selected" if equipped else "confirm")
 	equip.disabled = equipped or lobby.busy
 	equip.pressed.connect(_on_equip.bind(w))
+	var subs := PlayerData.loadout()
+	var open := Meta.weapon_slots_open(PlayerData.profile)
+	var unlocks := Meta.ints(Balance.config()["weapon_slots"]["stages"])
+	for i in 2:
+		var rect := Rect2(385 + i * 325, 1296, 310, 110)
+		var in_slot := String(subs[i]) == w and i < open
+		var text := I18n.t("weapons.set_sub", {"n": i + 1})
+		if i >= open:
+			text = I18n.t("weapons.slot_locked", {"n": unlocks[i]})
+		elif in_slot:
+			text = I18n.t("weapons.unequip_sub")
+		var sb := UiKit.button(sheet, text, rect, 28 if i < open else 22, "secondary" if in_slot or i >= open else "primary")
+		sb.name = "SetSub%d" % i
+		sb.disabled = lobby.busy or i >= open or equipped
+		sb.pressed.connect(_on_set_sub.bind(i, "" if in_slot else w, w))
 	if level < Balance.weapon_level_max():
 		var price := Rules.weapon_upgrade_price(PlayerData.profile, w)
-		var up := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), Rect2(560, 1300, 440, 120), 34, "primary")
+		var up := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), Rect2(80, 1426, 440, 110), 34, "primary")
 		up.disabled = lobby.busy or int(price["missing"]) > 0 or not AccountService.can_progress()
 		up.pressed.connect(_on_upgrade.bind(w, false))
 		if int(price["missing"]) > 0:
-			var gold := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), Rect2(560, 1432, 440, 100), 28, "yellow")
+			var gold := UiKit.button(sheet, I18n.t("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), Rect2(560, 1426, 440, 110), 28, "yellow")
 			gold.disabled = lobby.busy or PlayerData.gold() < int(price["gold"]) or not AccountService.can_progress()
 			gold.pressed.connect(_on_upgrade.bind(w, true))
 	else:
-		UiKit.label(sheet, I18n.t("lobby.weapon_max"), Rect2(560, 1330, 440, 60), 30, HORIZONTAL_ALIGNMENT_CENTER)
+		UiKit.label(sheet, I18n.t("lobby.weapon_max"), Rect2(80, 1450, 920, 60), 30, HORIZONTAL_ALIGNMENT_CENTER)
 	var sig := int(Balance.config()["weapon_levels"]["sig_start_level"])
-	UiKit.label(sheet, I18n.t("weapons.sig_ready") if level >= sig else I18n.t("weapons.sig_hint", {"n": sig}), Rect2(80, 1556, 920, 60), 24, HORIZONTAL_ALIGNMENT_CENTER,
+	UiKit.label(sheet, I18n.t("weapons.sig_ready") if level >= sig else I18n.t("weapons.sig_hint", {"n": sig}), Rect2(80, 1550, 920, 60), 24, HORIZONTAL_ALIGNMENT_CENTER,
 		UiKit.COLOR_CONFIRM if level >= sig else UiKit.COLOR_TEXT_DIM, true)
 
 
@@ -263,6 +319,12 @@ func _on_equip(w: String) -> void:
 	await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_click")
 	if lobby.has_sheet():
 		_open_detail(w)
+
+
+func _on_set_sub(slot: int, weapon: String, view_id: String) -> void:
+	await lobby.act(func() -> String: return await AccountService.meta("weapon_slot", {"slot": slot, "weapon": weapon}), "ui_click")
+	if lobby.has_sheet():
+		_open_detail(view_id)
 
 
 func _on_upgrade(w: String, use_gold: bool) -> void:

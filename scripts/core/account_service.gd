@@ -232,7 +232,8 @@ func meta(action: String, args: Dictionary = {}) -> String:
 		if res["data"].has("profile"):
 			PlayerData.replace(res["data"]["profile"])
 		return String(res["data"].get("error", "server"))
-	if mode == "dev":
+	# 換副武器和換主武器一樣不算進度，離線也可以換（練習用）。
+	if mode == "dev" or action == "weapon_slot":
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
 		last_meta = Meta.dispatch(PlayerData.profile, action, args, now_unix(), Rules.today(), rng)
@@ -606,6 +607,7 @@ func select_weapon(weapon_id: String) -> bool:
 		_go_offline_after_failure()
 	# 選武器不算進度，離線也可以換（練習用）。
 	PlayerData.profile["selected_weapon"] = weapon_id
+	Meta.drop_from_loadout(PlayerData.profile, weapon_id)
 	PlayerData.save_local()
 	PlayerData.changed.emit()
 	return true

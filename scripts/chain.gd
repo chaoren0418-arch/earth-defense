@@ -116,7 +116,8 @@ func start(params: Dictionary) -> void:
 	var assign := Balance.assign_tracks(hps.size(), shares)
 	total_cells = hps.size()
 	_initial_cells = total_cells
-	for i in total_cells:
+	# 0.12：從鏈尾往鏈頭生成，畫的順序就是鏈頭在最上面（鏈身一節壓一節，像參考圖）
+	for i in range(total_cells - 1, -1, -1):
 		var ti := int(assign[i][0])
 		_spawn_cell(ti, int(hps[i]), String(kinds[i]), spacing * int(assign[i][1]), resist)
 	_running = true
@@ -128,6 +129,7 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(hp, kind, offset, resist)
 	cell.apply_theme(theme_stage)
+	cell.seg_len = spacing
 	cell.track = track_index
 	cell.position = t.curve.sample_baked(0.0)
 	if mechanics.has("regen"):
@@ -339,7 +341,15 @@ func _physics_process(delta: float) -> void:
 			if time < t.frozen_until:
 				v = 0.0
 		t.head += v * delta
+		var head_cell: ChainCell = null
 		for cell in t.cells:
+			if head_cell == null or cell.offset < head_cell.offset:
+				head_cell = cell
+		for cell in t.cells:
+			var h := cell == head_cell
+			if h != cell.is_head:
+				cell.is_head = h
+				cell.queue_redraw()
 			var d := t.head - cell.offset
 			cell.progress = d
 			cell.danger = d / t.length
@@ -352,7 +362,14 @@ func _physics_process(delta: float) -> void:
 				cell.set_on_path(false)
 				continue
 			cell.set_on_path(true)
-			cell.position = t.curve.sample_baked(minf(cell.vis_d, t.length))
+			var at := minf(cell.vis_d, t.length)
+			cell.position = t.curve.sample_baked(at)
+			var ahead := t.curve.sample_baked(minf(at + 10.0, t.length))
+			if ahead.distance_squared_to(cell.position) > 1.0:
+				var f := (ahead - cell.position).angle()
+				if absf(angle_difference(cell.facing, f)) > 0.03:
+					cell.facing = f
+					cell.queue_redraw()
 			if d >= t.length and _running:
 				_running = false
 				reached_end.emit()

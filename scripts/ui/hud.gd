@@ -8,6 +8,8 @@ signal next_requested
 signal retry_requested
 signal pause_requested
 signal resume_requested
+## 0.12：加速按鈕（1 → 2 → 3 倍），參數是新的倍數。
+signal speed_changed(speed: int)
 
 var _stage_label: Label
 var _weapon_label: Label
@@ -16,10 +18,13 @@ var _danger_bar: ProgressBar
 var _danger_fill: StyleBoxFlat
 var _banner: Label
 var _mech_label: Label
-var _slots: Array[SkillIcon] = []
+var _cards_view: LoadoutCards
 var _banner_tween: Tween
 var _tip: Panel
 var _tip_label: Label
+var _diff_label: Label
+var _speed_btn: Button
+var _speed_icon: SpeedIcon
 
 var _overlay: ColorRect
 var _overlay_panel: Panel
@@ -37,55 +42,74 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var root := UiKit.full_rect_control(self)
 
-	# 上方資訊列的底色：怪物鏈從畫面上方進場，進場那一段藏在資訊列後面，數字才不會疊在字上
-	var top_band := ColorRect.new()
-	top_band.color = Color(0.02, 0.03, 0.08, 0.96)
+	# 0.12（REN 參考素材）：上方只留關卡名、難度、消滅進度；左上暫停、下面加速。
+	# 上緣淡淡的漸層，讓字在怪物上面也讀得到（不再是一整條不透明的資訊列）
+	var top_band := TextureRect.new()
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.02, 0.03, 0.08, 0.85))
+	grad.set_color(1, Color(0.02, 0.03, 0.08, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = grad
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 8
+	gt.height = 64
+	top_band.texture = gt
+	top_band.stretch_mode = TextureRect.STRETCH_SCALE
 	top_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_band.position = Vector2.ZERO
-	top_band.size = Vector2(GameConfig.SCREEN_SIZE.x, GameConfig.PATH_TOP_Y - 46.0)
+	top_band.size = Vector2(GameConfig.SCREEN_SIZE.x, 250)
 	root.add_child(top_band)
-	var band_line := ColorRect.new()
-	band_line.color = Color(0.4, 0.85, 1.0, 0.25)
-	band_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	band_line.position = Vector2(0, top_band.size.y)
-	band_line.size = Vector2(GameConfig.SCREEN_SIZE.x, 2)
-	root.add_child(band_line)
 
-	_stage_label = UiKit.label(root, "", Rect2(36, 24, 560, 70), 50)
-	_weapon_label = UiKit.label(root, "", Rect2(36, 86, 860, 40), 28, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.75))
-	_remain_label = UiKit.label(root, "", Rect2(600, 24, 300, 70), 40, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stage_label = UiKit.label(root, "", Rect2(160, 16, 760, 64), 46, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.style_title(_stage_label, 46)
+	_diff_label = UiKit.label(root, "", Rect2(400, 82, 280, 44), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	var pill := StyleBoxFlat.new()
+	pill.bg_color = Color(0.05, 0.06, 0.12, 0.85)
+	pill.border_color = Color(1, 1, 1, 0.35)
+	pill.set_border_width_all(2)
+	pill.set_corner_radius_all(22)
+	_diff_label.add_theme_stylebox_override("normal", pill)
+	# 消滅進度（怪物已打倒的百分比）
+	_remain_label = UiKit.label(root, "", Rect2(260, 130, 560, 48), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.82, 0.3))
+	_remain_label.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.02))
+	_remain_label.add_theme_constant_override("outline_size", 10)
+	# 團隊討伐才用：這場傷害
+	_weapon_label = UiKit.label(root, "", Rect2(260, 176, 560, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.85))
+	_weapon_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_weapon_label.add_theme_constant_override("outline_size", 8)
 
-	var pause := UiKit.button(root, "II", Rect2(920, 28, 124, 100), 48, "secondary")
+	var pause := UiKit.button(root, "II", Rect2(24, 24, 116, 100), 48, "secondary")
 	pause.pressed.connect(func() -> void: pause_requested.emit())
 
-	UiKit.label(root, I18n.t("battle.danger"), Rect2(36, 134, 250, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.7))
-	_danger_bar = ProgressBar.new()
-	_danger_bar.max_value = 1.0
-	_danger_bar.step = 0.001
-	_danger_bar.show_percentage = false
-	_danger_bar.fill_mode = ProgressBar.FILL_END_TO_BEGIN if UiKit.is_rtl() else ProgressBar.FILL_BEGIN_TO_END
-	_danger_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(1, 1, 1, 0.12)
-	bg.set_corner_radius_all(12)
-	_danger_fill = StyleBoxFlat.new()
-	_danger_fill.bg_color = Color(0.4, 0.85, 1.0)
-	_danger_fill.set_corner_radius_all(12)
-	_danger_bar.add_theme_stylebox_override("background", bg)
-	_danger_bar.add_theme_stylebox_override("fill", _danger_fill)
-	root.add_child(_danger_bar)
-	UiKit.place(_danger_bar, root, Rect2(300, 142, 744, 26))
+	# 加速按鈕：圓形小妖怪頭（Muse 的 battle_speed 圖交了就換上），下面寫目前倍數
+	_speed_btn = Button.new()
+	_speed_btn.flat = true
+	_speed_btn.focus_mode = Control.FOCUS_NONE
+	for st in ["normal", "hover", "pressed", "focus"]:
+		_speed_btn.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	root.add_child(_speed_btn)
+	UiKit.place(_speed_btn, root, Rect2(22, 138, 120, 128))
+	_speed_icon = SpeedIcon.new()
+	_speed_icon.position = Vector2(14, 0)
+	_speed_icon.size = Vector2(92, 92)
+	_speed_btn.add_child(_speed_icon)
+	var sl := UiKit.label(_speed_btn, "", Rect2(-10, 86, 140, 40), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	sl.name = "Text"
+	UiKit.style_title(sl, 26)
+	_speed_btn.pressed.connect(func() -> void:
+		var nxt := Settings.battle_speed % 3 + 1
+		Settings.set_value("battle_speed", nxt)
+		set_speed(nxt)
+		speed_changed.emit(nxt))
+	set_speed(Settings.battle_speed)
 
-	# 下方的技能格（最多 6 種）
-	var slot_size := 120.0
-	var gap := 40.0
-	var total := GameConfig.MAX_SKILLS * slot_size + (GameConfig.MAX_SKILLS - 1) * gap
-	var x0 := (GameConfig.SCREEN_SIZE.x - total) * 0.5
-	for i in GameConfig.MAX_SKILLS:
-		var icon := SkillIcon.new()
-		root.add_child(icon)
-		UiKit.place(icon, root, Rect2(x0 + i * (slot_size + gap), 1790, slot_size, slot_size))
-		_slots.append(icon)
+	# 下方：這場每把武器拿到的卡（0.12：卡綁定武器）
+	_cards_view = LoadoutCards.new()
+	_cards_view.badge_size = 104.0
+	_cards_view.icon_size = 46.0
+	root.add_child(_cards_view)
+	UiKit.place(_cards_view, root, Rect2(0, 1784, 1080, 132))
 
 	# 這關的特殊機制（例：狂暴、再生）
 	_mech_label = UiKit.label(root, "", Rect2(36, 1640, 1008, 40), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.65, 0.55))
@@ -114,29 +138,36 @@ func _ready() -> void:
 	_sound_row.visible = false
 
 
-func set_stage(number: int, difficulty: String, checkpoint: bool, weapon_id: String, turret_level: int, weapon_level: int) -> void:
+func set_stage(number: int, difficulty: String, checkpoint: bool, _weapon_id: String = "", _turret_level: int = 0, _weapon_level: int = 0) -> void:
 	var title := I18n.t("stage.title", {"n": number})
-	if difficulty != "normal":
-		title += "  " + I18n.t("difficulty." + difficulty)
 	if checkpoint:
 		title += "  " + I18n.t("stage.checkpoint")
 	_stage_label.text = title
-	_stage_label.add_theme_color_override("font_color", UiKit.difficulty_color(difficulty))
-	_weapon_label.text = I18n.t("battle.weapon_line2", {
-		"weapon": I18n.t(WeaponDB.name_key(weapon_id)), "wlevel": weapon_level, "level": turret_level})
-	_weapon_label.add_theme_color_override("font_color", WeaponDB.rarity_color(weapon_id).lerp(Color.WHITE, 0.35))
+	_diff_label.text = I18n.t("difficulty." + difficulty)
+	_diff_label.add_theme_color_override("font_color", UiKit.difficulty_color(difficulty))
+	_weapon_label.text = ""
+
+
+## 加速按鈕顯示目前倍數（1 倍寫「原速」）。
+func set_speed(speed: int) -> void:
+	UiKit.set_text(_speed_btn, I18n.t("battle.speed_normal") if speed <= 1 else I18n.t("battle.speed_x", {"n": speed}))
+	_speed_icon.speed = speed
+	_speed_icon.queue_redraw()
+
+
+func speed_button() -> Button:
+	return _speed_btn
 
 
 ## 每日挑戰：標題換成「每日挑戰」。
 func set_challenge(stage_number: int) -> void:
 	_stage_label.text = I18n.t("challenge.title_stage", {"n": stage_number})
-	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GEM)
+	_diff_label.text = I18n.t("challenge.title")
 
 
 ## 團隊討伐：標題、剩下秒數與這場傷害。
 func set_raid(level: int, phase: int) -> void:
 	_stage_label.text = I18n.t("raid.title_level", {"n": level}) + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
-	_stage_label.add_theme_color_override("font_color", UiKit.COLOR_GOLD)
 
 
 func update_raid(seconds_left: float, damage: int) -> void:
@@ -170,22 +201,14 @@ func set_mechanics(mechs: Array) -> void:
 	_mech_label.text = "" if names.is_empty() else I18n.t("battle.mechanics", {"list": I18n.t("common.list_separator").join(names)})
 
 
-func update_status(remaining: int, total: int, danger: float) -> void:
-	_remain_label.text = I18n.t("battle.remaining", {"left": remaining, "total": total})
-	_danger_bar.value = danger
-	_danger_fill.bg_color = Color(0.4, 0.85, 1.0).lerp(Color(1.0, 0.25, 0.25), clampf((danger - 0.5) * 2.0, 0.0, 1.0))
+func update_status(remaining: int, total: int, _danger: float = 0.0) -> void:
+	# 0.12：上方只顯示「消滅進度」（已打倒的百分比），不再顯示剩餘數量和防線危險度
+	var pct := 0 if total <= 0 else clampi(floori(100.0 * float(total - remaining) / float(total)), 0, 100)
+	_remain_label.text = I18n.t("battle.progress", {"pct": pct})
 
 
-func set_skills(levels: Dictionary) -> void:
-	var ids: Array = []
-	for id in levels:
-		if int(levels[id]) > 0:
-			ids.append(id)
-	for i in _slots.size():
-		if i < ids.size():
-			_slots[i].set_skill(ids[i], int(levels[ids[i]]))
-		else:
-			_slots[i].set_skill("", 0)
+func set_skills(weapons: Array, levels: Dictionary) -> void:
+	_cards_view.show_cards(weapons, levels)
 
 
 ## 新手提示：畫面中下方的一塊說明框（不擋操作）。text 空字串就收起來。

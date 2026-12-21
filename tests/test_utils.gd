@@ -44,7 +44,8 @@ static func pick(options: Array, levels: Dictionary) -> int:
 		else:
 			var rank := PICK_PRIORITY.find(id)
 			score = float(PICK_PRIORITY.size() - rank)
-		if int(levels.get(id, 0)) > 0:
+		var wl: Dictionary = levels.get(String(options[i].get("weapon", "")), levels)
+		if int(wl.get(id, 0)) > 0:
 			score += 3.0
 		score += 2.5 * SkillDB.RARITIES.find(rarity)
 		if score > best_score:

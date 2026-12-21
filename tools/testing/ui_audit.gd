@@ -568,6 +568,35 @@ func _mid_game() -> void:
 	await tap(T("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), "碎片不夠時點「金幣補足」")
 	check(pd.weapon_level("cannon") == wl2 + 1 and pd.gold() < g0, "用金幣補足碎片升級", "-%d 金幣" % (g0 - pd.gold()))
 	await tap(T("common.close"), "關閉詳情")
+	# 0.12 多武器上陣：放兩把副武器
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.hunter.name")), "點尋寶鷹弓")
+	await tap(T("weapons.set_sub", {"n": 1}), "點「放副武器 1」")
+	check(pd.loadout()[0] == "hunter", "尋寶鷹弓放進副武器 1", str(pd.loadout()))
+	await screen("weapon_detail_sub", "武器詳情：設為主武器、放副武器 1／2")
+	await tap(T("common.close"), "關閉詳情")
+	await tap(T("weaponcat.sword"), "切到刀劍")
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.knives.name")), "點柳葉雙刀")
+	await tap(T("weapons.set_sub", {"n": 2}), "點「放副武器 2」")
+	check(pd.loadout()[1] == "knives", "柳葉雙刀放進副武器 2", str(pd.loadout()))
+	await tap(T("common.close"), "關閉詳情")
+	check(Meta.battle_subs(pd.profile).size() == 2, "這場會帶 3 把武器上陣（主＋2 副）", str(Meta.battle_subs(pd.profile)))
+	await screen("weapons_loadout", "武器頁：上陣武器（主武器＋兩格副武器）")
+	await tap_node(lobby._page._hero.find_child("SubSlot0", true, false), "點副武器 1 的格子")
+	check(lobby.has_sheet() and lobby._page.view == "hunter", "打開副武器（尋寶鷹弓）的詳情")
+	await tap(T("weapons.unequip_sub"), "點「卸下副武器」")
+	check(pd.loadout()[0] == "", "副武器 1 空出來", str(pd.loadout()))
+	await tap(T("weapons.set_sub", {"n": 1}), "再點「放副武器 1」放回去")
+	await tap(T("weapons.equip"), "把尋寶鷹弓設為主武器")
+	check(pd.selected_weapon() == "hunter" and not pd.loadout().has("hunter"), "設為主武器後自動離開副武器格（同一把不會重複）", str(pd.loadout()))
+	await tap(T("common.close"), "關閉詳情")
+	await tap(T("weaponcat.bow"), "回到弓弩")
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.cannon.name")), "點疾風獵弓")
+	await tap(T("weapons.equip"), "疾風獵弓設回主武器")
+	await tap(T("common.close"), "關閉詳情")
+	await tap_node(_find_with_label(lobby._page._grid, T("weapon.hunter.name")), "點尋寶鷹弓")
+	await tap(T("weapons.set_sub", {"n": 1}), "尋寶鷹弓放回副武器 1")
+	await tap(T("common.close"), "關閉詳情")
+	check(pd.selected_weapon() == "cannon" and pd.loadout() == ["hunter", "knives"], "上陣：疾風獵弓＋尋寶鷹弓＋柳葉雙刀", str(pd.loadout()))
 
 	_section = "商城"
 	await tap(T("tab.shop"), "點下方「商城」分頁")
@@ -718,12 +747,44 @@ func _mid_game() -> void:
 	await tap_node(lobby._page._start, "開始戰鬥第 61 關")
 	battle = await _wait_scene("Battle", null, 1200)
 	check(Meta.energy_now(pd.profile, acc.now_unix()) == e1 - 5, "開戰扣 5 體力", "%d → %d" % [e1, Meta.energy_now(pd.profile, acc.now_unix())])
+	check(battle.weapon_ids() == ["cannon", "hunter", "knives"], "主武器和兩把副武器一起上陣", str(battle.weapon_ids()))
+	check(battle.hud._remain_label.text.begins_with(T("battle.progress", {"pct": 0}).substr(0, 2)), "上方只顯示關卡、難度、消滅進度", battle.hud._remain_label.text)
+	await tap_node(battle.hud.speed_button(), "點左上的加速按鈕")
+	check(Engine.time_scale == 2.0 and root.get_node("Settings").battle_speed == 2, "戰鬥加速成 2 倍，按鈕寫「倍速 ×2」", btn_text(battle.hud.speed_button()))
+	await tap_node(battle.hud.speed_button(), "再點一次")
+	check(Engine.time_scale == 3.0 and btn_text(battle.hud.speed_button()) == T("battle.speed_x", {"n": 3}), "加速成 3 倍")
+	await screen("battle_speed3", "加速 3 倍（左上暫停鍵下面的按鈕）")
+	await tap_node(battle.hud.speed_button(), "再點一次回到原速")
+	check(Engine.time_scale == 1.0 and root.get_node("Settings").battle_speed == 1 and btn_text(battle.hud.speed_button()) == T("battle.speed_normal"), "回到原速（下次開戰會記住選擇）")
+	var multi_shot := false
 	for i in 60 * 12:
 		TestBot.steer(battle)
 		await physics_frame
 		if battle.picker.visible:
+			if not multi_shot:
+				multi_shot = true
+				for k in 40:
+					await process_frame
+				var ws: Array = []
+				for o in battle.picker._options:
+					ws.append(String(o["weapon"]))
+				check(ws.size() == 3 and ws.has("cannon") and ws.has("hunter") and ws.has("knives"), "寶箱三張卡各強化一把上陣武器", str(ws))
+				await screen("card_pick_multi", "三把武器上陣時的寶箱三選一：中間圓形是那張卡強化的武器")
+				var pick_i: int = TestBot.pick(battle.picker._options, battle.skill_levels)
+				var pw := String(battle.picker._options[pick_i]["weapon"])
+				var pick_id := String(battle.picker._options[pick_i]["id"])
+				var before := int((battle.skill_levels.get(pw, {}) as Dictionary).get(pick_id, 0))
+				var cards: Array = []
+				for c in battle.picker._cards_box.get_children():
+					if c is Button and not c.is_queued_for_deletion():
+						cards.append(c)
+				await tap_node(cards[pick_i], "點選一張卡")
+				if battle.picker.visible:
+					battle.picker.choose(pick_i)
+				check(int((battle.skill_levels.get(pw, {}) as Dictionary).get(pick_id, 0)) == before + 1, "選的卡只強化那把武器", "%s：%s" % [pw, pick_id])
+				continue
 			battle.picker.choose(TestBot.pick(battle.picker._options, battle.skill_levels))
-	await screen("battle_s61", "第 61 關戰鬥中（海邊背景、指揮官和寵物、命中與傷害數字）")
+	await screen("battle_s61", "第 61 關戰鬥中（指揮官兩旁是副武器，下方是每把武器拿到的卡）")
 	await _leave_battle(battle)
 	lobby = await _wait_scene("Lobby", null, 1200)
 	pd.profile["turret_level"] = 70

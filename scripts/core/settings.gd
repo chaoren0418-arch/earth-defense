@@ -10,6 +10,8 @@ var screen_shake := true
 var damage_numbers := true
 var music_volume := 0.5
 var vibration := true
+## 0.12：戰鬥速度（1／2／3 倍，戰鬥畫面左上的加速按鈕，記住上次的選擇）。
+var battle_speed := 1
 ## 已經看過的新手提示 id（只存在這支手機；換手機時，已經過關的玩家不會再看到）。
 var tutorial: Array = []
 
@@ -22,6 +24,7 @@ func _ready() -> void:
 	damage_numbers = bool(d.get("damage_numbers", damage_numbers))
 	music_volume = clampf(float(d.get("music_volume", music_volume)), 0.0, 1.0)
 	vibration = bool(d.get("vibration", vibration))
+	battle_speed = clampi(int(d.get("battle_speed", battle_speed)), 1, 3)
 	var t = d.get("tutorial", [])
 	tutorial = t if typeof(t) == TYPE_ARRAY else []
 
@@ -38,6 +41,8 @@ func set_value(key: String, value) -> void:
 			music_volume = clampf(float(value), 0.0, 1.0)
 		"vibration":
 			vibration = bool(value)
+		"battle_speed":
+			battle_speed = clampi(int(value), 1, 3)
 		_:
 			return
 	I18n._save_settings({key: value})

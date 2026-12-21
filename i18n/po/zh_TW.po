@@ -162,6 +162,10 @@ msgstr "暫停"
 msgid "battle.practice_note"
 msgstr "離線練習，這場沒有獎勵"
 
+#. 戰鬥上方：怪物已消滅的百分比
+msgid "battle.progress"
+msgstr "進度 {pct}%"
+
 msgid "battle.rejected"
 msgstr "伺服器沒有接受這場結果，這場不計獎勵"
 
@@ -191,6 +195,14 @@ msgstr "{weapon}碎片 +{n}"
 #. 暫停畫面按鈕，{name} 是音效或音樂，{state} 是開或關
 msgid "battle.sound_toggle"
 msgstr "{name}：{state}"
+
+#. 戰鬥加速按鈕：1 倍
+msgid "battle.speed_normal"
+msgstr "原速"
+
+#. 戰鬥加速按鈕：{n} 倍
+msgid "battle.speed_x"
+msgstr "倍速 ×{n}"
 
 #. {n} 是關卡編號
 msgid "battle.stage_clear"
@@ -254,6 +266,126 @@ msgstr "打鐵甲、護盾、首領傷害 +{v}%"
 #. {v} 是百分比
 msgid "bonus.rate_x"
 msgstr "射速 +{v}%"
+
+#. 卡片效果
+msgid "card.area.desc"
+msgstr "爆炸、範圍、跳躍距離 +{value}%"
+
+#. 卡名
+msgid "card.area.name"
+msgstr "範圍擴大"
+
+#. 卡片效果
+msgid "card.crit.desc"
+msgstr "暴擊率 +{value}%（累積 {total}%）"
+
+#. 卡名
+msgid "card.crit.name"
+msgstr "暴擊率"
+
+#. 卡片效果
+msgid "card.critdmg.desc"
+msgstr "暴擊傷害 +{value}%（基本 200%）"
+
+#. 卡名
+msgid "card.critdmg.name"
+msgstr "暴擊傷害"
+
+#. 卡片效果
+msgid "card.elite.desc"
+msgstr "對關主和寶箱怪傷害 +{value}%"
+
+#. 卡名
+msgid "card.elite.name"
+msgstr "打王加成"
+
+#. 選卡畫面：上方標題
+msgid "card.held"
+msgstr "這場每把武器的強化"
+
+#. 卡片效果
+msgid "card.pierce.desc"
+msgstr "每次攻擊多穿透 {value} 隻怪"
+
+#. 卡名
+msgid "card.pierce.name"
+msgstr "穿透"
+
+#. {value} 這張卡、{total} 這把武器累積
+msgid "card.power.desc"
+msgstr "攻擊力 +{value}%（累積 +{total}%）"
+
+#. 卡名（0.12 改成直白名稱）
+msgid "card.power.name"
+msgstr "攻擊力"
+
+#. 卡片效果
+msgid "card.range.desc"
+msgstr "射程 +{value}%：遠程打越遠越痛、近戰打得更遠"
+
+#. 卡名
+msgid "card.range.name"
+msgstr "射程"
+
+#. 卡片效果
+msgid "card.rapid.desc"
+msgstr "攻擊速度 +{value}%（累積 +{total}%）"
+
+#. 卡名
+msgid "card.rapid.name"
+msgstr "攻擊速度"
+
+#. 第 3 級專屬卡
+msgid "card.sig.awaken"
+msgstr "覺醒！專長完全解放：{special}"
+
+#. 專屬卡說明，{special} 是專長說明
+msgid "card.sig.desc"
+msgstr "專長強化：{special}"
+
+#. 卡片：專屬卡右下角的小牌子
+msgid "card.sig_tag"
+msgstr "專長"
+
+#. 弓弩的多重攻擊
+msgid "card.spread.bow"
+msgstr "每次多射 {value} 支箭"
+
+#. 卡名
+msgid "card.spread.name"
+msgstr "多重攻擊"
+
+#. 長兵的多重攻擊
+msgid "card.spread.polearm"
+msgstr "每次多 {value} 道槍芒"
+
+#. 法杖的多重攻擊
+msgid "card.spread.staff"
+msgstr "每次多放 {value} 道法術"
+
+#. 刀劍的多重攻擊
+msgid "card.spread.sword"
+msgstr "每次多 {value} 道刀光"
+
+#. 暗器的多重攻擊
+msgid "card.spread.thrown"
+msgstr "每次多丟 {value} 把暗器"
+
+#. 卡片效果
+msgid "card.velocity.desc"
+msgstr "攻擊飛得更快 +{value}%，比較不會打空"
+
+#. 卡名
+msgid "card.velocity.name"
+msgstr "飛行速度"
+
+#. 卡片效果
+msgid "card.width.desc"
+msgstr "攻擊變寬 +{value}%，一次打到更多怪"
+
+#. 卡名
+msgid "card.width.name"
+msgstr "攻擊加寬"
 
 msgid "challenge.already_claimed"
 msgstr "今天已經領過獎勵了，這次只算練習"
@@ -687,6 +819,10 @@ msgstr "已經在隊伍裡了"
 #. 錯誤訊息
 msgid "error.internal"
 msgstr "伺服器發生錯誤，請稍後再試。"
+
+#. 錯誤：主武器不能放副武器格
+msgid "error.is_main"
+msgstr "這把已經是主武器了"
 
 #. 錯誤
 msgid "error.locked"
@@ -3738,9 +3874,9 @@ msgstr "刀劍"
 msgid "weaponcat.thrown"
 msgstr "暗器"
 
-#. 武器頁上方展示台的標題
+#. 武器頁上方展示台的標題（0.12）
 msgid "weapons.battle_title"
-msgstr "出戰武器"
+msgstr "上陣武器"
 
 #. {have}/{total} 是武器收集數
 msgid "weapons.collection"
@@ -3750,13 +3886,29 @@ msgstr "已收集 {have}/{total}"
 msgid "weapons.details"
 msgstr "詳情・升級"
 
-#. 出戰按鈕
+#. 詳情頁按鈕（0.12 有副武器後改名）
 msgid "weapons.equip"
-msgstr "裝上"
+msgstr "設為主武器"
 
 #. 目前出戰的武器
 msgid "weapons.equipped"
 msgstr "出戰中"
+
+#. 詳情頁：這把在副武器格
+msgid "weapons.in_sub"
+msgstr "副武器 {n}"
+
+#. 詳情頁：這把已是主武器
+msgid "weapons.is_main"
+msgstr "主武器"
+
+#. 武器頁：上陣欄位說明
+msgid "weapons.loadout_note"
+msgstr "副武器跟著指揮官一起攻擊（傷害 ×60%），寶箱的卡會隨機強化其中一把"
+
+#. 武器頁：上陣欄位標題
+msgid "weapons.loadout_title"
+msgstr "上陣武器"
 
 #. {n} 是解鎖關卡
 msgid "weapons.locked_at"
@@ -3778,6 +3930,18 @@ msgstr "近戰：只打得到指揮官前方一段距離內的怪，但傷害較
 msgid "weapons.owned_count"
 msgstr "已擁有 {have}/{total}"
 
+#. 武器頁：點了空的副武器格
+msgid "weapons.pick_hint"
+msgstr "點下面的武器打開詳情，按「放副武器 {n}」"
+
+#. 詳情頁按鈕
+msgid "weapons.set_main"
+msgstr "設為主武器"
+
+#. 詳情頁按鈕，{n} 是 1 或 2
+msgid "weapons.set_sub"
+msgstr "放副武器 {n}"
+
 #. 碎片進度條，{have}/{need}
 msgid "weapons.shard_bar"
 msgstr "碎片 {have}/{need}"
@@ -3790,7 +3954,35 @@ msgstr "武器升到 Lv.{n} 會開放招牌技能卡"
 msgid "weapons.sig_ready"
 msgstr "招牌技能卡已開放，寶箱怪會給它"
 
+#. 武器頁：空的副武器格
+msgid "weapons.slot_empty"
+msgstr "點武器放進來"
+
+#. 武器頁：還沒開放的副武器格
+msgid "weapons.slot_locked"
+msgstr "普通第 {n} 關開放"
+
+#. 武器頁：上陣欄位第一格
+msgid "weapons.slot_main"
+msgstr "主武器"
+
+#. 戰鬥下方、選卡畫面：主武器的小標
+msgid "weapons.slot_main_short"
+msgstr "主"
+
+#. 武器頁：上陣欄位副武器格，{n} 是 1 或 2
+msgid "weapons.slot_sub"
+msgstr "副武器 {n}"
+
 #. {level}/{max} 等級、{damage} 傷害、{rate} 每秒發數
 msgid "weapons.stats"
 msgstr "Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發"
+
+#. 武器卡片上的小標：這把是副武器
+msgid "weapons.sub_tag"
+msgstr "副武器"
+
+#. 詳情頁按鈕：從副武器卸下
+msgid "weapons.unequip_sub"
+msgstr "卸下副武器"
 

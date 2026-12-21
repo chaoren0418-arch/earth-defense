@@ -78,6 +78,13 @@ var reach := 0.0
 ## attack_x 攻擊倍率、crit 暴擊率加成、rate_x 射速倍率、elite_x 對菁英倍率、chest_x 對寶箱怪倍率。
 ## 指揮官造型（畫在砲台旁邊，冷兵器時由他揮刀）。
 var skin := "commander"
+## 0.12 多武器上陣：副武器也是一個 Player（support = true），跟著主角左右移動、不畫指揮官、傷害乘 loadout_x。
+var support := false
+var leader: Player = null
+var follow_offset := 0.0
+var loadout_x := 1.0
+## 這把武器的擊退上限（多把武器時由戰鬥取最大的設給怪物鏈）
+var knock_cap := 0.0
 var meta := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0}
 
 
@@ -126,7 +133,7 @@ func starts_with_signature() -> bool:
 
 
 func _recompute() -> void:
-	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * float(meta.get("attack_x", 1.0))
+	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * float(meta.get("attack_x", 1.0)) * loadout_x
 	main_damage = float(weapon["damage"]) * damage_mult
 	skill_base = SKILL_BASE_DAMAGE * damage_mult
 	fire_interval = float(weapon["interval"]) / ((1.0 + pct("rapid")) * float(meta.get("rate_x", 1.0)))
@@ -150,12 +157,13 @@ func _recompute() -> void:
 			pierce += int(mcfg["pierce_add"])
 	burst_ratio = 0.0 if lv("burst") == 0 else (0.2 + 0.1 * lv("burst")) * (1.0 + _bonus("burst"))
 	sig = mini(SkillDB.SIGNATURE_MAX, lv(SkillDB.signature_for(weapon_id)))
-	if chain:
+	knock_cap = 0.0
+	if special.get("id", "") == "knockback":
+		knock_cap = float(special["cap"]) + float(special["cap_lv"]) * sig
+	if chain and not support:
 		chain.speed_multiplier = 1.0 - minf(0.45, pct("frost"))
 		chain.warp = minf(0.8, pct("warp"))
-		chain.knock_cap_per_sec = 0.0
-		if special.get("id", "") == "knockback":
-			chain.knock_cap_per_sec = float(special["cap"]) + float(special["cap_lv"]) * sig
+		chain.knock_cap_per_sec = knock_cap
 
 
 ## 召喚／範圍類卡的稀有度加成（抽到藍以上會額外提高傷害）。
@@ -173,6 +181,8 @@ func set_target_x(x: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if support:
+		return
 	var drag := event as InputEventScreenDrag
 	if drag:
 		# 相對拖曳：手指不會擋住砲台，從畫面任何位置拖都可以。
@@ -180,14 +190,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var axis := Input.get_axis("ui_left", "ui_right")
-	if Input.is_physical_key_pressed(KEY_A):
-		axis -= 1.0
-	if Input.is_physical_key_pressed(KEY_D):
-		axis += 1.0
-	_target_x += clampf(axis, -1.0, 1.0) * keyboard_speed * delta
-	_target_x = clampf(_target_x, GameConfig.PLAYER_MIN_X, GameConfig.PLAYER_MAX_X)
-	position.x = _target_x
+	if support:
+		if leader:
+			position.x = leader.position.x + follow_offset
+			position.y = leader.position.y - 84.0
+			firing_enabled = leader.firing_enabled
+		_target_x = position.x
+	var axis := 0.0 if support else Input.get_axis("ui_left", "ui_right")
+	if not support:
+		if Input.is_physical_key_pressed(KEY_A):
+			axis -= 1.0
+		if Input.is_physical_key_pressed(KEY_D):
+			axis += 1.0
+		_target_x += clampf(axis, -1.0, 1.0) * keyboard_speed * delta
+		_target_x = clampf(_target_x, GameConfig.PLAYER_MIN_X, GameConfig.PLAYER_MAX_X)
+		position.x = _target_x
 	if _muzzle > 0.0:
 		_muzzle -= delta
 		queue_redraw()
@@ -1166,7 +1183,13 @@ func _draw() -> void:
 		draw_circle(Vector2(0, -92), w * 0.7, Color(c.r, c.g, c.b, 0.7))
 	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
 	# 第十階段（REN）：指揮官不揮武器，攻擊時只出現武器的特效。
-	CharacterArt.draw_commander(self, skin, Vector2(0, 70), 200.0, 0.0)
+	if not support:
+		CharacterArt.draw_commander(self, skin, Vector2(0, 70), 200.0, 0.0)
+	else:
+		# 副武器：指揮官旁邊漂著一把武器的小圖，攻擊從這裡發出
+		draw_circle(Vector2(0, -20), 46.0, Color(0, 0, 0, 0.28))
+		if not Art.draw_centered(self, "weapon_" + weapon_id, Vector2(92, 92), Color.WHITE, Vector2(0, -20)):
+			draw_circle(Vector2(0, -20), 30.0, weapon.get("color", Color.WHITE))
 	# 近戰射程：淡淡的一道弧線，讓玩家知道刀光打得到哪裡
 	if melee:
 		var rc: Color = weapon.get("color", Color.WHITE)
