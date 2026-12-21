@@ -11,8 +11,10 @@ var stage := 1
 var difficulty := "normal"
 
 var _diff_buttons: Dictionary = {}
+var _diff_pill: Button
+var _diff_menu: Panel
+var _diff_catch: Button
 var _title: Label
-var _sub: Label
 var _prev: Button
 var _next: Button
 var _monsters: Control
@@ -32,10 +34,9 @@ var _big: Control
 var _glow: ShowcaseGlow
 var _big_key := ""
 var _big_name: Label
-var _big_desc: Label
 
-const BANNER := Rect2(150, 54, 780, 164)
-const ICON_ROW_Y := 226.0
+const BANNER := Rect2(170, 62, 740, 128)
+const ICON_ROW_Y := 200.0
 const BIG_SIZE := 600.0
 const BIG_ART := 720.0
 const BIG_X := 240.0
@@ -47,23 +48,17 @@ const TRACK_X := 210.0
 const TRACK_W := 680.0
 const TRACK_Y := 1292.0
 const START_Y := 1350.0
-const SIDE_W := 144.0
-const SIDE_H := 96.0
-const SIDE_TOP := 250.0
-const SIDE_STEP := 106.0
+const SIDE_W := 140.0
+const SIDE_H := 116.0
+const SIDE_TOP := 236.0
+const SIDE_STEP := 124.0
 
 
 func build() -> void:
 	stage = PlayerData.max_playable_stage("normal")
-	# 難度：橫幅上方三個小標籤
-	var i := 0
-	var diffs: Array = Balance.difficulties()
-	var dx := 540.0 - diffs.size() * 180.0 * 0.5
-	for d in diffs:
-		var b := UiKit.button(self, I18n.t("difficulty." + String(d)), Rect2(dx + i * 180 + 5, 0, 170, 52), 28, "secondary")
-		b.pressed.connect(_on_difficulty.bind(String(d)))
-		_diff_buttons[d] = b
-		i += 1
+	# 難度：一個下拉選單（0.11.3：REN 要點開才選，不要三個並排），在橫幅上方
+	_diff_pill = UiKit.button(self, "", Rect2(400, 0, 280, 60), 30, "secondary")
+	_diff_pill.pressed.connect(_toggle_diff_menu)
 	# 關卡橫幅
 	var banner := Panel.new()
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,7 +73,6 @@ func build() -> void:
 	add_child(banner)
 	UiKit.place(banner, self, BANNER)
 	_title = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 8, BANNER.size.x - 40, 66), 50, HORIZONTAL_ALIGNMENT_CENTER)
-	_sub = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 74, BANNER.size.x - 40, 34), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.8))
 	var pill := Panel.new()
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ps := StyleBoxFlat.new()
@@ -86,8 +80,8 @@ func build() -> void:
 	ps.set_corner_radius_all(20)
 	pill.add_theme_stylebox_override("panel", ps)
 	add_child(pill)
-	UiKit.place(pill, self, Rect2(BANNER.position.x + 150, BANNER.position.y + 112, BANNER.size.x - 300, 42))
-	_power = UiKit.label(self, "", Rect2(BANNER.position.x + 150, BANNER.position.y + 112, BANNER.size.x - 300, 42), 24, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.place(pill, self, Rect2(BANNER.position.x + 150, BANNER.position.y + 76, BANNER.size.x - 300, 42))
+	_power = UiKit.label(self, "", Rect2(BANNER.position.x + 150, BANNER.position.y + 76, BANNER.size.x - 300, 42), 24, HORIZONTAL_ALIGNMENT_CENTER)
 	# 本關怪物小圖一排 + 詳情
 	_monsters = Control.new()
 	_monsters.position = Vector2(150, ICON_ROW_Y)
@@ -111,10 +105,7 @@ func build() -> void:
 	bob.tween_property(_big, "position:y", BIG_Y - 14.0, 1.1).set_trans(Tween.TRANS_SINE)
 	bob.tween_property(_big, "position:y", BIG_Y, 1.1).set_trans(Tween.TRANS_SINE)
 	_big_name = UiKit.label(self, "", Rect2(190, BIG_Y + BIG_SIZE - 14, 700, 48), 36, HORIZONTAL_ALIGNMENT_CENTER)
-	_big_desc = UiKit.label(self, "", Rect2(150, BIG_Y + BIG_SIZE + 34, 780, 30), 21, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0))
 	UiKit.style_title(_big_name, 40)
-	_big_desc.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
-	_big_desc.add_theme_constant_override("outline_size", 10)
 	# 指揮官（中）和兩隻寵物（左右）同一排；兩側箭頭換關
 	_stage_view = StageView.new()
 	_stage_view.position = Vector2(250, ROW_Y)
@@ -144,28 +135,95 @@ func build() -> void:
 	_start = UiKit.button(self, I18n.t("lobby.start"), Rect2(290, START_Y, 500, 124), 56, "confirm")
 	_start.pressed.connect(_on_start)
 	_cost = UiKit.label(self, "", Rect2(390, START_Y + 126, 300, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
-	var hall := UiKit.button(self, I18n.t("events.tab_hall"), Rect2(16, START_Y + 12, 250, 100), 28, "primary")
+	var hall := _icon_button("hall", I18n.t("events.tab_hall"), Rect2(40, START_Y - 4, SIDE_W, SIDE_H))
 	hall.pressed.connect(_open_events.bind("hall"))
-	var dun := UiKit.button(self, I18n.t("events.tab_dungeons"), Rect2(814, START_Y + 12, 250, 100), 28, "primary")
+	var dun := _icon_button("dungeons", I18n.t("events.tab_dungeons"), Rect2(1080 - 40 - SIDE_W, START_Y - 4, SIDE_W, SIDE_H))
 	dun.pressed.connect(_open_events.bind("dungeons"))
-	# 左邊直排：選關、任務、信箱、排行榜、社交
-	var pick := UiKit.button(self, I18n.t("home.stage_list"), Rect2(8, SIDE_TOP, SIDE_W, SIDE_H), 25, "secondary")
+	# 左邊直排（圖示＋短字）：選關、任務、信箱、排行榜、社交
+	var pick := _icon_button("stage_list", I18n.t("home.stage_list"), Rect2(6, SIDE_TOP, SIDE_W, SIDE_H))
 	pick.pressed.connect(_open_stage_list)
-	var side := [["lobby.missions", "open_missions"], ["lobby.mail", "open_mail"], ["lobby.ranking", "open_ranking"], ["lobby.social", "open_social"]]
+	var side := [["missions", "lobby.missions", "open_missions"], ["mail", "lobby.mail", "open_mail"], ["ranking", "lobby.ranking", "open_ranking"], ["social", "lobby.social", "open_social"]]
 	for k in side.size():
-		var sb2 := UiKit.button(self, I18n.t(String(side[k][0])), Rect2(8, SIDE_TOP + SIDE_STEP * (k + 1), SIDE_W, SIDE_H), 25, "secondary")
-		sb2.pressed.connect(Callable(lobby, String(side[k][1])))
-		var badge := UiKit.label(sb2, "", Rect2(SIDE_W - 46, -10, 56, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		var sb2 := _icon_button(String(side[k][0]), I18n.t(String(side[k][1])), Rect2(6, SIDE_TOP + SIDE_STEP * (k + 1), SIDE_W, SIDE_H))
+		sb2.pressed.connect(Callable(lobby, String(side[k][2])))
+		var badge := UiKit.label(sb2, "", Rect2(SIDE_W - 50, -6, 56, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
 		badge.add_theme_constant_override("outline_size", 14)
-		_side_badges[String(side[k][1])] = badge
+		_side_badges[String(side[k][2])] = badge
 	# 右邊直排：每日挑戰、團隊討伐、商城
-	var right := [["events.tab_daily", "daily"], ["events.tab_raid", "raid"]]
+	var right := [["daily", "events.tab_daily", "daily"], ["raid", "events.tab_raid", "raid"]]
 	for k in right.size():
-		var rb := UiKit.button(self, I18n.t(String(right[k][0])), Rect2(1080 - 8 - SIDE_W, SIDE_TOP + SIDE_STEP * k, SIDE_W, SIDE_H), 25, "secondary")
-		rb.pressed.connect(_open_events.bind(String(right[k][1])))
-	var shop := UiKit.button(self, I18n.t("tab.shop"), Rect2(1080 - 8 - SIDE_W, SIDE_TOP + SIDE_STEP * 2, SIDE_W, SIDE_H), 25, "secondary")
+		var rb := _icon_button(String(right[k][0]), I18n.t(String(right[k][1])), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * k, SIDE_W, SIDE_H))
+		rb.pressed.connect(_open_events.bind(String(right[k][2])))
+	var shop := _icon_button("shop", I18n.t("tab.shop"), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * 2, SIDE_W, SIDE_H))
 	shop.pressed.connect(func() -> void: lobby.show_tab("shop"))
+	# 難度選單（點上方的難度才打開，放最上層）
+	# 點選單外面任何地方就收起來
+	_diff_catch = Button.new()
+	_diff_catch.flat = true
+	_diff_catch.focus_mode = Control.FOCUS_NONE
+	for st in ["normal", "hover", "pressed", "focus"]:
+		_diff_catch.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	add_child(_diff_catch)
+	UiKit.place(_diff_catch, self, Rect2(-200, -400, 1480, 2800))
+	_diff_catch.pressed.connect(_set_diff_menu.bind(false))
+	_diff_catch.visible = false
+	_diff_menu = Panel.new()
+	var ms := StyleBoxFlat.new()
+	ms.bg_color = Color(0.06, 0.07, 0.15, 0.97)
+	ms.border_color = Color(1.0, 0.8, 0.35)
+	ms.set_border_width_all(4)
+	ms.set_corner_radius_all(24)
+	_diff_menu.add_theme_stylebox_override("panel", ms)
+	add_child(_diff_menu)
+	var diffs: Array = Balance.difficulties()
+	UiKit.place(_diff_menu, self, Rect2(400, 66, 280, 24 + diffs.size() * 84))
+	for k in diffs.size():
+		var d := String(diffs[k])
+		var b := UiKit.button(_diff_menu, I18n.t("difficulty." + d), Rect2(16, 12 + k * 84, 248, 74), 30, "secondary")
+		b.pressed.connect(_pick_difficulty.bind(d))
+		_diff_buttons[d] = b
+	_diff_menu.visible = false
+	_diff_pill.move_to_front()
+
+
+## 首頁兩側的功能按鈕：上面圖示（HomeIcon，有 Muse 的圖就用圖）、下面短字，沒有框。
+func _icon_button(icon_id: String, text: String, rect: Rect2) -> Button:
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	add_child(b)
+	UiKit.place(b, self, rect)
+	var ic := HomeIcon.new()
+	ic.icon_id = icon_id
+	ic.position = Vector2((rect.size.x - 86.0) * 0.5, 0)
+	ic.size = Vector2(86, 86)
+	b.add_child(ic)
+	var l := UiKit.label(b, text, Rect2(0, 80, rect.size.x, 34), 24, HORIZONTAL_ALIGNMENT_CENTER)
+	l.name = "Text"
+	UiKit.style_title(l, 24)
+	b.button_down.connect(func() -> void: b.scale = Vector2(0.94, 0.94))
+	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
+	b.pivot_offset = rect.size * 0.5
+	return b
+
+
+func _toggle_diff_menu() -> void:
+	_set_diff_menu(not _diff_menu.visible)
+
+
+func _set_diff_menu(on: bool) -> void:
+	_diff_menu.visible = on
+	_diff_catch.visible = on
+
+
+func _pick_difficulty(d: String) -> void:
+	_set_diff_menu(false)
+	_on_difficulty(d)
 
 
 func _round_bar(rect: Rect2, color: Color) -> Panel:
@@ -190,19 +248,16 @@ func _open_events(sub: String) -> void:
 
 func refresh() -> void:
 	stage = clampi(stage, 1, maxi(1, PlayerData.max_playable_stage(difficulty)))
+	UiKit.set_text(_diff_pill, I18n.t("difficulty." + difficulty) + " ▼")
+	(_diff_pill.get_node("Text") as Label).add_theme_color_override("font_color", UiKit.difficulty_color(difficulty))
 	for d in _diff_buttons:
 		var b: Button = _diff_buttons[d]
 		UiKit.set_button_style(b, "selected" if d == difficulty else "secondary")
 		(b.get_node("Text") as Label).add_theme_color_override("font_color", UiKit.difficulty_color(d))
+		b.modulate.a = 0.5 if d != "normal" and PlayerData.max_playable_stage(d) < 1 else 1.0
 	var p := Balance.stage_params(stage, difficulty)
 	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
 	_title.text = I18n.t("home.banner", {"n": stage, "boss": boss_name})
-	var state: String = I18n.t("lobby.stage_cleared") if PlayerData.is_cleared(stage, difficulty) else I18n.t("lobby.stage_new")
-	if bool(p["boss"]):
-		state = I18n.t("stage.boss") + "  " + state
-	elif bool(p["checkpoint"]):
-		state = I18n.t("stage.checkpoint") + "  " + state
-	_sub.text = I18n.t("difficulty." + difficulty) + "  ·  " + I18n.t("stage.chapter_short", {"n": Balance.chapter(stage)}) + "  ·  " + state
 	_draw_monsters(p)
 	# 最高生存進度、進度寶箱（只有普通難度）
 	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
@@ -259,7 +314,6 @@ func _draw_big(p: Dictionary) -> void:
 	# 0.11.2：REN 不要「本關主角」字樣，只寫名字（關主用金色）
 	_big_name.text = I18n.t(Balance.monster_name_key(stage, kind))
 	_big_name.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3) if kind == "boss" else Color.WHITE)
-	_big_desc.text = I18n.t("monster.%s.desc" % th["id"]) if String(th["id"]) != "" else ""
 	_glow.color = Color(1.0, 0.75, 0.3) if kind == "boss" else Color(0.55, 0.85, 1.0)
 	_glow.rays = kind == "boss"
 	_glow.strength = 0.8 if kind == "boss" else 0.5

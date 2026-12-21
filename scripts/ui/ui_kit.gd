@@ -76,7 +76,9 @@ static func style_title(l: Label, font_size: int, gradient := "") -> void:
 	m.set_shader_parameter("bottom_color", TITLE_GRADIENTS[gradient][1])
 	l.material = m
 	_fit_gradient(l)
-	l.resized.connect(_fit_gradient.bind(l))
+	var cb := _fit_gradient.bind(l)
+	if not l.resized.is_connected(cb):
+		l.resized.connect(cb)
 
 
 static func _fit_gradient(l: Label) -> void:
