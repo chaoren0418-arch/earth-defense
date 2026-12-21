@@ -1,0 +1,16 @@
+[
+ {
+  "path": "assets/art/home_settings.webp",
+  "sha256": "ff872e69182b64e5c0e16d84e458705286b925ec42569afaa4fa4c370eddb998",
+  "bytes": 18342,
+  "width": 256,
+  "height": 256
+ },
+ {
+  "path": "assets/art/ui_plus.webp",
+  "sha256": "c4879e9658802dfced600175a9ed045726406c004f92410f021a40db6d5aa995",
+  "bytes": 7884,
+  "width": 128,
+  "height": 128
+ }
+]
