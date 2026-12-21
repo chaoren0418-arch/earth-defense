@@ -8,6 +8,7 @@ const COLORS := {
 	"stage_list": Color(0.25, 0.62, 0.95), "missions": Color(0.95, 0.62, 0.2), "mail": Color(0.35, 0.75, 0.95),
 	"ranking": Color(1.0, 0.78, 0.2), "social": Color(0.45, 0.8, 0.45), "daily": Color(0.95, 0.4, 0.45),
 	"raid": Color(0.75, 0.35, 0.95), "shop": Color(1.0, 0.55, 0.3), "hall": Color(0.4, 0.55, 1.0), "dungeons": Color(0.55, 0.45, 0.4),
+	"settings": Color(0.55, 0.6, 0.72),
 }
 
 var icon_id := "mail"
@@ -49,6 +50,15 @@ func _draw() -> void:
 			for i in 3:
 				draw_line(Vector2(-12, -14 + i * 14), Vector2(14, -14 + i * 14), col.darkened(0.35), 4)
 			draw_polyline(PackedVector2Array([Vector2(-30, 2), Vector2(-20, 14), Vector2(4, -14)]), Color(0.2, 0.75, 0.3), 7)
+		"settings":
+			# 齒輪：8 個齒＋中間的洞
+			var pts := PackedVector2Array()
+			for i in 32:
+				var a := TAU * i / 32.0
+				var rr := 30.0 if (i % 4) < 2 else 22.0
+				pts.append(Vector2.RIGHT.rotated(a + TAU / 64.0) * rr)
+			draw_colored_polygon(pts, w)
+			draw_circle(Vector2.ZERO, 10.0, col)
 		"mail":
 			draw_rect(Rect2(-30, -20, 60, 42), w)
 			draw_polyline(PackedVector2Array([Vector2(-30, -20), Vector2(0, 4), Vector2(30, -20)]), col.darkened(0.35), 4)

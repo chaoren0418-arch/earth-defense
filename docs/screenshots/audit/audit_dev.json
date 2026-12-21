@@ -73,6 +73,41 @@
       "shot": "dev_03_lobby_new.png"
     },
     {
+      "action": "頂部是體力、金幣、鑽石三個資源",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "頂部不再顯示指揮官名稱",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "點頂部鑽石的「＋」",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "打開商店的「儲值」",
+      "detail": "shop/topup",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
+      "action": "回到戰鬥分頁",
+      "detail": "",
+      "ok": true,
+      "section": "大廳（新帳號）",
+      "shot": ""
+    },
+    {
       "action": "點右上「任務」",
       "detail": "",
       "ok": true,
@@ -2187,7 +2222,7 @@
       "shot": "dev_33_shop.png"
     },
     {
-      "action": "買 s1（金幣 1334）",
+      "action": "買 s1（金幣 1112）",
       "detail": "",
       "ok": true,
       "section": "商城",
@@ -2195,7 +2230,7 @@
     },
     {
       "action": "扣款正確",
-      "detail": "gold -1334",
+      "detail": "gold -1112",
       "ok": true,
       "section": "商城",
       "shot": ""
@@ -2475,7 +2510,7 @@
     },
     {
       "action": "寶箱少 1 個、開出碎片",
-      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"swordwave\": 5 }, \"new_weapons\": [] }",
+      "detail": "{ \"error\": \"\", \"gold\": 371, \"shards\": { \"twin\": 3, \"dart\": 3 }, \"new_weapons\": [] }",
       "ok": true,
       "section": "角色",
       "shot": ""
@@ -2496,7 +2531,7 @@
     },
     {
       "action": "孵出寵物、自動放進出戰位置",
-      "detail": "[\"scout_dog\"]",
+      "detail": "[\"flame_dog\"]",
       "ok": true,
       "section": "寵物",
       "shot": ""
@@ -2803,39 +2838,11 @@
       "shot": ""
     },
     {
-      "action": "寶箱三張卡各強化一把上陣武器",
-      "detail": "[\"knives\", \"cannon\", \"hunter\"]",
-      "ok": true,
-      "section": "中期關卡戰鬥",
-      "shot": ""
-    },
-    {
-      "action": "三把武器上陣時的寶箱三選一：中間圓形是那張卡強化的武器",
-      "detail": "",
-      "ok": true,
-      "section": "中期關卡戰鬥",
-      "shot": "dev_52_card_pick_multi.png"
-    },
-    {
-      "action": "點選一張卡",
-      "detail": "",
-      "ok": true,
-      "section": "中期關卡戰鬥",
-      "shot": ""
-    },
-    {
-      "action": "選的卡只強化那把武器",
-      "detail": "knives：critdmg",
-      "ok": true,
-      "section": "中期關卡戰鬥",
-      "shot": ""
-    },
-    {
       "action": "第 61 關戰鬥中（指揮官兩旁是副武器，下方是每把武器拿到的卡）",
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_53_battle_s61.png"
+      "shot": "dev_52_battle_s61.png"
     },
     {
       "action": "暫停",
@@ -2863,7 +2870,7 @@
       "detail": "",
       "ok": true,
       "section": "中期關卡戰鬥",
-      "shot": "dev_54_battle_boss.png"
+      "shot": "dev_53_battle_boss.png"
     },
     {
       "action": "暫停",
@@ -2880,7 +2887,7 @@
       "shot": ""
     },
     {
-      "action": "點右上「設定」",
+      "action": "點首頁右側的「設定」圖示",
       "detail": "",
       "ok": true,
       "section": "設定",
@@ -2891,7 +2898,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_55_settings.png"
+      "shot": "dev_54_settings.png"
     },
     {
       "action": "音效點「50%」",
@@ -2954,7 +2961,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_56_delete_1.png"
+      "shot": "dev_55_delete_1.png"
     },
     {
       "action": "點「我確定要刪除」",
@@ -2968,7 +2975,7 @@
       "detail": "",
       "ok": true,
       "section": "設定",
-      "shot": "dev_57_delete_2.png"
+      "shot": "dev_56_delete_2.png"
     },
     {
       "action": "點「先不要」",
@@ -3059,7 +3066,7 @@
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",
-      "shot": "dev_58_quit_confirm.png"
+      "shot": "dev_57_quit_confirm.png"
     },
     {
       "action": "點「繼續玩」",
@@ -3069,7 +3076,7 @@
       "shot": ""
     },
     {
-      "action": "點右上「設定」",
+      "action": "點首頁右側的「設定」圖示",
       "detail": "",
       "ok": true,
       "section": "返回鍵與登出",

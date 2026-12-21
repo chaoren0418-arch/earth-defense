@@ -64,7 +64,7 @@ import regions
 import social
 
 API_VERSION = "1"
-SERVER_VERSION = "0.12.1"
+SERVER_VERSION = "0.12.2"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
 DEFAULT_PACKS = Path(__file__).resolve().parent.parent / "dist" / "packs"
 MAX_BODY = 64 * 1024

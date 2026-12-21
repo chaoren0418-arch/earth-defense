@@ -317,6 +317,15 @@ func _new_player() -> void:
 
 	_section = "大廳（新帳號）"
 	await screen("lobby_new", "新帳號大廳（第一次會有新手提示）")
+	# 0.12.2：頂部只有體力、金幣、鑽石三個資源膠囊，沒有指揮官名稱、大頭貼、挑戰券、設定鍵
+	var tops := ["TopEnergy", "TopGold", "TopGems"].map(func(n: String) -> Node: return lobby.get_node_or_null(n))
+	check(not tops.has(null), "頂部是體力、金幣、鑽石三個資源")
+	check(not _has_label(lobby, pd.nickname()), "頂部不再顯示指揮官名稱")
+	await tap_node(lobby.get_node("TopGems") as Button, "點頂部鑽石的「＋」")
+	await _frames(5)
+	check(lobby.current_tab == "shop" and lobby._page.sub == "topup", "打開商店的「儲值」", "%s/%s" % [lobby.current_tab, lobby._page.get("sub")])
+	await tap(T("tab.battle"), "回到戰鬥分頁")
+	await _frames(5)
 	await tap(T("lobby.missions"), "點右上「任務」")
 	await _frames(10)
 	await screen("missions_daily", "任務：每日任務與七日登入")
@@ -806,7 +815,7 @@ func _mid_game() -> void:
 	_section = "設定"
 	var s := root.get_node("Settings")
 	s.sfx_volume = 1.0  # 之前跑過的審查可能把音量存成 50%，先還原，「50%」按鈕才會是可以按的
-	await tap(T("lobby.settings"), "點右上「設定」")
+	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await screen("settings", "設定")
 	await tap_node(_find_in(lobby._sheet, "50%"), "音效點「50%」")
 	check(is_equal_approx(s.sfx_volume, 0.5), "音效音量變 50%")
@@ -848,7 +857,7 @@ func _mid_game() -> void:
 	check(_find(T("lobby.quit_no")) != null, "返回鍵：問要不要離開遊戲")
 	await screen("quit_confirm", "返回鍵：離開確認")
 	await tap(T("lobby.quit_no"), "點「繼續玩」")
-	await tap(T("lobby.settings"), "點右上「設定」")
+	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await tap(T("lobby.logout"), "點「登出」")
 	check(await _wait_scene("Login", null, 1200) != null, "回到登入畫面")
 	_parts_done += 1

@@ -150,12 +150,15 @@ func build() -> void:
 		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
 		badge.add_theme_constant_override("outline_size", 14)
 		_side_badges[String(side[k][2])] = badge
-	# 右邊直排：每日挑戰、團隊討伐、商城
+	# 右邊直排：設定（0.12.2 從頂部移過來，放最上面）、每日挑戰、團隊討伐、商城
+	var gear := _icon_button("settings", I18n.t("lobby.settings"), Rect2(1080 - 6 - SIDE_W, SIDE_TOP, SIDE_W, SIDE_H))
+	gear.name = "SettingsButton"
+	gear.pressed.connect(lobby.open_settings)
 	var right := [["daily", "events.tab_daily", "daily"], ["raid", "events.tab_raid", "raid"]]
 	for k in right.size():
-		var rb := _icon_button(String(right[k][0]), I18n.t(String(right[k][1])), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * k, SIDE_W, SIDE_H))
+		var rb := _icon_button(String(right[k][0]), I18n.t(String(right[k][1])), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * (k + 1), SIDE_W, SIDE_H))
 		rb.pressed.connect(_open_events.bind(String(right[k][2])))
-	var shop := _icon_button("shop", I18n.t("tab.shop"), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * 2, SIDE_W, SIDE_H))
+	var shop := _icon_button("shop", I18n.t("tab.shop"), Rect2(1080 - 6 - SIDE_W, SIDE_TOP + SIDE_STEP * 3, SIDE_W, SIDE_H))
 	shop.pressed.connect(func() -> void: lobby.show_tab("shop"))
 	# 難度選單（點上方的難度才打開，放最上層）
 	# 點選單外面任何地方就收起來

@@ -1,5 +1,5 @@
 extends Control
-## 大廳（第七階段改版）：上方資源列（體力、金幣、寶石、挑戰券）、中間是目前分頁、下方 6 個分頁：
+## 大廳（第七階段改版）：上方資源列（0.12.2 起只有體力、金幣、鑽石）、中間是目前分頁、下方 6 個分頁：
 ##   商店、角色、寵物、戰鬥（首頁）、武器、活動。
 ## 每個分頁是 scripts/screens/pages/ 裡的一個 LobbyPage；任務、信箱、排行榜、社交、設定是蓋在上面的整頁視窗（sheet）。
 ## 配色：深色底、按鈕鮮明（REN 指定）。
@@ -15,10 +15,6 @@ var _gold_label: Label
 var _gem_label: Label
 var _energy_label: Label
 var _energy_timer: Label
-var _ticket_label: Label
-var _name_label: Label
-var _level_label: Label
-var _mode_label: Label
 var _message: Label
 var _tab_buttons: Dictionary = {}
 var _page: LobbyPage
@@ -44,45 +40,63 @@ func _ready() -> void:
 	_tick_energy()
 
 
+## 0.12.2（REN：上面那一排不要指揮官和大頭貼，只顯示體力、金幣、鑽石，像參考素材）：
+## 三個資源膠囊（左邊大圖示壓在框上、中間數字、右邊綠色＋），體力下面一行小字是回復倒數。
+## 「設定」移到首頁右側的圖示欄；連線狀態移到設定頁。
+const PILL_W := 320.0
+const PILL_H := 72.0
+const PILL_Y := 28.0
+
+
 func _build_top_bar() -> void:
-	var bar := UiKit.panel(self, Rect2(12, 12, 1056, 132), "ui_topbar")
-	bar.z_index = 2
-	var avatar := AvatarView.new()
-	avatar.position = Vector2(26, 20)
-	avatar.size = Vector2(110, 110)
-	avatar.z_index = 3
-	add_child(avatar)
-	_name_label = UiKit.label(self, "", Rect2(146, 22, 260, 50), 34)
-	_level_label = UiKit.label(self, "", Rect2(146, 72, 260, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
-	_mode_label = UiKit.label(self, "", Rect2(146, 108, 300, 30), 18, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
-	for l in [_name_label, _level_label, _mode_label]:
-		l.z_index = 3
-	# 資源：體力（下面一行顯示回復倒數）、金幣、寶石、挑戰券
-	_energy_label = _resource(420, 22, "icon_energy", UiKit.COLOR_ENERGY)
-	_energy_timer = UiKit.label(self, "", Rect2(466, 70, 170, 30), 18, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+	var xs := [36.0, 380.0, 724.0]
+	_energy_label = _resource(xs[0], "icon_energy", UiKit.COLOR_ENERGY, "TopEnergy", open_energy)
+	_gold_label = _resource(xs[1], "icon_gold", UiKit.COLOR_GOLD, "TopGold", open_shop.bind("deals"))
+	_gem_label = _resource(xs[2], "icon_gem", UiKit.COLOR_GEM, "TopGems", open_shop.bind("topup"))
+	_energy_timer = UiKit.label(self, "", Rect2(xs[0] + 40, PILL_Y + PILL_H + 2, PILL_W - 40, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.85))
+	_energy_timer.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_energy_timer.add_theme_constant_override("outline_size", 6)
 	_energy_timer.z_index = 3
-	# 點體力那一塊打開「補充體力」
-	var eb := Button.new()
-	eb.flat = true
-	eb.position = Vector2(410, 16)
-	eb.size = Vector2(220, 80)
-	eb.z_index = 3
-	eb.focus_mode = Control.FOCUS_NONE
-	eb.pressed.connect(open_energy)
-	add_child(eb)
-	_gold_label = _resource(640, 22, "icon_gold", UiKit.COLOR_GOLD)
-	_gem_label = _resource(640, 78, "icon_gem", UiKit.COLOR_GEM)
-	_ticket_label = _resource(420, 96, "icon_ticket", UiKit.COLOR_TICKET)
-	var settings := UiKit.button(self, I18n.t("lobby.settings"), Rect2(890, 26, 160, 104), 28, "secondary")
-	settings.z_index = 3
-	settings.pressed.connect(open_settings)
 
 
-func _resource(x: float, y: float, icon_id: String, color: Color) -> Label:
-	var ic := UiKit.icon(self, icon_id, Rect2(x, y, 44, 44))
-	ic.z_index = 3
-	var l := UiKit.label(self, "", Rect2(x + 48, y, 190, 46), 30, HORIZONTAL_ALIGNMENT_LEFT, color)
-	l.z_index = 3
+## 一個資源膠囊：整塊可以點（體力打開補充體力、金幣和鑽石打開商店）。
+func _resource(x: float, icon_id: String, color: Color, node_name: String, on_press: Callable) -> Label:
+	var b := Button.new()
+	b.name = node_name
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	for st in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.position = Vector2(x, PILL_Y)
+	b.size = Vector2(PILL_W, PILL_H)
+	b.z_index = 3
+	add_child(b)
+	var pill := Panel.new()
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.14, 0.86)
+	sb.border_color = Color(0.0, 0.0, 0.0, 0.9)
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(int(PILL_H * 0.5))
+	sb.shadow_color = Color(0, 0, 0, 0.35)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0, 4)
+	pill.add_theme_stylebox_override("panel", sb)
+	pill.position = Vector2(26, 6)
+	pill.size = Vector2(PILL_W - 26, PILL_H - 12)
+	b.add_child(pill)
+	UiKit.icon(b, icon_id, Rect2(-6, -4, 80, 80))
+	var l := UiKit.label(b, "", Rect2(76, 6, PILL_W - 76 - 62, PILL_H - 12), 32, HORIZONTAL_ALIGNMENT_CENTER, color)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("outline_size", 8)
+	var plus := PlusBadge.new()
+	plus.position = Vector2(PILL_W - 60, 9)
+	plus.size = Vector2(54, 54)
+	b.add_child(plus)
+	b.pressed.connect(on_press)
+	b.button_down.connect(func() -> void: b.scale = Vector2(0.96, 0.96))
+	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
+	b.pivot_offset = b.size * 0.5
 	return l
 
 
@@ -164,12 +178,8 @@ func show_tab(id: String) -> void:
 func refresh() -> void:
 	if not is_inside_tree():
 		return
-	_name_label.text = PlayerData.nickname()
-	_level_label.text = I18n.t("lobby.commander_level", {"n": PlayerData.turret_level()})
-	_mode_label.text = AccountService.status_text()
 	_gold_label.text = Art.format_number(PlayerData.gold())
 	_gem_label.text = Art.format_number(PlayerData.gems())
-	_ticket_label.text = Art.format_number(PlayerData.tickets())
 	_refresh_energy()
 	_refresh_badges()
 	if _page and is_instance_valid(_page):
@@ -310,6 +320,8 @@ func open_settings() -> void:
 	del.pressed.connect(_confirm_delete.bind(1))
 	var logout := UiKit.button(_sheet, I18n.t("lobby.logout"), Rect2(80, 1430, 920, 80), 28, "secondary")
 	logout.pressed.connect(_on_logout)
+	# 0.12.2：暱稱、指揮官等級、連線狀態原本在大廳頂部，移到這裡
+	UiKit.label(_sheet, "%s · %s · %s" % [PlayerData.nickname(), I18n.t("lobby.commander_level", {"n": PlayerData.turret_level()}), AccountService.status_text()], Rect2(80, 1560, 920, 50), 24, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.6), true)
 	UiKit.label(_sheet, I18n.t("app.version", {"version": GameConfig.VERSION}), Rect2(80, 1620, 920, 50), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.4))
 
 
@@ -410,6 +422,16 @@ func handle_back() -> void:
 
 
 ## 補充體力：說明回復速度，用寶石買體力（每天有次數），或去商城買體力包。
+## 打開商店的某個子分頁（頂部金幣、鑽石的＋）。
+func open_shop(sub: String) -> void:
+	if busy:
+		return
+	show_tab("shop")
+	if _page and "sub" in _page:
+		_page.sub = sub
+		_page.refresh()
+
+
 func open_energy() -> void:
 	var sheet := make_sheet(I18n.t("energy.title"))
 	var c: Dictionary = Balance.config()["energy"]
