@@ -77,7 +77,7 @@ func build() -> void:
 	banner.add_theme_stylebox_override("panel", sb)
 	add_child(banner)
 	UiKit.place(banner, self, BANNER)
-	_title = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 8, BANNER.size.x - 40, 66), 48, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.9, 0.55))
+	_title = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 8, BANNER.size.x - 40, 66), 50, HORIZONTAL_ALIGNMENT_CENTER)
 	_sub = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 74, BANNER.size.x - 40, 34), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.8))
 	var pill := Panel.new()
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -112,9 +112,9 @@ func build() -> void:
 	bob.tween_property(_big, "position:y", BIG_Y, 1.1).set_trans(Tween.TRANS_SINE)
 	_big_name = UiKit.label(self, "", Rect2(190, BIG_Y + BIG_SIZE - 14, 700, 48), 36, HORIZONTAL_ALIGNMENT_CENTER)
 	_big_desc = UiKit.label(self, "", Rect2(150, BIG_Y + BIG_SIZE + 34, 780, 30), 21, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0))
-	for l in [_big_name, _big_desc]:
-		l.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
-		l.add_theme_constant_override("outline_size", 10)
+	UiKit.style_title(_big_name, 40)
+	_big_desc.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08))
+	_big_desc.add_theme_constant_override("outline_size", 10)
 	# 指揮官（中）和兩隻寵物（左右）同一排；兩側箭頭換關
 	_stage_view = StageView.new()
 	_stage_view.position = Vector2(250, ROW_Y)
@@ -202,7 +202,7 @@ func refresh() -> void:
 		state = I18n.t("stage.boss") + "  " + state
 	elif bool(p["checkpoint"]):
 		state = I18n.t("stage.checkpoint") + "  " + state
-	_sub.text = I18n.t("difficulty." + difficulty) + "  ·  " + I18n.t("stage.chapter_short", {"n": Balance.chapter(stage)}) + "  ·  " + I18n.t("biome." + Meta.biome(stage)) + "  ·  " + state
+	_sub.text = I18n.t("difficulty." + difficulty) + "  ·  " + I18n.t("stage.chapter_short", {"n": Balance.chapter(stage)}) + "  ·  " + state
 	_draw_monsters(p)
 	# 最高生存進度、進度寶箱（只有普通難度）
 	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
@@ -256,14 +256,13 @@ func _draw_big(p: Dictionary) -> void:
 	var kind := "boss" if (p["kinds"] as Array).has("boss") else "normal"
 	var th := Balance.monster_theme(stage, kind)
 	var key := "%s:%s:%d" % [kind, th["id"], stage if kind == "normal" else 0]
-	var tag := I18n.t("home.big_boss" if kind == "boss" else "home.big_main")
-	_big_name.text = tag + "　" + I18n.t(Balance.monster_name_key(stage, kind))
+	# 0.11.2：REN 不要「本關主角」字樣，只寫名字（關主用金色）
+	_big_name.text = I18n.t(Balance.monster_name_key(stage, kind))
 	_big_name.add_theme_color_override("font_color", Color(1.0, 0.82, 0.3) if kind == "boss" else Color.WHITE)
 	_big_desc.text = I18n.t("monster.%s.desc" % th["id"]) if String(th["id"]) != "" else ""
 	_glow.color = Color(1.0, 0.75, 0.3) if kind == "boss" else Color(0.55, 0.85, 1.0)
 	_glow.rays = kind == "boss"
 	_glow.strength = 0.8 if kind == "boss" else 0.5
-	key += ":%d" % (p["kinds"] as Array).count(kind)
 	if key == _big_key:
 		return
 	_big_key = key
@@ -275,14 +274,6 @@ func _draw_big(p: Dictionary) -> void:
 	icon.position = Vector2((BIG_SIZE - BIG_ART) * 0.5, (BIG_SIZE - BIG_ART) * 0.5 - 10.0)
 	icon.size = Vector2(BIG_ART, BIG_ART)
 	_big.add_child(icon)
-	# 怪物圖身體中間有一塊比較暗的區域（戰鬥中放血量數字用）；首頁大圖在那裡放這關有幾隻，和戰鬥中的樣子一致
-	if kind == "boss":
-		return
-	var n := (p["kinds"] as Array).count(kind)
-	var cnt := UiKit.label(_big, "×" + str(n), Rect2(0, icon.position.y + BIG_ART * 0.615 - 40.0, BIG_SIZE, 80), 64, HORIZONTAL_ALIGNMENT_CENTER)
-	cnt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	cnt.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.12))
-	cnt.add_theme_constant_override("outline_size", 10)
 
 
 static func _kind_counts(p: Dictionary) -> Array:
@@ -319,8 +310,6 @@ func _draw_monsters(p: Dictionary) -> void:
 		icon.position = Vector2(x + 4, 2)
 		icon.size = Vector2(64, 64)
 		_monsters.add_child(icon)
-		var l := UiKit.label(_monsters, "×" + str(int(kc[1])), Rect2(x + 26, 44, 56, 30), 20, HORIZONTAL_ALIGNMENT_RIGHT)
-		l.add_theme_constant_override("outline_size", 8)
 		x += 82.0
 	for m in p["mechanics"]:
 		var t := I18n.t("mechanic.%s.name" % m)
@@ -345,7 +334,7 @@ func _open_details() -> void:
 	var p := Balance.stage_params(stage, difficulty)
 	var sheet: Control = lobby.make_sheet(I18n.t("stage.title", {"n": stage}))
 	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
-	UiKit.label(sheet, I18n.t("stage.chapter", {"n": Balance.chapter(stage), "boss": boss_name}) + "  ·  " + I18n.t("biome." + Meta.biome(stage)), Rect2(40, 262, 1000, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.6))
+	UiKit.label(sheet, I18n.t("stage.chapter", {"n": Balance.chapter(stage), "boss": boss_name}), Rect2(40, 262, 1000, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.6))
 	var y := 330.0
 	for kc in _kind_counts(p):
 		var k := String(kc[0])
@@ -357,7 +346,7 @@ func _open_details() -> void:
 		icon.size = Vector2(118, 118)
 		row.add_child(icon)
 		var gold: bool = k == "chest" or k == "boss"
-		UiKit.label(row, I18n.t(Balance.monster_name_key(stage, k)) + "  ×" + str(int(kc[1])), Rect2(150, 12, 790, 50), 34, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
+		UiKit.label(row, I18n.t(Balance.monster_name_key(stage, k)), Rect2(150, 12, 790, 50), 34, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
 		var th := Balance.monster_theme(stage, k)
 		var desc := I18n.t("monster.trait." + k)
 		if k in ["normal", "boss"] and String(th["id"]) != "":
@@ -442,9 +431,7 @@ func _fill_stage_list(sheet: Control, top: int, per: int, pages: int) -> void:
 		var cleared := PlayerData.is_cleared(s, difficulty)
 		var b := UiKit.button(box, "", Rect2(40, y, 1000, 120), 30, "selected" if s == stage else "secondary")
 		UiKit.label(b, I18n.t("stage.title", {"n": s}), Rect2(24, 8, 300, 60), 40, HORIZONTAL_ALIGNMENT_LEFT, UiKit.difficulty_color(difficulty))
-		var tag := I18n.t("biome." + Meta.biome(s))
-		if bool(p["boss"]):
-			tag += "  " + I18n.t("stage.boss")
+		var tag := I18n.t("stage.boss") if bool(p["boss"]) else ""
 		UiKit.label(b, tag, Rect2(24, 66, 400, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
 		var best := int(PlayerData.profile.get("stage_best", {}).get(str(s), 0))
 		var state := I18n.t("lobby.stage_cleared") if cleared else (I18n.t("home.best", {"n": best}) if best > 0 else I18n.t("lobby.stage_new"))

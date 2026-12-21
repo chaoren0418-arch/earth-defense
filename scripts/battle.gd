@@ -103,7 +103,6 @@ func _ready() -> void:
 	hud.resume_requested.connect(_on_resume)
 	if raid.is_empty() and challenge.is_empty() and GameFlow.battle_mode != "dungeon" and GameFlow.battle_mode != "hall":
 		chain.theme_stage = stage
-	chain.end_mark_text = I18n.t("battle.end_mark")
 	chain.start(params)
 	# 武器等級夠高：開場就自帶 1 級專屬卡（啟用專長加成）
 	if player.starts_with_signature():

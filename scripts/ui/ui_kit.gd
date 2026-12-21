@@ -45,6 +45,49 @@ static func is_rtl() -> bool:
 	return n != null and n.is_rtl()
 
 
+## 0.11.2 標題字效（REN：字體要有特色）：粗黑體、深色粗描邊、往下的立體陰影，gradient 是 "gold"（標題，白→金）、
+## "soft"（大按鈕，白→奶油）或 ""（不加漸層）。漸層只染字本體（見 title_gradient.gdshader）。
+const TITLE_GRADIENTS := {
+	"gold": [Color(1.0, 0.99, 0.82), Color(1.0, 0.7, 0.16)],
+	"soft": [Color(1.0, 1.0, 1.0), Color(1.0, 0.9, 0.66)],
+}
+static var _grad_shader: Shader
+
+
+static func style_title(l: Label, font_size: int, gradient := "") -> void:
+	var n := i18n()
+	if n and n.has_method("title_font"):
+		l.add_theme_font_override("font", n.title_font())
+	var outline := clampi(int(font_size * 0.22), 6, 16)
+	l.add_theme_constant_override("outline_size", outline)
+	l.add_theme_color_override("font_outline_color", Color(0.12, 0.06, 0.04, 0.95))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
+	l.add_theme_constant_override("shadow_offset_y", clampi(int(font_size * 0.09), 2, 6))
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_outline_size", outline)
+	if gradient == "" or not TITLE_GRADIENTS.has(gradient):
+		return
+	if _grad_shader == null:
+		_grad_shader = load("res://scripts/ui/title_gradient.gdshader")
+	var m := ShaderMaterial.new()
+	m.shader = _grad_shader
+	m.set_shader_parameter("top_color", TITLE_GRADIENTS[gradient][0])
+	m.set_shader_parameter("bottom_color", TITLE_GRADIENTS[gradient][1])
+	l.material = m
+	_fit_gradient(l)
+	l.resized.connect(_fit_gradient.bind(l))
+
+
+static func _fit_gradient(l: Label) -> void:
+	var m := l.material as ShaderMaterial
+	if m:
+		var h := maxf(1.0, l.size.y)
+		var fs := float(l.get_theme_font_size("font_size"))
+		m.set_shader_parameter("height", h)
+		# 字只佔中間一條：漸層從字的上緣到下緣
+		m.set_shader_parameter("top_pad", clampf((h - fs * 1.1) * 0.5 / h, 0.0, 0.45))
+
+
 ## 右到左時把矩形在父節點內左右鏡像。
 static func place(control: Control, parent: Node, rect: Rect2) -> void:
 	var r := rect
@@ -78,10 +121,8 @@ static func label(parent: Node, text: String, rect: Rect2, font_size: int,
 	l.add_theme_constant_override("outline_size", 8 if font_size < 40 else 12)
 	l.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.1, 0.9))
 	if font_size >= 40:
-		# 標題和大按鈕：加一點陰影，比較立體
-		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
-		l.add_theme_constant_override("shadow_offset_y", 4)
-		l.add_theme_constant_override("shadow_offset_x", 0)
+		# 標題：粗體字＋粗描邊＋往下的立體陰影＋上下漸層（白色字才會套漸層，有指定顏色的保留原色）
+		style_title(l, font_size, "gold" if color == Color.WHITE else "")
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -107,6 +148,8 @@ static func button(parent: Node, text: String, rect: Rect2, font_size := 48, sty
 	place(b, parent, rect)
 	var l := label(b, text, Rect2(16, 8, rect.size.x - 32, rect.size.y - 16), font_size, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
 	l.name = "Text"
+	# 按鈕字：一律用粗體字＋描邊＋陰影，大按鈕帶淡淡的白到奶油色漸層
+	style_title(l, font_size, "soft" if font_size >= 34 else "")
 	return b
 
 

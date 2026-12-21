@@ -29,6 +29,8 @@ var pseudo := false
 
 var _loaded_packs: Dictionary = {}
 var _font: FontFile
+## 標題、按鈕用的粗體（0.11.2：昭源黑體 Black 裁切版，只有繁中；缺字退回 _font）
+var _title_font: Font
 
 
 func _ready() -> void:
@@ -312,13 +314,26 @@ func _rebuild_font() -> void:
 	var project_theme := ThemeDB.get_project_theme()
 	if project_theme:
 		project_theme.default_font = _font
+	# 標題字：繁中用粗黑體（字少，缺的字退回圓體）；其他語系先用同一套字
+	var title := load(TITLE_FONT) as FontFile if pack == "hant" and ResourceLoader.exists(TITLE_FONT) else null
+	if title:
+		var tf := title.duplicate() as FontFile
+		tf.fallbacks = [_font] as Array[Font]
+		_title_font = tf
+	else:
+		_title_font = _font
 
 
 const UI_FONT := "res://i18n/fonts/ui_rounded.woff2"
+const TITLE_FONT := "res://i18n/fonts/ui_title.woff2"
 
 
 func font() -> Font:
 	return _font
+
+
+func title_font() -> Font:
+	return _title_font if _title_font else _font
 
 
 # --- 設定存檔 ---
