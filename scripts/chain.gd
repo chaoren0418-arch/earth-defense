@@ -279,8 +279,6 @@ func is_surging() -> bool:
 ## 一條路線有好幾百個點，手機上會變成好幾百次繪圖呼叫。
 var _track_lines: Array[Line2D] = []
 var _deco: Node2D
-## 終點標記的字（戰鬥場景設定；測試裡沒有翻譯模組時留空就不畫字）
-var end_mark_text := ""
 
 
 func _build_track_lines() -> void:
@@ -294,13 +292,6 @@ func _build_track_lines() -> void:
 	_deco.name = "Deco"
 	_deco.draw.connect(_draw_deco)
 	add_child(_deco)
-	for t in tracks:
-		if end_mark_text == "":
-			break
-		var lx := clampf(t.end_point.x - 90.0, 0.0, GameConfig.SCREEN_SIZE.x - 180.0)
-		var l := UiKit.label(_deco, end_mark_text, Rect2(Vector2(lx, t.end_point.y - 104.0), Vector2(180, 40)), 24, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.55, 0.5))
-		l.add_theme_color_override("font_outline_color", Color(0.1, 0, 0))
-		l.add_theme_constant_override("outline_size", 6)
 
 
 ## 所有怪物的血量數字畫在這一層（在怪物上面），合併繪圖呼叫。
@@ -443,16 +434,7 @@ func _draw() -> void:
 func _draw_deco() -> void:
 	if tracks.is_empty():
 		return
-	for t in tracks:
-		# 終點：怪物走到這裡就輸（0.11.1：路線藏起來以後只剩一個紅圈看不懂，改成有驚嘆號和「終點」字樣的警示標記）
-		var e: Vector2 = t.end_point
-		_deco.draw_circle(e, 58.0, Color(1.0, 0.2, 0.2, 0.22))
-		for i in 12:
-			var a0 := i * TAU / 12.0
-			_deco.draw_arc(e, 58.0, a0, a0 + TAU / 24.0, 6, Color(1.0, 0.4, 0.35, 0.95), 5.0)
-		_deco.draw_circle(e, 30.0, Color(0.85, 0.12, 0.12, 0.9))
-		_deco.draw_rect(Rect2(e + Vector2(-5, -20), Vector2(10, 26)), Color.WHITE)
-		_deco.draw_circle(e + Vector2(0, 15), 5.5, Color.WHITE)
+	# 0.11.2：REN 不要終點的標記和說明（防線本身就是終點），終點不再畫東西
 	# 岩石（佔位圖形，現階段不請美術畫）
 	for r in rocks:
 		var c := Vector2(r.x, r.y)
