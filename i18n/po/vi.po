@@ -1260,6 +1260,70 @@ msgstr "Đang tải gói ngôn ngữ…"
 msgid "language.title"
 msgstr "Chọn ngôn ngữ"
 
+#. 讀取畫面的小提示
+msgid "loading.tip.1"
+msgstr "怪物鏈的頭碰到最下面的防線就輸了，先打最靠近的那一條。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.10"
+msgstr "困難和地獄難度拿到的寶石和碎片比較多。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.11"
+msgstr "副本每天可以打 2 次，拿金幣、碎片、寵物蛋和裝備。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.12"
+msgstr "戰鬥中可以切換 1、2、3 倍速。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.13"
+msgstr "每日任務全部完成可以拿稀有寶箱。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.14"
+msgstr "還沒擁有的武器，碎片集滿就會自動得到。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.2"
+msgstr "打掉發光的寶箱怪可以三選一，卡片只強化那一把武器。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.3"
+msgstr "帶三把武器上陣時，可以把卡集中給主武器，讓它特別強。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.4"
+msgstr "刀劍和長兵只打得到前方一段距離，但傷害比較高、還會穿透。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.5"
+msgstr "同一把武器的專屬卡選滿 3 次會覺醒，專長變得更強。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.6"
+msgstr "武器升到 Lv5 以後，三選一才會出現那把武器的專屬卡。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.7"
+msgstr "寵物會跟著指揮官自動攻擊，不用操作。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.8"
+msgstr "每 40 關多一隻寶箱怪，最多 8 隻。"
+
+#. 讀取畫面的小提示
+msgid "loading.tip.9"
+msgstr "打不過的時候，到「角色」用金幣升級攻擊，或幫武器升級。"
+
+#. 讀取畫面：回大廳
+msgid "loading.to_lobby"
+msgstr "回到基地中…"
+
+#. 讀取畫面：回登入畫面
+msgid "loading.to_login"
+msgstr "回到登入畫面…"
+
 msgid "lobby.backpack"
 msgstr "Túi đồ"
 

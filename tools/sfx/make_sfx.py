@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import random
 import struct
+import sys
 import wave
 from pathlib import Path
 
@@ -92,6 +93,15 @@ SOUNDS = {
     "shot_singularity": lambda: tone(300, 900, 0.3, "sine", 0.5, vibrato=0.1, curve=1.5),
     "shot_orbital": lambda: mix(tone(80, 80, 0.6, "saw", 0.35, curve=1.2), tone(1800, 1200, 0.5, "sine", 0.2, curve=1.2)),
     # 命中與擊破
+    # 0.12.4：刀類武器原本設定了 shot_blade 卻沒有這個檔（8 把刀砍下去沒聲音）；聖光法杖補一個光束聲
+    "shot_blade": lambda: mix(lowpass(tone(1800, 500, 0.14, "sine", 0.35, noise=0.9, curve=2.2, seed=21), 0.45), tone(2400, 1600, 0.06, "tri", 0.2)),
+    "shot_laser": lambda: mix(tone(1600, 1900, 0.22, "sine", 0.3, vibrato=0.03, curve=1.4), tone(800, 950, 0.22, "tri", 0.2, curve=1.4)),
+    # 0.12.4：寵物放技能的聲音（依屬性，音量比武器小）
+    "pet_fire": lambda: lowpass(tone(500, 180, 0.16, "sine", 0.5, noise=0.6, curve=1.8, seed=22), 0.3),
+    "pet_thunder": lambda: tone(2600, 900, 0.12, "square", 0.22, noise=0.5, seed=23),
+    "pet_ice": lambda: seq(tone(2800, 2800, 0.04, "tri", 0.3), tone(3500, 3200, 0.08, "tri", 0.25)),
+    "pet_earth": lambda: lowpass(tone(220, 120, 0.12, "sine", 0.6, noise=0.5, seed=24), 0.25),
+    "pet_wind": lambda: lowpass(tone(900, 1400, 0.16, "sine", 0.2, noise=0.8, curve=1.5, seed=25), 0.5),
     "hit": lambda: lowpass(tone(400, 200, 0.05, "sine", 0.5, noise=0.6, seed=8), 0.5),
     "hit_crit": lambda: mix(tone(1600, 2400, 0.09, "square", 0.3), tone(400, 200, 0.06, "sine", 0.4, noise=0.5, seed=9)),
     "hit_rock": lambda: lowpass(tone(300, 260, 0.06, "sine", 0.4, noise=0.9, seed=10), 0.15),
@@ -117,7 +127,11 @@ SOUNDS = {
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    # 可以只產生指定的音效：python3 tools/sfx/make_sfx.py shot_blade pet_fire
+    only = set(sys.argv[1:])
     for name, make in SOUNDS.items():
+        if only and name not in only:
+            continue
         save(name, make())
     print(f"wrote {len(SOUNDS)} sounds to {OUT}")
 

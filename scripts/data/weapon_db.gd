@@ -332,7 +332,7 @@ const WEAPONS := {
 		"pattern": "laser", "damage_type": "energy",
 		"damage": 9.0, "interval": 0.1, "shots": 1, "spread_deg": 0.0, "pierce": -1,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
-		"bullet_art": "", "shape": 7, "color": Color(1.0, 0.35, 0.45), "sfx": "",
+		"bullet_art": "", "shape": 7, "color": Color(1.0, 0.35, 0.45), "sfx": "shot_laser",
 		# 切割：從指揮官往上的一道持續光線，光線上所有的怪都受傷（會被岩石擋）；指揮官移動，光線就跟著掃；覺醒後光線變粗
 		"special": {"id": "cutter", "width": 46.0, "width_lv": 14.0, "awaken_x": 1.6},
 	},

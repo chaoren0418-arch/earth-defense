@@ -135,4 +135,10 @@ func request_mode(kind: String, key: String) -> String:
 
 func _change(path: String) -> void:
 	get_tree().paused = false
+	# 0.12.4：換場先蓋讀取畫面（Loading 單例），讀好新場景再換過去。
+	var kind := "battle" if path == BATTLE_SCENE else ("lobby" if path == LOBBY_SCENE else "login")
+	var loading := get_node_or_null("/root/Loading")
+	if loading and not simulation:
+		loading.go(path, kind, {"stage": battle_stage, "difficulty": battle_difficulty})
+		return
 	get_tree().change_scene_to_file.call_deferred(path)

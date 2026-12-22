@@ -26,6 +26,13 @@ func _draw() -> void:
 	var k := _t / DURATION
 	var a := 1.0 - k
 	var len := size * (0.6 + 0.8 * minf(1.0, k * 3.0))
+	# 0.12.4：Muse 第三批交的月牙刀光 fx_slash 之前沒接上，現在有圖就畫圖（染一點武器顏色）
+	var tex := Art.texture("fx_slash")
+	if tex:
+		var tint := Color.WHITE.lerp(color, 0.35)
+		tint.a = a
+		draw_texture_rect(tex, Rect2(Vector2(-len, -len * 0.5), Vector2(len * 2.0, len)), false, tint)
+		return
 	var c := color
 	c.a = a
 	# 一道細長的菱形光帶，中間白、外圈帶武器顏色

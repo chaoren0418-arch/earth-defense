@@ -61,6 +61,12 @@ func _wait_scene(scene_name: String, prev = null, max_frames := 900) -> Node:
 	for i in max_frames:
 		await process_frame
 		if current_scene and current_scene.name == scene_name and (prev == null or not is_instance_valid(prev) or current_scene != prev):
+			# 0.12.4：換場有讀取畫面，等它淡出再繼續（截圖不會拍到讀取畫面）
+			var loading := root.get_node_or_null("Loading")
+			for k in 120:
+				if loading == null or not loading.busy:
+					break
+				await process_frame
 			await process_frame
 			return current_scene
 	return null
@@ -344,6 +350,11 @@ func _new_player() -> void:
 	var w1 := Balance.reward_weapon(1)
 	var shards_b: int = pd.weapon_shards(w1)
 	await tap(T("lobby.start"), "點「出擊」")
+	# 0.12.4：出擊後先出現讀取畫面（關卡名稱、章節關主、進度條、小提示）
+	var loading_node := root.get_node_or_null("Loading")
+	await _frames(12)
+	check(loading_node != null and loading_node.busy, "出擊後出現讀取畫面")
+	await screen("loading_battle", "讀取畫面（大廳 → 戰鬥）")
 	var battle := await _wait_scene("Battle", null, 1200)
 	check(battle != null, "進到戰鬥畫面")
 	await _frames(20)
