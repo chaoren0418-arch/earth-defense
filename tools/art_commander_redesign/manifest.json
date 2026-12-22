@@ -1,0 +1,132 @@
+{
+  "batch": "art_commander_redesign",
+  "note": "A traveler swordsman replaces tech commander entirely. Decode each .b64 (strip whitespace) to file path, verify sha256. Skeleton parts are WebP lossless, 512x512 transparent, same coordinates.",
+  "files": [
+    {
+      "file": "action_commander_sheet.webp",
+      "b64": "action_commander_sheet.webp.b64",
+      "bytes": 223278,
+      "sha256": "06d9d395960bd333d73736a4918c26ec8b1acd2c6a157da1c7bad11fdd99734b",
+      "width": 1920,
+      "height": 384
+    },
+    {
+      "file": "app_icon.webp",
+      "b64": "app_icon.webp.b64",
+      "bytes": 275692,
+      "sha256": "17fa4eb648ae893df9a3697f53095119d3b7738079962bc11e6fa0317eb23d9f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "app_icon_fg.webp",
+      "b64": "app_icon_fg.webp.b64",
+      "bytes": 30540,
+      "sha256": "78c9eabb12f913638dfc1fdee7661c15d94055779c9f114a8c65e61811c28f80",
+      "width": 432,
+      "height": 432
+    },
+    {
+      "file": "loading_runner.webp",
+      "b64": "loading_runner.webp.b64",
+      "bytes": 97656,
+      "sha256": "9d1d61d4dbfa3d085a5561394d48e30cba9ae19a3b3783618816fcbff5517514",
+      "width": 1024,
+      "height": 256
+    },
+    {
+      "file": "skeleton_commander.webp",
+      "b64": "skeleton_commander.webp.b64",
+      "bytes": 55824,
+      "sha256": "c705f4478039ab18c9e5e4fd2baf39cf267051358f7712707d16f3ac485e0bef",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skin_commander.webp",
+      "b64": "skin_commander.webp.b64",
+      "bytes": 61408,
+      "sha256": "aaaeb0764fe24493d6c8f96857ec2483386a014a63277aa30f55e63af362058d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skin_commander_f.webp",
+      "b64": "skin_commander_f.webp.b64",
+      "bytes": 67554,
+      "sha256": "a7fe1d98c520c528aeef542ae84e62c2a2c3a58ec453442a73d5925f64541ea0",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "strip_commander_idle_6f.webp",
+      "b64": "strip_commander_idle_6f.webp.b64",
+      "bytes": 127616,
+      "sha256": "971d27e6807771f816b3f4a91cafeac6e97e47a77d202190e88ee9b591930675",
+      "width": 1536,
+      "height": 256
+    },
+    {
+      "file": "skeleton/README_skeleton.md",
+      "b64": null,
+      "bytes": 1597,
+      "sha256": "7bb09646bbde0d1f96f3796768a2abed6e819e2f2a9c962df2c76ce17a2a76fe"
+    },
+    {
+      "file": "skeleton/commander_arm_l.webp",
+      "b64": "skeleton/commander_arm_l.webp.b64",
+      "bytes": 25930,
+      "sha256": "729a876ff8d74407dee7feb421fdaf4b423fec8d48586a8226023c64ae80b93b",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_arm_r.webp",
+      "b64": "skeleton/commander_arm_r.webp.b64",
+      "bytes": 11890,
+      "sha256": "eb2efba1ffc4b69ee2e3fdc94b9ef9776c8bd9fe7e7c97d1f7339593a9d18c6d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_body.webp",
+      "b64": "skeleton/commander_body.webp.b64",
+      "bytes": 84300,
+      "sha256": "35dfa4286c3eb3ab23f11c4846d0a4a1aeb6ae84c298b8ca7f76e1528888af70",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_head.webp",
+      "b64": "skeleton/commander_head.webp.b64",
+      "bytes": 71378,
+      "sha256": "855014101a3ec82b2429623de53d9fe15acc1155a58f2095949e86f6666279f6",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_leg_l.webp",
+      "b64": "skeleton/commander_leg_l.webp.b64",
+      "bytes": 23256,
+      "sha256": "27643e1bdc137b97e5f2544e4bdad368b1df88b7d09b6bcd985f9f8b3dbf8719",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_leg_r.webp",
+      "b64": "skeleton/commander_leg_r.webp.b64",
+      "bytes": 22288,
+      "sha256": "11e1f64f3aff3730d8b12cbb97c2e92ba093a8966329761b09729e29f18d073b",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skeleton/commander_weapon.webp",
+      "b64": "skeleton/commander_weapon.webp.b64",
+      "bytes": 10430,
+      "sha256": "fa6c64479bc4c3ae886deadc1bc2dae952b30c3e135c592548f96413bdaef05c",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}
