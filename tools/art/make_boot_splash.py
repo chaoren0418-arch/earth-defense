@@ -1,7 +1,12 @@
-"""啟動圖 assets/art/boot_splash.png（0.12.4 第二版，REN 否決了第一版程式畫的代替圖）。
-用 Muse 已交的正式美術合成：登入背景、指揮官、火焰犬、雲朵羊、霜狼王＋熔岩鏈身長龍（夾一隻寶箱怪）、指揮官擲出的飛劍。
-第三版（協調端審圖後）：光暈不再被方框切掉、鏈頭換成肚子補得最自然的霜狼（八頭蛇王補不乾淨）、拿掉亂方向的箭、羊不再壓到劍、長龍放大往上、四邊只留很薄的漸層。
-圖裡沒有文字；四邊漸漸變成 #0B1430（引擎等比縮放、空出來的地方塗這個顏色）。Muse 第九批的 boot_splash.png 到了就直接覆蓋這張。
+"""啟動圖 assets/art/boot_splash.png（0.12.4 第四版）。
+用 Muse 已交的正式美術合成：登入背景、從左上遠方盤旋到右邊出畫面的熔岩鏈身長龍（夾一隻寶箱怪）、
+指揮官（照原姿勢站著）、火焰犬、雲朵羊。不畫鏈頭：怪物圖肚子有放血量數字的暗區，補起來一看就是塗掉的。
+角色圖先清掉腳下的影子板、脫離本體的碎片和輪廓外 1px 的淺色殘邊，不加外圈光，只有腳下的橢圓影子。
+圖裡沒有文字；四邊只留很薄的漸層變成 #0B1430（引擎等比縮放、空出來的地方塗這個顏色）。
+
+第一版（程式畫的星空地球）REN 否決；第二、三版協調端審圖後退回（拼貼感、光暈方框、補過的肚子、飛劍）。
+Muse 第九批也交了 boot_splash.png，但用了 107 色調色盤（有色階）、內圈有一個顏色不同的圓角框、
+陸地像真實的美洲和非洲，所以沒有用，已請 Muse 重畫；Muse 的新圖到了、驗過再換。
 
 python3 tools/art/make_boot_splash.py assets/art assets/art/boot_splash.png"""
 import math
@@ -82,6 +87,85 @@ def fill_belly(im):
     out = a.copy()
     out[..., :3] = rgb
     return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+
+def clean_sprite(im, plate_cut=True):
+    """清掉 Muse 角色圖腳下畫的淡灰色地面影子板、脫離本體的小碎片（例如火焰犬腳邊的小火星），
+    以及輪廓外很淡的半透明殘邊。plate_cut=False 時不切腳下的淺色區（雲朵羊整隻是白的）。"""
+    a=np.asarray(im.convert('RGBA')).astype(np.int32)
+    h,w=a.shape[:2]
+    al=a[...,3].copy()
+    ys,xs=np.nonzero(al>40)
+    y0,y1=ys.min(),ys.max()
+    rgb=a[...,:3]; mx=rgb.max(-1); mn=rgb.min(-1); lum=(0.299*rgb[...,0]+0.587*rgb[...,1]+0.114*rgb[...,2])/255
+    bottom=np.zeros((h,w),bool); bottom[int(y0+(y1-y0)*0.72):,:]=True
+    plate=bottom&((mx-mn)<60)&(lum>0.55)
+    if plate_cut:
+        # 影子板：從圖外面的透明區出發，只穿過「透明或淺灰」的像素能走到的淺灰區才算（腳掌裡的淺色被描邊圍住，走不到）
+        passable = (al < 60) | plate
+        reach = np.zeros((h, w), bool)
+        q = deque()
+        for y in range(h):
+            for x in (0, w - 1):
+                if passable[y, x] and not reach[y, x]:
+                    reach[y, x] = True
+                    q.append((y, x))
+        for x in range(w):
+            for y in (0, h - 1):
+                if passable[y, x] and not reach[y, x]:
+                    reach[y, x] = True
+                    q.append((y, x))
+        while q:
+            cy, cx = q.popleft()
+            for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if 0 <= ny < h and 0 <= nx < w and passable[ny, nx] and not reach[ny, nx]:
+                    reach[ny, nx] = True
+                    q.append((ny, nx))
+        al[plate & reach] = 0
+    # keep only the biggest connected piece (drop embers/specks)
+    solid=al>60
+    seen=np.zeros_like(solid); comps=[]
+    for y in range(h):
+        for x in range(w):
+            if solid[y,x] and not seen[y,x]:
+                q=deque([(y,x)]);seen[y,x]=True;c=[]
+                while q:
+                    cy,cx=q.popleft();c.append((cy,cx))
+                    for ny,nx in ((cy+1,cx),(cy-1,cx),(cy,cx+1),(cy,cx-1)):
+                        if 0<=ny<h and 0<=nx<w and solid[ny,nx] and not seen[ny,nx]:
+                            seen[ny,nx]=True;q.append((ny,nx))
+                comps.append(c)
+    comps.sort(key=len,reverse=True)
+    keep=np.zeros((h,w),np.uint8)
+    for c in comps[:1]:
+        for y,x in c: keep[y,x]=255
+    keep=np.asarray(Image.fromarray(keep).filter(ImageFilter.MaxFilter(5)))>0
+    al[~keep]=0
+    al[al<70]=0
+    # 輪廓縫隙漏出的白底（例如火焰犬脖子和耳朵之間）：很白、面積小、而且緊貼透明區的色塊改成透明
+    white = (rgb.min(-1) > 225) & (al > 0)
+    near_clear = np.asarray(Image.fromarray(((al < 60) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
+    seen = np.zeros_like(white)
+    for y in range(h):
+        for x in range(w):
+            if white[y, x] and not seen[y, x]:
+                q = deque([(y, x)])
+                seen[y, x] = True
+                c = []
+                while q:
+                    cy, cx = q.popleft()
+                    c.append((cy, cx))
+                    for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                        if 0 <= ny < h and 0 <= nx < w and white[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            q.append((ny, nx))
+                if len(c) < 200 and any(near_clear[cy, cx] for cy, cx in c):
+                    for cy, cx in c:
+                        al[cy, cx] = 0
+    # 去白邊：原圖輪廓最外一圈常是去背留下的淺色殘邊，alpha 往內收 1px
+    al = np.minimum(al, np.asarray(Image.fromarray(al.astype(np.uint8)).filter(ImageFilter.MinFilter(3))).astype(np.int32))
+    out=a.copy(); out[...,3]=al
+    return Image.fromarray(out.astype(np.uint8),'RGBA')
 
 
 def scaled(im, h=None, w=None):
@@ -193,20 +277,15 @@ def main():
         d.ellipse((930 - r, 180 - r, 930 + r, 180 + r), fill=(255, 244, 210, al))
     canvas.alpha_composite(sun.filter(ImageFilter.GaussianBlur(60)))
 
-    # 主角長龍：熔岩鏈身從右上天空遠處盤旋過來、越近越大，中間夾一隻寶箱怪，鏈頭是八頭蛇王
-    main_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    seg_lava = load(SEG)
+    # 怪物長龍：熔岩鏈身從左上遠方的天空盤旋過來，越近越大，從右邊出畫面（鏈頭在畫面外，
+    # 不畫鏈頭：怪物圖肚子有放血量數字的暗區，在啟動圖上會像破洞），中間夾一隻寶箱怪
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    seg = load("chain_seg_salamander.webp")
     chest = load("enemy_chest.webp")
-    pts = [(1240, 230), (150, 110), (120, 720), (690, 700)]
-    head = chain(main_layer, seg_lava, pts, 0.42, 1.12, 60, chest=chest, chest_at=8)
-    glow(canvas, main_layer, 0, 0, CHAIN_GLOW, radius=20, strength=0.6)
-    canvas.alpha_composite(main_layer)
-    (hx, hy), hs, hang = head
-    # 蛇王：肚子那塊遊戲裡放血量數字的暗區，用周圍的鱗片顏色補起來，整隻完整露出
-    boss = scaled(fill_belly(load("monster_" + HEAD + ".webp")), w=680)
-    bx, by = hx - boss.width / 2 + 70, hy - boss.height / 2 - 10
-    glow(canvas, boss, bx, by, HEAD_GLOW, radius=24, strength=0.8)
-    canvas.alpha_composite(boss, (int(bx), int(by)))
+    pts = [(110, 430), (380, 170), (800, 470), (1270, 780)]
+    chain(layer, seg, pts, 0.28, 1.1, 60, chest=chest, chest_at=12)
+    glow(canvas, layer, 0, 0, (255, 120, 60), radius=20, strength=0.55)
+    canvas.alpha_composite(layer)
 
     # 地面變暗一點，讓前景角色更跳
     grad = Image.new("L", (1, H))
@@ -216,67 +295,21 @@ def main():
     dark.putalpha(grad.resize((W, H)))
     canvas.alpha_composite(dark)
 
-    # 指揮官擲出的飛劍：一把劍直直飛向狼王，後面三道同方向、越來越淡、間距越來越小的殘影
-    fx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sword = load("fx_sword.webp")
-    src = (400, 1190)
-    tgt = (bx + boss.width * 0.17, by + boss.height * 0.80)
-    ang = math.degrees(math.atan2(tgt[1] - src[1], tgt[0] - src[0]))
-    sw = sword.resize((int(sword.width * 1.6), int(sword.height * 1.6)), Image.LANCZOS)
-    # 原圖劍尖朝下；PIL 的 rotate(θ) 會讓劍尖指向畫面角度 90-θ，所以 θ = 90 - 飛行方向
-    sw = sw.rotate(90 - ang, expand=True, resample=Image.BICUBIC)
-    dd = ImageDraw.Draw(fx)
-    tip_t = 0.93
-    for k, (back, al) in enumerate(((0.0, 1.0), (0.10, 0.5), (0.18, 0.3), (0.24, 0.16))):
-        t = tip_t - back
-        px = src[0] + (tgt[0] - src[0]) * t
-        py = src[1] + (tgt[1] - src[1]) * t
-        im = sw if al >= 1.0 else sw.copy()
-        if al < 1.0:
-            im.putalpha(im.getchannel("A").point(lambda v, al=al: int(v * al)))
-        fx.alpha_composite(im, (int(px - im.width / 2), int(py - im.height / 2)))
-    # 一道白色速度線（同一條直線）
-    t0, t1 = tip_t - 0.42, tip_t - 0.06
-    p0 = (src[0] + (tgt[0] - src[0]) * t0, src[1] + (tgt[1] - src[1]) * t0)
-    p1 = (src[0] + (tgt[0] - src[0]) * t1, src[1] + (tgt[1] - src[1]) * t1)
-    trail = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    td = ImageDraw.Draw(trail)
-    for w_, al in ((26, 50), (12, 110), (4, 220)):
-        td.line((p0, p1), fill=(235, 248, 255, al), width=w_)
-    fx = Image.alpha_composite(trail.filter(ImageFilter.GaussianBlur(2)), fx)
-    # 命中點：小小的白黃星芒，在蛇王左側身上
-    hit = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    dh = ImageDraw.Draw(hit)
-    cx, cy = tgt
-    for r, al in ((34, 110), (16, 230)):
-        dh.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 245, 200, al))
-    for k in range(8):
-        an = k * math.pi / 4 + 0.3
-        L = 78 if k % 2 == 0 else 44
-        dh.polygon([(cx + math.cos(an) * L, cy + math.sin(an) * L),
-                    (cx + math.cos(an + 0.16) * 14, cy + math.sin(an + 0.16) * 14),
-                    (cx + math.cos(an - 0.16) * 14, cy + math.sin(an - 0.16) * 14)], fill=(255, 250, 225, 235))
-    fx.alpha_composite(hit.filter(ImageFilter.GaussianBlur(1.5)))
-    glow(canvas, fx, 0, 0, (170, 220, 255), radius=14, strength=0.7)
-    canvas.alpha_composite(fx)
-
-    # 前景：指揮官（左下）、火焰犬（中間）、雲朵羊（右邊、稍遠一點）
-    sheep = scaled(load("pet_cloud_sheep.webp"), h=230)
+    # 前景：指揮官（左下，照原姿勢站著）、火焰犬（中間）、雲朵羊（右邊稍遠）。
+    # 角色都不放大超過原圖太多、不加外圈光（白光會在腳下變成白邊），只有腳下的橢圓影子。
+    sheep = scaled(clean_sprite(load("pet_cloud_sheep.webp"), plate_cut=False), h=250)
     sheep = sheep.crop(sheep.getbbox())
-    shadow(canvas, 900, 1556, 90, 18, alpha=90)
-    glow(canvas, sheep, 900 - sheep.width / 2, 1560 - sheep.height, (255, 255, 255), radius=12, strength=0.4)
-    place(canvas, sheep, 900, 1560)
-    cmd = scaled(load("skin_commander.webp"), h=760)
+    shadow(canvas, 880, 1552, 95, 18, alpha=95)
+    place(canvas, sheep, 880, 1556)
+    cmd = scaled(clean_sprite(load("skin_commander.webp"), plate_cut=False), h=700)
     cmd = cmd.crop(cmd.getbbox())
     cx0, feet = 300, 1640
     shadow(canvas, cx0 + 10, feet - 8, 160, 30)
-    glow(canvas, cmd, cx0 - cmd.width / 2, feet - cmd.height, (255, 255, 230), radius=16, strength=0.55)
     place(canvas, cmd, cx0, feet)
-    dog = scaled(load("pet_flame_dog.webp"), h=300)
+    dog = scaled(clean_sprite(load("pet_flame_dog.webp")), h=300)
     dog = dog.crop(dog.getbbox())
-    dx, dfeet = 650, 1650
+    dx, dfeet = 640, 1652
     shadow(canvas, dx, dfeet - 6, 115, 22)
-    glow(canvas, dog, dx - dog.width / 2, dfeet - dog.height, (255, 170, 80), radius=14, strength=0.55)
     place(canvas, dog, dx, dfeet)
 
     # 四邊：只留很薄的一圈漸漸變成深夜藍（直式手機幾乎滿版；寬螢幕兩側、長手機上下和底色接得起來）
