@@ -1,0 +1,239 @@
+{
+  "batch": "art_batch11",
+  "count": 29,
+  "note": "Each <file>.b64 is base64 of original; decode and verify sha256/bytes. Spec headline said 34 but listed items sum to 29 (12+5+7+5); please confirm missing 5.",
+  "files": [
+    {
+      "file": "death_earth.png",
+      "sha256": "293ca3aa7441bb258185004722e691b93d1e7a21d6e602d11da416de7b442775",
+      "bytes": 195830,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "death_fire.png",
+      "sha256": "1d1e8b7fc7d6cb503d3a087192d75c98e1175bf3c43eb43bb512d30cbb0370c7",
+      "bytes": 187867,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "death_thunder.png",
+      "sha256": "ac242ae696fe7d011d5fe56c10cb1e6bba21b8e9b30c5afcced7f8ba29542968",
+      "bytes": 170796,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "death_water.png",
+      "sha256": "1b151fe53d7f2bd8c72ad0b425cd40be4cad5df7731d2921a754c1daa5c951e1",
+      "bytes": 197338,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "death_wind.png",
+      "sha256": "28855c6f0008d0a45d4b5e93caaf05d73c80debe1aa8008fec5fd8ae35a34ca9",
+      "bytes": 198726,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "hit_earth.png",
+      "sha256": "5b4361bfcc84f683f1a1553675bf80e9d3cd43bd3047cac54045fbc958643e95",
+      "bytes": 149120,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "hit_fire.png",
+      "sha256": "2e8b1f07dec2b400b517807dfed322f2c0941eb014b0b56d0313cdfa880cc9c1",
+      "bytes": 183327,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "hit_thunder.png",
+      "sha256": "6d97f9c95b594243b10b4c4d8f47922b8f14a12ae1d37438bbf68fc06a70cbf7",
+      "bytes": 208304,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "hit_water.png",
+      "sha256": "03a42aef6966375c265d9a63ebf82f19fbedf065b0c9943a9dd8d5a83e794ea5",
+      "bytes": 171856,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "hit_wind.png",
+      "sha256": "da955a0b525976ea33874faf719ddf818896226f8ac8ad46f46963cb56ca8ad3",
+      "bytes": 183956,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "status_bleed.png",
+      "sha256": "94a504dc775bb4ce73013a5bc0b23b6ec1f509119875eb2987287a371496590b",
+      "bytes": 4181,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_burn.png",
+      "sha256": "dd0ff9f17951e17b24a59ecf28ec3c98bc6151325d4c34edb3e44773f13cd65c",
+      "bytes": 5105,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_frozen.png",
+      "sha256": "fdeef6c0de253673aa95633578480f2d5da71e30231e042b2e37c5ddf8d285c4",
+      "bytes": 6335,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_mark.png",
+      "sha256": "1472384c49b22a00faeaf4087cf09d16d790ae1d8133c9b459ac1679647dc823",
+      "bytes": 5386,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_poison.png",
+      "sha256": "adad895325bea85ab424b55077c57b21d1d2af8bf16212ff3d4c8ae8df6a02c6",
+      "bytes": 5862,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_slow.png",
+      "sha256": "3876fd84c8dec067c3edb76bc2b065b2e501097d520615334c334649d9967434",
+      "bytes": 5664,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "status_stun.png",
+      "sha256": "8a151aa4590980611dc7a6956ea5ba0115f4efff9c90dad0ba989e8e936200fc",
+      "bytes": 4024,
+      "width": 64,
+      "height": 64,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_corona.png",
+      "sha256": "ac84b2428b8cb8fa14cd1df672f0ea53b6aa426e3e90e6d59d65e2a99cc896eb",
+      "bytes": 261941,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_glacier.png",
+      "sha256": "b7ab0ceb225730c19fe19cc2fa30e1a30156f46b9bd2acba911c98e5c5617636",
+      "bytes": 167305,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_icewall.png",
+      "sha256": "96888b2323be734e1ca09935bc557add9a30a3597fb9a0bab9e3b515f95ea974",
+      "bytes": 239432,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_laser.png",
+      "sha256": "767fd886b0ea099cd58c1a4599635b97b8d8c361d737fa856aaa6267e5b94aab",
+      "bytes": 84490,
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_lash.png",
+      "sha256": "81a88fa73a664e27eaf247852c5c68ce8b27955d204751f9ab2c64435abf0717",
+      "bytes": 178054,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_orbital.png",
+      "sha256": "6a501341ed079027d676d11395fd890fdf1d718b2d75b01daac1fe8ac0a9165b",
+      "bytes": 540280,
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_quickdraw.png",
+      "sha256": "4a5d686d6a73e79bcb2750c86750697c0d833739604888c756c7618f205dfa0f",
+      "bytes": 92867,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_sever.png",
+      "sha256": "b1f4756788a321663746208aa4e3b30fd8294337dce1302998cc23a8f16800bd",
+      "bytes": 265301,
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_shock.png",
+      "sha256": "ef07e17421c4a3f7ed7d8bdedb2d8aa511d8af6aef7676feda3b32006e59d37e",
+      "bytes": 190054,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_shockwave.png",
+      "sha256": "1631c77df0ab5214a5a78a786a8b7c0fcd2a81856417be7f570917006e692e1b",
+      "bytes": 188300,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_storm.png",
+      "sha256": "630d669fd7fc8ea2937eec4c8b97712b5b13719bc0fb9c1af3ea4dd8e2738e12",
+      "bytes": 334013,
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "wfx_tornado.png",
+      "sha256": "0f11cc5d7f7d663b6869cc39dec532c653654037344d3b10f7ca4e3e9c93f81e",
+      "bytes": 260875,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    }
+  ]
+}
