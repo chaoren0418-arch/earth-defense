@@ -1,0 +1,677 @@
+{
+  "batch": "art_batch12",
+  "count": 67,
+  "note": "Each <file>.b64 is base64 of original; decode and verify sha256/bytes. Backgrounds WebP q88 opaque 1080x1920; other assets delivered as WebP q92 per spec format rule (PNG or WebP q90+) to keep bundle size down. Alpha/background-removal fix version approved by user.",
+  "files": [
+    {
+      "file": "bg_dungeon_egg.webp",
+      "path": "tools/art_batch12/bg_dungeon_egg.webp.b64",
+      "sha256": "66f5aaea88f38fb82ff1ad8c87ba09119aa27b51fb43f520ccb322bf21c7e327",
+      "bytes": 236824,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "bg_dungeon_egg.webp"
+    },
+    {
+      "file": "bg_dungeon_gear.webp",
+      "path": "tools/art_batch12/bg_dungeon_gear.webp.b64",
+      "sha256": "339a26b92cdb7d9fb7d233e14544f57c6b41844ddffdde5dd02bac59c6b53793",
+      "bytes": 194392,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "bg_dungeon_gear.webp"
+    },
+    {
+      "file": "bg_dungeon_gold.webp",
+      "path": "tools/art_batch12/bg_dungeon_gold.webp.b64",
+      "sha256": "8b38802bf1d057ff16166b6613bfcc88e9d82792d3b1a52e5fd31cef6eea2dae",
+      "bytes": 211274,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "bg_dungeon_gold.webp"
+    },
+    {
+      "file": "bg_dungeon_shard.webp",
+      "path": "tools/art_batch12/bg_dungeon_shard.webp.b64",
+      "sha256": "a0900b349bf32c543493646a29d4debdc38b1ce08da1262e587835e56d7519db",
+      "bytes": 174036,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "bg_dungeon_shard.webp"
+    },
+    {
+      "file": "chest_open_common.webp",
+      "path": "tools/art_batch12/chest_open_common.webp.b64",
+      "sha256": "6cdfc8eb0b8e9b3e9e13258fee0756f3d4ae8c65102b075657071226f97acc36",
+      "bytes": 67692,
+      "width": 1536,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "chest_open_common.png"
+    },
+    {
+      "file": "chest_open_epic.webp",
+      "path": "tools/art_batch12/chest_open_epic.webp.b64",
+      "sha256": "7ec5d2160f3a64e8daea25b5a4778332f4ded1f32d25e722a81f9123bb273496",
+      "bytes": 78360,
+      "width": 1536,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "chest_open_epic.png"
+    },
+    {
+      "file": "chest_open_progress.webp",
+      "path": "tools/art_batch12/chest_open_progress.webp.b64",
+      "sha256": "150e75ce372b9bddd7fc9ba12fccab277278c7f385c2c623594bd431af593994",
+      "bytes": 70476,
+      "width": 1536,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "chest_open_progress.png"
+    },
+    {
+      "file": "chest_open_rare.webp",
+      "path": "tools/art_batch12/chest_open_rare.webp.b64",
+      "sha256": "8da94acfc807e5548c0097697d431ce4bffa7cb8a853544bb8e820b4a463f756",
+      "bytes": 72924,
+      "width": 1536,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "chest_open_rare.png"
+    },
+    {
+      "file": "dungeon_boss_egg.webp",
+      "path": "tools/art_batch12/dungeon_boss_egg.webp.b64",
+      "sha256": "09255a149b0281040369608bc670c9c0ab8730a19d66a1d3f1aa61a8d33b30b7",
+      "bytes": 39344,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "dungeon_boss_egg.png"
+    },
+    {
+      "file": "dungeon_boss_gear.webp",
+      "path": "tools/art_batch12/dungeon_boss_gear.webp.b64",
+      "sha256": "c70dc8cf53781d29c2c88b1f8a53dc0ceb160bd0150523c060dbe1872755a8d7",
+      "bytes": 52548,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "dungeon_boss_gear.png"
+    },
+    {
+      "file": "dungeon_boss_gold.webp",
+      "path": "tools/art_batch12/dungeon_boss_gold.webp.b64",
+      "sha256": "562e678df08e2b7fb116c99e8daf38679600b856f373e6fb6831d39033ce35df",
+      "bytes": 41656,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "dungeon_boss_gold.png"
+    },
+    {
+      "file": "dungeon_boss_shard.webp",
+      "path": "tools/art_batch12/dungeon_boss_shard.webp.b64",
+      "sha256": "c57a38e291121a7bbef0454eb0334920f9e9a2ad4580b0d314b029b3f055ace8",
+      "bytes": 43952,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "dungeon_boss_shard.png"
+    },
+    {
+      "file": "egg_hatch_common.webp",
+      "path": "tools/art_batch12/egg_hatch_common.webp.b64",
+      "sha256": "4afa4b854daa0d296ae131faed2c1ebb1f777d666273098879aec7a68e311e93",
+      "bytes": 65112,
+      "width": 2304,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "egg_hatch_common.png"
+    },
+    {
+      "file": "egg_hatch_rare.webp",
+      "path": "tools/art_batch12/egg_hatch_rare.webp.b64",
+      "sha256": "220e8ee9764ec2abb0419a7be0e1fb75125bb6b64a2da2925453e62b83668168",
+      "bytes": 90320,
+      "width": 2304,
+      "height": 384,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "egg_hatch_rare.png"
+    },
+    {
+      "file": "fx_button_shine.webp",
+      "path": "tools/art_batch12/fx_button_shine.webp.b64",
+      "sha256": "c6b32b7cf2922ac4c9f1e2ee7f024ebe2d9f079bc2ed3020cb92b48f3f9d5fff",
+      "bytes": 10828,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_button_shine.png"
+    },
+    {
+      "file": "fx_chest_monster_burst.webp",
+      "path": "tools/art_batch12/fx_chest_monster_burst.webp.b64",
+      "sha256": "bb9c9d362943a88c8b1ee9a891bea9d5de2190124f18de2c2c59ecebd41b4a41",
+      "bytes": 74004,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_monster_burst.png"
+    },
+    {
+      "file": "fx_chest_pillar_blue.webp",
+      "path": "tools/art_batch12/fx_chest_pillar_blue.webp.b64",
+      "sha256": "512ccf73e2fb604ede062e9cedc14bc8ab03db791ad241019268d404d4788e20",
+      "bytes": 48300,
+      "width": 320,
+      "height": 960,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_pillar_blue.png"
+    },
+    {
+      "file": "fx_chest_pillar_gold.webp",
+      "path": "tools/art_batch12/fx_chest_pillar_gold.webp.b64",
+      "sha256": "47fef0752dcf02157244c02cccc788485a078c4f4691a51c4f18336b6700ba7b",
+      "bytes": 48750,
+      "width": 320,
+      "height": 960,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_pillar_gold.png"
+    },
+    {
+      "file": "fx_chest_pillar_green.webp",
+      "path": "tools/art_batch12/fx_chest_pillar_green.webp.b64",
+      "sha256": "089233b41de84cf85985e1546579100c8f04b4128fecbdf570bb5c3fb5e264d7",
+      "bytes": 47764,
+      "width": 320,
+      "height": 960,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_pillar_green.png"
+    },
+    {
+      "file": "fx_chest_pillar_purple.webp",
+      "path": "tools/art_batch12/fx_chest_pillar_purple.webp.b64",
+      "sha256": "78fc12198fdf7a25a26ad3baeacdc1ef39760f3a8caa321f5b7da936bdfd52c3",
+      "bytes": 47286,
+      "width": 320,
+      "height": 960,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_pillar_purple.png"
+    },
+    {
+      "file": "fx_chest_pillar_red.webp",
+      "path": "tools/art_batch12/fx_chest_pillar_red.webp.b64",
+      "sha256": "6aff32ddbe180ddd39f2a9b3af58c39bd9b01a3cec22fa43b4a14f5d04ba4b41",
+      "bytes": 47618,
+      "width": 320,
+      "height": 960,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_chest_pillar_red.png"
+    },
+    {
+      "file": "fx_coin_burst.webp",
+      "path": "tools/art_batch12/fx_coin_burst.webp.b64",
+      "sha256": "117d95ac9a8adec41db72bf9ff8b4a17584e929e805f052b329b39a3a9c397d6",
+      "bytes": 65700,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_coin_burst.png"
+    },
+    {
+      "file": "fx_gem_burst.webp",
+      "path": "tools/art_batch12/fx_gem_burst.webp.b64",
+      "sha256": "817f3416731a2ac8efc680eab46e906a8d36d9398f242e34b20942d1031c5296",
+      "bytes": 51340,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_gem_burst.png"
+    },
+    {
+      "file": "fx_hatch_shell.webp",
+      "path": "tools/art_batch12/fx_hatch_shell.webp.b64",
+      "sha256": "428eed4152b59a4db4105fdb57964ccde47f01b37ab1ce960bb9e41dac6db87c",
+      "bytes": 18136,
+      "width": 512,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "fx_hatch_shell.png"
+    },
+    {
+      "file": "gacha_portal.webp",
+      "path": "tools/art_batch12/gacha_portal.webp.b64",
+      "sha256": "e5e8f2209bd3c5687f1e9cbbb7fbc37be11acc50e89a3466b64e7d0cb2df6679",
+      "bytes": 60738,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "gacha_portal.png"
+    },
+    {
+      "file": "raid_banner.webp",
+      "path": "tools/art_batch12/raid_banner.webp.b64",
+      "sha256": "6c18a7084add868b03b0d01d977914077beace188e87d9cb12a7038258116556",
+      "bytes": 35806,
+      "width": 1000,
+      "height": 240,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_banner.png"
+    },
+    {
+      "file": "raid_bg_cloud_whale.webp",
+      "path": "tools/art_batch12/raid_bg_cloud_whale.webp.b64",
+      "sha256": "67e553a4df984ca2791be923fd9eab73213256ed46864eb84f9a20ba253a4eb7",
+      "bytes": 112594,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "raid_bg_cloud_whale.webp"
+    },
+    {
+      "file": "raid_bg_drum_ape.webp",
+      "path": "tools/art_batch12/raid_bg_drum_ape.webp.b64",
+      "sha256": "cc6c1b2a84b393392c02c3235263dafc4aa584e58cee1c35090141c782088901",
+      "bytes": 113788,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "raid_bg_drum_ape.webp"
+    },
+    {
+      "file": "raid_bg_lava_centipede.webp",
+      "path": "tools/art_batch12/raid_bg_lava_centipede.webp.b64",
+      "sha256": "e317e1892820f7e6387b9355008cac914a0de3d27f3bab47af64cdacdf254e1c",
+      "bytes": 140868,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "raid_bg_lava_centipede.webp"
+    },
+    {
+      "file": "raid_bg_moss_tortoise.webp",
+      "path": "tools/art_batch12/raid_bg_moss_tortoise.webp.b64",
+      "sha256": "e118a6e2bab4eadcd79435b6c720769c8042c793c939b8ee12cb2eecc8243734",
+      "bytes": 191470,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "raid_bg_moss_tortoise.webp"
+    },
+    {
+      "file": "raid_bg_storm_roc.webp",
+      "path": "tools/art_batch12/raid_bg_storm_roc.webp.b64",
+      "sha256": "7b45dfd040d8af81863b486fb26d3b4037ba94a7c703c4275388309688e46e2e",
+      "bytes": 144990,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "raid_bg_storm_roc.webp"
+    },
+    {
+      "file": "raid_boss_cloud_whale.webp",
+      "path": "tools/art_batch12/raid_boss_cloud_whale.webp.b64",
+      "sha256": "7268aebc8b6bde227cb8d92a5c641dec3bfed102f3428b24162effb5a5e77afc",
+      "bytes": 54418,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_cloud_whale.png"
+    },
+    {
+      "file": "raid_boss_cloud_whale_p2.webp",
+      "path": "tools/art_batch12/raid_boss_cloud_whale_p2.webp.b64",
+      "sha256": "6ced50b19ae95f07263e87a804578d04426f06f14db992f5f1164698ef3cb8d6",
+      "bytes": 87002,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_cloud_whale_p2.png"
+    },
+    {
+      "file": "raid_boss_drum_ape.webp",
+      "path": "tools/art_batch12/raid_boss_drum_ape.webp.b64",
+      "sha256": "f4674700ef660ac80ff6a6924e8f6fd868d814651d79a864ed5e1f4021076dc6",
+      "bytes": 81732,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_drum_ape.png"
+    },
+    {
+      "file": "raid_boss_drum_ape_p2.webp",
+      "path": "tools/art_batch12/raid_boss_drum_ape_p2.webp.b64",
+      "sha256": "9551e8826867685fb27a21138e4c3ddb5c54d77d0bd469d1bd1c123a55e64e7f",
+      "bytes": 138350,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_drum_ape_p2.png"
+    },
+    {
+      "file": "raid_boss_lava_centipede.webp",
+      "path": "tools/art_batch12/raid_boss_lava_centipede.webp.b64",
+      "sha256": "6f396fc163733651c838ecd6b8dbfb9c34e3f2e267d500761c3061877dc531ef",
+      "bytes": 79950,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_lava_centipede.png"
+    },
+    {
+      "file": "raid_boss_lava_centipede_p2.webp",
+      "path": "tools/art_batch12/raid_boss_lava_centipede_p2.webp.b64",
+      "sha256": "d106355f32097a410674932d0e01038f9c9bbea5e080aa657731fd0808714ac8",
+      "bytes": 132610,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_lava_centipede_p2.png"
+    },
+    {
+      "file": "raid_boss_moss_tortoise.webp",
+      "path": "tools/art_batch12/raid_boss_moss_tortoise.webp.b64",
+      "sha256": "28acf729eeac303102ef6ad03cab0577cf8d5c537b3b2a5f433ba91a6884fee7",
+      "bytes": 86154,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_moss_tortoise.png"
+    },
+    {
+      "file": "raid_boss_moss_tortoise_p2.webp",
+      "path": "tools/art_batch12/raid_boss_moss_tortoise_p2.webp.b64",
+      "sha256": "f39e1c33efa572c4cee1b1bda632e493d5745e65a2bf84f9c9ed4f37c4bac1e3",
+      "bytes": 111802,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_moss_tortoise_p2.png"
+    },
+    {
+      "file": "raid_boss_storm_roc.webp",
+      "path": "tools/art_batch12/raid_boss_storm_roc.webp.b64",
+      "sha256": "7c0d19dfa08e67dabff4753e08d68f84ffd1fd498b47baf58bfca4ee1ec128ae",
+      "bytes": 88488,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_storm_roc.png"
+    },
+    {
+      "file": "raid_boss_storm_roc_p2.webp",
+      "path": "tools/art_batch12/raid_boss_storm_roc_p2.webp.b64",
+      "sha256": "5c63e0b75ed4c236a5189fdab1fc5364f76df065194d37f68e4175ef5d0a7d16",
+      "bytes": 95464,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_boss_storm_roc_p2.png"
+    },
+    {
+      "file": "raid_medal_1.webp",
+      "path": "tools/art_batch12/raid_medal_1.webp.b64",
+      "sha256": "f3dd863da44208ab11bdf986327927773bec43c5d83cb7872d589eac39db9c29",
+      "bytes": 8134,
+      "width": 160,
+      "height": 160,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_medal_1.png"
+    },
+    {
+      "file": "raid_medal_2.webp",
+      "path": "tools/art_batch12/raid_medal_2.webp.b64",
+      "sha256": "9e557add5fea59cca964cd5b82f348dc2971b71b06a6f812213b289f33bcbbe3",
+      "bytes": 7770,
+      "width": 160,
+      "height": 160,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_medal_2.png"
+    },
+    {
+      "file": "raid_medal_3.webp",
+      "path": "tools/art_batch12/raid_medal_3.webp.b64",
+      "sha256": "84b70d5b4f0d81db8ff9b720f78fcd87bea87eebf7ebcedf0e15a12309266585",
+      "bytes": 7644,
+      "width": 160,
+      "height": 160,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_medal_3.png"
+    },
+    {
+      "file": "raid_skill_cloud_whale.webp",
+      "path": "tools/art_batch12/raid_skill_cloud_whale.webp.b64",
+      "sha256": "76820a3caffa2efe925dfd0ff1ad9783b1340d19f7b0083fec806190f0366c20",
+      "bytes": 92754,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_skill_cloud_whale.png"
+    },
+    {
+      "file": "raid_skill_drum_ape.webp",
+      "path": "tools/art_batch12/raid_skill_drum_ape.webp.b64",
+      "sha256": "c19c961272ed18c5cdcef1f4ff6b7bf6e1e96f2cc28bec04db1a0c481c185d36",
+      "bytes": 118240,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_skill_drum_ape.png"
+    },
+    {
+      "file": "raid_skill_lava_centipede.webp",
+      "path": "tools/art_batch12/raid_skill_lava_centipede.webp.b64",
+      "sha256": "2649e20c4d8650e2ad2f3a55669b138cc241f6f3da4c067633c713001144671f",
+      "bytes": 116798,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_skill_lava_centipede.png"
+    },
+    {
+      "file": "raid_skill_moss_tortoise.webp",
+      "path": "tools/art_batch12/raid_skill_moss_tortoise.webp.b64",
+      "sha256": "1639104f5b32662c259cdfd1623456cb24eaec24a11f17904a0d92b6cbc43545",
+      "bytes": 102282,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_skill_moss_tortoise.png"
+    },
+    {
+      "file": "raid_skill_storm_roc.webp",
+      "path": "tools/art_batch12/raid_skill_storm_roc.webp.b64",
+      "sha256": "7d9d7103511d8b97d413769c763d9051aecfb6ef03835c30dceff33e8af91788",
+      "bytes": 117258,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "raid_skill_storm_roc.png"
+    },
+    {
+      "file": "reward_rays.webp",
+      "path": "tools/art_batch12/reward_rays.webp.b64",
+      "sha256": "60bd605355902dd6b3708e0016a843353a3c3b26ca97d030308e49b30a0bc2ee",
+      "bytes": 178152,
+      "width": 768,
+      "height": 768,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_rays.png"
+    },
+    {
+      "file": "reward_ribbon.webp",
+      "path": "tools/art_batch12/reward_ribbon.webp.b64",
+      "sha256": "481adc44d833208fee65e1261cf816bcebc41a8b5f9ebbd991d830cf37a2be70",
+      "bytes": 19210,
+      "width": 800,
+      "height": 180,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_ribbon.png"
+    },
+    {
+      "file": "reward_slot_blue.webp",
+      "path": "tools/art_batch12/reward_slot_blue.webp.b64",
+      "sha256": "9a55d6a9a17829ea16e05b2df64a4317d090652a3360b9277ede4061d51385dc",
+      "bytes": 6632,
+      "width": 220,
+      "height": 220,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_slot_blue.png"
+    },
+    {
+      "file": "reward_slot_gold.webp",
+      "path": "tools/art_batch12/reward_slot_gold.webp.b64",
+      "sha256": "4d0bb1be01e30be66073a61f2491fb7abb3d6c436c71876c4fc0a1b046c9fecd",
+      "bytes": 8398,
+      "width": 220,
+      "height": 220,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_slot_gold.png"
+    },
+    {
+      "file": "reward_slot_green.webp",
+      "path": "tools/art_batch12/reward_slot_green.webp.b64",
+      "sha256": "e956c90d754c0eba3157622882278eecd6cc726cb09ddfcd417c1995ef743601",
+      "bytes": 6300,
+      "width": 220,
+      "height": 220,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_slot_green.png"
+    },
+    {
+      "file": "reward_slot_purple.webp",
+      "path": "tools/art_batch12/reward_slot_purple.webp.b64",
+      "sha256": "b7bb06702e0df4c3683a57afbe547446eb21c5e3d3fae468cd8277a4fa46363e",
+      "bytes": 8266,
+      "width": 220,
+      "height": 220,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_slot_purple.png"
+    },
+    {
+      "file": "reward_slot_red.webp",
+      "path": "tools/art_batch12/reward_slot_red.webp.b64",
+      "sha256": "82c39d998bb41b9450fec9c2629832853ea474ad1aed0accca62dbfaa1c11f45",
+      "bytes": 6818,
+      "width": 220,
+      "height": 220,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_slot_red.png"
+    },
+    {
+      "file": "reward_sparkle.webp",
+      "path": "tools/art_batch12/reward_sparkle.webp.b64",
+      "sha256": "252898a836264c737ba5da5812a041b687516f973d894333d4324f9f5c627bba",
+      "bytes": 56620,
+      "width": 1024,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "reward_sparkle.png"
+    },
+    {
+      "file": "ui_badge_dot.webp",
+      "path": "tools/art_batch12/ui_badge_dot.webp.b64",
+      "sha256": "e14cd3cd251fff5bed4dda0f0f79b98cd9c5aaafc1d9319bc15bb5edbf6a7bab",
+      "bytes": 1934,
+      "width": 64,
+      "height": 64,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_badge_dot.png"
+    },
+    {
+      "file": "ui_button_confirm_pressed.webp",
+      "path": "tools/art_batch12/ui_button_confirm_pressed.webp.b64",
+      "sha256": "ed046aaa83d7d9c416f62bb57118c1f23ca3cb55c4d85ae75d57432b13502704",
+      "bytes": 2518,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_confirm_pressed.png"
+    },
+    {
+      "file": "ui_button_danger_pressed.webp",
+      "path": "tools/art_batch12/ui_button_danger_pressed.webp.b64",
+      "sha256": "a767a8f5de60ce30bf96098c618671a027f75dc6ab0a509619eac46eb5b8c288",
+      "bytes": 2534,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_danger_pressed.png"
+    },
+    {
+      "file": "ui_button_disabled.webp",
+      "path": "tools/art_batch12/ui_button_disabled.webp.b64",
+      "sha256": "63cb7cd186daf03b1f1c4751454d167da90ff5be864fb12cf9ba4d7bf6355016",
+      "bytes": 2162,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_disabled.png"
+    },
+    {
+      "file": "ui_button_primary_pressed.webp",
+      "path": "tools/art_batch12/ui_button_primary_pressed.webp.b64",
+      "sha256": "8b4276acbae8d74552a9f0ca1699156f44be61b7e99de6e0aaffd47532a59b78",
+      "bytes": 2512,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_primary_pressed.png"
+    },
+    {
+      "file": "ui_button_secondary_pressed.webp",
+      "path": "tools/art_batch12/ui_button_secondary_pressed.webp.b64",
+      "sha256": "2c3e9f0745f130382c098dab717f011703b5073c7158441c26b2aa68062e2b37",
+      "bytes": 2288,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_secondary_pressed.png"
+    },
+    {
+      "file": "ui_button_selected_pressed.webp",
+      "path": "tools/art_batch12/ui_button_selected_pressed.webp.b64",
+      "sha256": "8fcb9f6ff1769e93ab02f6bcfb13b51ace63ac42ee088ef2a7f891d63d488b3e",
+      "bytes": 3216,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_selected_pressed.png"
+    },
+    {
+      "file": "ui_button_yellow_pressed.webp",
+      "path": "tools/art_batch12/ui_button_yellow_pressed.webp.b64",
+      "sha256": "f53c98109fafda194a2b495e8e72349306c0e42f9437b2c15aa8ad3635eea88d",
+      "bytes": 2584,
+      "width": 256,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_button_yellow_pressed.png"
+    },
+    {
+      "file": "ui_claim_glow.webp",
+      "path": "tools/art_batch12/ui_claim_glow.webp.b64",
+      "sha256": "7dffd0eefe500239b598900117c96d7fafacc07b7b0aca475256f177da857247",
+      "bytes": 53356,
+      "width": 512,
+      "height": 256,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_claim_glow.png"
+    },
+    {
+      "file": "ui_lock.webp",
+      "path": "tools/art_batch12/ui_lock.webp.b64",
+      "sha256": "4f6ac9660f63df511fda1f2174e43bbedfb85ac9d5d6d8df993523235b5cddd2",
+      "bytes": 4706,
+      "width": 128,
+      "height": 128,
+      "format": "WEBP q92 (converted from PNG per spec format rule)",
+      "source_file": "ui_lock.png"
+    }
+  ]
+}
