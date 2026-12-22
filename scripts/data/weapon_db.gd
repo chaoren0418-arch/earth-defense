@@ -190,7 +190,7 @@ const WEAPONS := {
 	},
 	"iaido": {
 		"pattern": "instant", "damage_type": "kinetic",
-		"damage": 80.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 112.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 2, "color": Color(1.0, 1.0, 1.0), "sfx": "shot_blade",
 		# 拔刀：不用飛行，瞬間斬中最前面的幾隻怪（無視岩石）；覺醒後血量低於 15% 的一般怪直接斬殺

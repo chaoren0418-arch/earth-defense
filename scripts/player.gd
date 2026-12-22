@@ -1069,14 +1069,18 @@ func _fire_quake() -> void:
 	src["weapon"] = weapon_id
 	src["crit"] = crit
 	var dmg := main_damage * (crit_mult if crit else 1.0)
+	# 0.12.3：只推回、震暈真的有被打到的那幾條鏈。原本每次都推全部的鏈，
+	# 射速夠快時怪物鏈永遠走不進近戰範圍：打不到、也輸不了，整場卡住。
+	var hit_tracks := {}
 	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(dmg, "explosive", src)
+			hit_tracks[c.track] = true
 	var knock := float(special["knock"]) + float(special["knock_lv"]) * sig
-	for i in chain.tracks.size():
-		chain.knock_back(i, knock)
+	for i in hit_tracks:
+		chain.knock_back(int(i), knock)
 		if awakened():
-			chain.freeze(i, float(special["stun"]))
+			chain.freeze(int(i), float(special["stun"]))
 	_spawn_explosion(position + Vector2(0, -40), reach if melee else 900.0, weapon["color"], 0)
 	_swing = 0.18
 	Battle.shake_current(6.0)
@@ -1447,9 +1451,12 @@ func _fire_mine() -> void:
 	var t: Chain.Track = chain.tracks[front.track]
 	var ahead := float(special["ahead"]) * range_x
 	# 已經有地雷的位置往前再放一點，不要疊在同一格
+	# 0.12.3：最多往前推 2 格（專屬卡讓地雷變多時，原本會一路往前埋到怪還要很久才踩到的地方）
+	var extra := 0.0
 	for z in _live_zones("mine"):
 		if (z as Zone).hold_track == -2 - front.track:
-			ahead += 120.0
+			extra += 120.0
+	ahead += minf(extra, 240.0)
 	var d := minf(t.head + ahead, t.length - 40.0)
 	var z := _spawn_zone("mine", t.curve.sample_baked(d), float(weapon["splash_radius"]) * area_x, 14.0, 1.0, 0.0, "explosive")
 	z.hold_track = -2 - front.track  # 只拿來記錄是哪條鏈的地雷（負數 = 不擋鏈）
@@ -1618,15 +1625,21 @@ func _fire_glacier() -> void:
 	if chain == null:
 		return
 	var t := float(special["freeze"]) + float(special["freeze_lv"]) * sig
-	for i in chain.tracks.size():
-		chain.freeze(i, t)
 	var roll := _roll()
 	var src := _src(bool(roll[1]))
+	# 0.12.3：只凍住真的有被打到的鏈。原本每次都凍全部的鏈，射速夠快時怪物鏈一出場就被凍住、
+	# 永遠走不進近戰範圍：打不到、也輸不了，整場卡住。
+	var hit_tracks := {}
 	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(float(roll[0]), "energy", src)
 			c.shock_until = maxf(c.shock_until, c.clock + t)
 			c.shock_bonus = maxf(c.shock_bonus, float(special["vuln"]))
+			hit_tracks[c.track] = true
+	for i in hit_tracks:
+		chain.freeze(int(i), t)
+	if hit_tracks.is_empty():
+		return
 	_screen_flash(Color(0.7, 0.95, 1.0))
 	Sfx.play("shot_cryo", -6.0)
 	Battle.shake_current(5.0)
