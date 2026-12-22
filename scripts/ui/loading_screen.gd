@@ -164,6 +164,9 @@ func _draw_globe(c: Vector2, d: float, angle: float) -> void:
 		draw_texture_rect(tex, Rect2(-Vector2(d, d) * 0.5, Vector2(d, d)), false)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	# 自轉地球分段圖（angle 換成轉了幾圈）
+	if Art.draw_globe(self, c, d, angle / TAU):
+		return
 	var r := d * 0.5
 	draw_circle(c, r * 1.08, Color(0.45, 0.8, 1.0, 0.18))
 	draw_circle(c, r, Color(0.16, 0.45, 0.85))
