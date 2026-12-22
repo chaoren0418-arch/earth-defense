@@ -1,0 +1,391 @@
+{
+  "batch": "art_batch10",
+  "count": 48,
+  "note": "Each <file>.b64 is base64 of the original file; decode and verify sha256/bytes against this manifest. preview_equip_gloves_boots.webp is a preview and is NOT included.",
+  "files": [
+    {
+      "file": "elem_earth.png",
+      "sha256": "7788bb56232720daf75f4739da69f036ec5de889be8a49534e330554ec72def2",
+      "bytes": 22502,
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "file": "elem_fire.png",
+      "sha256": "62678f6987a930dfedb5362ca40f6ef82af136c6a11150369a6bba8475523509",
+      "bytes": 21762,
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "file": "elem_thunder.png",
+      "sha256": "6ad4b99097badcd50e28bbafba01038a63c3f14d4245ad0f0363001957c12edd",
+      "bytes": 22161,
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "file": "elem_water.png",
+      "sha256": "d505ab066e4135d82b880f8e37a1cbe89907677657664b4d5df866395cdb8141",
+      "bytes": 24077,
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "file": "elem_wind.png",
+      "sha256": "49cc6cedcda5f0377467033fddcabcd639a883c5612b8174249921053f88df71",
+      "bytes": 26009,
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_armor_blue.png",
+      "sha256": "9a964b83267b936b60565ec93a8c0b43947325df1edaed89f696de5caaa3256d",
+      "bytes": 94158,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_armor_gold.png",
+      "sha256": "e54536fdf0ac573ee290cd66aaec81805335430cff346bde762aac2f567038b9",
+      "bytes": 99765,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_armor_green.png",
+      "sha256": "d9c3aca684daaf5ef8ffed9d1545e00883f7a61d1e83f800a91ddadfbf0c5b58",
+      "bytes": 81795,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_armor_purple.png",
+      "sha256": "a12a122efff2982ee9d1befa7696ae0c80f89ad5d8ae7793b39ad1821a459a7b",
+      "bytes": 84724,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_armor_red.png",
+      "sha256": "a97efe3b1a0226abd0926bd917dc17ad6f1fc6bc06b6bc9d4d354b12fb1f46c9",
+      "bytes": 86167,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_boots_blue.png",
+      "sha256": "323bc56d0a61763b44513b49c058eefcc5bf0538cffb2625b6100018c4b6d151",
+      "bytes": 68559,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_boots_gold.png",
+      "sha256": "d10f94d2ccf5d448ca3392372ea76a3cc750d8dad1fae65889670a583ac1cf85",
+      "bytes": 103498,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_boots_green.png",
+      "sha256": "582e2577f62b12cb0ffe26cc7e5d3d099802d1278e5b3d2822f3b2d73fd161a9",
+      "bytes": 57343,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_boots_purple.png",
+      "sha256": "7d2c4ffabeb0093da0d28165742f943e752b2e75bcbd34362a05a8c56d80d017",
+      "bytes": 71583,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_boots_red.png",
+      "sha256": "09e68c1550a76cc93025215e504ba74bdea91d8d18e59b9bed1b31f79f335a9b",
+      "bytes": 80981,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_gloves_blue.png",
+      "sha256": "2d93c2fbd329d76ff31d3633386b2ac8ba09528779c860da6b44a199a3c63645",
+      "bytes": 69466,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_gloves_gold.png",
+      "sha256": "61c43c8a99f042279e08fb45b2a7d59fbcc8e45f4525c919ed3b6175056bc6f7",
+      "bytes": 107690,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_gloves_green.png",
+      "sha256": "0324186baa353dd226109cb906eab7e133f84ef1302bb5b7bcff6e535aa5d480",
+      "bytes": 63819,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_gloves_purple.png",
+      "sha256": "39dde6e9461347c1fa8c9bb558eae983dcdf129a14cb550a19df495d62746966",
+      "bytes": 73427,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_gloves_red.png",
+      "sha256": "83af62ed868780b66af0f8ef4afc11aeec7e01f40551f986c9321f026d0b8c7f",
+      "bytes": 78200,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_helmet_blue.png",
+      "sha256": "723001ed04411c021695223ea3c4bb63eb60195d29ddacdb7d5bf16b46031fff",
+      "bytes": 69103,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_helmet_gold.png",
+      "sha256": "34c3a52c2e95609f2bb940ad1a611a5104df27fd2049b7f3ae183fbb8a7ad85d",
+      "bytes": 94962,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_helmet_green.png",
+      "sha256": "6e4bb82b2184b96805ced324e009a53707ddf448564200028f47b4e3e90ac1d6",
+      "bytes": 62980,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_helmet_purple.png",
+      "sha256": "c42bed4a0d2bf1464d51e03f03f6cdbe9500ea8138b9e985ac32c665b731a33a",
+      "bytes": 89786,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "equip_helmet_red.png",
+      "sha256": "8b0388b6da35dca95d8e879c1e05bb74b249894d05b68f958ee5ee0d9d74aa92",
+      "bytes": 64412,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_auto.png",
+      "sha256": "cf68f093cf20440ef6559d76b78f21411452f9cd91e0bbe0de95048fa6dce797",
+      "bytes": 15118,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_button_frame.png",
+      "sha256": "2c3f0151221c29ba460ca66bce762d57e911eeb1b4ec8afb09e1d1fe91b5d9db",
+      "bytes": 42360,
+      "width": 200,
+      "height": 200,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_earth.png",
+      "sha256": "1b859c1e1370da55f36d3efdcf06df16e860f700c67a77f38bac972abd316e7e",
+      "bytes": 90656,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_fire.png",
+      "sha256": "663216da1272443c4f52b8e5f6854be0e4f82304cd754ccfb1d2193744eec33b",
+      "bytes": 81971,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_kind_cooldown.png",
+      "sha256": "e2f585f3c1087780bd08e2987ba8b9c8423287e3a88f6f52b83ca7db45d10f17",
+      "bytes": 15431,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_kind_effect.png",
+      "sha256": "8fd72c9eab936cba90ffcc5ff6731da3765e26764cf54a3849dfc99c7829f3c5",
+      "bytes": 10486,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_kind_pet.png",
+      "sha256": "eaf4e6c92becf45c27babeac7f9ebddb75e40b94427cdc9f1d34dc543d5a1a75",
+      "bytes": 14141,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_kind_weapon.png",
+      "sha256": "aa468526609dfbedb85e70bee3201c54d27d38a2b603f2e6f3517af8f449ffdf",
+      "bytes": 16885,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_link.png",
+      "sha256": "793f486d45fed20eed61476c4262a4b2c340aed197678dadef3125c925877d89",
+      "bytes": 2631,
+      "width": 64,
+      "height": 32,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_node_center.png",
+      "sha256": "7855409b83e7f036c5986e76dec34ff292049eab6ce99566cca98103714b8e1d",
+      "bytes": 59602,
+      "width": 240,
+      "height": 240,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_node_lit.png",
+      "sha256": "4e429c6d8e03ae298fdffd96d6ff14f48e075833b44d86aa67f7eb22edcff581",
+      "bytes": 30759,
+      "width": 160,
+      "height": 160,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_node_locked.png",
+      "sha256": "c27f793191a738be6b14fd1daaa566c8bbabfbe29298ffa2ae6b4e6eb43aab7c",
+      "bytes": 30210,
+      "width": 160,
+      "height": 160,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_node_ready.png",
+      "sha256": "3f080ace06d38cf23066a68a41344c39d0068dfc198e67c1c73ca36b9fa61d48",
+      "bytes": 34237,
+      "width": 160,
+      "height": 160,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_point.png",
+      "sha256": "e91f1fb052dd5c44be368b01f2af50c1d568396381b2825bb30c25c7f0bff769",
+      "bytes": 10352,
+      "width": 96,
+      "height": 96,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_thunder.png",
+      "sha256": "b59238295d34df0904fd9d28faa8000a601907d203fced57e273489134c1b4ef",
+      "bytes": 84768,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_water.png",
+      "sha256": "eccf102f76b568dd4dc49349847bbeb58745238e7bd8b34022af1f7444d07348",
+      "bytes": 92678,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skill_wind.png",
+      "sha256": "6a694eeb18bd8d2e43d076bf843fc0d2bc9e3c627fcae582f2a08dc9f3e077f6",
+      "bytes": 94966,
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skillfx_earth.png",
+      "sha256": "2cac31cda29341c34e7fc64f72fde0c3c1eb2486f9bd88815230f0ec1b4c9ac9",
+      "bytes": 339118,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skillfx_fire.png",
+      "sha256": "f545cdb5cd6a45a45f65e45e57333d26b7e26ae9acdda7c4c23703a8543d3c12",
+      "bytes": 338405,
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "skillfx_thunder.png",
+      "sha256": "828120c2cfbe524192887f6eb3a393435bee30f4a897b86b206a6b43af2da8aa",
+      "bytes": 430594,
+      "width": 1024,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "skillfx_water.png",
+      "sha256": "f9033d72684e767cca9100bbaec43097417e0e897cc672f4f071bf60d1296397",
+      "bytes": 350920,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skillfx_wind.png",
+      "sha256": "dc2991105e0b14bfbb6c686c5539dd7b34b3e7da7781dcbcc1b8d2315ab390e3",
+      "bytes": 219256,
+      "width": 1024,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "skilltree_bg.webp",
+      "sha256": "31367fbc9af1fadf23dc76c4c3f175b586c1f07a5f728820993945241d6b102f",
+      "bytes": 27218,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP"
+    }
+  ]
+}
