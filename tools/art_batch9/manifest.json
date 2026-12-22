@@ -1,0 +1,187 @@
+[
+ {
+  "path": "app_icon.png",
+  "sha256": "969f6109a1cd27d77ef2f9e29e1e87b544ab723557a61576e96c2d824c3585a8",
+  "bytes": 249423
+ },
+ {
+  "path": "app_icon_bg.png",
+  "sha256": "283a410145eee67136adc69ce3ec61a887501f572d117309c001431115678c1d",
+  "bytes": 2723
+ },
+ {
+  "path": "app_icon_fg.png",
+  "sha256": "01aa4873778ad810aa425293b6d98ddc57622b9931a45259911e934cadfc54f4",
+  "bytes": 33177
+ },
+ {
+  "path": "boot_splash.png",
+  "sha256": "67794c6c939890a06ae6bce07f00b62f88d88b0218857b3860afb89d6dbb03ed",
+  "bytes": 211641
+ },
+ {
+  "path": "loading_bar_fill.png",
+  "sha256": "17488376f434a378eeaec68092e56405b8d1ba11e24b008a38eef42e34869000",
+  "bytes": 1795
+ },
+ {
+  "path": "loading_bar_frame.png",
+  "sha256": "aaf51b59d1afa2f4dc66c2012bf45b223179dcf72ecf0bf41916a9c801f3e21d",
+  "bytes": 2744
+ },
+ {
+  "path": "loading_bg.webp",
+  "sha256": "b6302c4b5993ca448db6fec5fd6869c10e4c9a5026edb4f0f47f323cc1e483f1",
+  "bytes": 91588
+ },
+ {
+  "path": "loading_globe.png",
+  "sha256": "87f9477eb8ffb30094818fb06a7792cf976dc5fa60e8474013432c4f3ba11e19",
+  "bytes": 6834
+ },
+ {
+  "path": "loading_runner.png",
+  "sha256": "369573d3286152cb163a935ba50290fa053a18f426dca7f7199c8f0488444bdf",
+  "bytes": 11554
+ },
+ {
+  "path": "loading_tip_icon.png",
+  "sha256": "de5ee151a79af7379bb20713238e00107c63caeeb717901962aad24cd40a4017",
+  "bytes": 2680
+ },
+ {
+  "path": "login_keyart.webp",
+  "sha256": "b1ab456ec7b74575d6501f793c36d028d7a09691e26f0abec11fdf706238996a",
+  "bytes": 398642
+ },
+ {
+  "path": "logo_emblem.png",
+  "sha256": "c9fa51c4b4cb2262f3fa74d2d15d79aa6236526ea4d30be456b9ec2f8ac1642c",
+  "bytes": 10842
+ },
+ {
+  "path": "pet_fx_bolt_cat.png",
+  "sha256": "6c13e496fac77ab5681404feed0bce417348fd17c7692bbf73fb4c042ae7b287",
+  "bytes": 45579
+ },
+ {
+  "path": "pet_fx_cloud_sheep.png",
+  "sha256": "2f8a176e55f35bb302c90311283dd8f9a3d4da49c34e09a9120a187055610d8f",
+  "bytes": 43651
+ },
+ {
+  "path": "pet_fx_egg_hen.png",
+  "sha256": "4ca12ede959c554c9a1daeea4a760710465af531d9b281e2c35e42ff5f798f0b",
+  "bytes": 47181
+ },
+ {
+  "path": "pet_fx_ember_pig.png",
+  "sha256": "361f386eabfc2bac049193d9141d23034a11705fdde5172af890af4aa86a8680",
+  "bytes": 50591
+ },
+ {
+  "path": "pet_fx_flame_dog.png",
+  "sha256": "53b5115b554dc64a14bbbcdad158d7b47c63f34509880d63b05a9d99233162da",
+  "bytes": 59873
+ },
+ {
+  "path": "pet_fx_frost_sheep.png",
+  "sha256": "4bf7617e8d03135754d8a612e85d7c2780f7c2421673f411d5cc9f0d32209624",
+  "bytes": 44120
+ },
+ {
+  "path": "pet_fx_gem_mouse.png",
+  "sha256": "ff91f7286c32d422201e37fc7918c87680a6d85273b04df8cbd55da3aeb8995f",
+  "bytes": 50574
+ },
+ {
+  "path": "pet_fx_moon_rabbit.png",
+  "sha256": "03b0ec7632fb84981990f33acab4c089dd658d40f13e362fbe8f5ae6e39d11a0",
+  "bytes": 29466
+ },
+ {
+  "path": "pet_fx_mud_pig.png",
+  "sha256": "a56e10abe177251bc5f055ba5b55ea9e374db40d6daf6f1af4700c3dc0128429",
+  "bytes": 45232
+ },
+ {
+  "path": "pet_fx_ninja_cat.png",
+  "sha256": "252ded51278357f2d82988815595d805fd945b5a05aa643eacbe72be18d0a884",
+  "bytes": 42759
+ },
+ {
+  "path": "pet_fx_peck_chick.png",
+  "sha256": "47432d7aff5ac15cad1a06a9167615d4cc052c2e05dc068935b3dfecc57d2891",
+  "bytes": 46190
+ },
+ {
+  "path": "pet_fx_rocket_rabbit.png",
+  "sha256": "918f2701bd30569f1fab9da0ba604dff056b612a7d8370be1450c711c5fb333f",
+  "bytes": 56616
+ },
+ {
+  "path": "pet_fx_rush_ox.png",
+  "sha256": "44e96d6db36311110adcac608158d7cd6e100324b9a3d7009ec026303617b4f1",
+  "bytes": 60031
+ },
+ {
+  "path": "pet_fx_scout_dog.png",
+  "sha256": "002ed7d521482611b3a04ce7d1140ffd353339dc8a1844de524a18eed849f0e1",
+  "bytes": 68523
+ },
+ {
+  "path": "pet_fx_spark_mouse.png",
+  "sha256": "80dc228a01422dedf13513092a5acb9bb0b17bf91e9ba65e6319038b64377d71",
+  "bytes": 47906
+ },
+ {
+  "path": "pet_fx_thunder_ox.png",
+  "sha256": "d797b808ca28e08a9d9af2ca07076a4d75929b75167af795e4a9cbf1de2979a2",
+  "bytes": 51907
+ },
+ {
+  "path": "pet_proj_cloud_sheep.png",
+  "sha256": "4ca9a10c365bd3ec675bc122d03be35d767a9d18ddf6112294a3f0bb5720b4e4",
+  "bytes": 5630
+ },
+ {
+  "path": "pet_proj_egg_hen.png",
+  "sha256": "d44fdf31a377ef68a13d0a4137a452fbe86e558735beca6417e5a35db73b0670",
+  "bytes": 5364
+ },
+ {
+  "path": "pet_proj_flame_dog.png",
+  "sha256": "1788a6754525afe00d589a804b5ca0d9bb106a1c88445187f446ede74398c2c4",
+  "bytes": 4186
+ },
+ {
+  "path": "pet_proj_gem_mouse.png",
+  "sha256": "37c4b03c3cccf85f5f15f9441609ca0fe78deb77cbdfde9077ed20de2e877bc0",
+  "bytes": 4769
+ },
+ {
+  "path": "pet_proj_moon_rabbit.png",
+  "sha256": "c1585d46a8e5938271215d1f25ef92e13b87e01b93f2ae6b4fd70cb7773fdbea",
+  "bytes": 7398
+ },
+ {
+  "path": "pet_proj_mud_pig.png",
+  "sha256": "f5d8b4d6cf1175ebad3e0ea2684836ff97eec4db0e0de66de800f2d154cc08fa",
+  "bytes": 5411
+ },
+ {
+  "path": "pet_proj_ninja_cat.png",
+  "sha256": "fcf470fbbcd1944bd5298a19da968f10e480015fb96e738464a51a5ea1a6dc6d",
+  "bytes": 5279
+ },
+ {
+  "path": "pet_proj_peck_chick.png",
+  "sha256": "a6130f30cee75f824998427644629ea6662ec707b89bf3132bdb235395dc2b8a",
+  "bytes": 5082
+ },
+ {
+  "path": "pet_proj_rocket_rabbit.png",
+  "sha256": "30d8350783c986de2ea267c8ac4b4dd0bc3a8df3ae998526d36391491304790f",
+  "bytes": 5155
+ }
+]
