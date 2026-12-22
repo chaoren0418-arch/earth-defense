@@ -1,0 +1,12 @@
+[
+  {
+    "file": "boot_splash.png",
+    "bytes": 2206851,
+    "sha256": "15e6eb0f6e96d051d71a76c6a65bc7f5b060d85b6fb81c818f20105017ef5c90"
+  },
+  {
+    "file": "login_keyart.webp",
+    "bytes": 558708,
+    "sha256": "3bffdd49c1c0be37df0f8e4a0c6cb2f6f96d9b068db0dd49ab6b4170a07f0640"
+  }
+]
