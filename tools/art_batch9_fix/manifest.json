@@ -1,0 +1,37 @@
+[
+ {
+  "path": "monster_crow_tengu.png",
+  "sha256": "0c3af212b63e9fa0b178977caa184ec020c234f042e0b6fcb6672834dbd2d525",
+  "bytes": 34430
+ },
+ {
+  "path": "monster_falls_jiao.png",
+  "sha256": "fab282fc7038b50fcb273b760e35b5ccd31bea67e157dd3d23fae002196aae81",
+  "bytes": 46004
+ },
+ {
+  "path": "monster_fox_lantern.png",
+  "sha256": "ed9aaf21b79abdcb3f283a27d8188c9bddcea25baaf5b861988a3a3b9a032a84",
+  "bytes": 46059
+ },
+ {
+  "path": "monster_mist_kelpie.png",
+  "sha256": "0c6bafb36a3a612da7e10f7b9c1da360e5580709304365c6b009b53ae65f689b",
+  "bytes": 44140
+ },
+ {
+  "path": "monster_nian_lion.png",
+  "sha256": "a30a36a1f06df83778036c5211deebd55698d57cfa6f8483735e4772d200f42c",
+  "bytes": 40614
+ },
+ {
+  "path": "monster_tentacle_lord.png",
+  "sha256": "fd1817e3063b02f3e3dd6ba0a8d2664c5f41805e05de4d3aceebaf85e75d8c01",
+  "bytes": 40478
+ },
+ {
+  "path": "skin_cadet.png",
+  "sha256": "2f9092a88c4981cc122ad3739febdc5052fe7d897b0a22eb735d231efc517945",
+  "bytes": 42314
+ }
+]
