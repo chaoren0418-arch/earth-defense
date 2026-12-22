@@ -305,7 +305,7 @@ msgstr "這場每把武器的強化"
 
 #. 卡片效果
 msgid "card.pierce.desc"
-msgstr "每次攻擊多穿透 {value} 隻怪"
+msgstr "每次攻擊多穿透 {value} 隻怪（穿過去後傷害減半）"
 
 #. 卡名
 msgid "card.pierce.name"
@@ -349,7 +349,7 @@ msgstr "專長"
 
 #. 弓弩的多重攻擊
 msgid "card.spread.bow"
-msgstr "每次多射 {value} 支箭"
+msgstr "每次多射 {value} 支箭（多出的箭威力較弱）"
 
 #. 卡名
 msgid "card.spread.name"
@@ -357,23 +357,23 @@ msgstr "多重攻擊"
 
 #. 長兵的多重攻擊
 msgid "card.spread.polearm"
-msgstr "每次多 {value} 道槍芒"
+msgstr "每次多 {value} 道槍芒（多出的威力較弱）"
 
 #. 法杖的多重攻擊
 msgid "card.spread.staff"
-msgstr "每次多放 {value} 道法術"
+msgstr "每次多放 {value} 道法術（多出的威力較弱）"
 
 #. 刀劍的多重攻擊
 msgid "card.spread.sword"
-msgstr "每次多 {value} 道刀光"
+msgstr "每次多 {value} 道刀光（多出的威力較弱）"
 
 #. 暗器的多重攻擊
 msgid "card.spread.thrown"
-msgstr "每次多丟 {value} 把暗器"
+msgstr "每次多丟 {value} 把暗器（多出的威力較弱）"
 
 #. 卡片效果
 msgid "card.velocity.desc"
-msgstr "攻擊飛得更快 +{value}%，比較不會打空"
+msgstr "攻擊飛得更快 +{value}%，比較不會打空，傷害也稍微提高"
 
 #. 卡名
 msgid "card.velocity.name"

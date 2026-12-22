@@ -55,8 +55,8 @@ const WEAPONS := {
 		"damage": 13.5, "interval": 0.34, "shots": 1, "spread_deg": 0.0, "pierce": 2,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2300.0,
 		"bullet_art": "proj_bolt", "shape": 5, "color": Color(0.45, 0.9, 1.0), "sfx": "shot_beam",
-		# 過載：每穿過一隻，後面的傷害越高；覺醒後無限貫穿
-		"special": {"id": "overcharge", "per_pierce": 0.15, "per_pierce_lv": 0.1, "pierce_lv": 1},
+		# 過載：每穿過一隻，後面的傷害越高（0.12.3：最多 +200%）；覺醒後無限貫穿
+		"special": {"id": "overcharge", "per_pierce": 0.15, "per_pierce_lv": 0.1, "pierce_lv": 1, "cap": 2.0},
 	},
 	"missile": {
 		"pattern": "area", "damage_type": "explosive",
@@ -77,7 +77,7 @@ const WEAPONS := {
 	},
 	"cryo": {
 		"pattern": "frost", "damage_type": "kinetic",
-		"damage": 16.0, "interval": 0.16, "shots": 1, "spread_deg": 3.0, "pierce": 0,
+		"damage": 18.4, "interval": 0.16, "shots": 1, "spread_deg": 3.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 2000.0,
 		"bullet_art": "proj_slash", "shape": 2, "color": Color(0.7, 0.95, 1.0), "sfx": "shot_cryo",
 		# 凍結：每發讓被打中的那條鏈變慢；覺醒後減速滿了會整條凍住
@@ -190,7 +190,7 @@ const WEAPONS := {
 	},
 	"iaido": {
 		"pattern": "instant", "damage_type": "kinetic",
-		"damage": 80.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 112.0, "interval": 1.1, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 2, "color": Color(1.0, 1.0, 1.0), "sfx": "shot_blade",
 		# 拔刀：不用飛行，瞬間斬中最前面的幾隻怪（無視岩石）；覺醒後血量低於 15% 的一般怪直接斬殺
@@ -222,7 +222,7 @@ const WEAPONS := {
 	},
 	"quake": {
 		"pattern": "quake", "damage_type": "explosive",
-		"damage": 60.0, "interval": 1.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 78.0, "interval": 1.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 8, "color": Color(0.85, 0.65, 0.4), "sfx": "explode",
 		# 震波：重錘敲地，畫面上所有怪都受傷並被往回推；覺醒後震暈（短暫停住）
@@ -354,7 +354,7 @@ const WEAPONS := {
 	},
 	"icewall": {
 		"pattern": "icewall", "damage_type": "energy",
-		"damage": 24.0, "interval": 2.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 29.0, "interval": 2.6, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 160.0, "splash_ratio": 1.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 8, "color": Color(0.65, 0.9, 1.0), "sfx": "shot_cryo",
 		# 冰牆：在最危險那條鏈的鏈頭前立一道冰牆擋住它，冰牆附近的怪一直被凍傷、受到的傷害提高；覺醒後每條鏈都擋
@@ -436,7 +436,7 @@ const WEAPONS := {
 	},
 	"glacier": {
 		"pattern": "glacier", "damage_type": "energy",
-		"damage": 900.0, "interval": 3.2, "shots": 1, "spread_deg": 0.0, "pierce": 0,
+		"damage": 1215.0, "interval": 3.2, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 0.0,
 		"bullet_art": "", "shape": 8, "color": Color(0.7, 0.95, 1.0), "sfx": "shot_cryo",
 		# 冰河期：整個畫面結冰，所有怪物鏈停住、所有怪受傷，結冰期間受到的傷害提高；每級凍更久（凍太久後面的怪進不了畫面，所以凍結時間短）

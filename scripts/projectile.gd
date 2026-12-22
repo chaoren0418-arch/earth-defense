@@ -56,6 +56,11 @@ var bounce_gain := 0.0
 var near_bonus := 0.0
 ## 「射程延伸」卡：打越遠的怪傷害越高（最多 +far_bonus）。
 var far_bonus := 0.0
+## 0.12.3：卡牌加的穿透：第 card_pierce_from 次（從 0 算）以後的命中傷害 × card_pierce_x。
+var card_pierce_from := 999
+## 過載（光束弓）加成上限（0.12.3：覺醒後無限貫穿，急彎路線上一箭穿 20 隻會疊到 ×10）。
+var overcharge_cap := INF
+var card_pierce_x := 1.0
 ## 近戰刀光的射程（飛超過就消失）；0 = 不限。
 var max_travel := 0.0
 const TINTED_ART := ["proj_slash", "proj_crescent", "proj_thrust", "proj_magic"]
@@ -160,18 +165,21 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	_hit_ids[id] = true
 	var hit_pos := cell.position
-	var amount := damage * (1.0 + overcharge * _hits) * (1.0 + dist_bonus * _traveled / 100.0)
+	var amount := damage * (1.0 + minf(overcharge * _hits, overcharge_cap)) * (1.0 + dist_bonus * _traveled / 100.0)
 	if player and weapon_id != "":
 		amount *= player.focus_multiplier(cell)
 	if near_bonus > 0.0:
 		amount *= 1.0 + near_bonus * clampf(1.0 - (GameConfig.PLAYER_Y - hit_pos.y) / 1400.0, 0.0, 1.0)
 	if far_bonus > 0.0:
 		amount *= 1.0 + far_bonus * clampf((GameConfig.PLAYER_Y - hit_pos.y) / 1400.0, 0.0, 1.0)
+	if _hits >= card_pierce_from:
+		amount *= card_pierce_x
 	var source := {"weapon": weapon_id, "crit": is_crit}
-	source.merge(extra_source)
+	source.merge(extra_source, true)
 	cell.take_damage(amount, damage_type, source)
 	_hits += 1
-	if splash_radius > 0.0:
+	# 0.12.3：卡牌多穿透的那幾隻不會再爆炸（飛彈、重力井疊穿透會變成好幾倍）
+	if splash_radius > 0.0 and _hits < card_pierce_from:
 		_splash(hit_pos, cell, splash_radius, amount * splash_ratio, damage_type, Color(1.0, 0.6, 0.3), source)
 	if burst_radius > 0.0:
 		_splash(hit_pos, cell, burst_radius, amount * burst_ratio, "explosive", Color(1.0, 0.45, 0.2), {"weapon": weapon_id})

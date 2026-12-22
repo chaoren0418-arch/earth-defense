@@ -72,7 +72,10 @@ const AREA := ["shock", "pool", "gravity", "rain", "corona", "spin_zone", "minef
 ## 射程卡對子彈武器是「打越遠傷害越高」；對這些專長是觸及範圍、跳躍距離、飛行距離、目標數。
 const RANGE := ["shock", "return", "quickdraw", "lash", "sever", "minefield", "twister"]
 ## 彈速卡也對拋射、飛行物有效。
-const VELOCITY_EXTRA := ["bounce", "bomblets", "pool", "string", "twister", "meteor", "return", "crescent", "headshot"]
+## （0.12.3 拿掉龍捲風：風速變快只是比較快捲過去，打到的次數反而變少）
+const VELOCITY_EXTRA := ["bounce", "bomblets", "pool", "string", "meteor", "return", "crescent", "headshot"]
+## 本身就會暴擊的武器（暴擊傷害卡一開始就有用）。
+const INNATE_CRIT := ["sniper", "twin"]
 ## 彈道變寬卡也對刀光、光束、迴旋區域有效。
 const WIDTH_EXTRA := ["crescent", "lockon", "cutter", "spin_zone"]
 
@@ -92,19 +95,28 @@ static func applies(id: String, weapon_id: String) -> bool:
 		"spread":
 			return bullets
 		"pierce":
-			return bullets and int(w["pierce"]) >= 0
+			# 追蹤彈（尋寶、智慧追蹤）打到目標就消失，穿透卡沒有用
+			return bullets and int(w["pierce"]) >= 0 and String(w.get("pattern", "")) != "seek"
 		"velocity":
 			return (bullets and float(w["bullet_speed"]) > 0.0) or VELOCITY_EXTRA.has(sid)
 		"width":
-			return bullets or WIDTH_EXTRA.has(sid)
+			# 0.12.3：模擬發現一般子彈變寬沒有任何效果（怪物鏈本來就打得到），只留給刀光、光束、迴旋區域
+			return WIDTH_EXTRA.has(sid)
 		"area":
 			return float(w["splash_radius"]) > 0.0 or AREA.has(sid)
 		"range":
 			return bullets or RANGE.has(sid)
 	return true
 
-## 專屬卡出現的權重（一般卡是 1）。
+## 專屬卡出現的權重（一般卡是 1）。0.12.3 起看 balance.json cards.sig_weight，強的專長權重較低。
 const SIGNATURE_WEIGHT := 2.5
+
+
+static func card_weight(id: String) -> float:
+	if not is_signature(id):
+		return 1.0
+	var c: Dictionary = Balance.config().get("cards", {})
+	return float(c.get("sig_weight_by_weapon", {}).get(weapon_of(id), c.get("sig_weight", SIGNATURE_WEIGHT)))
 const SIGNATURE_MAX := 3
 
 
@@ -193,6 +205,9 @@ static func pool_for(weapon_id: String, levels: Dictionary) -> Array[String]:
 	var cands: Array[String] = []
 	for id: String in SKILLS:
 		if applies(id, weapon_id):
+			# 0.12.3：暴擊傷害要先有暴擊率才有用：抽過暴擊卡、或武器本身會暴擊才出現
+			if id == "critdmg" and int(levels.get("crit", 0)) <= 0 and not INNATE_CRIT.has(weapon_id):
+				continue
 			cands.append(id)
 	cands.append(signature_for(weapon_id))
 	for id in cands:
@@ -234,11 +249,11 @@ static func offer(levels_by_weapon: Dictionary, count: int, weapons: Array, stag
 		var ids: Array[String] = pools[wid]
 		var total := 0.0
 		for id in ids:
-			total += SIGNATURE_WEIGHT if is_signature(id) else 1.0
+			total += card_weight(id)
 		var roll := randf() * total
 		var pick := ids.size() - 1
 		for i in ids.size():
-			roll -= SIGNATURE_WEIGHT if is_signature(ids[i]) else 1.0
+			roll -= card_weight(ids[i])
 			if roll <= 0.0:
 				pick = i
 				break

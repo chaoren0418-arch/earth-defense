@@ -729,6 +729,13 @@
       "red": 1.5,
       "purple": 1.8,
       "gold": 2.2
+    },
+    "damage_x": {
+      "green": 1.0,
+      "blue": 1.05,
+      "red": 1.1,
+      "purple": 1.15,
+      "gold": 1.2
     }
   },
   "difficulties": {
@@ -2163,8 +2170,8 @@
       "sword",
       "polearm"
     ],
-    "range": 500.0,
-    "damage_x": 1.1,
+    "range": 600.0,
+    "damage_x": 1.2,
     "pierce_add": 1
   },
   "weapon_slots": {
@@ -2174,5 +2181,24 @@
       40
     ],
     "sub_damage_x": 0.4
+  },
+  "cards": {
+    "_note": "0.12.3 武器平衡與抽卡檢查（docs/PHASE_REVIEW_12_3.md）：卡牌疊加的修正與專屬卡出現權重",
+    "spread_extra_x": 0.4,
+    "pierce_extra_x": 0.5,
+    "velocity_damage_x": 0.33,
+    "range_targets_per": 1.5,
+    "sig_weight": 2.5,
+    "sig_weight_by_weapon": {
+      "beam": 1.0,
+      "cluster": 1.0,
+      "grid": 1.0,
+      "javelin": 1.6,
+      "mortar": 1.0,
+      "railgun": 1.6,
+      "scythe": 1.6,
+      "singularity": 1.6,
+      "sunflare": 1.0
+    }
   }
 }

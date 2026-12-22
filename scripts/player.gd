@@ -37,6 +37,8 @@ var damage_mult := 1.0
 var main_damage := 10.0
 var fire_interval := 0.2
 var shots := 1
+## 0.12.3：卡牌加的穿透數（打穿原本穿透數以外的怪，傷害打折）。
+var card_pierce := 0
 var pierce := 0
 var crit_chance := 0.0
 var crit_mult := 2.0
@@ -133,24 +135,34 @@ func starts_with_signature() -> bool:
 
 
 func _recompute() -> void:
-	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * float(meta.get("attack_x", 1.0)) * loadout_x
-	main_damage = float(weapon["damage"]) * damage_mult
+	var cards: Dictionary = Balance.config().get("cards", {})
+	# 0.12.3：彈速卡也加一點傷害（原本幾乎沒有效果）：每 1% 彈速 +0.33% 傷害
+	var vel_dmg := 1.0 + pct("velocity") * float(cards.get("velocity_damage_x", 0.0))
+	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * vel_dmg * float(meta.get("attack_x", 1.0)) * loadout_x
+	# 0.12.3：稀有度越高的武器基礎傷害多一點（藍 +5% … 金 +20%），解鎖和升級比較貴才划算
+	var rar_x := float(Balance.config()["rarities"].get("damage_x", {}).get(Balance.weapon_rarity(weapon_id), 1.0))
+	main_damage = float(weapon["damage"]) * damage_mult * rar_x
 	skill_base = SKILL_BASE_DAMAGE * damage_mult
 	fire_interval = float(weapon["interval"]) / ((1.0 + pct("rapid")) * float(meta.get("rate_x", 1.0)))
 	shots = int(weapon["shots"]) + int(skill_values.get("spread", 0))
 	pierce = int(weapon["pierce"])
+	card_pierce = 0
 	if pierce >= 0:
-		pierce += int(skill_values.get("pierce", 0))
+		card_pierce = int(skill_values.get("pierce", 0))
+		pierce += card_pierce
 	crit_chance = minf(0.75, pct("crit") + float(meta.get("crit", 0.0)))
 	crit_mult = 2.0 + pct("critdmg")
-	area_x = 1.0 + pct("area")
+	# 0.12.3：範圍卡的 +X% 是「涵蓋面積」：半徑 × √(1+X%)。急彎路線上怪排得很密，
+	# 半徑直接放大會讓打到的隻數變成平方成長（冰牆、轟炸、長鞭疊滿時傷害 9～17 倍）。
+	area_x = sqrt(1.0 + pct("area"))
 	elite_x = (1.0 + pct("elite")) * float(meta.get("elite_x", 1.0))
 	velocity_x = 1.0 + pct("velocity")
 	width_x = 1.0 + pct("width")
 	range_x = 1.0 + pct("range")
 	var mcfg: Dictionary = Balance.config()["melee"]
 	melee = (mcfg["categories"] as Array).has(String(Balance.config()["weapons"].get(weapon_id, {}).get("category", "")))
-	reach = float(mcfg["range"]) * range_x if melee else 0.0
+	# 0.12.3：射程卡對近戰只照 √ 放大（原本 4 張金卡射程 ×3.4，近戰變成打全畫面）
+	reach = float(mcfg["range"]) * sqrt(range_x) if melee else 0.0
 	if melee:
 		main_damage *= float(mcfg["damage_x"])
 		if pierce >= 0:
@@ -341,6 +353,12 @@ func _fire_bullets(count: int) -> void:
 	if sid == "ricochet":
 		_dart_side = -_dart_side
 	var finisher_target: ChainCell = _finisher_target() if sid == "finisher" else null
+	# 0.12.3：多重攻擊卡多出來的攻擊（最外側那幾發），每發只有 spread_extra_x 的傷害。
+	# 原本每多 1 發就是 +100% 傷害，疊滿是 9 倍，遠超過其他卡。中間原本的攻擊照舊。
+	var card_extra := mini(int(skill_values.get("spread", 0)), count - 1)
+	var extra_lo := card_extra / 2
+	var extra_hi := count - (card_extra - extra_lo)
+	var extra_x := float(Balance.config().get("cards", {}).get("spread_extra_x", 1.0))
 	for oi in origins.size():
 		for i in count:
 			var side := i - (count - 1) * 0.5
@@ -355,9 +373,12 @@ func _fire_bullets(count: int) -> void:
 			if sid == "twin":
 				crit_add = float(special["crit"]) + float(special["crit_lv"]) * sig
 			bullet.is_crit = randf() < crit_chance + crit_add
-			bullet.damage = main_damage * (crit_mult if bullet.is_crit else 1.0) * origin_x[oi]
+			bullet.damage = main_damage * (crit_mult if bullet.is_crit else 1.0) * origin_x[oi] * (extra_x if (i < extra_lo or i >= extra_hi) else 1.0)
 			bullet.damage_type = String(weapon["damage_type"])
 			bullet.pierce = pierce
+			if card_pierce > 0:
+				bullet.card_pierce_from = pierce - card_pierce + 1
+				bullet.card_pierce_x = float(Balance.config().get("cards", {}).get("pierce_extra_x", 1.0))
 			bullet.splash_radius = float(weapon["splash_radius"]) * area_x
 			bullet.splash_ratio = float(weapon["splash_ratio"])
 			if burst_ratio > 0.0:
@@ -374,6 +395,7 @@ func _fire_bullets(count: int) -> void:
 			match sid:
 				"overcharge":
 					bullet.overcharge = float(special["per_pierce"]) + float(special["per_pierce_lv"]) * sig
+					bullet.overcharge_cap = float(special.get("cap", INF))
 					bullet.pierce = -1 if awakened() else pierce + int(special["pierce_lv"]) * sig
 				"breach":
 					bullet.ignore_rocks = true
@@ -489,9 +511,11 @@ func on_projectile_hit(cell: ChainCell, proj: Projectile) -> void:
 				chain.freeze(cell.track, float(special["freeze"]))
 				_freeze_ready[cell.track] = chain.time + float(special["freeze_cd"])
 		"gravity":
-			_spawn_gravity(cell.position, proj.damage)
+			# 0.12.3：卡牌多穿透的那幾隻不再各生一個黑洞
+			if proj._hits - 1 < proj.card_pierce_from:
+				_spawn_gravity(cell.position, proj.damage)
 		"refract":
-			if proj.can_split:
+			if proj.can_split and proj._hits - 1 < proj.card_pierce_from:
 				_refract.call_deferred(cell.position, proj.damage)
 		"bleed":
 			var ratio := (float(special["ratio"]) + float(special["ratio_lv"]) * sig) * (2.0 if awakened() else 1.0)
@@ -533,7 +557,7 @@ func _on_cell_died(cell: ChainCell) -> void:
 		var depth := int(src.get("depth", 0))
 		if depth < int(special["max_depth"]):
 			_detonate.call_deferred(cell.position, depth + 1)
-	elif sid == "knockback" and awakened() and String(src.get("weapon", "")) == "scatter":
+	elif sid == "knockback" and awakened() and String(src.get("weapon", "")) == "scatter" and not bool(src.get("shrapnel", false)):
 		_shrapnel.call_deferred(cell.position)
 	elif sid == "poison" and cell.poison_stacks > 0:
 		_spread_poison.call_deferred(cell.position, cell.poison_stacks)
@@ -577,6 +601,8 @@ func _shrapnel(at: Vector2) -> void:
 		b.color = weapon["color"]
 		b.chain = chain
 		b.effects_parent = effects_parent
+		# 0.12.3：彈片的傷害算在散射武器上（原本沒有來源），但彈片打死的怪不會再炸出彈片
+		b.extra_source = {"weapon": weapon_id, "shrapnel": true}
 		projectile_parent.add_child(b)
 
 
@@ -702,7 +728,8 @@ func _fire_orbital() -> void:
 		beam.duration = float(special["duration"])
 		beam.width = (float(special["width"]) + float(special["width_lv"]) * sig) * area_x * width_x
 		beam.track_speed = float(special["track_speed"]) + float(special["track_speed_lv"]) * sig
-		beam.tick_damage = main_damage
+		# 0.12.3：光柱原本不會暴擊（暴擊卡沒效果），改成照暴擊率算平均傷害
+		beam.tick_damage = main_damage * (1.0 + crit_chance * (crit_mult - 1.0))
 		var src := _base_source()
 		src["weapon"] = weapon_id
 		beam.source = src
@@ -901,12 +928,17 @@ func _fire_crescent() -> void:
 	_swing = 0.18
 
 
+## 射程卡讓居合、斬鐵多斬幾隻：每 +100% 射程多 range_targets_per 隻（0.12.3：原本 ×5，疊滿多 12 隻，太強）。
+func _range_targets() -> int:
+	return int(round((range_x - 1.0) * float(Balance.config().get("cards", {}).get("range_targets_per", 5.0))))
+
+
 ## 居合斬：瞬間斬中最前面的幾隻怪。
 func _fire_quickdraw() -> void:
 	if chain == null:
 		return
 	var targets := _front_cells()
-	var n := mini(targets.size(), int(special["targets"]) + int(special["targets_lv"]) * sig + int(round((range_x - 1.0) * 5.0)))
+	var n := mini(targets.size(), int(special["targets"]) + int(special["targets_lv"]) * sig + _range_targets())
 	if n == 0:
 		return
 	var src := _base_source()
@@ -1037,14 +1069,18 @@ func _fire_quake() -> void:
 	src["weapon"] = weapon_id
 	src["crit"] = crit
 	var dmg := main_damage * (crit_mult if crit else 1.0)
+	# 0.12.3：只推回、震暈真的有被打到的那幾條鏈。原本每次都推全部的鏈，
+	# 射速夠快時怪物鏈永遠走不進近戰範圍：打不到、也輸不了，整場卡住。
+	var hit_tracks := {}
 	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(dmg, "explosive", src)
+			hit_tracks[c.track] = true
 	var knock := float(special["knock"]) + float(special["knock_lv"]) * sig
-	for i in chain.tracks.size():
-		chain.knock_back(i, knock)
+	for i in hit_tracks:
+		chain.knock_back(int(i), knock)
 		if awakened():
-			chain.freeze(i, float(special["stun"]))
+			chain.freeze(int(i), float(special["stun"]))
 	_spawn_explosion(position + Vector2(0, -40), reach if melee else 900.0, weapon["color"], 0)
 	_swing = 0.18
 	Battle.shake_current(6.0)
@@ -1415,9 +1451,12 @@ func _fire_mine() -> void:
 	var t: Chain.Track = chain.tracks[front.track]
 	var ahead := float(special["ahead"]) * range_x
 	# 已經有地雷的位置往前再放一點，不要疊在同一格
+	# 0.12.3：最多往前推 2 格（專屬卡讓地雷變多時，原本會一路往前埋到怪還要很久才踩到的地方）
+	var extra := 0.0
 	for z in _live_zones("mine"):
 		if (z as Zone).hold_track == -2 - front.track:
-			ahead += 120.0
+			extra += 120.0
+	ahead += minf(extra, 240.0)
 	var d := minf(t.head + ahead, t.length - 40.0)
 	var z := _spawn_zone("mine", t.curve.sample_baked(d), float(weapon["splash_radius"]) * area_x, 14.0, 1.0, 0.0, "explosive")
 	z.hold_track = -2 - front.track  # 只拿來記錄是哪條鏈的地雷（負數 = 不擋鏈）
@@ -1507,7 +1546,7 @@ func _fire_tornado() -> void:
 func _fire_sever() -> void:
 	if chain == null:
 		return
-	var front := _front_cells().slice(0, int(special["front"]) + int(round((range_x - 1.0) * 5.0)))
+	var front := _front_cells().slice(0, int(special["front"]) + _range_targets())
 	front.sort_custom(func(a: ChainCell, b: ChainCell) -> bool: return a.hp > b.hp)
 	var n := mini(front.size(), 2 if awakened() else 1)
 	for i in n:
@@ -1586,15 +1625,21 @@ func _fire_glacier() -> void:
 	if chain == null:
 		return
 	var t := float(special["freeze"]) + float(special["freeze_lv"]) * sig
-	for i in chain.tracks.size():
-		chain.freeze(i, t)
 	var roll := _roll()
 	var src := _src(bool(roll[1]))
+	# 0.12.3：只凍住真的有被打到的鏈。原本每次都凍全部的鏈，射速夠快時怪物鏈一出場就被凍住、
+	# 永遠走不進近戰範圍：打不到、也輸不了，整場卡住。
+	var hit_tracks := {}
 	for c in _all_cells():
 		if c.is_targetable():
 			c.take_damage(float(roll[0]), "energy", src)
 			c.shock_until = maxf(c.shock_until, c.clock + t)
 			c.shock_bonus = maxf(c.shock_bonus, float(special["vuln"]))
+			hit_tracks[c.track] = true
+	for i in hit_tracks:
+		chain.freeze(int(i), t)
+	if hit_tracks.is_empty():
+		return
 	_screen_flash(Color(0.7, 0.95, 1.0))
 	Sfx.play("shot_cryo", -6.0)
 	Battle.shake_current(5.0)
@@ -1605,7 +1650,8 @@ func _fire_whip() -> void:
 	if chain == null:
 		return
 	var center := position + Vector2(0, -160.0)
-	var r := (float(special["radius"]) + float(special["radius_lv"]) * sig) * range_x * area_x
+	# 0.12.3：射程卡和範圍卡取比較大的那個、只算一半（原本相乘，兩種都疊滿時半徑 11 倍、掃到整條鏈）
+	var r := (float(special["radius"]) + float(special["radius_lv"]) * sig) * (1.0 + 0.5 * (maxf(sqrt(range_x), area_x) - 1.0))
 	var hit := chain.cells_near(center, r)
 	if hit.is_empty():
 		var f := _front_cell()
