@@ -63,7 +63,7 @@ func _draw_dungeons() -> void:
 	InfoKit.info_button(_box, Rect2(980, 0, 72, 72), I18n.t("events.tab_dungeons"),
 		[I18n.t("dungeon.info1", {"n": int(conf["attempts"])}), I18n.t("dungeon.info2"), I18n.t("dungeon.info3"), I18n.t("dungeon.info4")])
 	var ids := ["gold", "shard", "egg", "gear"]
-	var tricks := {"gold": "icon_velocity", "shard": "mech_regen", "egg": "mech_enrage", "gear": "equip_armor"}
+	var tricks := {"gold": "icon_velocity", "shard": "mech_regen", "egg": "mech_enrage", "gear": "equip_armor_blue"}
 	for i in ids.size():
 		var id := String(ids[i])
 		var card := UiKit.panel(_box, Rect2(24, 80 + i * 330, 1032, 316))

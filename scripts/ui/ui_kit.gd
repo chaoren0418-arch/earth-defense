@@ -151,9 +151,10 @@ static func button(parent: Node, text: String, rect: Rect2, font_size := 48, sty
 	var b := Button.new()
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	b.focus_mode = Control.FOCUS_NONE
-	set_button_style(b, style)
 	parent.add_child(b)
 	place(b, parent, rect)
+	# 先放好位置再套底圖：圓角要照按鈕高度縮放
+	set_button_style(b, style)
 	var l := label(b, text, Rect2(16, 8, rect.size.x - 32, rect.size.y - 16), font_size, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
 	l.name = "Text"
 	# 按鈕字：一律用粗體字＋描邊＋陰影，大按鈕帶淡淡的白到奶油色漸層
@@ -175,25 +176,77 @@ static func set_text(node: Control, text: String) -> void:
 
 
 static func set_button_style(b: Button, style: String) -> void:
-	var normal := _button_box(style, 1.0)
+	var c := button_corner(b.size)
+	var normal := _button_box(style, 1.0, c)
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", normal)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	# 第十二批 D：按下去的圖（下緣厚邊變薄、按鈕面往下）和不能按的灰色圖；沒有圖就照舊把原圖調暗
-	var pressed := _art_box("ui_button_%s_pressed" % style)
-	b.add_theme_stylebox_override("pressed", pressed if pressed else _button_box(style, 0.8))
-	var disabled := _art_box("ui_button_disabled")
-	b.add_theme_stylebox_override("disabled", disabled if disabled else _button_box("secondary", 0.6))
+	var pressed := _art_box("ui_button_%s_pressed" % style, c)
+	b.add_theme_stylebox_override("pressed", pressed if pressed else _button_box(style, 0.8, c))
+	var disabled := _art_box("ui_button_disabled", c)
+	b.add_theme_stylebox_override("disabled", disabled if disabled else _button_box("secondary", 0.6, c))
 	b.set_meta("press_art", pressed != null)
 
 
-static func _art_box(art_id: String) -> StyleBox:
+## 第十五批按鈕圖：原圖 512×256、四個角各 96px（圓角半徑 64）。
+## 角要照按鈕高度一起縮小：顯示的角 = 高度 × 96/256，整張圖縮成剛好等高，上下不拉伸，左右只拉中段。
+## 很窄的按鈕再壓小一點，左右兩個角不會疊在一起（兩端才不會變尖）。
+const BUTTON_ART_CORNER := 96
+const BUTTON_ART_HEIGHT := 256
+
+
+static func button_corner(size: Vector2) -> int:
+	var h := size.y if size.y > 0.0 else 96.0
+	var c := h * float(BUTTON_ART_CORNER) / float(BUTTON_ART_HEIGHT)
+	if size.x > 0.0:
+		c = minf(c, size.x * 0.45)
+	# 四捨五入到 2px，同樣大小的按鈕共用一張縮好的圖
+	return clampi(int(round(c / 2.0)) * 2, 12, BUTTON_ART_CORNER)
+
+
+static var _scaled_cache: Dictionary = {}
+
+
+## 把圖縮成 scale 倍（九宮格的角在 Godot 是照原像素畫的，要縮角就得先縮圖）。
+static func _scaled_texture(art_id: String, scale: float) -> Texture2D:
+	var key := "%s@%.4f" % [art_id, scale]
+	if _scaled_cache.has(key):
+		return _scaled_cache[key]
+	var tex := Art.texture(art_id)
+	var out: Texture2D = tex
+	if tex and absf(scale - 1.0) > 0.001:
+		var img := tex.get_image()
+		if img:
+			img = img.duplicate()
+			if img.is_compressed():
+				img.decompress()
+			img.resize(maxi(1, int(round(img.get_width() * scale))), maxi(1, int(round(img.get_height() * scale))), Image.INTERPOLATE_LANCZOS)
+			out = ImageTexture.create_from_image(img)
+	_scaled_cache[key] = out
+	return out
+
+
+## 圖的角是多少 px：第十五批的新圖（寬 512）是 96，舊圖（寬 256、角 24）照舊。
+static func _button_tex(art_id: String, corner: int) -> Array:
 	var tex := Art.texture(art_id)
 	if tex == null:
+		return []
+	if tex.get_width() < 512:
+		return [tex, 24]
+	var s := float(corner) / float(BUTTON_ART_CORNER)
+	return [_scaled_texture(art_id, s), corner]
+
+
+static func _art_box(art_id: String, corner := 32) -> StyleBox:
+	var pair := _button_tex(art_id, corner)
+	if pair.is_empty():
 		return null
 	var t := StyleBoxTexture.new()
-	t.texture = tex
-	t.set_texture_margin_all(24)
+	t.texture = pair[0]
+	t.set_texture_margin_all(pair[1])
+	# 內容邊距跟舊版一樣，不讓大圓角把按鈕的最小尺寸撐大
+	t.set_content_margin_all(16)
 	return t
 
 
@@ -240,14 +293,11 @@ static func _press_sink(b: Button, l: Label) -> void:
 			l.position.y -= PRESS_SINK)
 
 
-static func _button_box(style: String, brightness: float) -> StyleBox:
-	var tex := Art.texture("ui_button_" + style)
-	if tex:
-		var t := StyleBoxTexture.new()
-		t.texture = tex
-		t.modulate_color = Color(brightness, brightness, brightness)
-		t.set_texture_margin_all(24)
-		return t
+static func _button_box(style: String, brightness: float, corner := 32) -> StyleBox:
+	var art := _art_box("ui_button_" + style, corner)
+	if art:
+		(art as StyleBoxTexture).modulate_color = Color(brightness, brightness, brightness)
+		return art
 	var color := COLOR_PRIMARY
 	match style:
 		"secondary":
@@ -277,37 +327,30 @@ static func _button_box(style: String, brightness: float) -> StyleBox:
 	return flat
 
 
-## 面板圖原檔 256×256、九宮格邊 32px：原尺寸畫出來外框太粗（約 20px），會壓到面板左上角的標題字。
-## 縮成一半再用（邊 16px、外框約 10px），和原本的扁平面板一樣細，版面不用重排。
-const PANEL_MARGIN := 16
-static var _panel_cache: Dictionary = {}
+## 面板圖（第十五批）原檔 512×512、四個角各 96px：原尺寸畫出來外框太粗，會壓到面板左上角的標題字。
+## 縮成 1/4 再用（角 24px、外框約 10px），和原本的面板一樣細，版面不用重排。
+## 舊圖（256×256、角 32px）縮一半、角 16px，跟以前一樣。
+const PANEL_SCALE_NEW := 0.25
+const PANEL_CORNER_NEW := 96
 
 
-static func _panel_texture(art_id: String) -> Texture2D:
-	if _panel_cache.has(art_id):
-		return _panel_cache[art_id]
+static func _panel_texture(art_id: String) -> Array:
 	var tex := Art.texture(art_id)
-	var out: Texture2D = null
-	if tex:
-		var img := tex.get_image()
-		if img:
-			img = img.duplicate()
-			if img.is_compressed():
-				img.decompress()
-			img.resize(img.get_width() / 2, img.get_height() / 2, Image.INTERPOLATE_LANCZOS)
-			out = ImageTexture.create_from_image(img)
-	_panel_cache[art_id] = out
-	return out
+	if tex == null:
+		return []
+	if tex.get_width() >= 512:
+		return [_scaled_texture(art_id, PANEL_SCALE_NEW), int(PANEL_CORNER_NEW * PANEL_SCALE_NEW)]
+	return [_scaled_texture(art_id, 0.5), 16]
 
 
 static func panel(parent: Node, rect: Rect2, art_id := "ui_panel") -> Panel:
 	var p := Panel.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex := _panel_texture(art_id)
-	if tex:
+	var pair := _panel_texture(art_id)
+	if not pair.is_empty():
 		var t := StyleBoxTexture.new()
-		t.texture = tex
-		t.set_texture_margin_all(PANEL_MARGIN)
+		t.texture = pair[0]
+		t.set_texture_margin_all(pair[1])
 		p.add_theme_stylebox_override("panel", t)
 	else:
 		var flat := StyleBoxFlat.new()
@@ -346,13 +389,29 @@ static func rarity_box(parent: Node, rect: Rect2, rarity: String, selected := fa
 	place(p, parent, rect)
 	var frame: Texture2D = Art.texture("frame_" + rarity) if use_art else null
 	if frame:
-		var tr := TextureRect.new()
-		tr.texture = frame
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_SCALE
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tr.size = rect.size
-		p.add_child(tr)
+		if frame.get_width() >= 512:
+			# 第十五批武器框：原檔 512×640、外框 30px、四個角 112px。改九宮格：
+			# 整張縮到跟格子同寬，角跟著縮，只拉長上下中段，橫式或方形格子的角才不會被壓扁。
+			var s := clampf(minf(rect.size.x, rect.size.y * 0.8) / 512.0, 0.08, 1.0)
+			s = round(s * 64.0) / 64.0
+			var m := int(round(112.0 * s))
+			var np := NinePatchRect.new()
+			np.texture = _scaled_texture("frame_" + rarity, s)
+			np.patch_margin_left = m
+			np.patch_margin_right = m
+			np.patch_margin_top = m
+			np.patch_margin_bottom = m
+			np.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			np.size = rect.size
+			p.add_child(np)
+		else:
+			var tr := TextureRect.new()
+			tr.texture = frame
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_SCALE
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tr.size = rect.size
+			p.add_child(tr)
 	return p
 
 
