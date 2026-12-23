@@ -3,7 +3,7 @@ extends Node
 ##
 ## - 文字：一律用 key 取字，I18n.t("lobby.start")、I18n.tn("lobby.stage_cells", n)。
 ##   翻譯來源是 i18n/strings.csv，由 tools/i18n/build_i18n.py 產生 i18n/po/*.po。
-## - 數字與日期：依語系格式化（千分位、萬／億、K／M 等縮寫）。
+## - 數字與日期：依語系格式化（千分位、K／M／B 等縮寫）。
 ## - 字型：核心只帶拉丁字型（含越南文）與「語言名稱」小字型；
 ##   中日韓等字型放在獨立的語言包 .pck，切換語言時才下載或載入；
 ##   沒有語言包時退回系統字型，玩家輸入的名字也靠系統字型顯示。
@@ -86,7 +86,8 @@ func _stringify(args: Dictionary) -> Dictionary:
 	var out := {}
 	for k in args:
 		var v = args[k]
-		out[k] = format_int(v) if typeof(v) == TYPE_INT else str(v)
+		# 參數裡的整數：一萬以上自動縮寫成 K／M／B（金幣、傷害、戰力……都一樣）；要完整數字的地方先自己格式化成字串再傳進來
+		out[k] = format_compact(v) if typeof(v) == TYPE_INT else str(v)
 	return out
 
 
@@ -162,20 +163,41 @@ func format_int(n: int) -> String:
 
 ## 縮寫大數字：英文 12.3K / 4.5M，中文 12.3萬 / 4.5億，韓文 12.3만。
 func format_compact(n: int) -> String:
+	# REN 12/23：大數字一律用 K／M／B／T（不用萬、億）。規則：
+	# - 小於最小單位的 10 倍（一萬）寫完整數字加千分位，例如 9,500。
+	# - 之後最多三位有效數字，捨去不進位（血量 999,950 顯示 999K，不會寫成 1000K 或 1M 讓人以為快到了）。
+	# - 超過最大單位（T）時整數部分加千分位，例如 1,234T。
 	var info := locale_info()
 	var units: Array = info.get("compact", [])
-	var first_unit := float(units[units.size() - 1][0]) if units.size() > 0 else 1000.0
-	# 小於最小單位的 10 倍就寫完整數字，避免「1.2K」這種反而難讀的縮寫。
-	if absi(n) < int(first_unit * 10.0):
+	var first_unit := int(units[units.size() - 1][0]) if units.size() > 0 else 1000
+	var a := absi(n)
+	var sign := "-" if n < 0 else ""
+	if a < first_unit * 10:
 		return format_int(n)
+	var dec := String(info.get("decimal", "."))
 	for u in units:
-		var size := float(u[0])
-		if absi(n) >= size:
-			var v := n / size
-			var text := ("%.1f" % v) if v < 100.0 else str(roundi(v))
-			text = text.trim_suffix(".0").replace(".", String(info.get("decimal", ".")))
-			return text + String(u[1])
+		var size := int(u[0])
+		if a < size:
+			continue
+		var whole := a / size
+		var text := ""
+		if whole >= 1000:
+			text = format_int(whole)
+		elif whole >= 100:
+			text = str(whole)
+		elif whole >= 10:
+			var t := a / (size / 10)
+			text = _trim_frac(str(t / 10), str(t % 10), dec)
+		else:
+			var t := a / (size / 100)
+			text = _trim_frac(str(t / 100), "%02d" % (t % 100), dec)
+		return sign + text + String(u[1])
 	return format_int(n)
+
+
+func _trim_frac(whole: String, frac: String, dec: String) -> String:
+	frac = frac.rstrip("0")
+	return whole if frac == "" else whole + dec + frac
 
 
 func format_decimal(x: float, digits := 2) -> String:

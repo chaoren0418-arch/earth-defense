@@ -633,7 +633,7 @@ func _mid_game() -> void:
 	var g0: int = pd.gold()
 	var wl2: int = pd.weapon_level("cannon")
 	var price := Rules.weapon_upgrade_price(pd.profile, "cannon")
-	await tap(T("lobby.weapon_upgrade_gold", {"gold": Art.format_number(int(price["gold"])), "n": int(price["missing"])}), "碎片不夠時點「金幣補足」")
+	await tap(T("lobby.weapon_upgrade_gold", {"gold": Art.format_price(int(price["gold"])), "n": int(price["missing"])}), "碎片不夠時點「金幣補足」")
 	check(pd.weapon_level("cannon") == wl2 + 1 and pd.gold() < g0, "用金幣補足碎片升級", "-%d 金幣" % (g0 - pd.gold()))
 	await tap(T("common.close"), "關閉詳情")
 	# 0.12 多武器上陣：放兩把副武器
@@ -685,7 +685,7 @@ func _mid_game() -> void:
 		var cur := String(o["currency"])
 		var before: int = pd.gold() if cur == "gold" else pd.gems()
 		var price_key := "shop.price_gems" if cur == "gems" else "shop.price_gold"
-		await tap(T(price_key, {"price": Art.format_number(int(o["price"]))}), "買 %s（%s %d）" % [slot, "金幣" if cur == "gold" else "寶石", int(o["price"])], false, true)
+		await tap(T(price_key, {"price": Art.format_price(int(o["price"]))}), "買 %s（%s %d）" % [slot, "金幣" if cur == "gold" else "寶石", int(o["price"])], false, true)
 		await _frames(5)
 		var after: int = pd.gold() if cur == "gold" else pd.gems()
 		check(before - after == int(o["price"]), "扣款正確", "%s -%d" % [cur, before - after])
@@ -757,7 +757,7 @@ func _mid_game() -> void:
 	await screen("pet_detail", "寵物詳情（能力、升級、升星、出戰位置）")
 	var pid := String(owned.keys()[0])
 	var plv := int(owned[pid]["level"])
-	await tap(T("pets.level_up", {"cost": Art.format_number(Meta.pet_level_cost(plv))}), "點「升級」")
+	await tap(T("pets.level_up", {"cost": Art.format_price(Meta.pet_level_cost(plv))}), "點「升級」")
 	check(int(owned[pid]["level"]) == plv + 1, "寵物升 1 級")
 	await tap(T("common.close"), "關閉寵物詳情")
 	await screen("pets", "寵物：出戰舞台（兩隻放大）、孵蛋、16 隻圖鑑大卡片")

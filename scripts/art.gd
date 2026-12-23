@@ -46,11 +46,20 @@ static func draw_centered(canvas: CanvasItem, id: String, size: Vector2, modulat
 	return true
 
 
-## 大數字縮寫，依目前語系：英文 12.3K、中文 12.3萬、韓文 12.3만（見 I18n.format_compact）。
+## 大數字縮寫：一萬以上 12.3K、1.23M、4.5B（REN 12/23：不用萬、億；見 I18n.format_compact）。
 static func format_number(value: int) -> String:
 	var tree := Engine.get_main_loop() as SceneTree
 	var i18n: Node = tree.root.get_node_or_null("I18n") if tree else null
 	return i18n.format_compact(value) if i18n else str(value)
+
+
+## 要花的價格（升級、商城）：一百萬以下寫完整數字加千分位，玩家才比得出差多少；更大的才縮寫。
+static func format_price(value: int) -> String:
+	var tree := Engine.get_main_loop() as SceneTree
+	var i18n: Node = tree.root.get_node_or_null("I18n") if tree else null
+	if i18n == null:
+		return str(value)
+	return i18n.format_int(value) if absi(value) < 1000000 else i18n.format_compact(value)
 
 
 ## 0.12.4：自轉的 Q 版地球（tools/art/make_globe.py 產生的 ui_globe_spin，12 格橫排、每格 256）。

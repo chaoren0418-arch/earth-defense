@@ -75,7 +75,13 @@ func _run() -> void:
 	_check(i18n.format_compact(2500000) == "2.5M", "英文縮寫（%s）" % i18n.format_compact(2500000))
 	_check(i18n.format_compact(9500) == "9,500", "小於 1 萬時顯示完整數字（%s）" % i18n.format_compact(9500))
 	i18n.set_locale("zh_TW")
-	_check(i18n.format_compact(1230000) == "123萬", "中文萬位縮寫（%s）" % i18n.format_compact(1230000))
+	# REN 12/23：中文也用 K／M／B／T，最多三位有效數字、捨去不進位
+	var cases := {9999: "9,999", 10000: "10K", 12345: "12.3K", 100000: "100K", 999950: "999K", 999999: "999K",
+		1000000: "1M", 1050000: "1.05M", 1230000: "1.23M", 12340000: "12.3M", 129000000: "129M",
+		2000000000: "2B", 1290000000000: "1.29T", 1234567890123456: "1,234T", -25000: "-25K", 0: "0"}
+	for v in cases:
+		_check(i18n.format_compact(v) == cases[v], "K／M／B 縮寫 %d → %s（得到 %s）" % [v, cases[v], i18n.format_compact(v)])
+	_check(i18n.t("raid.damage_now", {"damage": 1230000}).contains("1.23M"), "t() 的整數參數自動縮寫（%s）" % i18n.t("raid.damage_now", {"damage": 1230000}))
 	i18n.set_locale("vi")
 	_check(i18n.format_int(1234567) == "1.234.567", "越南文千分位用句點（%s）" % i18n.format_int(1234567))
 

@@ -141,9 +141,9 @@ func _draw_hall() -> void:
 			if claimed:
 				rows.append([["ui_check", I18n.t("hall.claimed"), InfoKit.GREEN]])
 			else:
-				rows.append([["icon_ticket", str(int(r["tickets"]))]])
+				rows.append([["icon_ticket", Art.format_price(int(r["tickets"]))]])
 				if int(r["gems"]) > 0:
-					rows.append([["icon_gem", str(int(r["gems"]))]])
+					rows.append([["icon_gem", Art.format_price(int(r["gems"]))]])
 			InfoKit.face(b, rows, "%d%%" % m, 32, 42.0)
 			b.disabled = not able or not _can()
 			UiKit.set_claimable(b, able)
