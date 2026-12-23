@@ -64,7 +64,8 @@ func _draw_dungeons() -> void:
 		var id := String(ids[i])
 		var card := UiKit.panel(_box, Rect2(24, 80 + i * 330, 1032, 316))
 		var color: Color = DUNGEON_COLORS[id]
-		UiKit.icon(card, "dungeon_" + id, Rect2(20, 20, 220, 220), color)
+		# 0.12.6：卡片上放這個副本的關主（第十二批 E），沒有圖才用副本圖示
+		UiKit.icon(card, "dungeon_boss_" + id if Art.texture("dungeon_boss_" + id) else "dungeon_" + id, Rect2(10, 10, 240, 240), color)
 		UiKit.label(card, I18n.t("dungeon.%s.name" % id), Rect2(260, 14, 500, 62), 42, HORIZONTAL_ALIGNMENT_LEFT, color)
 		UiKit.label(card, I18n.t("dungeon.%s.desc" % id), Rect2(260, 78, 750, 70), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.85), true)
 		var prev := Meta.dungeon_reward_preview(PlayerData.profile, id)
@@ -86,6 +87,7 @@ func _draw_dungeons() -> void:
 			var need := int(Balance.config()["dungeons"]["unlock_stage"][id])
 			UiKit.label(card, I18n.t("dungeon.locked", {"n": need}), Rect2(260, 220, 430, 70), 26, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_DANGER, true)
 			b.disabled = true
+			UiKit.lock_icon(card, Rect2(150, 150, 96, 96))
 		else:
 			UiKit.label(card, I18n.t("dungeon.left", {"n": left, "max": int(Balance.config()["dungeons"]["attempts"])}), Rect2(260, 220, 430, 70), 28, HORIZONTAL_ALIGNMENT_LEFT,
 				UiKit.COLOR_ENERGY if left > 0 else UiKit.COLOR_TEXT_DIM)
@@ -141,10 +143,11 @@ func _draw_hall() -> void:
 			var claimed := got.has(m)
 			var b := UiKit.button(card, "%d%%\n%s" % [m, I18n.t("hall.claimed") if claimed else text], Rect2(x, 180, 176, 130), 20, "selected" if claimed else ("yellow" if best >= m else "secondary"))
 			b.disabled = claimed or best < m or not _can()
+			UiKit.set_claimable(b, not claimed and best >= m)
 			b.pressed.connect(func() -> void:
 				var err: String = await lobby.act(func() -> String: return await AccountService.meta("hall_claim", {"tier": tid, "milestone": m}), "kill_chest")
 				if err == "":
-					lobby.show_note(reward_text(r), UiKit.COLOR_GOLD))
+					RewardPopup.open(self, r))
 
 
 # --- 每日挑戰（單人） ---
@@ -200,24 +203,31 @@ func _on_challenge() -> void:
 
 func _draw_raid() -> void:
 	var raid := UiKit.panel(_box, Rect2(24, 0, 1032, 1000))
-	UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 12, 970, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
-	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 72, 970, 110), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.85), true)
+	# 0.12.6：上方的討伐橫幅（第十二批 F `raid_banner`），沒有圖就照舊只寫標題
+	if Art.texture("raid_banner"):
+		UiKit.icon(raid, "raid_banner", Rect2(216, -4, 600, 144))
+		var tl := UiKit.label(raid, I18n.t("raid.title"), Rect2(316, 30, 400, 70), 40, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		UiKit.style_title(tl, 40, "gold")
+	else:
+		UiKit.label(raid, I18n.t("raid.title"), Rect2(30, 12, 970, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+	UiKit.label(raid, I18n.t("raid.desc"), Rect2(30, 136, 970, 84), 22, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.85), true)
+	_draw_raid_lineup(raid)
 	if not AccountService.is_online():
-		UiKit.label(raid, I18n.t("social.needs_server"), Rect2(30, 220, 970, 140), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		UiKit.label(raid, I18n.t("social.needs_server"), Rect2(30, 430, 970, 140), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
 		return
 	var box := _box
 	var err: String = await AccountService.refresh_social()
 	if not is_instance_valid(raid) or box != _box or sub != "raid":
 		return
 	if err != "":
-		UiKit.label(raid, I18n.t("error." + err), Rect2(30, 220, 970, 120), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_DANGER, true)
+		UiKit.label(raid, I18n.t("error." + err), Rect2(30, 430, 970, 120), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_DANGER, true)
 		return
 	_draw_raids(raid, AccountService.social)
 
 
 ## 討伐清單：進行中或可以領獎的討伐各一張卡；有隊伍或公會但沒有討伐時給「開始討伐」。
 func _draw_raids(box: Control, s: Dictionary) -> void:
-	var y := 190.0
+	var y := 420.0
 	var raids: Array = s.get("raids", [])
 	var att: Dictionary = s.get("attempts", {})
 	var free_left := maxi(0, int(att.get("free", 3)) - int(att.get("used", 0)))
@@ -226,21 +236,31 @@ func _draw_raids(box: Control, s: Dictionary) -> void:
 	for r in raids:
 		if String(r["state"]) == "active":
 			groups_with_raid[String(r["group"])] = true
-		if y > 700:
+		if y > 720:
 			break
 		var card := UiKit.panel(box, Rect2(20, y, 990, 250))
 		var group_name := I18n.t("raid.group_" + String(r["group"]))
-		UiKit.label(card, I18n.t("raid.card_title", {"group": group_name, "n": int(r["level"])}) + ("  " + I18n.t("raid.phase2") if int(r["phase"]) >= 2 and String(r["state"]) == "active" else ""),
-			Rect2(20, 6, 950, 50), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+		var boss: Dictionary = Balance.raid_boss(String(r["raid_id"]))
+		var bid := String(boss.get("id", ""))
+		var title := I18n.t("raid.card_title", {"group": group_name, "n": int(r["level"])})
+		if bid != "":
+			title = I18n.t("raid.card_title_boss", {"boss": I18n.t("raid.boss.%s.name" % bid), "title": title})
+		UiKit.label(card, title + ("  " + I18n.t("raid.phase2") if int(r["phase"]) >= 2 and String(r["state"]) == "active" else ""),
+			Rect2(20, 6, 800, 50), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD)
+		if bid != "":
+			# 0.12.6：卡片右上角放這隻巨獸（第二階段換變身後的圖）
+			var art := "raid_boss_%s%s" % [bid, "_p2" if int(r["phase"]) >= 2 else ""]
+			var ic := UiKit.icon(card, art, Rect2(820, -30, 160, 160), Color(1.0, 0.5, 0.4))
+			ic.z_index = 1
 		var pct := 100.0 * float(r["hp_left"]) / maxf(1.0, float(r["hp_max"]))
 		var bar_bg := ColorRect.new()
 		bar_bg.color = Color(0.15, 0.05, 0.05)
 		card.add_child(bar_bg)
-		UiKit.place(bar_bg, card, Rect2(20, 62, 950, 28))
+		UiKit.place(bar_bg, card, Rect2(20, 62, 790, 28))
 		var bar := ColorRect.new()
 		bar.color = Color(0.95, 0.3, 0.25)
 		card.add_child(bar)
-		UiKit.place(bar, card, Rect2(20, 62, 950 * pct / 100.0, 28))
+		UiKit.place(bar, card, Rect2(20, 62, 790 * pct / 100.0, 28))
 		var state_text := ""
 		match String(r["state"]):
 			"active":
@@ -251,10 +271,16 @@ func _draw_raids(box: Control, s: Dictionary) -> void:
 				state_text = I18n.t("raid.expired", {"pct": "%.1f" % (100.0 - pct)})
 		UiKit.label(card, state_text, Rect2(20, 96, 950, 44), 26)
 		var mine_text := I18n.t("raid.my_damage", {"damage": Art.format_number(int(r["my_damage"])), "rank": _raid_rank(r)}) if int(r["my_damage"]) > 0 else I18n.t("raid.my_damage_none")
-		UiKit.label(card, mine_text, Rect2(20, 140, 580, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+		var rank := _raid_rank(r)
+		var medal_w := 0.0
+		if int(r["my_damage"]) > 0 and rank <= 3 and Art.texture("raid_medal_%d" % rank):
+			UiKit.icon(card, "raid_medal_%d" % rank, Rect2(14, 136, 52, 52))
+			medal_w = 56.0
+		UiKit.label(card, mine_text, Rect2(20 + medal_w, 140, 580 - medal_w, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
 		var rid := String(r["raid_id"])
 		if bool(r["claimable"]):
 			var claim := UiKit.button(card, I18n.t("raid.claim"), Rect2(640, 150, 330, 86), 32, "yellow")
+			UiKit.set_claimable(claim, true)
 			claim.pressed.connect(_on_raid_claim.bind(rid))
 		elif String(r["state"]) == "active":
 			UiKit.label(card, I18n.t("raid.attempts", {"n": free_left}), Rect2(20, 190, 580, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
@@ -272,7 +298,7 @@ func _draw_raids(box: Control, s: Dictionary) -> void:
 		if info == null:
 			continue
 		any_group = true
-		if groups_with_raid.has(g) or y > 760:
+		if groups_with_raid.has(g) or y > 860:
 			continue
 		var n := (info["members"] as Array).size()
 		var b := UiKit.button(box, I18n.t("raid.start_" + g, {"n": n}), Rect2(130, y + 10, 770, 96), 32, "confirm")
@@ -281,9 +307,19 @@ func _draw_raids(box: Control, s: Dictionary) -> void:
 		y += 116.0
 	if not any_group:
 		UiKit.label(box, I18n.t("raid.need_group"), Rect2(30, y + 10, 970, 120), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
-	elif y <= 300.0 and raids.is_empty():
+	elif y <= 540.0 and raids.is_empty():
 		UiKit.label(box, I18n.t("raid.need_members", {"n": int(Balance.raid_config()["min_members"]), "stage": int(Balance.raid_config()["unlock_stage"])}),
 			Rect2(30, y + 10, 970, 100), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+
+
+## 五隻輪替的巨獸（每場討伐由伺服器隨機分到其中一隻）。
+func _draw_raid_lineup(box: Control) -> void:
+	var bosses: Array = Balance.raid_config().get("bosses", [])
+	for i in bosses.size():
+		var bid := String(bosses[i]["id"])
+		var x := 30.0 + i * 194.0
+		UiKit.icon(box, "raid_boss_" + bid, Rect2(x + 22, 222, 150, 150), Color(1.0, 0.5, 0.4))
+		UiKit.label(box, I18n.t("raid.boss.%s.name" % bid), Rect2(x, 368, 194, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD)
 
 
 func _raid_rank(r: Dictionary) -> int:
@@ -312,4 +348,8 @@ func _on_raid_fight(raid_id: String, use_gems: bool) -> void:
 
 
 func _on_raid_claim(raid_id: String) -> void:
-	await lobby.act(func() -> String: return await AccountService.social_action("/api/v1/raids/claim", {"raid_id": raid_id}), "kill_chest")
+	var err: String = await lobby.act(func() -> String: return await AccountService.social_action("/api/v1/raids/claim", {"raid_id": raid_id}), "ui_click")
+	if err == "":
+		var got: Dictionary = (AccountService.last_social.get("reward", {}) as Dictionary).duplicate()
+		got["new_weapons"] = AccountService.last_social.get("new_weapons", [])
+		RewardPopup.open(self, got, "chest_epic" if String(got.get("outcome", "")) == "kill" else "chest_rare")

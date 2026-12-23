@@ -120,5 +120,6 @@ func _do(action: String, id: int) -> void:
 	if action == "claim" and err == "":
 		Sfx.play("coin")
 		text = I18n.t("missions.got", {"list": MissionsSheet.reward_text(AccountService.last_claim)})
+		RewardPopup.open(self, AccountService.last_claim)
 	_show(err, text)
 	_redraw()

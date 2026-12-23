@@ -827,6 +827,16 @@
     "mechanics": 2,
     "phase2_ratio": 0.5,
     "phase2_mechanic": "surge",
+    "_note_bosses": "0.12.6 五隻輪替的討伐巨獸（依討伐的 seed 決定）：每隻一種屬性，血量一半後變身（_p2 圖）並多一種自己的機制（phase2，取代 phase2_mechanic），每隔 skill_every 秒放一次招式（畫面特效）。",
+    "bosses": [
+      {"id": "lava_centipede", "element": "fire", "phase2": "splitter"},
+      {"id": "cloud_whale", "element": "water", "phase2": "regen"},
+      {"id": "storm_roc", "element": "wind", "phase2": "surge"},
+      {"id": "drum_ape", "element": "thunder", "phase2": "enrage"},
+      {"id": "moss_tortoise", "element": "earth", "phase2": "evolve"}
+    ],
+    "boss_radius": 120.0,
+    "skill_every": 9.0,
     "expected_damage_x": 1.0,
     "damage_cap_x": 5.0,
     "party_max": 4,
@@ -1663,6 +1673,13 @@
     },
     "cells": 60,
     "hp_x": 0.85,
+    "_note_play": "0.12.6 每種副本自己的玩法：gold 快、血少；shard 水晶會回血（要連續打同一條）；egg 偷蛋狐鼬打掉一半會加速逃跑；gear 前段穿盔甲。鏈頭是副本關主（血量 = 鏈頭原本的血 × boss_hp_x）。",
+    "play": {
+      "gold": {"speed_x": 1.3, "hp_x": 0.75, "mechanics": [], "boss_hp_x": 6.0},
+      "shard": {"speed_x": 1.0, "hp_x": 0.95, "mechanics": ["regen"], "boss_hp_x": 6.0},
+      "egg": {"speed_x": 1.05, "hp_x": 0.95, "mechanics": ["enrage"], "boss_hp_x": 6.0},
+      "gear": {"speed_x": 1.0, "hp_x": 0.85, "mechanics": [], "armored_front": 0.35, "boss_hp_x": 6.0}
+    },
     "layout": {
       "gold": "wander_a",
       "shard": "wander_b",

@@ -554,11 +554,15 @@ msgstr "Normal"
 
 #. 副本說明
 msgid "dungeon.egg.desc"
-msgstr "打到 50% 給寵物蛋，打完給稀有寵物蛋。"
+msgstr "偷蛋狐鼬被打掉一半就會加速逃跑。打到 50% 給寵物蛋，打完給稀有寵物蛋。"
 
 #. 副本名稱
 msgid "dungeon.egg.name"
 msgstr "寵物蛋副本"
+
+#. 副本開場提示
+msgid "dungeon.egg.rule"
+msgstr "偷蛋狐鼬被打掉一半就會加速逃跑！"
 
 #. {list} 是打完的獎勵
 msgid "dungeon.full_reward"
@@ -566,19 +570,27 @@ msgstr "打完：{list}"
 
 #. 副本說明
 msgid "dungeon.gear.desc"
-msgstr "打到 50% 給 1 件裝備，打完給 2 件。"
+msgstr "鐵砧巨像前段的鏈身穿著盔甲，比較耐打。打到 50% 給 1 件裝備，打完給 2 件。"
 
 #. 副本名稱
 msgid "dungeon.gear.name"
 msgstr "裝備副本"
 
+#. 副本開場提示
+msgid "dungeon.gear.rule"
+msgstr "前段穿著盔甲：先打破前面的盔甲！"
+
 #. 副本說明
 msgid "dungeon.gold.desc"
-msgstr "打得越多，金幣越多。"
+msgstr "金錢蟾王帶隊，跑得快、血比較少，每打掉一節就噴金幣。打得越多，金幣越多。"
 
 #. 副本名稱
 msgid "dungeon.gold.name"
 msgstr "金幣副本"
+
+#. 副本開場提示
+msgid "dungeon.gold.rule"
+msgstr "跑得快、血比較少：每打掉一節就噴金幣！"
 
 #. {n}/{max} 是剩餘次數
 msgid "dungeon.left"
@@ -606,11 +618,15 @@ msgstr "出戰武器碎片 {n}"
 
 #. 副本說明
 msgid "dungeon.shard.desc"
-msgstr "拿目前出戰武器的碎片。"
+msgstr "晶殼寄居蟹的水晶節一陣子沒挨打就會長回來，盯著同一條打。獎勵是出戰武器的碎片。"
 
 #. 副本名稱
 msgid "dungeon.shard.name"
 msgstr "碎片副本"
+
+#. 副本開場提示
+msgid "dungeon.shard.rule"
+msgstr "水晶沒挨打會長回來：盯著同一條打！"
 
 #. 進入副本
 msgid "dungeon.start"
@@ -2344,9 +2360,77 @@ msgstr "今天還能免費出擊 {n} 次"
 msgid "raid.attempts_left"
 msgstr "今天還能免費出擊 {n} 次"
 
+#. 討伐巨獸名稱（水）
+msgid "raid.boss.cloud_whale.name"
+msgstr "吞雲巨鯨"
+
+#. 血量一半後的變化
+msgid "raid.boss.cloud_whale.p2"
+msgstr "全身結冰：沒挨打的鏈身會回血"
+
+#. 巨獸招式
+msgid "raid.boss.cloud_whale.skill"
+msgstr "冰潮"
+
+#. 討伐巨獸名稱（雷）
+msgid "raid.boss.drum_ape.name"
+msgstr "雷鼓巨猿"
+
+#. 血量一半後的變化
+msgid "raid.boss.drum_ape.p2"
+msgstr "雷鼓全開：打掉一半後整條加速"
+
+#. 巨獸招式
+msgid "raid.boss.drum_ape.skill"
+msgstr "雷鼓震"
+
+#. 討伐巨獸名稱（火）
+msgid "raid.boss.lava_centipede.name"
+msgstr "熔岩百足王"
+
+#. 血量一半後的變化
+msgid "raid.boss.lava_centipede.p2"
+msgstr "殼裂開噴火：鏈身被打碎會分裂成小怪"
+
+#. 巨獸招式
+msgid "raid.boss.lava_centipede.skill"
+msgstr "火雨"
+
+#. 討伐巨獸名稱（地）
+msgid "raid.boss.moss_tortoise.name"
+msgstr "千年苔龜"
+
+#. 血量一半後的變化
+msgid "raid.boss.moss_tortoise.p2"
+msgstr "琥珀晶石發光：鏈身會慢慢變硬"
+
+#. 巨獸招式
+msgid "raid.boss.moss_tortoise.skill"
+msgstr "地裂"
+
+#. 討伐巨獸名稱（風）
+msgid "raid.boss.storm_roc.name"
+msgstr "風暴魔鷲"
+
+#. 血量一半後的變化
+msgid "raid.boss.storm_roc.p2"
+msgstr "刀羽龍捲：每隔一陣子突然衝刺"
+
+#. 巨獸招式
+msgid "raid.boss.storm_roc.skill"
+msgstr "刀羽風暴"
+
+#. 戰鬥畫面標題：巨獸名稱和等級
+msgid "raid.boss_level"
+msgstr "{boss}・Lv{n}"
+
 #. {group} 是隊伍或公會，{n} 是等級
 msgid "raid.card_title"
 msgstr "{group}討伐・Lv{n}"
+
+#. {boss} 是巨獸名，{title} 是原本的卡片標題
+msgid "raid.card_title_boss"
+msgstr "{boss}・{title}"
 
 #. 按鈕
 msgid "raid.claim"
@@ -2406,6 +2490,10 @@ msgstr "隊伍或公會至少要 {n} 個人，而且普通難度要先過第 {st
 #. 巨獸血量剩一半以下
 msgid "raid.phase2"
 msgstr "第二階段"
+
+#. 巨獸放招式時的橫幅
+msgid "raid.skill_cast"
+msgstr "{boss}：{skill}！"
 
 #. 按鈕
 msgid "raid.start_guild"
@@ -2502,9 +2590,37 @@ msgstr "Heroic"
 msgid "reward.energy"
 msgstr "體力 {n}"
 
+#. 獲得彈窗物品格下的名稱
+msgid "reward.name_energy"
+msgstr "體力"
+
+#. 獲得彈窗物品格下的名稱
+msgid "reward.name_gems"
+msgstr "寶石"
+
+#. 獲得彈窗物品格下的名稱
+msgid "reward.name_gold"
+msgstr "金幣"
+
+#. 獲得彈窗物品格下的名稱
+msgid "reward.name_tickets"
+msgstr "挑戰券"
+
+#. 第一次拿到的武器
+msgid "reward.new"
+msgstr "新！"
+
+#. 獲得彈窗下方提示
+msgid "reward.tap_close"
+msgstr "點一下關閉"
+
 #. {n} 是挑戰券
 msgid "reward.tickets"
 msgstr "挑戰券 {n}"
+
+#. 獲得彈窗上方緞帶的字
+msgid "reward.title"
+msgstr "獲得獎勵"
 
 #. 設定頁標題
 msgid "settings.account"
@@ -3098,7 +3214,7 @@ msgstr "戴斗笠、背行囊的少年劍客，拿著木劍一路旅行守護地
 
 #. 皮膚名稱
 msgid "skin.commander.name"
-msgstr "指揮官阿遠"
+msgstr "旅人阿遠"
 
 #. 皮膚說明
 msgid "skin.commander_f.desc"
@@ -3106,7 +3222,7 @@ msgstr "綁高馬尾、背著太鼓的祭典鼓手少女，鼓聲一響就衝第
 
 #. 皮膚名稱
 msgid "skin.commander_f.name"
-msgstr "指揮官小晴"
+msgstr "鼓手小晴"
 
 #. 皮膚說明
 msgid "skin.cossack.desc"

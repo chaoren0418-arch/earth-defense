@@ -342,12 +342,17 @@ func refresh_social() -> String:
 	return String(res["data"].get("error", "server"))
 
 
+## 上一次社交動作伺服器回的 data（討伐領獎的 reward 在這裡）。
+var last_social: Dictionary = {}
+
+
 ## 社交動作（加好友、建公會、組隊、開討伐……）。成功後會重新讀社交資料。
 func social_action(path: String, body: Dictionary = {}) -> String:
 	if mode != "online":
 		return "needs_server"
 	var res := await api.post_json(path, body)
 	if res["ok"]:
+		last_social = res["data"]
 		if res["data"].has("profile"):
 			PlayerData.replace(res["data"]["profile"])
 		return await refresh_social()
@@ -561,9 +566,22 @@ func upgrade_weapon(weapon_id: String, use_gold: bool) -> String:
 		func() -> String: return Rules.upgrade_weapon(PlayerData.profile, weapon_id, use_gold))
 
 
+## 每日商店買到的東西（{gold} 或 {item} 或 {weapon, shards, new_weapons}），給獲得彈窗用。
+var last_buy: Dictionary = {}
+## 上一次成功的請求回的 data（_call_or_local 用）。
+var _last_data: Dictionary = {}
+
+
 func buy(slot: String) -> String:
-	return await _call_or_local("/api/v1/shop/buy", {"slot": slot, "day": Rules.today()},
-		func() -> String: return String(Rules.buy(PlayerData.profile, slot, Rules.today()).get("error", "")))
+	last_buy = {}
+	var err := await _call_or_local("/api/v1/shop/buy", {"slot": slot, "day": Rules.today()},
+		func() -> String:
+			var r: Dictionary = Rules.buy(PlayerData.profile, slot, Rules.today())
+			last_buy = r
+			return String(r.get("error", "")))
+	if err == "" and mode == "online":
+		last_buy = _last_data.get("bought", {})
+	return err
 
 
 ## 開背包裡的寶箱。回傳 {"error", "gold", "shards", "new_weapons"}。
@@ -618,6 +636,7 @@ func _call_or_local(path: String, body: Dictionary, local: Callable) -> String:
 	if mode == "online":
 		var res := await api.post_json(path, body)
 		if res["ok"]:
+			_last_data = res["data"]
 			PlayerData.replace(res["data"].get("profile", {}))
 			return ""
 		if res["network_error"]:

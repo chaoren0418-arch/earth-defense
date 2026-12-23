@@ -662,9 +662,27 @@ def check_dungeon_start(profile: dict, dungeon: str, day: str) -> str:
 
 
 def dungeon_params(profile: dict, dungeon: str) -> dict:
+    """副本戰鬥參數（和客戶端 Meta.dungeon_params 一樣）：0.12.6 每種副本自己的速度、血量、機制、前段盔甲、副本關主。"""
     c = cfg("dungeons")
-    variant = {"layout": str(c["layout"][dungeon]), "mechanics": [], "cells": int(c["cells"]), "hp_x": float(c["hp_x"])}
-    return balance.stage_params(dungeon_stage(profile), "normal", variant)
+    play = c.get("play", {}).get(dungeon, {})
+    variant = {"layout": str(c["layout"][dungeon]), "mechanics": list(play.get("mechanics", [])), "cells": int(c["cells"]),
+               "hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0))}
+    p = balance.stage_params(dungeon_stage(profile), "normal", variant)
+    p["speed"] = float(p["speed"]) * float(play.get("speed_x", 1.0))
+    kinds = p["kinds"]
+    hps = p["hps"]
+    front = int(math.floor(float(play.get("armored_front", 0.0)) * len(kinds)))
+    for i in range(1, min(front + 1, len(kinds))):
+        if str(kinds[i]) == "normal":
+            kinds[i] = "armored"
+    boss_x = float(play.get("boss_hp_x", 0.0))
+    if boss_x > 0.0 and len(kinds) > 1:
+        kinds[0] = "boss"
+        hps[0] = max(1, rnd(float(hps[0]) * boss_x))
+    p["dungeon"] = dungeon
+    p["boss_art"] = "dungeon_boss_" + dungeon
+    p["bg_art"] = "bg_dungeon_" + dungeon
+    return p
 
 
 def apply_dungeon(profile: dict, dungeon: str, percent: int, day: str, rng) -> dict:

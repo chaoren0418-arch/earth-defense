@@ -134,7 +134,9 @@ def run_python(steps: list) -> list:
             r = {"extra": meta.extra_offers(p, day), "key": meta.shop_key(p, day), "week": meta.week_of(day),
                  "preview": meta.dungeon_reward_preview(p, "gold"), "chest": meta.stage_chest_reward(stage, 100),
                  "biome": meta.biome(stage), "hall": meta.hall_params(p, "t2", meta.week_of(day))["hps"][:5],
-                 "dparams": meta.dungeon_params(p, "gear")["hps"][:5]}
+                 "dparams": meta.dungeon_params(p, "gear")["hps"][:5],
+                 "dkinds": meta.dungeon_params(p, "gear")["kinds"][:30], "dshard": meta.dungeon_params(p, "shard")["mechanics"],
+                 "dspeed": round(float(meta.dungeon_params(p, "gold")["speed"]), 3)}
         out.append({"result": json.loads(json.dumps(r)), "profile": json.loads(json.dumps(p))})
     return out
 

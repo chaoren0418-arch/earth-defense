@@ -153,6 +153,7 @@ static func button(parent: Node, text: String, rect: Rect2, font_size := 48, sty
 	l.name = "Text"
 	# 按鈕字：一律用粗體字＋描邊＋陰影，大按鈕帶淡淡的白到奶油色漸層
 	style_title(l, font_size, "soft" if font_size >= 34 else "")
+	_press_sink(b, l)
 	return b
 
 
@@ -173,8 +174,61 @@ static func set_button_style(b: Button, style: String) -> void:
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", normal)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.add_theme_stylebox_override("pressed", _button_box(style, 0.8))
-	b.add_theme_stylebox_override("disabled", _button_box("secondary", 0.6))
+	# 第十二批 D：按下去的圖（下緣厚邊變薄、按鈕面往下）和不能按的灰色圖；沒有圖就照舊把原圖調暗
+	var pressed := _art_box("ui_button_%s_pressed" % style)
+	b.add_theme_stylebox_override("pressed", pressed if pressed else _button_box(style, 0.8))
+	var disabled := _art_box("ui_button_disabled")
+	b.add_theme_stylebox_override("disabled", disabled if disabled else _button_box("secondary", 0.6))
+	b.set_meta("press_art", pressed != null)
+
+
+static func _art_box(art_id: String) -> StyleBox:
+	var tex := Art.texture(art_id)
+	if tex == null:
+		return null
+	var t := StyleBoxTexture.new()
+	t.texture = tex
+	t.set_texture_margin_all(24)
+	return t
+
+
+## 紅點：在 parent 的 rect 放一個 BadgeDot，之後設 .count。
+static func badge(parent: Node, rect: Rect2) -> BadgeDot:
+	var b := BadgeDot.new()
+	parent.add_child(b)
+	place(b, parent, rect)
+	b.z_index = 2
+	return b
+
+
+## 可以領的按鈕：外圈呼吸的金光＋掃過的反光（on=false 拿掉）。
+static func set_claimable(b: Control, on: bool) -> void:
+	var g := b.get_node_or_null("ClaimGlow")
+	if on and g == null:
+		var cg := ClaimGlow.new()
+		cg.name = "ClaimGlow"
+		b.add_child(cg)
+	elif not on and g:
+		g.queue_free()
+
+
+## 鎖（第十二批 D `ui_lock`）：沒解鎖的東西蓋一個鎖。
+static func lock_icon(parent: Node, rect: Rect2) -> Control:
+	var ic := icon(parent, "ui_lock", rect, Color(1.0, 0.8, 0.3))
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return ic
+
+
+## 按下時按鈕面往下沉（按下的圖下緣厚邊比較薄），字跟著往下移一點。
+const PRESS_SINK := 5.0
+
+
+static func _press_sink(b: Button, l: Label) -> void:
+	var y0 := l.position.y
+	b.button_down.connect(func():
+		if bool(b.get_meta("press_art", false)):
+			l.position.y = y0 + PRESS_SINK)
+	b.button_up.connect(func(): l.position.y = y0)
 
 
 static func _button_box(style: String, brightness: float) -> StyleBox:

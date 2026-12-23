@@ -5,6 +5,9 @@ extends Node2D
 @export var color := Color(1.0, 1.0, 1.0)
 @export var size := 90.0
 var angle := -0.6
+## 0.12.6：武器自己的招式圖（第十一批 wfx_quickdraw／wfx_sever／wfx_lash，一列 4 格）。有設又有圖就播這張。
+var sheet_id := ""
+var sheet_duration := 0.32
 
 var _t := 0.0
 const DURATION := 0.22
@@ -16,13 +19,23 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _t >= DURATION:
+	if _t >= (sheet_duration if _has_sheet() else DURATION):
 		queue_free()
 		return
 	queue_redraw()
 
 
+func _has_sheet() -> bool:
+	return sheet_id != "" and Art.texture(sheet_id) != null
+
+
 func _draw() -> void:
+	if _has_sheet():
+		# 招式圖本身已經有方向（斜斬、豎斬、橫掃），不跟著目標角度轉
+		draw_set_transform(Vector2.ZERO, -rotation, Vector2.ONE)
+		Art.draw_sheet(self, sheet_id, 4, Art.sheet_frame(4, _t / sheet_duration), Vector2.ZERO, size * 2.4)
+		draw_set_transform(Vector2.ZERO)
+		return
 	var k := _t / DURATION
 	var a := 1.0 - k
 	var len := size * (0.6 + 0.8 * minf(1.0, k * 3.0))

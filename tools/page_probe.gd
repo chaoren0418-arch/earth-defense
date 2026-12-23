@@ -41,10 +41,21 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	var lobby := current_scene
-	for tab in String(_cfg["tabs"]).split(","):
+	for tab_spec in String(_cfg["tabs"]).split(","):
+		# 0.12.6：tabs=events:dungeons、shop:gacha 這種寫法可以指定分頁
+		var parts := String(tab_spec).split(":")
+		var tab := String(parts[0])
 		lobby.show_tab(tab)
 		for i in 20:
 			await process_frame
+		if parts.size() > 1:
+			var pg = lobby.get("_page")
+			pg.sub = String(parts[1])
+			pg.refresh()
+			for i in 30:
+				await process_frame
+			root.get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [_cfg["out"], tab, parts[1]])
+			continue
 		if tab == "battle" and String(_cfg["stages"]) != "":
 			for s in String(_cfg["stages"]).split(","):
 				var page = lobby.get("_page")

@@ -157,6 +157,7 @@ func _claim(kind: String, id: String) -> void:
 	if err == "":
 		Sfx.play("ui_click")
 		_show_message(I18n.t("missions.got", {"list": reward_text(AccountService.last_claim)}), UiKit.COLOR_GOLD)
+		RewardPopup.open(self, AccountService.last_claim)
 	else:
 		_show_message(I18n.t("error." + err))
 	_redraw()

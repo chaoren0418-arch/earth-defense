@@ -160,14 +160,21 @@ func speed_button() -> Button:
 
 
 ## 每日挑戰：標題換成「每日挑戰」。
+## 0.12.6：副本的標題寫副本名稱（原本寫成「第 N 關」）。
+func set_mode_title(text: String) -> void:
+	_stage_label.text = text
+	_diff_label.visible = false
+
+
 func set_challenge(stage_number: int) -> void:
 	_stage_label.text = I18n.t("challenge.title_stage", {"n": stage_number})
 	_diff_label.text = I18n.t("challenge.title")
 
 
 ## 團隊討伐：標題、剩下秒數與這場傷害。
-func set_raid(level: int, phase: int) -> void:
-	_stage_label.text = I18n.t("raid.title_level", {"n": level}) + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
+func set_raid(level: int, phase: int, boss := "") -> void:
+	var title := I18n.t("raid.boss_level", {"boss": I18n.t("raid.boss.%s.name" % boss), "n": level}) if boss != "" else I18n.t("raid.title_level", {"n": level})
+	_stage_label.text = title + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
 
 
 func update_raid(seconds_left: float, damage: int) -> void:
@@ -228,11 +235,20 @@ func tip_text() -> String:
 	return _tip_label.text if _tip and _tip.visible else ""
 
 
+var _banner_material: Material
+
+
 func show_banner(text: String, color := Color.WHITE) -> void:
 	if _banner_tween:
 		_banner_tween.kill()
 	_banner.text = text
 	_banner.add_theme_color_override("font_color", color)
+	# 0.12.6（高對比）：標題字的白→金漸層會把有顏色的字壓暗（招式名變成暗紅褐），有指定顏色時不套漸層，描邊加粗
+	if _banner_material == null and _banner.material:
+		_banner_material = _banner.material
+	_banner.material = _banner_material if color == Color.WHITE else null
+	_banner.add_theme_constant_override("outline_size", 18 if color != Color.WHITE else 12)
+	_banner.add_theme_color_override("font_outline_color", Color(0.12, 0.03, 0.02) if color != Color.WHITE else Color(0.2, 0.08, 0.03))
 	_banner.visible = true
 	_banner.modulate.a = 1.0
 	_banner_tween = create_tween()

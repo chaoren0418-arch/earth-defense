@@ -117,10 +117,8 @@ func _build_tab_bar() -> void:
 		UiKit.place(text, b, Rect2(4, 128, w - 20, 54))
 		var ic := UiKit.icon(b, "tab_" + id, Rect2((w - 12) * 0.5 - 52, 14, 104, 104), Color(0.5, 0.7, 1.0))
 		ic.name = "Icon"
-		var badge := UiKit.label(b, "", Rect2(w - 70, -4, 60, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		var badge := UiKit.badge(b, Rect2(w - 62, -6, 46, 46))
 		badge.name = "Badge"
-		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
-		badge.add_theme_constant_override("outline_size", 14)
 		b.pressed.connect(show_tab.bind(id))
 		_tab_buttons[id] = b
 
@@ -224,9 +222,9 @@ func _load_badges() -> void:
 
 func _refresh_badges() -> void:
 	var n: int = AccountService.missions_badge() + AccountService.mail_unread
-	(_tab_buttons["battle"].get_node("Badge") as Label).text = str(n) if n > 0 else ""
+	(_tab_buttons["battle"].get_node("Badge") as BadgeDot).count = n
 	var eggs := int(PlayerData.items().get("egg_common", 0)) + int(PlayerData.items().get("egg_rare", 0))
-	(_tab_buttons["pets"].get_node("Badge") as Label).text = str(eggs) if eggs > 0 else ""
+	(_tab_buttons["pets"].get_node("Badge") as BadgeDot).count = eggs
 
 
 ## 顯示錯誤代碼對應的訊息（空字串 = 清掉訊息）。

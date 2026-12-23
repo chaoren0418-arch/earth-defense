@@ -694,9 +694,19 @@ static func raid_info(seed_text: String, level: int, phase := 1) -> Dictionary:
 	for k in mini(int(c["mechanics"]), unlocked.size()):
 		var left: Array = unlocked.filter(func(x: String) -> bool: return not mechs.has(x))
 		mechs.append(String(left[(h >> (k * 5)) % left.size()]))
-	if phase >= 2 and not mechs.has(String(c["phase2_mechanic"])):
-		mechs.append(String(c["phase2_mechanic"]))
-	return {"seed": seed_text, "level": level, "layout": lay, "mechanics": mechs, "phase": phase}
+	var boss := raid_boss(seed_text)
+	var p2 := String(boss.get("phase2", c["phase2_mechanic"]))
+	if phase >= 2 and not mechs.has(p2):
+		mechs.append(p2)
+	return {"seed": seed_text, "level": level, "layout": lay, "mechanics": mechs, "phase": phase, "boss": String(boss.get("id", ""))}
+
+
+## 0.12.6：這場討伐是哪一隻巨獸（五隻輪替，依 seed 決定，伺服器同規則）。
+static func raid_boss(seed_text: String) -> Dictionary:
+	var bosses: Array = raid_config().get("bosses", [])
+	if bosses.is_empty():
+		return {}
+	return bosses[fnv1a32("raid-b|" + seed_text) % bosses.size()]
 
 
 static func raid_params(info: Dictionary) -> Dictionary:
@@ -728,6 +738,12 @@ static func raid_params(info: Dictionary) -> Dictionary:
 	p["checkpoint"] = false
 	p["boss"] = true
 	p["raid"] = true
+	var bid := String(info.get("boss", ""))
+	if bid != "":
+		p["raid_boss"] = bid
+		p["boss_art"] = "raid_boss_%s%s" % [bid, "_p2" if int(info.get("phase", 1)) >= 2 else ""]
+		p["bg_art"] = "raid_bg_" + bid
+		p["boss_radius"] = float(c.get("boss_radius", 0.0))
 	return p
 
 

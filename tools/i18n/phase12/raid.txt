@@ -1,0 +1,18 @@
+raid.boss.lava_centipede.name|討伐巨獸名稱（火）|熔岩百足王
+raid.boss.cloud_whale.name|討伐巨獸名稱（水）|吞雲巨鯨
+raid.boss.storm_roc.name|討伐巨獸名稱（風）|風暴魔鷲
+raid.boss.drum_ape.name|討伐巨獸名稱（雷）|雷鼓巨猿
+raid.boss.moss_tortoise.name|討伐巨獸名稱（地）|千年苔龜
+raid.boss.lava_centipede.skill|巨獸招式|火雨
+raid.boss.cloud_whale.skill|巨獸招式|冰潮
+raid.boss.storm_roc.skill|巨獸招式|刀羽風暴
+raid.boss.drum_ape.skill|巨獸招式|雷鼓震
+raid.boss.moss_tortoise.skill|巨獸招式|地裂
+raid.boss.lava_centipede.p2|血量一半後的變化|殼裂開噴火：鏈身被打碎會分裂成小怪
+raid.boss.cloud_whale.p2|血量一半後的變化|全身結冰：沒挨打的鏈身會回血
+raid.boss.storm_roc.p2|血量一半後的變化|刀羽龍捲：每隔一陣子突然衝刺
+raid.boss.drum_ape.p2|血量一半後的變化|雷鼓全開：打掉一半後整條加速
+raid.boss.moss_tortoise.p2|血量一半後的變化|琥珀晶石發光：鏈身會慢慢變硬
+raid.boss_level|戰鬥畫面標題：巨獸名稱和等級|{boss}・Lv{n}
+raid.skill_cast|巨獸放招式時的橫幅|{boss}：{skill}！
+raid.card_title_boss|{boss} 是巨獸名，{title} 是原本的卡片標題|{boss}・{title}
