@@ -1,0 +1,57 @@
+{
+  "batch": "art_skin_fix",
+  "count": 5,
+  "note": "Each <file>.b64 is base64 of original; decode and verify sha256/bytes. 512x512 transparent WebP q95, feet y=490. User approved 2026-12-23.",
+  "files": [
+    {
+      "file": "skin_general.webp",
+      "path": "tools/art_skin_fix/skin_general.webp.b64",
+      "sha256": "8bb96836a6d39c38e2130f58a2e79f7f0256b4bd50d7111f850e5843e7c25de1",
+      "bytes": 64118,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "source_file": "skin_general.webp"
+    },
+    {
+      "file": "skin_knight.webp",
+      "path": "tools/art_skin_fix/skin_knight.webp.b64",
+      "sha256": "e0ebb362144ab2b81ef44fbdca0d23d5e97b2b1da9c96c7662b34454e6a4cb84",
+      "bytes": 49958,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "source_file": "skin_knight.webp"
+    },
+    {
+      "file": "skin_musketeer.webp",
+      "path": "tools/art_skin_fix/skin_musketeer.webp.b64",
+      "sha256": "2bea3dc98889b991b3fd9bbcbf60188bc5e753c292ba6574e6e032469e8400db",
+      "bytes": 74824,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "source_file": "skin_musketeer.webp"
+    },
+    {
+      "file": "skin_pirate.webp",
+      "path": "tools/art_skin_fix/skin_pirate.webp.b64",
+      "sha256": "4dc85adab81d972a574ba83c8723983875b579a40182e288e73f62b133d81845",
+      "bytes": 50940,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "source_file": "skin_pirate.webp"
+    },
+    {
+      "file": "skin_samurai.webp",
+      "path": "tools/art_skin_fix/skin_samurai.webp.b64",
+      "sha256": "a2bfa454bd4c8f84bfe0efce76c442e37db9af103875d795abbe3be4423b37d3",
+      "bytes": 50068,
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "source_file": "skin_samurai.webp"
+    }
+  ]
+}
