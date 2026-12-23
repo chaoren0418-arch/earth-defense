@@ -1,0 +1,379 @@
+# 0.13 介面少字多圖（REN 2026-12-23）：鎖頭一定配「第 N 關解鎖」，次數寫「剩餘 N 次」，其他說明 8 個字以內
+common.uses_left|還能用幾次|剩餘 {n} 次
+common.unlock_stage|鎖頭旁邊的短字|第 {n} 關解鎖
+common.time_dh|剩下的時間（天、時）|{d} 天 {h} 時
+common.renews_in|沙漏旁邊：多久後換新|{time}後換新
+common.need_online|沒連線的共用畫面|要連線才能用
+common.reconnect|重新連線按鈕|重新連線
+common.now|現在的數值|現在
+mechanic.enrage.short|機制短說明|剩一半會加速
+mechanic.regen.short|機制短說明|停手就回血
+mechanic.splitter.short|機制短說明|打倒變兩隻
+mechanic.surge.short|機制短說明|突然往前衝
+mechanic.evolve.short|機制短說明|血量會變多
+mechanic.enrage.banner|戰鬥中的橫幅|狂暴加速！
+mechanic.regen.banner|戰鬥中的橫幅|會回血！
+mechanic.splitter.banner|戰鬥中的橫幅|會分裂！
+mechanic.surge.banner|戰鬥中的橫幅|突進！
+mechanic.evolve.banner|戰鬥中的橫幅|血量提高！
+# 首頁、關卡
+lobby.energy_next|體力回復倒數|{time} 後 +1
+home.power|首頁橫幅：目前戰力|戰力 {n}
+home.power_need|首頁橫幅：建議戰力|建議 {n}
+home.free|開始戰鬥按鈕：不用體力|免費
+home.older|選關換頁|前 10 關
+home.newer|選關換頁|後 10 關
+home.slot_empty|空的寵物位|放寵物
+home.pick_rocks|關卡有岩石|有岩石
+home.chains|長龍數|長龍 ×{n}
+home.chests|寶箱怪數|寶箱 ×{n}
+lobby.stage_cleared|選關列表狀態|已過關
+lobby.stage_new|選關列表狀態|還沒過
+lobby.difficulty_locked|難度還沒開|過{prev}第 1 關解鎖
+lobby.offline_practice_only|離線提示|離線只能重打舊關
+stage.boss|選關列表的關主關|關主
+stage.first_reward|獎勵標題|首通獎勵
+stage.clear_reward|獎勵標題|過關獎勵
+stage.enemy|屬性相剋：敵人|敵人
+stage.counter|屬性相剋：剋它|剋它
+monster.trait.armored|怪物特色|物理 -50%
+monster.trait.shielded|怪物特色|法術 -50%
+monster.trait.chest|怪物特色|打倒抽卡
+monster.trait.splitter|怪物特色|變 2 隻
+monster.trait.boss|怪物特色|血很厚
+monster.trait.normal|怪物特色|一般怪
+pets.slot_locked|還沒開的寵物位|第 {n} 關解鎖
+# 體力
+energy.per_battle|每場花費|每場
+energy.refund|沒過關退還|沒過退還
+energy.every_min|回復速度|{n} 分鐘
+energy.free_until|前幾關免費|第 {n} 關前免費
+energy.info1|說明|自然回復到 {n} 為止
+energy.info2|說明|買的可以超過上限
+energy.info3|說明|副本和挑戰不花體力
+energy.to_shop|按鈕|商城
+# 設定
+settings.guest_account|訪客帳號第一行|訪客帳號
+settings.guest_risk|訪客帳號第二行|換手機進度會不見
+settings.google_linked|已綁定|已綁定 Google
+settings.link_google|按鈕|綁定 Google
+settings.sfx|設定項目|音效
+settings.music|設定項目|音樂
+settings.shake|設定項目|畫面震動
+settings.numbers|設定項目|傷害數字
+settings.vibration|設定項目|手機震動
+settings.delete_warn|刪除帳號第一次確認，一行一件事|會永久刪除：\n關卡進度、金幣、寶石\n武器、好友、公會\n刪了就救不回來
+settings.delete_warn2|刪除帳號最後確認|最後一次確認\n真的要永久刪除？
+login.name_placeholder|輸入框提示|最多 12 個字
+# 任務
+mission.d_upgrade|每日任務|升級 {n} 次
+mission.d_kills|每日任務|打倒 {n} 隻
+mission.d_challenge|每日任務|每日挑戰
+mission.d_raid|每日任務|團隊討伐
+missions.bonus_short|全勤獎|全勤獎
+missions.go|還沒完成：帶玩家過去|前往
+missions.done|已領|已領
+missions.all_done|成就全部完成|全部完成
+missions.login_title|七日登入|七日登入
+achievement.a_stage|成就|普通第 {n} 關
+achievement.a_hard|成就|困難第 {n} 關
+achievement.a_hell|成就|地獄第 {n} 關
+achievement.a_kills|成就|打倒 {n} 隻
+achievement.a_weapons|成就|收集 {n} 把
+achievement.a_turret|成就|攻擊 Lv {n}
+achievement.a_chests|成就|開 {n} 個寶箱
+achievement.a_challenge|成就|每日挑戰 {n} 次
+achievement.a_raid|成就|打倒巨獸 {n} 次
+# 信箱、排行、社交
+mail.empty|沒有信|沒有信
+mail.expires|信的期限|剩 {n} 天
+mail.welcome.title|歡迎信標題|歡迎加入防衛隊！
+mail.welcome.body|歡迎信內容，一行一件事|送你一份見面禮\n記得每天來領獎勵
+ranking.empty|沒有人上榜|還沒有人上榜
+ranking.my_rank|自己的名次|第 {rank} 名
+ranking.of_total|總人數|共 {total} 人
+ranking.not_ranked|還沒上榜|過一關就上榜
+ranking.not_ranked_guild|還沒加入公會|還沒加入公會
+ranking.guild_value|公會榜數值|打倒 {n} 次
+social.code_label|好友碼前面的字|我的好友碼
+social.copy|複製好友碼|複製
+social.copied|複製好了|好友碼已複製
+social.friends_empty|沒有好友|還沒有好友
+social.friends_empty_hint|沒有好友時的做法|把好友碼給朋友
+social.wants_friend|好友邀請|想加你好友
+social.waiting_reply|等待中|等待回覆
+social.progress|玩家進度|第 {n} 關
+social.guild_none|沒有公會|還沒有公會
+social.guild_name_placeholder|輸入框|取個名字（2 到 16 字）
+social.guild_create_label|小標題|建立公會
+social.guild_join_label|小標題|加入朋友的公會
+social.code_placeholder|輸入框|輸入代碼
+social.guild_code|公會碼|公會碼 {code}
+social.party_none|沒有隊伍|還沒有隊伍
+social.party_join_label|小標題|加入朋友的隊伍
+social.party_invites|小標題|收到的邀請
+social.invited_you|組隊邀請|邀請你組隊
+social.party_code|隊伍碼|隊伍碼 {code}
+social.members|人數|{n}/{max} 人
+social.party_hint|隊伍頁的做法|到「好友」邀請組隊
+social.to_raid|去討伐|去討伐
+# 活動
+dungeon.level|副本等級|副本 Lv {n}
+dungeon.gold.name|副本名稱|金幣副本
+dungeon.gold.trick|副本玩法|跑得快
+dungeon.shard.trick|副本玩法|停手就回血
+dungeon.egg.trick|副本玩法|一半後加速
+dungeon.gear.trick|副本玩法|先打破盔甲
+dungeon.gold.rule|開場橫幅|打一節噴金幣
+dungeon.shard.rule|開場橫幅|盯著同一條打
+dungeon.egg.rule|開場橫幅|一半後會加速
+dungeon.gear.rule|開場橫幅|先打破盔甲
+dungeon.half|副本打到一半的獎勵|一半
+dungeon.full|副本打完的獎勵|打完
+dungeon.info1|說明|每種每天 {n} 次
+dungeon.info2|說明|不花體力
+dungeon.info3|說明|普通每過 10 關升 1 級
+dungeon.info4|說明|沒打完也有獎勵
+hall.title_tab|挑戰大廳|挑戰大廳
+hall.hp|怪物血量倍數|血量 {x}
+hall.info1|說明|每週換關卡和機制
+hall.info2|說明|不花體力，次數不限
+hall.info3|說明|打到每個 % 各領一次
+hall.best|本週最佳|最佳 {n}%
+challenge.done_today|今天打完了|今天已完成
+challenge.start|按鈕|開始挑戰
+challenge.info1|說明|每天換一次關卡
+challenge.info2|說明|輸了可以一直重打
+challenge.info3|說明|獎勵每天領一次
+raid.step1|討伐三步驟|組隊
+raid.step2|討伐三步驟|一起打
+raid.step3|討伐三步驟|分獎勵
+raid.info1|說明|每人各自出擊
+raid.info2|說明|傷害加在同一條血
+raid.info3|說明|3 天內打倒，全隊拿獎
+raid.hours|剩下幾小時|{n} 小時
+raid.killed|打倒了|巨獸打倒了！
+raid.expired|時間到|時間到
+raid.mine|我的傷害|我 {damage}
+raid.rank|名次|第 {rank} 名
+raid.my_damage_none|還沒出擊|還沒出擊
+raid.need_group|沒有隊伍|先找隊友
+raid.to_social|去社交|去組隊
+raid.need_members|人數不夠|至少 {n} 人
+raid.start_party|按鈕|隊伍討伐
+raid.start_guild|按鈕|公會討伐
+raid.fight_again|用寶石再打|再打
+raid.attempt_over|結算標題|出擊結束
+raid.dealt|結算：這場傷害|這場傷害
+raid.damage_capped|傷害被扣|超過上限的不算
+raid.hp_left_short|結算：巨獸剩多少血|巨獸剩 {pct}%
+# 商城
+shop.discount|打折標籤|-{n}%
+shop.gear_pack|隨機裝備|裝備
+shop.refresh_none|刷新用完|明天再刷
+shop.gacha_one_short|抽卡|抽 1 次
+shop.gacha_ten_short|抽卡|抽 10 次
+shop.gacha_off|抽 10 次打折|9 折
+shop.gacha_get|抽卡會拿到|會拿到
+shop.gacha_info1|說明|每抽開一個稀有寶箱
+shop.gacha_info2|說明|{pct}% 多一件裝備
+shop.gacha_info3|說明|抽越多，寶箱等級越高
+shop.limited_once|每週一次|每週限買 1 次
+shop.tickets_have|挑戰券|我有 {n}
+shop.tickets_from|挑戰券哪裡來|打挑戰大廳拿
+shop.soon|儲值|即將開放
+shop.gems_from|寶石哪裡來|打關主關拿寶石
+# 角色、背包
+character.attack|能力名稱|攻擊 Lv {n}
+character.crit|能力名稱|暴擊 Lv {n}
+character.haste|能力名稱|射速 Lv {n}
+character.attack_val|攻擊倍數|傷害 {x}
+character.crit_val|暴擊率|機率 {v}%
+character.haste_val|射速|加快 {v}%
+character.wearing|穿著|穿著中
+character.to_exchange|去兌換|去兌換
+character.bonus_none|沒有加成|只換外觀
+bonus.chest_x|造型加成|打寶箱怪 +{v}%
+bonus.elite_x|造型加成|打王 +{v}%
+backpack.empty|背包空的|還沒有道具
+backpack.empty_hint|背包空的|打關主關拿寶箱
+item.chest_common.name|道具|普通寶箱
+item.chest_common.desc|內容|碎片和金幣
+item.chest_rare.desc|內容|更多碎片
+item.chest_epic.desc|內容|大量碎片
+item.egg_common.desc|內容|孵出寵物
+item.egg_rare.name|道具|稀有寵物蛋
+item.egg_rare.desc|內容|孵出稀有寵物
+item.gear_box.desc|內容|1 件裝備
+item.gear_box_epic.desc|內容|1 件紅色以上
+# 寵物
+pets.slot_empty|空的出戰位|點寵物放進來
+pets.not_owned|還沒有|孵蛋有機會拿到
+pets.to_eggs|去孵蛋|去拿蛋
+pets.power|能力倍率|能力 ×{x}
+pets.in_slot|出戰中|出戰中 {n}
+pets.to_slot|放到出戰位置|出戰位 {n}
+pets.star_short|升星|升星
+pets.copies|重複的寵物|{have}/{need} 隻
+pets.hatched_dup|孵到重複的|{pet} 可以升星
+pet.mud_pig.skill|寵物能力|讓長龍變慢
+pet.ember_pig.skill|寵物能力|一圈怪燃燒
+pet.rush_ox.skill|寵物能力|把長龍撞退
+pet.thunder_ox.skill|寵物能力|讓長龍停住
+pet.cloud_sheep.skill|寵物能力|攻擊速度變快
+pet.frost_sheep.skill|寵物能力|讓長龍變慢
+pet.scout_dog.skill|寵物能力|專打寶箱怪
+pet.flame_dog.skill|寵物能力|一直吐火球
+pet.spark_mouse.skill|寵物能力|電到好幾隻
+pet.gem_mouse.skill|寵物能力|金幣變多
+pet.bolt_cat.skill|寵物能力|暴擊率提高
+pet.ninja_cat.skill|寵物能力|手裏劍打穿
+pet.moon_rabbit.skill|寵物能力|光束燒一排
+pet.rocket_rabbit.skill|寵物能力|火箭炸一片
+pet.peck_chick.skill|寵物能力|一直啄不停
+pet.egg_hen.skill|寵物能力|過關掉寵物蛋
+# 武器
+weapons.locked_at|還沒拿到|第 {n} 關解鎖
+weapons.slot_locked|副武器格還沒開|第 {n} 關解鎖
+weapons.slot_empty|空的副武器格|放武器
+weapons.details|按鈕|詳情
+weapons.owned_count|收集|{have}/{total}
+weapons.equip|按鈕|設主武器
+weapons.set_sub|按鈕|放副武器 {n}
+weapons.unequip_sub|按鈕|卸下
+weapons.pick_hint|空格提示|選一把放副武器 {n}
+weapons.max_short|滿級|滿級
+weapons.awaken|覺醒|覺醒
+weapons.per_level|每升一級|每升級
+weapons.sig_card|專屬卡|專屬卡
+weapons.sig_at|幾級開專屬卡|Lv {n} 解鎖
+weapons.sig_open|專屬卡開了|已解鎖
+weapons.melee_short|近戰|近戰
+weapons.melee_info|說明|只打得到前方，傷害較高
+weapons.magic_info|說明|法杖大多是範圍傷害
+weapons.dmg|數值|傷害 {n}
+weapons.rate|數值|{n} 下/秒
+card.sig_tag|專屬卡標籤|專屬
+# 戰鬥
+picker.title|三選一|選一張
+picker.new|新卡|新
+card.total|累積|共 {v}
+card.power.name|卡名|攻擊力
+card.rapid.name|卡名|攻擊速度
+card.elite.name|卡名|打王
+card.spread.name|卡名|多重攻擊
+card.spread.short|多幾道攻擊|多 {n} 道
+card.pierce.short|多穿幾隻|多穿 {n} 隻
+card.awaken|覺醒|覺醒！
+battle.sfx|音效開關|音效
+battle.music|音樂開關|音樂
+battle.first_clear|首通標籤|首通
+battle.rejected|這場不算|這場沒有算進去
+battle.practice_note|離線|離線練習沒有獎勵
+battle.connection_lost|斷線|斷線了，這場不算
+battle.defeat|失敗標題|防線失守
+battle.tip_upgrade|失敗建議|升級
+battle.tip_pets|失敗建議|帶寵物
+battle.tip_weapon|失敗建議|換武器
+battle.new_weapon|新武器標籤|新武器
+battle.reward_done|挑戰獎勵領過了|今天領過了
+battle.no_reward|沒有獎勵|沒打到獎勵
+battle.progress_short|進度|進度 {n}%
+tutorial.move|戰鬥提示（8 個字以內）|左右拖曳移動
+tutorial.defense_line|戰鬥提示|別讓龍頭到底線
+tutorial.chest|戰鬥提示|打寶箱怪抽卡
+tutorial.lobby_start|大廳提示|點這裡開戰
+tutorial.lobby_upgrade|大廳提示|用金幣升級
+tutorial.lobby_missions|大廳提示|領每日獎勵
+tutorial.lobby_weapons|大廳提示|換上新武器
+tutorial.lobby_events|大廳提示|看今天的挑戰
+loading.to_lobby|讀取|回到基地
+loading.to_login|讀取|回登入畫面
+loading.tip.1|讀取提示（12 個字以內）|先打最靠近的那條
+loading.tip.2|讀取提示|打寶箱怪可以抽卡
+loading.tip.3|讀取提示|卡片集中給主武器
+loading.tip.4|讀取提示|近戰傷害比較高
+loading.tip.5|讀取提示|專屬卡選 3 次會覺醒
+loading.tip.6|讀取提示|武器 Lv5 開專屬卡
+loading.tip.7|讀取提示|寵物會自動攻擊
+loading.tip.8|讀取提示|關卡越後面寶箱越多
+loading.tip.9|讀取提示|打不過就先升級攻擊
+loading.tip.10|讀取提示|困難難度寶石更多
+loading.tip.11|讀取提示|副本每天打 2 次
+loading.tip.12|讀取提示|左上角可以加速
+loading.tip.13|讀取提示|任務全做完有寶箱
+loading.tip.14|讀取提示|碎片集滿就有新武器
+# 離線、帳號
+account.dev_mode|狀態|單機模式
+account.offline_unreachable|狀態|離線練習
+account.offline_server_error|狀態|離線練習（{code}）
+account.offline_lost|狀態|離線練習
+account.reconnected|重新連上|連上了
+# 錯誤訊息：10 個字以內
+error.offline|錯誤|要連線才能用
+error.offline_new_stage|錯誤|離線只能重打舊關
+error.stage_locked|錯誤|這關還沒解鎖
+error.weapon_locked|錯誤|還沒有這把武器
+error.max_level|錯誤|已經滿級
+error.sold_out|錯誤|今天買完了
+error.bad_slot|錯誤|商品換新了
+error.bad_battle|錯誤|這場已經算過了
+error.too_fast|錯誤|這場沒有算進去
+error.implausible|錯誤|這場沒有算進去
+error.server|錯誤|伺服器忙，等一下再試
+error.no_item|錯誤|沒有這個道具
+error.offline_challenge|錯誤|要連線才能挑戰
+error.challenge_locked|錯誤|每日挑戰還沒解鎖
+error.challenge_done|錯誤|今天已經完成了
+error.challenge_changed|錯誤|關卡換新了，再打一次
+error.needs_server|錯誤|要連線才能用
+error.connection_lost|錯誤|斷線了，這場不算
+error.google_unavailable|錯誤|這個版本不能用 Google
+error.google_not_configured|錯誤|Google 登入還沒開放
+error.google_cancelled|錯誤|取消登入了
+error.google_failed|錯誤|登入失敗，再試一次
+error.bad_token|錯誤|登入失敗，再試一次
+error.token_expired|錯誤|登入太久，再試一次
+error.already_linked|錯誤|已綁定別的 Google
+error.no_player|錯誤|找不到這個好友碼
+error.self_friend|錯誤|不能加自己
+error.friends_full|錯誤|好友滿了
+error.no_request|錯誤|邀請不在了
+error.bad_guild_name|錯誤|名字要 2 到 16 個字
+error.in_guild|錯誤|已經有公會了
+error.no_guild|錯誤|找不到這個公會
+error.guild_full|錯誤|公會滿了
+error.in_party|錯誤|已經有隊伍了
+error.no_party|錯誤|找不到這個隊伍
+error.party_full|錯誤|隊伍滿了
+error.not_friend|錯誤|只能邀好友和公會成員
+error.no_invite|錯誤|邀請不在了
+error.need_members|錯誤|至少要 2 個人
+error.raid_locked|錯誤|第 10 關解鎖討伐
+error.raid_active|錯誤|已經有一場討伐
+error.no_raid|錯誤|找不到這場討伐
+error.raid_over|錯誤|討伐結束了
+error.not_member|錯誤|你不在這隊
+error.no_attempts|錯誤|今天次數用完了
+error.need_gems_attempt|錯誤|免費次數用完了
+error.raid_running|錯誤|討伐還沒結束
+error.not_participant|錯誤|你沒有參加
+error.already_claimed|錯誤|已經領過了
+error.bad_request|錯誤|出了點問題，再試一次
+error.claim_first|錯誤|先領獎勵再刪除
+error.nothing_to_claim|錯誤|沒有可以領的
+error.confirm_needed|錯誤|要先確認
+error.banned|錯誤|帳號停用了\n請聯絡客服
+error.rate_limited|錯誤|太快了，等一下再試
+error.internal|錯誤|伺服器忙，等一下再試
+error.db_unavailable|錯誤|伺服器忙，等一下再試
+error.unauthorized|錯誤|請重新登入
+error.exchange_only|錯誤|要用挑戰券換
+error.mismatch|錯誤|要 3 件一樣的
+error.not_enough_copies|錯誤|重複的寵物不夠
+error.slot_locked|錯誤|這格還沒解鎖
+error.is_main|錯誤|已經是主武器
+error.no_points|錯誤|沒有技能點
+error.nothing|錯誤|還沒點技能
+error.equipped|錯誤|先脫下來再分解
+settings.language_short|設定項目|語言

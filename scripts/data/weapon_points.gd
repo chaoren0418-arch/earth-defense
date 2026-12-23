@@ -1,0 +1,61 @@
+class_name WeaponPoints
+extends RefCounted
+## 0.13：每把武器兩句短特色配的圖，和第三句是「覺醒」（A）還是「每升級」（L）。
+## 文字在翻譯表：weapon.<id>.p1、.p2、.top；完整說明（weapon.<id>.special）收在詳情頁的「i」按鈕裡。
+
+const DATA := {
+	"cannon": ["icon_rapid", "icon_power", "A"],
+	"scatter": ["icon_spread", "eff_push", "A"],
+	"beam": ["icon_pierce", "icon_power", "A"],
+	"missile": ["icon_burst", "icon_area", "A"],
+	"arc": ["icon_lightning", "status_stun", "A"],
+	"cryo": ["weapon_cryo", "status_slow", "A"],
+	"railgun": ["icon_pierce", "eff_through", "A"],
+	"mortar": ["eff_through", "eff_ground", "A"],
+	"singularity": ["eff_pull", "eff_ground", "A"],
+	"orbital": ["icon_lightning", "eff_homing", "A"],
+	"hunter": ["eff_homing", "ui_chest_monster", "A"],
+	"sniper": ["icon_power", "icon_crit", "A"],
+	"gatling": ["icon_rapid", "ui_time", "A"],
+	"lance": ["icon_pierce", "icon_range", "A"],
+	"prism": ["icon_spread", "icon_pierce", "A"],
+	"grenade": ["icon_burst", "eff_bounce", "L"],
+	"cluster": ["eff_through", "icon_spread", "A"],
+	"knives": ["icon_spread", "status_bleed", "A"],
+	"swordwave": ["icon_width", "eff_through", "A"],
+	"iaido": ["weapon_iaido", "eff_through", "A"],
+	"chakram": ["eff_bounce", "icon_power", "A"],
+	"swordrain": ["weapon_swordrain", "icon_area", "L"],
+	"venom": ["status_poison", "eff_ground", "A"],
+	"quake": ["icon_area", "eff_push", "A"],
+	"sunflare": ["icon_burst", "status_burn", "A"],
+	"twin": ["icon_spread", "icon_crit", "A"],
+	"dart": ["eff_bounce", "icon_spread", "A"],
+	"axe": ["icon_power", "icon_area", "A"],
+	"firecracker": ["icon_burst", "icon_area", "A"],
+	"thorn": ["eff_ground", "status_slow", "A"],
+	"shotgun": ["icon_spread", "icon_power", "A"],
+	"javelin": ["icon_pierce", "status_stun", "A"],
+	"whip": ["icon_area", "weapon_whip", "A"],
+	"rocket": ["icon_burst", "eff_push", "A"],
+	"cloud": ["icon_lightning", "eff_homing", "A"],
+	"revolver": ["icon_rapid", "icon_power", "A"],
+	"laser": ["weapon_laser", "eff_homing", "A"],
+	"scythe": ["weapon_scythe", "icon_area", "A"],
+	"mine": ["eff_ground", "ui_number", "A"],
+	"icewall": ["weapon_icewall", "status_frozen", "A"],
+	"smartgun": ["eff_homing", "icon_rapid", "A"],
+	"grid": ["weapon_grid", "icon_power", "A"],
+	"phantom": ["icon_spread", "icon_power", "A"],
+	"bomber": ["weapon_bomber", "icon_burst", "L"],
+	"tornado": ["weapon_tornado", "eff_push", "A"],
+	"chrono": ["eff_push", "ui_time", "A"],
+	"holy": ["icon_pierce", "status_mark", "A"],
+	"zantetsu": ["eff_execute", "eff_homing", "A"],
+	"meteor": ["icon_burst", "status_slow", "A"],
+	"glacier": ["status_frozen", "icon_power", "L"],
+}
+
+
+static func icons(w: String) -> Array:
+	return DATA.get(w, ["icon_power", "icon_area", "A"])

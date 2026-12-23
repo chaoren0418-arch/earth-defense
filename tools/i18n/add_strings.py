@@ -23,6 +23,7 @@ def main() -> None:
             continue
         key, comment, text = line.split("|", 2)
         key = key.strip()
+        text = text.replace("\\n", "\n")  # 檔案裡寫 \n 代表換行
         if key in index:
             r = rows[index[key]]
             if r[zh] != text:
