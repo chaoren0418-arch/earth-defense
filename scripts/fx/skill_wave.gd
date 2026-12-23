@@ -44,10 +44,24 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var y := _wave_y()
-	var f := Art.sheet_frame(4, _t / 0.45, true)
 	var a := clampf((DURATION - _t) / 0.25, 0.0, 1.0)
+	var tex := Art.texture("skillfx_water")
+	if tex == null:
+		draw_rect(Rect2(0, y - 40, 1080, 80), Color(0.5, 0.85, 1.0, 0.5 * a))
+		return
+	# 一格浪左右兩端不一樣，直接重複會看到接縫：相鄰兩格左右鏡射（接縫兩邊是同一條邊），
+	# 也去掉每格最外側幾像素的雜邊。
+	var f := Art.sheet_frame(4, _t / 0.45, true)
+	var fw := tex.get_width() / 4.0
+	var fh := float(tex.get_height())
+	var src := Rect2(f * fw + 6.0, 0, fw - 12.0, fh)
+	var h := TILE * fh / (fw - 12.0)
 	var n := int(ceil(1080.0 / TILE)) + 1
 	for i in n:
-		if not Art.draw_sheet(self, "skillfx_water", 4, f, Vector2(i * TILE - 10.0, y), TILE + 20.0, Color(1, 1, 1, a)):
-			draw_rect(Rect2(0, y - 40, 1080, 80), Color(0.5, 0.85, 1.0, 0.5 * a))
-			return
+		var x := i * TILE
+		if i % 2 == 1:
+			draw_set_transform(Vector2(x + TILE, y), 0.0, Vector2(-1, 1))
+		else:
+			draw_set_transform(Vector2(x, y), 0.0, Vector2.ONE)
+		draw_texture_rect_region(tex, Rect2(0, -h * 0.5, TILE, h), src, Color(1, 1, 1, a))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

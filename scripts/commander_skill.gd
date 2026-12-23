@@ -93,10 +93,16 @@ func try_cast() -> bool:
 	return true
 
 
-## 一單位傷害＝主武器每秒傷害（技能、進化、裝備的技能傷害都乘上去）。
+## 一單位傷害＝這場到目前為止全隊的每秒傷害（不含技能自己），再乘技能樹進化、裝備的技能傷害。
+## 用實際打出來的傷害當基準，不會因為某把武器帳面數字特別高（雷射、近戰）而變成秒殺。
 func unit() -> float:
-	var p: Player = battle.player
-	var dps := p.main_damage * maxf(1.0, float(p.shots)) / maxf(0.05, p.fire_interval)
+	var dps := 0.0
+	var t := float(battle.elapsed)
+	if t >= 3.0:
+		dps = float(battle.damage_total - battle.skill_damage_total) / t
+	if dps <= 0.0:
+		var p: Player = battle.player
+		dps = p.main_damage * maxf(1.0, float(p.shots)) / maxf(0.05, p.fire_interval) * 0.5
 	return dps * skill_x * (1.5 if evolved else 1.0)
 
 
@@ -115,10 +121,12 @@ func _fire() -> void:
 	var p: Player = battle.player
 	var bolt := SkillBolt.new()
 	bolt.art_id = "skillfx_fire"
-	bolt.art_w = 300.0
+	bolt.art_w = 420.0
+	bolt.frame_seq = [1, 2]
+	bolt.glow = Color(1.0, 0.55, 0.15, 0.5)
 	bolt.hit_w = float(cfg["width"]) * (1.3 if evolved else 1.0)
 	bolt.dir = Vector2.UP
-	bolt.speed = 1700.0
+	bolt.speed = 1500.0
 	bolt.position = p.position + Vector2(0, -80)
 	var dmg := unit() * float(cfg["damage"])
 	var burn := unit() * float(cfg["burn"]) * (2.0 if evolved else 1.0)
@@ -210,7 +218,10 @@ func _wind() -> void:
 		var a := (i - (n - 1) * 0.5) * spread
 		var bolt := SkillBolt.new()
 		bolt.art_id = "skillfx_wind"
-		bolt.art_w = 220.0
+		bolt.art_w = 320.0
+		bolt.frame_seq = [0, 1]
+		bolt.tint = Color(1.25, 1.45, 1.3)
+		bolt.glow = Color(0.4, 1.0, 0.7, 0.28)
 		bolt.hit_w = float(cfg["width"])
 		bolt.dir = Vector2.UP.rotated(a)
 		bolt.rotate_art = true

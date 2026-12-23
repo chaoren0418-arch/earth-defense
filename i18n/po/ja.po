@@ -532,61 +532,61 @@ msgstr "下一頁"
 msgid "common.prev_page"
 msgstr "上一頁"
 
-#. {cd} 冷卻秒數
+#. 主動技能說明
 msgid "cskill.earth.desc"
-msgstr "以最前面的怪為中心大範圍地震，受傷並把長龍往後推。冷卻 {cd} 秒。"
+msgstr "最前面的怪周圍大地震\n受傷並往後推"
 
-#. 技能樹最外圈
+#. 進化說明
 msgid "cskill.earth.evolve"
-msgstr "進化：傷害 ×1.5，範圍變大、推得更遠。"
+msgstr "範圍更大\n推得更遠"
 
 #. 指揮官主動技能（地）
 msgid "cskill.earth.name"
 msgstr "大地震"
 
-#. {cd} 冷卻秒數
+#. 主動技能說明，\n 是換行
 msgid "cskill.fire.desc"
-msgstr "一顆大火球從指揮官前方直線往上，穿過的怪受重創並持續燃燒。冷卻 {cd} 秒。"
+msgstr "大火球直線往上\n穿過的怪受傷、燃燒"
 
-#. 技能樹最外圈
+#. 進化說明
 msgid "cskill.fire.evolve"
-msgstr "進化：傷害 ×1.5，火球變寬，燃燒加倍。"
+msgstr "火球變寬\n燃燒加倍"
 
 #. 指揮官主動技能（火）
 msgid "cskill.fire.name"
 msgstr "烈焰彈"
 
-#. {cd} 冷卻秒數
+#. 主動技能說明
 msgid "cskill.thunder.desc"
-msgstr "天上連劈 5 道雷，各打一隻最前面的怪，打中的長龍麻痺 1 秒。冷卻 {cd} 秒。"
+msgstr "連劈 5 道雷\n打中的長龍麻痺"
 
-#. 技能樹最外圈
+#. 進化說明
 msgid "cskill.thunder.evolve"
-msgstr "進化：傷害 ×1.5，落雷變成 8 道。"
+msgstr "落雷變 8 道"
 
 #. 指揮官主動技能（雷）
 msgid "cskill.thunder.name"
 msgstr "召喚雷電"
 
-#. {cd} 冷卻秒數
+#. 主動技能說明
 msgid "cskill.water.desc"
-msgstr "一道冰浪從畫面下方往上推，所有長龍凍住 1.5 秒，碰到的怪受傷。冷卻 {cd} 秒。"
+msgstr "冰浪從下往上推\n所有長龍凍住 1 秒"
 
-#. 技能樹最外圈
+#. 進化說明
 msgid "cskill.water.evolve"
-msgstr "進化：傷害 ×1.5，凍住 2.5 秒。"
+msgstr "凍住 1.6 秒"
 
 #. 指揮官主動技能（水）
 msgid "cskill.water.name"
 msgstr "寒潮"
 
-#. {cd} 冷卻秒數
+#. 主動技能說明
 msgid "cskill.wind.desc"
-msgstr "3 道巨大的風刃扇形飛出，穿透整排的怪並把長龍往後吹。冷卻 {cd} 秒。"
+msgstr "3 道風刃扇形飛出\n穿透並把長龍吹回去"
 
-#. 技能樹最外圈
+#. 進化說明
 msgid "cskill.wind.evolve"
-msgstr "進化：傷害 ×1.5，風刃變成 5 道。"
+msgstr "風刃變 5 道"
 
 #. 指揮官主動技能（風）
 msgid "cskill.wind.name"
@@ -1164,6 +1164,10 @@ msgstr "還沒有裝備。打「裝備副本」、開裝備箱（關主關、挑
 msgid "gear.equip"
 msgstr "穿上"
 
+#. 裝備升級按鈕（旁邊是金幣圖示和花費）
+msgid "gear.level_up"
+msgstr "升級"
+
 #. 裝備主屬性，{stat} 例如「攻擊 +30%」
 msgid "gear.main_stat"
 msgstr "主屬性　{stat}"
@@ -1288,9 +1292,9 @@ msgstr "{name}  Lv {n}"
 msgid "gear.salvage"
 msgstr "分解"
 
-#. 再按一次確定，{gold} 金幣
+#. 再按一次確定分解（旁邊是金幣圖示和拿回的數字）
 msgid "gear.salvage_confirm"
-msgstr "確定分解（得 {gold} 金幣）"
+msgstr "確定"
 
 #. 裝備增益，{v} 百分比
 msgid "gearbonus.attack_x"
@@ -3435,7 +3439,19 @@ msgstr "召喚"
 
 #. {skill} 技能名
 msgid "skilltree.active_now"
-msgstr "目前主動技能：{skill}"
+msgstr "{skill}"
+
+#. 冷卻縮短，{v} 例如 +10%／級
+msgid "skilltree.cd_line"
+msgstr "冷卻 {v}"
+
+#. 冷卻秒數
+msgid "skilltree.cooldown"
+msgstr "冷卻 {n} 秒"
+
+#. 剋制加成，{target} 被剋的屬性，{v} 例如 +10%／級
+msgid "skilltree.counter_line"
+msgstr "打{target}屬性 {v}"
 
 #. {skill} 技能名、{v} 百分比
 msgid "skilltree.desc.cooldown"
@@ -3461,6 +3477,10 @@ msgstr "裝上"
 msgid "skilltree.equipped"
 msgstr "使用中"
 
+#. 進化說明第一行
+msgid "skilltree.evolve_dmg"
+msgstr "傷害 ×1.5"
+
 #. 已進化
 msgid "skilltree.evolved"
 msgstr "已進化：傷害 ×1.5"
@@ -3479,15 +3499,15 @@ msgstr "未解鎖"
 
 #. 要先點內圈
 msgid "skilltree.need_inner"
-msgstr "先點亮內圈那一格"
+msgstr "先點內圈"
 
 #. 沒有點數，{n} 關數
 msgid "skilltree.need_points"
-msgstr "沒有點數（每過 {n} 關得 1 點）"
+msgstr "每 {n} 關 +1 點"
 
-#. 還沒解鎖任何主動技能
+#. 還沒解鎖主動技能
 msgid "skilltree.no_active"
-msgstr "還沒有主動技能。到技能樹點亮任一屬性的第 2 格，就能解鎖那個屬性的招式，戰鬥時在右下角按一下放出去（也可以開自動）。"
+msgstr "技能樹點亮任一系第 2 格\n解鎖主動技能"
 
 #. {skill} 技能名
 msgid "skilltree.node.active"
@@ -3517,17 +3537,21 @@ msgstr "{elem}屬性武器強化"
 msgid "skilltree.open"
 msgstr "開啟技能樹"
 
+#. 每級加成，{v} 百分比
+msgid "skilltree.per_level"
+msgstr "+{v}%／級"
+
 #. {n} 可用點數、{total} 總點數
 msgid "skilltree.points"
 msgstr "可用點數 {n}／{total}"
 
-#. {n} 關數
+#. 技能分頁的點數說明，{n} 關數
 msgid "skilltree.points_hint"
-msgstr "普通難度每過 {n} 關得 1 點；困難、地獄每 20 關各再 1 點。"
+msgstr "每過 {n} 關 +1 點"
 
-#. 重置按鈕，{n} 寶石
+#. 重置按鈕（旁邊是寶石圖示和數字）
 msgid "skilltree.respec"
-msgstr "重置（{n} 寶石）"
+msgstr "重置"
 
 #. 技能樹標題
 msgid "skilltree.title"

@@ -67,7 +67,7 @@ func _draw_hero() -> void:
 	ic.size = Vector2(320, 320)
 	box.add_child(ic)
 	_bob(ic, 10.0)
-	UiKit.icon(box, "elem_" + Balance.weapon_element(w), Rect2(36, 30, 72, 72), Color.WHITE)
+	UiKit.icon(box, "elem_" + Balance.weapon_element(w), Rect2(350, 64, 72, 72), Color.WHITE)
 	var badge := UiKit.label(box, I18n.t("weapons.slot_main"), Rect2(36, 400, 180, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
 	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	badge.add_theme_constant_override("outline_size", 6)
@@ -249,11 +249,13 @@ func _open_detail(w: String) -> void:
 	ic.position = Vector2(300, 300)
 	ic.size = Vector2(480, 480)
 	sheet.add_child(ic)
-	# 0.13：屬性徽章（右上）＋剋誰
+	# 0.13：屬性徽章（右上）→ 剋的屬性 +25%（圖示加數字）
 	var we := Balance.weapon_element(w)
-	UiKit.icon(sheet, "elem_" + we, Rect2(800, 280, 120, 120), Color.WHITE)
-	UiKit.label(sheet, I18n.t("weapons.element_beats", {"elem": I18n.t("element." + we), "target": I18n.t("element." + String(Balance.config()["elements"]["beats"][we]))}),
-		Rect2(700, 404, 320, 70), 24, HORIZONTAL_ALIGNMENT_CENTER, CommanderSkill.color_of(we), true)
+	var tgt := String(Balance.config()["elements"]["beats"][we])
+	UiKit.icon(sheet, "elem_" + we, Rect2(716, 280, 84, 84), Color.WHITE)
+	UiKit.label(sheet, "→", Rect2(800, 280, 44, 84), 48, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	UiKit.icon(sheet, "elem_" + tgt, Rect2(846, 280, 84, 84), Color.WHITE)
+	UiKit.label(sheet, "+%d%%" % roundi((float(Balance.config()["elements"]["counter_x"]) - 1.0) * 100.0), Rect2(716, 366, 214, 56), 44, HORIZONTAL_ALIGNMENT_CENTER, Color(0.45, 1.0, 0.55))
 	var t := ic.create_tween().set_loops()
 	t.tween_property(ic, "position:y", 286.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(ic, "position:y", 300.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
