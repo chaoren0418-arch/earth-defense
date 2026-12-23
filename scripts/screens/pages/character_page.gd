@@ -208,7 +208,7 @@ func _draw_gear() -> void:
 		if not it.is_empty():
 			var st := String(Balance.config()["equipment"]["stat"][slot])
 			var mv := Meta.gear_stat_value(slot, String(it["rarity"]), int(it["level"]))
-			gear_chip(box, Rect2(34, 148, 180, 44), GearText.stat_icon(st, it), GearText.value_text(st, mv), UiKit.COLOR_YELLOW)
+			gear_chip(box, Rect2(10, 148, 228, 46), GearText.stat_icon(st, it), GearText.chip_text(st, mv, it), UiKit.COLOR_YELLOW, 24)
 	# 背包裡的裝備（每頁 6 件）
 	var bag: Array = (g["bag"] as Array).duplicate()
 	bag.sort_custom(func(a, b): return Balance.rarity_index(String(a["rarity"])) > Balance.rarity_index(String(b["rarity"])) or (a["rarity"] == b["rarity"] and int(a["level"]) > int(b["level"])))
@@ -227,30 +227,31 @@ func _draw_gear() -> void:
 		UiKit.icon(row, _gear_icon(String(it["slot"]), String(it["rarity"])), Rect2(12, 40, 104, 104), Color(0.7, 0.75, 0.85))
 		UiKit.icon(row, "elem_" + Meta.gear_element(it), Rect2(74, 28, 48, 48), Color.WHITE)
 		UiKit.label(row, I18n.t("gear.row_title", {"name": GearText.name_of(it), "n": int(it["level"])}),
-			Rect2(124, 2, 540, 46), 32, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
+			Rect2(124, 6, 350, 58), 30, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
 		# 0.13（REN：能用圖就用圖）：主屬性（黃框）＋隨機增益（條數＝稀有度），每條是「圖示＋數字」的小標籤，一排 3 個
 		var chips: Array = []
 		var st := String(Balance.config()["equipment"]["stat"][String(it["slot"])])
-		chips.append([GearText.stat_icon(st, it), GearText.value_text(st, Meta.gear_stat_value(String(it["slot"]), String(it["rarity"]), int(it["level"]))), UiKit.COLOR_YELLOW])
+		chips.append([GearText.stat_icon(st, it), GearText.chip_text(st, Meta.gear_stat_value(String(it["slot"]), String(it["rarity"]), int(it["level"])), it), UiKit.COLOR_YELLOW])
 		for bonus in Meta.gear_bonuses(it):
-			chips.append([GearText.stat_icon(String(bonus["stat"]), it), GearText.value_text(String(bonus["stat"]), float(bonus["value"])), Color(0.55, 0.85, 1.0)])
+			chips.append([GearText.stat_icon(String(bonus["stat"]), it), GearText.chip_text(String(bonus["stat"]), float(bonus["value"]), it), Color(0.55, 0.85, 1.0)])
+		# 標籤：圖示＋兩到四個字＋數字，一排 3 個、最多兩排（主屬性黃框在第一個）
 		for ci in chips.size():
 			var c: Array = chips[ci]
-			gear_chip(row, Rect2(124 + (ci % 3) * 180, 52 + (ci / 3) * 60, 172, 54), String(c[0]), String(c[1]), c[2])
+			gear_chip(row, Rect2(124 + (ci % 3) * 300, 66 + (ci / 3) * 54, 292, 48), String(c[0]), String(c[1]), c[2], 26)
 		var uid := int(it["uid"])
-		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(676, 14, 130, 70), 30, "selected" if worn else "confirm")
+		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(480, 8, 110, 56), 28, "selected" if worn else "confirm")
 		wear.disabled = worn or lobby.busy
 		wear.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_click"))
 		var maxed := int(it["level"]) >= Meta.gear_level_max(String(it["rarity"]))
 		var cost := Meta.gear_level_cost(String(it["rarity"]), int(it["level"]))
-		var up := UiKit.button(row, I18n.t("lobby.upgrade_max") if maxed else "", Rect2(814, 14, 202, 70), 28, "primary")
+		var up := UiKit.button(row, I18n.t("lobby.upgrade_max") if maxed else "", Rect2(598, 8, 230, 56), 28, "primary")
 		if not maxed:
 			_cost_content(up, I18n.t("gear.level_up"), cost)
 		up.disabled = maxed or lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid})))
 		# 0.13 分解：按一下變「確定分解」，再按一次才分解（穿著的不能分解）
 		var confirming := _confirm_uid == uid
-		var sv := UiKit.button(row, "" if confirming else I18n.t("gear.salvage"), Rect2(676, 96, 340, 70), 30, "danger" if confirming else "secondary")
+		var sv := UiKit.button(row, "" if confirming else I18n.t("gear.salvage"), Rect2(836, 8, 180, 56), 28, "danger" if confirming else "secondary")
 		if confirming:
 			_cost_content(sv, I18n.t("gear.salvage_confirm"), Meta.gear_salvage_gold(it), true)
 		sv.disabled = worn or lobby.busy or not AccountService.can_progress()
@@ -291,7 +292,7 @@ func _draw_gear() -> void:
 
 
 ## 0.13：圖示＋數字的小標籤（裝備主屬性、隨機增益）。
-static func gear_chip(parent: Control, rect: Rect2, icon_id: String, text: String, border: Color) -> Panel:
+static func gear_chip(parent: Control, rect: Rect2, icon_id: String, text: String, border: Color, font := 30) -> Panel:
 	var chip := Panel.new()
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
@@ -304,14 +305,14 @@ static func gear_chip(parent: Control, rect: Rect2, icon_id: String, text: Strin
 	UiKit.place(chip, parent, rect)
 	var h := rect.size.y
 	UiKit.icon(chip, icon_id, Rect2(6, 4, h - 8, h - 8), border)
-	UiKit.label(chip, text, Rect2(h, 0, rect.size.x - h - 6, h), 30, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	UiKit.label(chip, text, Rect2(h, 0, rect.size.x - h - 8, h), font, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 	return chip
 
 
 ## 按鈕裡放「字＋金幣圖示＋數字」（升級花費、分解拿回的金幣）。
 func _cost_content(b: Button, word: String, gold: int, plus := false) -> void:
 	var w := b.size.x
-	UiKit.label(b, word, Rect2(8, 0, w * 0.36, b.size.y), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.label(b, word, Rect2(4, 0, w * 0.36, b.size.y), 24, HORIZONTAL_ALIGNMENT_CENTER)
 	UiKit.icon(b, "icon_gold", Rect2(w * 0.36 + 6, b.size.y * 0.5 - 18, 36, 36), UiKit.COLOR_GOLD)
 	UiKit.label(b, ("+" if plus else "") + Art.format_number(gold), Rect2(w * 0.36 + 44, 0, w * 0.64 - 50, b.size.y), 28, HORIZONTAL_ALIGNMENT_LEFT)
 

@@ -12,7 +12,29 @@ var rotate_art := false
 ## 飛行中循環播的格（空的＝全部 4 格）；glow＝後面墊一團光（招式的份量）。
 var frame_seq: Array = []
 var glow := Color(0, 0, 0, 0)
+## 光的中心（相對於招式圖中心，畫面像素）和半徑；core＞0 時中心再墊一團實心的亮色（補火球中間半透明的地方）。
+var glow_at := Vector2.ZERO
+var glow_r := 120.0
+var core := 0.0
 var tint := Color.WHITE
+static var _soft: GradientTexture2D
+
+
+## 柔邊的圓形漸層（中心不透明、邊緣完全透明），整個專案共用一張。
+static func soft_circle() -> GradientTexture2D:
+	if _soft == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		g.add_point(0.45, Color(1, 1, 1, 0.55))
+		_soft = GradientTexture2D.new()
+		_soft.gradient = g
+		_soft.fill = GradientTexture2D.FILL_RADIAL
+		_soft.fill_from = Vector2(0.5, 0.5)
+		_soft.fill_to = Vector2(1.0, 0.5)
+		_soft.width = 128
+		_soft.height = 128
+	return _soft
 var on_hit: Callable
 var _t := 0.0
 var _hit: Dictionary = {}
@@ -42,12 +64,16 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	var pulse := 1.0 + 0.06 * sin(_t * 30.0)
 	if glow.a > 0.0:
-		for k in 4:
-			var r := hit_w * (0.9 - k * 0.16)
-			draw_circle(Vector2(0, -art_w * 0.35), r, Color(glow.r, glow.g, glow.b, glow.a * (0.25 + k * 0.12)))
+		var tex := soft_circle()
+		var r := glow_r * pulse
+		draw_texture_rect(tex, Rect2(glow_at - Vector2(r, r), Vector2(r, r) * 2.0), false, glow)
+		if core > 0.0:
+			var cr := r * core
+			draw_texture_rect(tex, Rect2(glow_at - Vector2(cr, cr), Vector2(cr, cr) * 2.0), false, Color(1.0, 0.68, 0.18, 1.0))
 	var f := Art.sheet_frame(frames, _t / 0.4, true)
 	if not frame_seq.is_empty():
 		f = int(frame_seq[int(_t / 0.09) % frame_seq.size()])
-	if not Art.draw_sheet(self, art_id, frames, f, Vector2.ZERO, art_w, tint):
+	if not Art.draw_sheet(self, art_id, frames, f, Vector2.ZERO, art_w * pulse, tint):
 		draw_circle(Vector2.ZERO, hit_w * 0.5, Color(1, 0.6, 0.2, 0.6))

@@ -56,3 +56,9 @@ static func stat_icon(stat: String, it: Dictionary) -> String:
 
 static func value_text(stat: String, value: float) -> String:
 	return ("-" if stat == "cd_x" else "+") + ("%.1f%%" % (value * 100.0))
+
+
+## 標籤文字：兩到四個字＋數字（例如「暴擊 +6.7%」「冷卻 -7.8%」「雷武器 +12%」）。
+static func chip_text(stat: String, value: float, it: Dictionary) -> String:
+	var i18n := UiKit.i18n()
+	return i18n.t("gear.chip", {"word": i18n.t("gearshort." + stat, {"elem": i18n.t("element." + Meta.gear_element(it))}), "v": value_text(stat, value)})

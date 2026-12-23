@@ -116,3 +116,13 @@ skilltree.no_active|還沒解鎖主動技能|技能樹點亮任一系第 2 格\n
 skilltree.active_now|{skill} 技能名|{skill}
 gear.level_up|裝備升級按鈕（旁邊是金幣圖示和花費）|升級
 gear.salvage_confirm|再按一次確定分解（旁邊是金幣圖示和拿回的數字）|確定
+gearshort.attack_x|裝備標籤的短字（後面接數字）|攻擊
+gearshort.crit|裝備標籤的短字|暴擊
+gearshort.rate_x|裝備標籤的短字|射速
+gearshort.elite_x|裝備標籤的短字（打首領和寶箱怪）|打王
+gearshort.chest_x|裝備標籤的短字|寶箱怪
+gearshort.elem_x|裝備標籤的短字，{elem} 裝備的屬性|{elem}武器
+gearshort.pet_x|裝備標籤的短字|寵物
+gearshort.skill_x|裝備標籤的短字（主動技能傷害）|技能
+gearshort.cd_x|裝備標籤的短字（主動技能冷卻）|冷卻
+gear.chip|裝備標籤：{word} 短字、{v} 數字|{word} {v}

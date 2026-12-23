@@ -1156,6 +1156,10 @@ msgstr "羊"
 msgid "gear.bonus_list"
 msgstr "增益　{list}"
 
+#. 裝備標籤：{word} 短字、{v} 數字
+msgid "gear.chip"
+msgstr "{word} {v}"
+
 #. 背包沒有裝備
 msgid "gear.empty"
 msgstr "還沒有裝備。打「裝備副本」、開裝備箱（關主關、挑戰大廳、討伐、成就）都能拿到。"
@@ -1331,6 +1335,42 @@ msgstr "射速 +{v}%"
 #. 裝備增益
 msgid "gearbonus.skill_x"
 msgstr "主動技能傷害 +{v}%"
+
+#. 裝備標籤的短字（後面接數字）
+msgid "gearshort.attack_x"
+msgstr "攻擊"
+
+#. 裝備標籤的短字（主動技能冷卻）
+msgid "gearshort.cd_x"
+msgstr "冷卻"
+
+#. 裝備標籤的短字
+msgid "gearshort.chest_x"
+msgstr "寶箱怪"
+
+#. 裝備標籤的短字
+msgid "gearshort.crit"
+msgstr "暴擊"
+
+#. 裝備標籤的短字，{elem} 裝備的屬性
+msgid "gearshort.elem_x"
+msgstr "{elem}武器"
+
+#. 裝備標籤的短字（打首領和寶箱怪）
+msgid "gearshort.elite_x"
+msgstr "打王"
+
+#. 裝備標籤的短字
+msgid "gearshort.pet_x"
+msgstr "寵物"
+
+#. 裝備標籤的短字
+msgid "gearshort.rate_x"
+msgstr "射速"
+
+#. 裝備標籤的短字（主動技能傷害）
+msgid "gearshort.skill_x"
+msgstr "技能"
 
 #. {n} 是本週最佳
 msgid "hall.best"

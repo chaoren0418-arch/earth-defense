@@ -122,8 +122,12 @@ func _fire() -> void:
 	var bolt := SkillBolt.new()
 	bolt.art_id = "skillfx_fire"
 	bolt.art_w = 420.0
-	bolt.frame_seq = [1, 2]
-	bolt.glow = Color(1.0, 0.55, 0.15, 0.5)
+	# 第 3 格是最飽滿的火球（球心在格子中心往右 32、往上 92 像素的地方）；光和實心的亮芯對準球心
+	bolt.frame_seq = [2]
+	bolt.glow = Color(1.0, 0.55, 0.15, 0.75)
+	bolt.glow_at = Vector2(32, -92) * (420.0 / 256.0)
+	bolt.glow_r = 230.0
+	bolt.core = 0.5
 	bolt.hit_w = float(cfg["width"]) * (1.3 if evolved else 1.0)
 	bolt.dir = Vector2.UP
 	bolt.speed = 1500.0
@@ -221,7 +225,8 @@ func _wind() -> void:
 		bolt.art_w = 320.0
 		bolt.frame_seq = [0, 1]
 		bolt.tint = Color(1.25, 1.45, 1.3)
-		bolt.glow = Color(0.4, 1.0, 0.7, 0.28)
+		bolt.glow = Color(0.4, 1.0, 0.7, 0.45)
+		bolt.glow_r = 170.0
 		bolt.hit_w = float(cfg["width"])
 		bolt.dir = Vector2.UP.rotated(a)
 		bolt.rotate_art = true
