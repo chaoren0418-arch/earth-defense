@@ -56,7 +56,7 @@ func _ready() -> void:
 		UiKit.label(self, I18n.t(key), Rect2(40, 1180, 1000, 120), 60, HORIZONTAL_ALIGNMENT_CENTER)
 	# 小提示：每次隨機一則
 	var tip := I18n.t("loading.tip.%d" % (randi() % TIP_COUNT + 1))
-	UiKit.label(self, tip, Rect2(190, 1610, 780, 140), 34, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
+	UiKit.label(self, tip, Rect2(190, 1610, 780, 140), 46, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
 
 
 func _process(delta: float) -> void:

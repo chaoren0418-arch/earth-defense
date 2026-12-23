@@ -16,7 +16,7 @@ var _label: Label
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label = UiKit.label(self, "", Rect2(Vector2.ZERO, size), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	_label = UiKit.label(self, "", Rect2(Vector2.ZERO, size), 30, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 	_label.add_theme_color_override("font_outline_color", Color(0.45, 0.02, 0.05))
 	_label.add_theme_constant_override("outline_size", 6)
 	resized.connect(_fit)

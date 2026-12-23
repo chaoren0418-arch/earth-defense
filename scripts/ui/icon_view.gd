@@ -33,6 +33,8 @@ func _draw() -> void:
 			draw_circle(c, rad * 0.25, Color(1.0, 0.9, 0.95))
 		"icon_shard":
 			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -rad), c + Vector2(rad * 0.6, 0), c + Vector2(0, rad), c + Vector2(-rad * 0.6, 0)]), Color(0.75, 0.55, 1.0))
+		"ui_check", "ui_info", "ui_offline", "ui_finger", "ui_sound", "ui_music", "ui_vibration", "ui_shake", "ui_number", "ui_globe":
+			_draw_ui(art_id, c, rad, ol)
 		_:
 			if art_id.begins_with("item_egg"):
 				draw_circle(c + Vector2(0, rad * 0.1), rad * 0.85, ol)
@@ -136,3 +138,79 @@ func _draw_symbol(kind: String, c: Vector2, rad: float, ol: Color) -> void:
 			draw_rect(Rect2(c + Vector2(-rad * 0.95, -rad * 0.8), Vector2(rad * 1.9, rad * 0.3)), col.lightened(0.2))
 			draw_circle(c + Vector2(-rad * 0.25, -rad * 0.85), rad * 0.22, Color(1.0, 0.9, 0.5))
 			draw_circle(c + Vector2(rad * 0.25, -rad * 0.85), rad * 0.22, Color(1.0, 0.9, 0.5))
+
+
+## 0.13 介面小圖示（打勾、說明、斷線、手指、喇叭、音符、手機震動…），Muse 第十四批的圖到之前用。
+func _draw_ui(kind: String, c: Vector2, rad: float, ol: Color) -> void:
+	var w := Color.WHITE
+	var k := rad / 40.0
+	match kind:
+		"ui_check":
+			var pts := PackedVector2Array([c + Vector2(-30, 2) * k, c + Vector2(-8, 26) * k, c + Vector2(32, -24) * k])
+			draw_polyline(pts, ol, 26 * k)
+			draw_polyline(pts, Color(0.35, 0.95, 0.45), 15 * k)
+		"ui_info":
+			draw_circle(c, rad + 3, ol)
+			draw_circle(c, rad, Color(0.25, 0.55, 1.0))
+			draw_arc(c, rad * 0.94, 0, TAU, 40, Color(1, 1, 1, 0.85), 4 * k)
+			draw_circle(c + Vector2(0, -18) * k, 6.5 * k, w)
+			draw_line(c + Vector2(0, -4) * k, c + Vector2(0, 22) * k, w, 11 * k)
+		"ui_offline":
+			for i in 3:
+				var r2 := (14.0 + i * 15.0) * k
+				draw_arc(c + Vector2(0, 22) * k, r2, -PI * 0.78, -PI * 0.22, 20, ol, 14 * k)
+				draw_arc(c + Vector2(0, 22) * k, r2, -PI * 0.78, -PI * 0.22, 20, Color(0.6, 0.68, 0.9), 8 * k)
+			draw_circle(c + Vector2(0, 24) * k, 7 * k, Color(0.6, 0.68, 0.9))
+			draw_line(c + Vector2(-28, -28) * k, c + Vector2(28, 32) * k, ol, 14 * k)
+			draw_line(c + Vector2(-28, -28) * k, c + Vector2(28, 32) * k, Color(1.0, 0.35, 0.35), 8 * k)
+		"ui_finger":
+			for pass_i in 2:
+				var g := 5.0 * k if pass_i == 0 else 0.0
+				var col := ol if pass_i == 0 else Color(1.0, 0.86, 0.72)
+				draw_line(c + Vector2(-4, -30) * k, c + Vector2(-4, 12) * k, col, 15 * k + g * 2)
+				draw_circle(c + Vector2(-4, -30) * k, 7.5 * k + g, col)
+				for j in 3:
+					draw_circle(c + Vector2(9 + j * 9, -2 + j * 3) * k, 8 * k + g, col)
+				draw_circle(c + Vector2(8, 18) * k, 19 * k + g, col)
+				draw_line(c + Vector2(-22, 6) * k, c + Vector2(-2, 22) * k, col, 12 * k + g * 2)
+		"ui_sound":
+			var body := PackedVector2Array([c + Vector2(-32, -10) * k, c + Vector2(-16, -10) * k, c + Vector2(4, -28) * k, c + Vector2(4, 28) * k, c + Vector2(-16, 10) * k, c + Vector2(-32, 10) * k])
+			draw_colored_polygon(body, w)
+			draw_polyline(body + PackedVector2Array([body[0]]), ol, 4 * k)
+			for i in 2:
+				draw_arc(c + Vector2(6, 0) * k, (14 + i * 13) * k, -0.75, 0.75, 14, w, 6 * k)
+		"ui_music":
+			draw_line(c + Vector2(-12, 20) * k, c + Vector2(-12, -26) * k, w, 6 * k)
+			draw_line(c + Vector2(22, 12) * k, c + Vector2(22, -32) * k, w, 6 * k)
+			draw_line(c + Vector2(-14, -24) * k, c + Vector2(24, -32) * k, w, 11 * k)
+			draw_circle(c + Vector2(-21, 22) * k, 12 * k, w)
+			draw_circle(c + Vector2(13, 14) * k, 12 * k, w)
+		"ui_vibration":
+			draw_rect(Rect2(c + Vector2(-14, -28) * k, Vector2(28, 56) * k), w)
+			draw_rect(Rect2(c + Vector2(-9, -20) * k, Vector2(18, 34) * k), Color(0.2, 0.3, 0.6))
+			for sg in [-1.0, 1.0]:
+				draw_arc(c, 27 * k, -0.6 if sg > 0 else PI - 0.6, 0.6 if sg > 0 else PI + 0.6, 12, w, 5 * k)
+				draw_arc(c, 38 * k, -0.5 if sg > 0 else PI - 0.5, 0.5 if sg > 0 else PI + 0.5, 12, w, 5 * k)
+		"ui_shake":
+			draw_rect(Rect2(c + Vector2(-26, -20) * k, Vector2(52, 40) * k), w, false, 6 * k)
+			for sg in [-1.0, 1.0]:
+				draw_polyline(PackedVector2Array([c + Vector2(34 * sg, -20) * k, c + Vector2(40 * sg, -8) * k, c + Vector2(32 * sg, 4) * k, c + Vector2(40 * sg, 18) * k]), w, 5 * k)
+			draw_line(c + Vector2(-10, 0) * k, c + Vector2(10, 0) * k, w, 6 * k)
+		"ui_number":
+			var pts := PackedVector2Array()
+			for i in 20:
+				pts.append(c + Vector2.from_angle(TAU * i / 20.0) * (38.0 if i % 2 == 0 else 26.0) * k)
+			draw_colored_polygon(pts, Color(1.0, 0.8, 0.25))
+			draw_line(c + Vector2(0, -16) * k, c + Vector2(0, 16) * k, Color(0.55, 0.1, 0.05), 9 * k)
+			draw_line(c + Vector2(-9, -9) * k, c + Vector2(0, -16) * k, Color(0.55, 0.1, 0.05), 8 * k)
+		"ui_globe":
+			draw_circle(c, rad + 3, ol)
+			draw_circle(c, rad, Color(0.3, 0.7, 1.0))
+			draw_arc(c, rad * 0.95, 0, TAU, 40, w, 4 * k)
+			draw_line(c + Vector2(-38, 0) * k, c + Vector2(38, 0) * k, w, 4 * k)
+			draw_line(c + Vector2(0, -38) * k, c + Vector2(0, 38) * k, w, 4 * k)
+			for sx in [0.5]:
+				var e := PackedVector2Array()
+				for i in 33:
+					e.append(c + Vector2(cos(TAU * i / 32.0) * rad * sx, sin(TAU * i / 32.0) * rad * 0.95))
+				draw_polyline(e, w, 4 * k)

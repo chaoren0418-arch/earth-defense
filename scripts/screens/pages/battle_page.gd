@@ -18,13 +18,13 @@ var _title: Label
 var _prev: Button
 var _next: Button
 var _monsters: Control
-var _power: Label
+var _power: Control
+var _mech_row: Control
 var _bar_fill: Panel
 var _bar_bg: Panel
 var _best_label: Label
 var _chest_buttons: Dictionary = {}
 var _start: Button
-var _cost: Label
 var _stage_view: StageView
 var _slot_labels: Array[Label] = []
 var _list_page := 0
@@ -38,9 +38,9 @@ var _big_name: Label
 const BANNER := Rect2(170, 62, 740, 128)
 const ICON_ROW_Y := 200.0
 const BIG_SIZE := 600.0
-const BIG_ART := 720.0
+const BIG_ART := 660.0
 const BIG_X := 240.0
-const BIG_Y := 292.0
+const BIG_Y := 340.0
 const ROW_Y := 948.0
 const ROW_H := 236.0
 const BAR_Y := 1180.0
@@ -57,7 +57,7 @@ const SIDE_STEP := 124.0
 func build() -> void:
 	stage = PlayerData.max_playable_stage("normal")
 	# 難度：一個下拉選單（0.11.3：REN 要點開才選，不要三個並排），在橫幅上方
-	_diff_pill = UiKit.button(self, "", Rect2(400, 0, 280, 60), 30, "secondary")
+	_diff_pill = UiKit.button(self, "", Rect2(400, 0, 280, 60), 36, "secondary")
 	_diff_pill.pressed.connect(_toggle_diff_menu)
 	# 關卡橫幅
 	var banner := Panel.new()
@@ -73,22 +73,24 @@ func build() -> void:
 	add_child(banner)
 	UiKit.place(banner, self, BANNER)
 	_title = UiKit.label(self, "", Rect2(BANNER.position.x + 20, BANNER.position.y + 8, BANNER.size.x - 40, 66), 50, HORIZONTAL_ALIGNMENT_CENTER)
-	var pill := Panel.new()
-	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ps := StyleBoxFlat.new()
-	ps.bg_color = Color(0.05, 0.04, 0.08, 0.85)
-	ps.set_corner_radius_all(20)
-	pill.add_theme_stylebox_override("panel", ps)
-	add_child(pill)
-	UiKit.place(pill, self, Rect2(BANNER.position.x + 150, BANNER.position.y + 76, BANNER.size.x - 300, 42))
-	_power = UiKit.label(self, "", Rect2(BANNER.position.x + 150, BANNER.position.y + 76, BANNER.size.x - 300, 42), 24, HORIZONTAL_ALIGNMENT_CENTER)
+	# 戰力：圖示＋「戰力 94」「建議 80」
+	_power = Control.new()
+	_power.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_power)
+	UiKit.place(_power, self, Rect2(BANNER.position.x, BANNER.position.y + 72, BANNER.size.x, 50))
 	# 本關怪物小圖一排 + 詳情
 	_monsters = Control.new()
 	_monsters.position = Vector2(150, ICON_ROW_Y)
 	_monsters.size = Vector2(650, 72)
 	_monsters.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_monsters)
-	_details_btn = UiKit.button(self, I18n.t("home.details"), Rect2(806, ICON_ROW_Y + 8, 124, 56), 24, "secondary")
+	# 特殊機制另外一排：紅圈圖示＋名字
+	_mech_row = Control.new()
+	_mech_row.position = Vector2(150, ICON_ROW_Y + 80)
+	_mech_row.size = Vector2(780, 60)
+	_mech_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_mech_row)
+	_details_btn = UiKit.button(self, I18n.t("home.details"), Rect2(796, ICON_ROW_Y, 134, 72), 38, "secondary")
 	_details_btn.pressed.connect(_open_details)
 	# 中間：舞台光效 + 主角怪物大圖
 	_glow = ShowcaseGlow.new()
@@ -113,28 +115,27 @@ func build() -> void:
 	_stage_view.compact = true
 	add_child(_stage_view)
 	for k in 2:
-		var sl := UiKit.label(self, "", Rect2(250 + _stage_view.slot_x(k) - 90, ROW_Y + ROW_H - 64, 180, 56), 20, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0), true)
+		var sl := UiKit.label(self, "", Rect2(250 + _stage_view.slot_x(k) - 90, ROW_Y + ROW_H - 64, 180, 56), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0), true)
 		_slot_labels.append(sl)
 	_prev = UiKit.button(self, "<", Rect2(150, ROW_Y + 80, 86, 100), 52, "secondary")
 	_next = UiKit.button(self, ">", Rect2(844, ROW_Y + 80, 86, 100), 52, "secondary")
 	_prev.pressed.connect(func() -> void: _change(-1))
 	_next.pressed.connect(func() -> void: _change(1))
 	# 最高生存進度 + 橫排進度寶箱（只有普通難度）
-	_best_label = UiKit.label(self, "", Rect2(300, BAR_Y, 480, 42), 26, HORIZONTAL_ALIGNMENT_CENTER)
+	_best_label = UiKit.label(self, "", Rect2(300, BAR_Y - 2, 480, 46), 34, HORIZONTAL_ALIGNMENT_CENTER)
 	_bar_bg = _round_bar(Rect2(TRACK_X, TRACK_Y - 11, TRACK_W, 22), Color(0.04, 0.05, 0.12, 0.9))
 	_bar_fill = _round_bar(Rect2(TRACK_X, TRACK_Y - 11, 0, 22), UiKit.COLOR_CONFIRM)
 	for m in Meta.ints(Balance.config()["stage_chests"]["milestones"]):
 		var x := TRACK_X + TRACK_W * float(m) / 100.0 - 56.0
-		var b := UiKit.button(self, "%d%%" % m, Rect2(x, TRACK_Y - 62, 112, 108), 22, "secondary")
+		var b := UiKit.button(self, "%d%%" % m, Rect2(x, TRACK_Y - 62, 112, 108), 32, "secondary")
 		var text := b.get_node("Text") as Label
-		UiKit.place(text, b, Rect2(0, 74, 112, 32))
-		UiKit.icon(b, "item_progress_chest", Rect2(22, 6, 68, 66), Color(1.0, 0.7, 0.3))
+		UiKit.place(text, b, Rect2(-4, 62, 120, 50))
+		UiKit.icon(b, "item_progress_chest", Rect2(22, 2, 68, 66), Color(1.0, 0.7, 0.3))
 		b.pressed.connect(_on_chest.bind(m))
 		_chest_buttons[m] = b
 	# 開始戰鬥（下面標體力），兩側挑戰大廳、副本
 	_start = UiKit.button(self, I18n.t("lobby.start"), Rect2(290, START_Y, 500, 124), 56, "confirm")
 	_start.pressed.connect(_on_start)
-	_cost = UiKit.label(self, "", Rect2(390, START_Y + 126, 300, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
 	var hall := _icon_button("hall", I18n.t("events.tab_hall"), Rect2(40, START_Y - 4, SIDE_W, SIDE_H))
 	hall.pressed.connect(_open_events.bind("hall"))
 	var dun := _icon_button("dungeons", I18n.t("events.tab_dungeons"), Rect2(1080 - 40 - SIDE_W, START_Y - 4, SIDE_W, SIDE_H))
@@ -178,10 +179,10 @@ func build() -> void:
 	_diff_menu.add_theme_stylebox_override("panel", ms)
 	add_child(_diff_menu)
 	var diffs: Array = Balance.difficulties()
-	UiKit.place(_diff_menu, self, Rect2(400, 66, 280, 24 + diffs.size() * 84))
+	UiKit.place(_diff_menu, self, Rect2(330, 66, 420, 24 + diffs.size() * 108))
 	for k in diffs.size():
 		var d := String(diffs[k])
-		var b := UiKit.button(_diff_menu, I18n.t("difficulty." + d), Rect2(16, 12 + k * 84, 248, 74), 30, "secondary")
+		var b := UiKit.button(_diff_menu, I18n.t("difficulty." + d), Rect2(16, 12 + k * 108, 388, 98), 40, "secondary")
 		b.pressed.connect(_pick_difficulty.bind(d))
 		_diff_buttons[d] = b
 	_diff_menu.visible = false
@@ -197,6 +198,7 @@ func _icon_button(icon_id: String, text: String, rect: Rect2) -> Button:
 	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
 	b.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.name = "Side_" + icon_id
 	add_child(b)
 	UiKit.place(b, self, rect)
 	var ic := HomeIcon.new()
@@ -204,9 +206,9 @@ func _icon_button(icon_id: String, text: String, rect: Rect2) -> Button:
 	ic.position = Vector2((rect.size.x - 86.0) * 0.5, 0)
 	ic.size = Vector2(86, 86)
 	b.add_child(ic)
-	var l := UiKit.label(b, text, Rect2(0, 80, rect.size.x, 34), 24, HORIZONTAL_ALIGNMENT_CENTER)
+	var l := UiKit.label(b, text, Rect2(-6, 76, rect.size.x + 12, 42), 32, HORIZONTAL_ALIGNMENT_CENTER)
 	l.name = "Text"
-	UiKit.style_title(l, 24)
+	UiKit.style_title(l, 32)
 	b.button_down.connect(func() -> void: b.scale = Vector2(0.94, 0.94))
 	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
 	b.pivot_offset = rect.size * 0.5
@@ -255,7 +257,12 @@ func refresh() -> void:
 		var b: Button = _diff_buttons[d]
 		UiKit.set_button_style(b, "selected" if d == difficulty else "secondary")
 		(b.get_node("Text") as Label).add_theme_color_override("font_color", UiKit.difficulty_color(d))
-		b.modulate.a = 0.5 if d != "normal" and PlayerData.max_playable_stage(d) < 1 else 1.0
+		# 還沒開的難度：鎖頭＋「過普通第 1 關解鎖」
+		var name_text := I18n.t("difficulty." + d)
+		if d != "normal" and PlayerData.max_playable_stage(d) < 1:
+			InfoKit.face(b, [[["", name_text, UiKit.difficulty_color(d)]], [["ui_lock", _diff_lock_text(d), Color(1.0, 0.86, 0.5)]]], name_text, 34, 40.0)
+		else:
+			InfoKit.face(b, [["diff_" + d if Art.texture("diff_" + d) else "", name_text, UiKit.difficulty_color(d)]], name_text, 42, 60.0)
 	var p := Balance.stage_params(stage, difficulty)
 	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
 	_title.text = I18n.t("home.banner", {"n": stage, "boss": boss_name})
@@ -263,7 +270,7 @@ func refresh() -> void:
 	# 最高生存進度、進度寶箱（只有普通難度）
 	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
 	var claimed: Array = Meta.ints(PlayerData.profile.get("stage_claims", {}).get(str(stage), []))
-	_best_label.text = I18n.t("home.best_progress", {"n": best})
+	_best_label.text = I18n.t("home.best", {"n": best})
 	_bar_fill.size.x = TRACK_W * clampf(best / 100.0, 0.0, 1.0)
 	_bar_fill.visible = best > 0
 	for m in _chest_buttons:
@@ -281,10 +288,12 @@ func refresh() -> void:
 	_draw_big(p)
 	var need := Balance.recommended_power(stage, difficulty)
 	var mine := Balance.power_level(PlayerData.turret_level(), maxi(1, PlayerData.weapon_level(PlayerData.selected_weapon())))
-	_power.text = I18n.t("lobby.power", {"need": roundi(need), "mine": roundi(mine)})
-	_power.add_theme_color_override("font_color", Color(0.6, 1.0, 0.6) if mine >= need - 0.5 else Color(1.0, 0.6, 0.5))
+	clear(_power)
+	InfoKit.chips(_power, [["ui_power", I18n.t("home.power", {"n": roundi(mine)}), InfoKit.GREEN if mine >= need - 0.5 else InfoKit.RED], ["", I18n.t("home.power_need", {"n": roundi(need)})]],
+		Rect2(0, 0, BANNER.size.x, 50), 38, "center", 30.0)
 	var cost := Meta.stage_energy_cost(stage, difficulty)
-	_cost.text = I18n.t("home.cost_energy", {"n": cost}) if cost > 0 else I18n.t("home.cost_free")
+	var go := I18n.t("lobby.start")
+	InfoKit.face(_start, [["", go], ["icon_energy", str(cost) if cost > 0 else I18n.t("home.free")]], go, 56, 72.0)
 	var offline_locked := not AccountService.can_progress() and not PlayerData.is_cleared(stage, difficulty)
 	_start.disabled = lobby.busy or offline_locked
 	_prev.disabled = stage <= 1
@@ -343,7 +352,7 @@ static func _kind_counts(p: Dictionary) -> Array:
 	return out
 
 
-## 橫幅下面一排：本關每種怪物一個小圖和數量，有特殊機制就加紅色小標；全部資料在「詳情」。
+## 橫幅下面一排：本關每種怪物一個小圖；特殊機制在下一排（紅圈圖示＋名字）。全部資料在「詳情」。
 func _draw_monsters(p: Dictionary) -> void:
 	clear(_monsters)
 	var x := 0.0
@@ -373,22 +382,23 @@ func _draw_monsters(p: Dictionary) -> void:
 		icon.size = Vector2(64, 64)
 		_monsters.add_child(icon)
 		x += 82.0
-	for m in p["mechanics"]:
-		var t := I18n.t("mechanic.%s.name" % m)
-		var w := 30.0 + t.length() * 24.0
-		var chip := Panel.new()
-		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var cs := StyleBoxFlat.new()
-		cs.bg_color = Color(0.55, 0.1, 0.1, 0.85)
-		cs.set_corner_radius_all(20)
-		chip.add_theme_stylebox_override("panel", cs)
-		_monsters.add_child(chip)
-		chip.position = Vector2(x, 14)
-		chip.size = Vector2(w, 44)
-		UiKit.label(chip, t, Rect2(0, 0, w, 44), 22, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.8))
-		x += w + 8.0
 	# 置中
-	_monsters.position.x = 150.0 + maxf(0.0, (650.0 - (x - 8.0)) * 0.5)
+	_monsters.position.x = 150.0 + maxf(0.0, (636.0 - (x - 10.0)) * 0.5)
+	clear(_mech_row)
+	var mechs: Array = []
+	for m in p["mechanics"]:
+		mechs.append(["x:" + String(m), I18n.t("mechanic.%s.name" % m), InfoKit.MECH_TEXT])
+	if not mechs.is_empty():
+		var row := InfoKit.chips(_mech_row, mechs, Rect2(0, 0, 780, 60), 40, "center", 36.0)
+		var back := InfoKit.pill(_mech_row, Rect2(row.position.x - 8, -4, row.size.x * row.scale.x + 24, 68), Color(0.2, 0.03, 0.06, 0.85), Color(1.0, 0.5, 0.45, 0.8), 34)
+		_mech_row.move_child(back, 0)
+	# 怪物大圖不能蓋住這兩排
+	_monsters.move_to_front()
+	_mech_row.move_to_front()
+	_details_btn.move_to_front()
+	_diff_catch.move_to_front()
+	_diff_menu.move_to_front()
+	_diff_pill.move_to_front()
 
 
 ## 這關實際上場的長龍屬性（照路線的長龍數，重複的只列一次）。
@@ -402,57 +412,74 @@ static func _stage_elements(p: Dictionary) -> Array:
 	return out
 
 
-## 關卡詳情（整頁）：每種怪物的名字、數量、特色，長鏈數、機制、獎勵。
+## 關卡詳情（整頁，0.13 少字多圖）：長龍數與寶箱數、每種怪物一張卡、屬性相剋、機制、獎勵格。
 func _open_details() -> void:
 	var p := Balance.stage_params(stage, difficulty)
 	var sheet: Control = lobby.make_sheet(I18n.t("stage.title", {"n": stage}))
-	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
-	UiKit.label(sheet, I18n.t("stage.chapter", {"n": Balance.chapter(stage), "boss": boss_name}), Rect2(40, 262, 1000, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.6))
-	var y := 330.0
-	for kc in _kind_counts(p):
+	var lay: Dictionary = Balance.layouts()[p["layout"]]
+	var head: Array = [["m:%d:normal" % stage, I18n.t("home.chains", {"n": (lay["tracks"] as Array).size()})],
+		["ui_chest_monster", I18n.t("home.chests", {"n": (p["chests"] as Array).size()}), UiKit.COLOR_GOLD]]
+	if not (lay["rocks"] as Array).is_empty():
+		head.append(["", I18n.t("home.pick_rocks"), UiKit.COLOR_TEXT_DIM])
+	InfoKit.chips(sheet, head, Rect2(40, 262, 1000, 72), InfoKit.KEY, "center", 56.0)
+	# 每種怪物一張卡：圖、名字、特色
+	var kinds := _kind_counts(p)
+	var w := minf(300.0, (984.0 - 14.0 * (kinds.size() - 1)) / kinds.size())
+	var x := (1080.0 - w * kinds.size() - 14.0 * (kinds.size() - 1)) * 0.5
+	var traits := {"armored": "dmg_physical", "shielded": "dmg_magic", "chest": "cards", "boss": "ui_hp", "splitter": "mech_splitter"}
+	for kc in kinds:
 		var k := String(kc[0])
-		var row := UiKit.panel(sheet, Rect2(60, y, 960, 130))
+		var gold: bool = k == "chest" or k == "boss"
+		var c := InfoKit.pill(sheet, Rect2(x, 362, w, 352), InfoKit.CARD_BG, Color(1.0, 0.8, 0.35) if gold else InfoKit.CARD_BORDER, 24)
+		var s := minf(w - 16, 200.0)
 		var icon := MonsterIcon.new()
 		icon.kind = k
 		icon.stage = stage
-		icon.position = Vector2(14, 6)
-		icon.size = Vector2(118, 118)
-		row.add_child(icon)
-		var gold: bool = k == "chest" or k == "boss"
-		UiKit.label(row, I18n.t(Balance.monster_name_key(stage, k)), Rect2(150, 12, 790, 50), 34, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.85, 0.35) if gold else Color.WHITE)
-		var th := Balance.monster_theme(stage, k)
-		var desc := I18n.t("monster.trait." + k)
-		if k in ["normal", "boss"] and String(th["id"]) != "":
-			desc += "　" + I18n.t("monster.%s.desc" % th["id"])
-		UiKit.label(row, desc, Rect2(150, 64, 790, 56), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
-		y += 142.0
-	var tracks: int = (Balance.layouts()[p["layout"]]["tracks"] as Array).size()
-	var parts: Array[String] = [I18n.tn("lobby.stage_chains", tracks), I18n.tn("lobby.stage_cells", int(p["cells"])), I18n.tn("lobby.stage_chests", (p["chests"] as Array).size())]
-	if not (Balance.layouts()[p["layout"]]["rocks"] as Array).is_empty():
-		parts.append(I18n.t("lobby.stage_rocks"))
-	y += 10.0
-	var els: Array[String] = []
-	var counters: Array[String] = []
-	for e in _stage_elements(p):
-		els.append(I18n.t("element." + String(e)))
-		counters.append(I18n.t("element." + Balance.element_counter_of(String(e))))
-	if not els.is_empty():
-		parts.append(I18n.t("lobby.stage_elements", {"list": I18n.t("common.list_separator").join(els), "counter": I18n.t("common.list_separator").join(counters)}))
-	UiKit.label(sheet, I18n.t("common.list_separator").join(parts), Rect2(60, y, 960, 90), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
-	y += 46.0
-	var mechs: Array[String] = []
-	for m in p["mechanics"]:
-		mechs.append(I18n.t("mechanic.%s.name" % m))
-	UiKit.label(sheet, I18n.t("lobby.stage_mechanics", {"list": I18n.t("common.list_separator").join(mechs)}) if not mechs.is_empty() else I18n.t("home.no_mechanics"),
-		Rect2(60, y + 50, 960, 44), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.65, 0.55))
+		icon.position = Vector2((w - s) * 0.5, 10)
+		icon.size = Vector2(s, s)
+		c.add_child(icon)
+		InfoKit.big(c, I18n.t(Balance.monster_name_key(stage, k)), Rect2(4, 212, w - 8, 50), 38 if w > 200 else 34, UiKit.COLOR_GOLD if gold else Color.WHITE)
+		if traits.has(k):
+			var hard: bool = k == "armored" or k == "shielded"
+			var tc: Color = InfoKit.RED if hard else UiKit.COLOR_GOLD
+			if w > 200:
+				InfoKit.chips(c, [[traits[k], I18n.t("monster.trait." + k), tc]], Rect2(8, 276, w - 16, 58), 38, "center", 10.0)
+			else:
+				# 5 張卡比較窄：小圖移到怪物旁邊，字自己一行才夠大
+				if k != "chest":
+					InfoKit.pic(c, String(traits[k]), Rect2(w - 66, 148, 58, 58))
+				InfoKit.big(c, I18n.t("monster.trait." + k), Rect2(4, 276, w - 8, 56), 36, tc)
+		x += w + 14.0
+	# 屬性相剋：敵人 ← 剋它 +25%
+	var els := _stage_elements(p)
+	var pct := roundi((float(Balance.config()["elements"]["counter_x"]) - 1.0) * 100.0)
+	var pw := (984.0 - 16.0 * (els.size() - 1)) / maxi(1, els.size())
+	for i in els.size():
+		var e := String(els[i])
+		var c := InfoKit.pill(sheet, Rect2(48 + i * (pw + 16), 740, pw, 262), InfoKit.CARD_BG, InfoKit.CARD_BORDER, 24)
+		var m := pw * 0.5
+		var d := minf(140.0, (pw - 90.0) * 0.4)
+		InfoKit.big(c, I18n.t("stage.enemy"), Rect2(m - 60 - d, 12, d + 20, 48), 38, InfoKit.RED)
+		InfoKit.big(c, I18n.t("stage.counter"), Rect2(m + 40, 12, d + 20, 48), 38, InfoKit.GREEN)
+		UiKit.icon(c, "elem_" + e, Rect2(m - 50 - d, 64, d, d))
+		InfoKit.arrow(c, Vector2(m, 64 + d * 0.5), 34, Color(1, 0.85, 0.35), "left")
+		UiKit.icon(c, "elem_" + Balance.element_counter_of(e), Rect2(m + 50, 64, d, d))
+		InfoKit.big(c, "+%d%%" % pct, Rect2(m + 20, 200, d + 60, 56), 46, InfoKit.GREEN)
+	InfoKit.mech_row(sheet, p["mechanics"], Rect2(48, 1026, 984, 160))
 	var first := not PlayerData.is_cleared(stage, difficulty)
 	var r := Balance.stage_rewards(stage, difficulty, true, first, PlayerData.selected_weapon())
-	UiKit.label(sheet, I18n.t("lobby.reward_first" if first else "lobby.reward_replay", {"list": reward_text(r)}), Rect2(60, y + 100, 960, 100), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	InfoKit.big(sheet, I18n.t("stage.first_reward" if first else "stage.clear_reward"), Rect2(0, 1224, 1080, 70), 50, UiKit.COLOR_GOLD)
+	InfoKit.slots(sheet, InfoKit.rewards(r), Rect2(40, 1310, 1000, 210), 40.0, "center", 44)
+
+
+## 還沒開的難度旁邊的短字：「過普通第 1 關解鎖」。
+static func _diff_lock_text(d: String) -> String:
+	return InfoKit.t("lobby.difficulty_locked", {"prev": InfoKit.t("difficulty." + Rules.previous_difficulty(d))})
 
 
 func _on_difficulty(d: String) -> void:
 	if d != "normal" and PlayerData.max_playable_stage(d) < 1:
-		lobby.show_note(I18n.t("lobby.difficulty_locked", {"prev": I18n.t("difficulty." + Rules.previous_difficulty(d))}), Color(1.0, 0.7, 0.5))
+		lobby.show_note(_diff_lock_text(d), Color(1.0, 0.7, 0.5))
 		return
 	difficulty = d
 	stage = PlayerData.max_playable_stage(d)
@@ -504,26 +531,31 @@ func _fill_stage_list(sheet: Control, top: int, per: int, pages: int) -> void:
 	box.position = Vector2(0, 270)
 	box.size = Vector2(1080, 1400)
 	sheet.add_child(box)
-	var from := _list_page * per + 1
-	var to := mini(top, from + per - 1)
+	# 從最新的關往前數，每頁滿 10 關（第一頁一定是最新的 10 關）
+	var to := top - (pages - 1 - _list_page) * per
+	var from := maxi(1, to - per + 1)
 	var y := 0.0
 	for s in range(to, from - 1, -1):
 		var p := Balance.stage_params(s, difficulty)
 		var cleared := PlayerData.is_cleared(s, difficulty)
 		var b := UiKit.button(box, "", Rect2(40, y, 1000, 120), 30, "selected" if s == stage else "secondary")
-		UiKit.label(b, I18n.t("stage.title", {"n": s}), Rect2(24, 8, 300, 60), 40, HORIZONTAL_ALIGNMENT_LEFT, UiKit.difficulty_color(difficulty))
-		var tag := I18n.t("stage.boss") if bool(p["boss"]) else ""
-		UiKit.label(b, tag, Rect2(24, 66, 400, 44), 24, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+		UiKit.label(b, I18n.t("stage.title", {"n": s}), Rect2(40, 24, 270, 72), 48, HORIZONTAL_ALIGNMENT_LEFT, UiKit.difficulty_color(difficulty))
+		if bool(p["boss"]):
+			InfoKit.chips(b, [["icon_elite", I18n.t("stage.boss"), UiKit.COLOR_GOLD]], Rect2(300, 30, 240, 60), 40)
 		var best := int(PlayerData.profile.get("stage_best", {}).get(str(s), 0))
-		var state := I18n.t("lobby.stage_cleared") if cleared else (I18n.t("home.best", {"n": best}) if best > 0 else I18n.t("lobby.stage_new"))
-		UiKit.label(b, state, Rect2(560, 30, 400, 60), 30, HORIZONTAL_ALIGNMENT_RIGHT, Color(0.6, 1.0, 0.6) if cleared else Color.WHITE)
+		if cleared:
+			InfoKit.chips(b, [["ui_check", I18n.t("lobby.stage_cleared"), InfoKit.GREEN]], Rect2(560, 30, 410, 60), 40, "right")
+		elif best > 0:
+			InfoKit.bar(b, Rect2(660, 44, 310, 40), best / 100.0, UiKit.COLOR_YELLOW, "%d%%" % best, 34)
+		else:
+			UiKit.label(b, I18n.t("lobby.stage_new"), Rect2(560, 30, 410, 60), 38, HORIZONTAL_ALIGNMENT_RIGHT)
 		b.pressed.connect(func() -> void:
 			stage = s
 			lobby.close_sheet())
 		y += 130.0
-	var prev := UiKit.button(sheet, I18n.t("home.newer"), Rect2(40, 1600, 300, 100), 30, "secondary")
-	var next := UiKit.button(sheet, I18n.t("home.older"), Rect2(740, 1600, 300, 100), 30, "secondary")
-	UiKit.label(sheet, "%d / %d" % [pages - _list_page, pages], Rect2(360, 1600, 360, 100), 32, HORIZONTAL_ALIGNMENT_CENTER)
+	var prev := UiKit.button(sheet, I18n.t("home.newer"), Rect2(40, 1590, 320, 120), 42, "secondary")
+	var next := UiKit.button(sheet, I18n.t("home.older"), Rect2(720, 1590, 320, 120), 42, "secondary")
+	UiKit.label(sheet, "%d / %d" % [pages - _list_page, pages], Rect2(360, 1590, 360, 120), 44, HORIZONTAL_ALIGNMENT_CENTER)
 	prev.disabled = _list_page >= pages - 1
 	next.disabled = _list_page <= 0
 	prev.pressed.connect(func() -> void:

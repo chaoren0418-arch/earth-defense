@@ -580,13 +580,18 @@ func _finish(cleared: bool) -> void:
 	_reward_popup(result)
 
 
-## 0.12.6：結算拿到東西時，先蓋一層獲得彈窗（點掉後就是原本的結算框和按鈕）。
+## 拿到新武器時先蓋一層獲得彈窗慶祝，點掉後是結算框。
+## 其他獎勵結算框裡已經有一樣的獎勵格，不再多蓋一層（同樣的東西不用看兩次）。
 func _reward_popup(r: Dictionary) -> void:
 	if r.has("error") or r.has("rejected") or bool(r.get("practice", false)):
 		return
-	if RewardPopup.build_entries(r).is_empty():
+	var news: Array = r.get("new_weapons", [])
+	if news.is_empty():
 		return
-	RewardPopup.open(self, r)
+	var shards := {}
+	for w in news:
+		shards[w] = maxi(1, int((r.get("shards", {}) as Dictionary).get(w, 1)))
+	RewardPopup.open(self, {"shards": shards, "new_weapons": news})
 
 
 ## 這場上陣的武器（第一把是主武器）。

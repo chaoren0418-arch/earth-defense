@@ -1,0 +1,151 @@
+# 0.13 武器詳情：兩句短特色＋覺醒（或每升級）一句
+weapon.cannon.p1|武器特色（短）|射得又快又穩
+weapon.cannon.p2|武器特色（短）|越射越痛
+weapon.cannon.top|覺醒（短）|打王更痛
+weapon.scatter.p1|武器特色（短）|一次丟 4 支
+weapon.scatter.p2|武器特色（短）|推退長龍
+weapon.scatter.top|覺醒（短）|打倒會炸開
+weapon.beam.p1|武器特色（短）|貫穿 2 隻
+weapon.beam.p2|武器特色（短）|越後面越痛
+weapon.beam.top|覺醒（短）|貫穿全部
+weapon.missile.p1|武器特色（短）|命中就爆炸
+weapon.missile.p2|武器特色（短）|打倒再爆一次
+weapon.missile.top|覺醒（短）|範圍更大
+weapon.arc.p1|武器特色（短）|連打 4 隻
+weapon.arc.p2|武器特色（短）|受傷 +12%
+weapon.arc.top|覺醒（短）|還會變慢
+weapon.cryo.p1|武器特色（短）|近戰冰劍
+weapon.cryo.p2|武器特色（短）|長龍變慢
+weapon.cryo.top|覺醒（短）|整條凍住
+weapon.railgun.p1|武器特色（短）|貫穿全部
+weapon.railgun.p2|武器特色（短）|穿過岩石
+weapon.railgun.top|覺醒（短）|再補一箭
+weapon.mortar.p1|武器特色（短）|越過岩石
+weapon.mortar.p2|武器特色（短）|留下熔岩
+weapon.mortar.top|覺醒（短）|一次兩顆
+weapon.singularity.p1|武器特色（短）|把怪吸過來
+weapon.singularity.p2|武器特色（短）|持續受傷
+weapon.singularity.top|覺醒（短）|吸得更大
+weapon.orbital.p1|武器特色（短）|召喚雷柱
+weapon.orbital.p2|武器特色（短）|追著怪打
+weapon.orbital.top|覺醒（短）|多一道雷柱
+weapon.hunter.p1|武器特色（短）|追寶箱怪
+weapon.hunter.p2|武器特色（短）|傷害 ×2
+weapon.hunter.top|覺醒（短）|也追關主
+weapon.sniper.p1|武器特色（短）|一箭很痛
+weapon.sniper.p2|武器特色（短）|暴擊 +25%
+weapon.sniper.top|覺醒（短）|打倒再一箭
+weapon.gatling.p1|武器特色（短）|越射越快
+weapon.gatling.p2|武器特色（短）|站著不動最快
+weapon.gatling.top|覺醒（短）|貫穿 1 隻
+weapon.lance.p1|武器特色（短）|貫穿全部
+weapon.lance.p2|武器特色（短）|飛越遠越痛
+weapon.lance.top|覺醒（短）|變寬
+weapon.prism.p1|武器特色（短）|分成 3 道
+weapon.prism.p2|武器特色（短）|各貫穿 1 隻
+weapon.prism.top|覺醒（短）|再多 2 道
+weapon.grenade.p1|武器特色（短）|火球爆炸
+weapon.grenade.p2|武器特色（短）|再彈一次
+weapon.grenade.top|每升級（短）|多彈 1 次
+weapon.cluster.p1|武器特色（短）|越過岩石
+weapon.cluster.p2|武器特色（短）|灑出 5 片刀
+weapon.cluster.top|覺醒（短）|再灑一次
+weapon.knives.p1|武器特色（短）|一次 3 刀
+weapon.knives.p2|武器特色（短）|持續流血
+weapon.knives.top|覺醒（短）|流血加倍
+weapon.swordwave.p1|武器特色（短）|很寬的刀光
+weapon.swordwave.p2|武器特色（短）|穿過岩石
+weapon.swordwave.top|覺醒（短）|一次兩道
+weapon.iaido.p1|武器特色（短）|瞬間斬 3 隻
+weapon.iaido.p2|武器特色（短）|不怕岩石
+weapon.iaido.top|覺醒（短）|血少直接斬殺
+weapon.chakram.p1|武器特色（短）|飛出再飛回
+weapon.chakram.p2|武器特色（短）|去回都砍
+weapon.chakram.top|覺醒（短）|一次兩個
+weapon.swordrain.p1|武器特色（短）|落下 6 把劍
+weapon.swordrain.p2|武器特色（短）|小範圍傷害
+weapon.swordrain.top|每升級（短）|多 2 把劍
+weapon.venom.p1|武器特色（短）|中毒疊 5 層
+weapon.venom.p2|武器特色（短）|死了會傳染
+weapon.venom.top|覺醒（短）|傳給 4 隻
+weapon.quake.p1|武器特色（短）|前方全部打到
+weapon.quake.p2|武器特色（短）|長龍後退
+weapon.quake.top|覺醒（短）|震暈一下
+weapon.sunflare.p1|武器特色（短）|超大爆炸
+weapon.sunflare.p2|武器特色（短）|燒 3 秒
+weapon.sunflare.top|覺醒（短）|再爆一顆
+weapon.twin.p1|武器特色（短）|兩排箭
+weapon.twin.p2|武器特色（短）|暴擊提高
+weapon.twin.top|覺醒（短）|變成三排
+weapon.dart.p1|武器特色（短）|碰邊會反彈
+weapon.dart.p2|武器特色（短）|斜著飛
+weapon.dart.top|覺醒（短）|越彈越痛
+weapon.axe.p1|武器特色（短）|一斧很痛
+weapon.axe.p2|武器特色（短）|旁邊也砍到
+weapon.axe.top|覺醒（短）|還會流血
+weapon.firecracker.p1|武器特色（短）|沿路一直炸
+weapon.firecracker.p2|武器特色（短）|一隻接一隻
+weapon.firecracker.top|覺醒（短）|炸退長龍
+weapon.thorn.p1|武器特色（短）|長出荊棘
+weapon.thorn.p2|武器特色（短）|受傷又變慢
+weapon.thorn.top|覺醒（短）|變得更慢
+weapon.shotgun.p1|武器特色（短）|一大把飛針
+weapon.shotgun.p2|武器特色（短）|越近越痛
+weapon.shotgun.top|覺醒（短）|貫穿 1 隻
+weapon.javelin.p1|武器特色（短）|貫穿
+weapon.javelin.p2|武器特色（短）|長龍停一下
+weapon.javelin.top|覺醒（短）|貫穿全部
+weapon.whip.p1|武器特色（短）|橫掃一大片
+weapon.whip.p2|武器特色（短）|前方全打到
+weapon.whip.top|覺醒（短）|把長龍彈退
+weapon.rocket.p1|武器特色（短）|刺中就爆炸
+weapon.rocket.p2|武器特色（短）|推退長龍
+weapon.rocket.top|覺醒（短）|留下一片火
+weapon.cloud.p1|武器特色（短）|一直落雷
+weapon.cloud.p2|武器特色（短）|跟著怪飄
+weapon.cloud.top|覺醒（短）|多跳 1 隻
+weapon.revolver.p1|武器特色（短）|連射 6 箭
+weapon.revolver.p2|武器特色（短）|第 6 箭加倍
+weapon.revolver.top|覺醒（短）|上弦快一半
+weapon.laser.p1|武器特色（短）|一直照的光
+weapon.laser.p2|武器特色（短）|跟著你移動
+weapon.laser.top|覺醒（短）|光更粗
+weapon.scythe.p1|武器特色（短）|原地旋轉砍
+weapon.scythe.p2|武器特色（短）|附近都砍到
+weapon.scythe.top|覺醒（短）|一次兩把
+weapon.mine.p1|武器特色（短）|踩到就爆
+weapon.mine.p2|武器特色（短）|最多 4 個
+weapon.mine.top|覺醒（短）|長龍停一下
+weapon.icewall.p1|武器特色（短）|冰牆擋路
+weapon.icewall.p2|武器特色（短）|凍傷又更痛
+weapon.icewall.top|覺醒（短）|每條都擋
+weapon.smartgun.p1|武器特色（短）|自動追血少的
+weapon.smartgun.p2|武器特色（短）|打倒再一箭
+weapon.smartgun.top|覺醒（短）|那箭加倍
+weapon.grid.p1|武器特色（短）|左右各劈一道
+weapon.grid.p2|武器特色（短）|橫掃一排
+weapon.grid.top|覺醒（短）|往上也劈
+weapon.phantom.p1|武器特色（短）|多 2 個分身
+weapon.phantom.p2|武器特色（短）|一起攻擊
+weapon.phantom.top|覺醒（短）|變 4 個分身
+weapon.bomber.p1|武器特色（短）|火鴉飛過
+weapon.bomber.p2|武器特色（短）|丟一排火球
+weapon.bomber.top|每升級（短）|多 2 顆火球
+weapon.tornado.p1|武器特色（短）|沿長龍往後捲
+weapon.tornado.p2|武器特色（短）|整條推退
+weapon.tornado.top|覺醒（短）|每條都有
+weapon.chrono.p1|武器特色（短）|全部長龍倒退
+weapon.chrono.p2|武器特色（短）|60 支停時間
+weapon.chrono.top|覺醒（短）|停更久
+weapon.holy.p1|武器特色（短）|貫穿全部
+weapon.holy.p2|武器特色（短）|受傷提高
+weapon.holy.top|覺醒（短）|光箭加倍寬
+weapon.zantetsu.p1|武器特色（短）|直接削血
+weapon.zantetsu.p2|武器特色（短）|找血最多的
+weapon.zantetsu.top|覺醒（短）|一次斬兩隻
+weapon.meteor.p1|武器特色（短）|大範圍爆炸
+weapon.meteor.p2|武器特色（短）|留下減速坑
+weapon.meteor.top|覺醒（短）|再落 3 顆
+weapon.glacier.p1|武器特色（短）|長龍全停
+weapon.glacier.p2|武器特色（短）|結冰時更痛
+weapon.glacier.top|每升級（短）|凍得更久

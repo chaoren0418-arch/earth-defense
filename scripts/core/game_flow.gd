@@ -62,6 +62,10 @@ func goto_login() -> void:
 	_change(LOGIN_SCENE)
 
 
+## 回大廳時直接打開哪個分頁（失敗結算的「升級」「帶寵物」「換武器」用），開過就清掉。
+var lobby_tab := ""
+
+
 func goto_lobby() -> void:
 	_change(LOBBY_SCENE)
 
