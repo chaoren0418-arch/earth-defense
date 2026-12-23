@@ -1,0 +1,573 @@
+{
+  "count": 63,
+  "note": "57 assets + 6 previews (preview_*.webp converted from PNG q85 for delivery size)",
+  "files": [
+    {
+      "file": "card_frame_blue.png",
+      "b64_file": "card_frame_blue.png.b64",
+      "bytes": 166967,
+      "sha256": "18c7f77a7ee41ed94ffbc1bb898f65c34a5f4da2e86430052622cc3062f9965e",
+      "width": 620,
+      "height": 1120,
+      "format": "PNG"
+    },
+    {
+      "file": "card_frame_gold.png",
+      "b64_file": "card_frame_gold.png.b64",
+      "bytes": 302373,
+      "sha256": "a955acd88357e4a60b36cd2898979948780368bab971a53de0bdde5737eb63dd",
+      "width": 620,
+      "height": 1120,
+      "format": "PNG"
+    },
+    {
+      "file": "card_frame_green.png",
+      "b64_file": "card_frame_green.png.b64",
+      "bytes": 159195,
+      "sha256": "ef78e6d16f26e08dd176290dff131e88a53142b8b813b4dd3b5b724877f23844",
+      "width": 620,
+      "height": 1120,
+      "format": "PNG"
+    },
+    {
+      "file": "card_frame_purple.png",
+      "b64_file": "card_frame_purple.png.b64",
+      "bytes": 235182,
+      "sha256": "e61e916132e4de4d2f9db413d193ed5c4ab327083ad2814a9578dd71dcb089a8",
+      "width": 620,
+      "height": 1120,
+      "format": "PNG"
+    },
+    {
+      "file": "card_frame_red.png",
+      "b64_file": "card_frame_red.png.b64",
+      "bytes": 205882,
+      "sha256": "4b89d8d76cc5923065aaacf770fa90405331bb471ec239f01b43b39f0dc4b3f1",
+      "width": 620,
+      "height": 1120,
+      "format": "PNG"
+    },
+    {
+      "file": "chest_open_common.webp",
+      "b64_file": "chest_open_common.webp.b64",
+      "bytes": 143906,
+      "sha256": "88a5a0289f3c7451b0571e272208e9936388c3d20b1d49cc18d9819dda219b5a",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "chest_open_epic.webp",
+      "b64_file": "chest_open_epic.webp.b64",
+      "bytes": 199536,
+      "sha256": "f8c7a97783087204a8f9a15e2b65742cc8fa29f5f352ea8bf3924ff42704b959",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "chest_open_progress.webp",
+      "b64_file": "chest_open_progress.webp.b64",
+      "bytes": 166688,
+      "sha256": "64a865367b8a997edded013e632758bf27b8ffde5e0896ac3dd073ed7f07f907",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "chest_open_rare.webp",
+      "b64_file": "chest_open_rare.webp.b64",
+      "bytes": 160594,
+      "sha256": "25dff17b39d913ed568310bcc462d1a3b608d2b2e35d924d4fed8d3fe7850f87",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "egg_hatch_common.webp",
+      "b64_file": "egg_hatch_common.webp.b64",
+      "bytes": 148916,
+      "sha256": "ff04dcc8d2d142e6c420be17d298d91c61c07ee3e4fcc5a2b2c1443c7112e383",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "egg_hatch_rare.webp",
+      "b64_file": "egg_hatch_rare.webp.b64",
+      "bytes": 175176,
+      "sha256": "60dc482d90737d09b8a46a8b08275783b2016ac49cbd7be6abe196c2eb21ae6d",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "enemy_armored.webp",
+      "b64_file": "enemy_armored.webp.b64",
+      "bytes": 124756,
+      "sha256": "17ad853d306f1a8ec5bd7936a9f79b792f5544c369fcfb43df69e517b5e5002f",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "enemy_shielded.webp",
+      "b64_file": "enemy_shielded.webp.b64",
+      "bytes": 110860,
+      "sha256": "158b003a6ad8564d8feb29d5a9ddcf657dc82ce1641d584f9dd7e4672d09826e",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "enemy_splitter.webp",
+      "b64_file": "enemy_splitter.webp.b64",
+      "bytes": 112404,
+      "sha256": "b07d6f636b401b50b1f06b407ee33a623072d0c12011393bd449309f177ed0e8",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "frame_blue.png",
+      "b64_file": "frame_blue.png.b64",
+      "bytes": 47402,
+      "sha256": "adc83d2ef059b5bd4482ef156748c8bedcba205d215f54debdb81d86b48658fe",
+      "width": 512,
+      "height": 640,
+      "format": "PNG"
+    },
+    {
+      "file": "frame_gold.png",
+      "b64_file": "frame_gold.png.b64",
+      "bytes": 48931,
+      "sha256": "28b644dc4edcbb0a45f40315646392b0a449188282a6b837b32bb703f753c313",
+      "width": 512,
+      "height": 640,
+      "format": "PNG"
+    },
+    {
+      "file": "frame_green.png",
+      "b64_file": "frame_green.png.b64",
+      "bytes": 29134,
+      "sha256": "3244ba7152a54c8733fca79a86d8f3a7c30197161a36fb0ec7bc8b940027227d",
+      "width": 512,
+      "height": 640,
+      "format": "PNG"
+    },
+    {
+      "file": "frame_purple.png",
+      "b64_file": "frame_purple.png.b64",
+      "bytes": 49446,
+      "sha256": "7da5e4d76f976be20c9a7157ca07bac9bf73845dccb7a1d5765e4157746d2798",
+      "width": 512,
+      "height": 640,
+      "format": "PNG"
+    },
+    {
+      "file": "frame_red.png",
+      "b64_file": "frame_red.png.b64",
+      "bytes": 45964,
+      "sha256": "205293247c3d82415ff2c967c84b3ff46f291e813555a6d4a4e3ed6682a4b595",
+      "width": 512,
+      "height": 640,
+      "format": "PNG"
+    },
+    {
+      "file": "hall_trophy.webp",
+      "b64_file": "hall_trophy.webp.b64",
+      "bytes": 43296,
+      "sha256": "14d492cc008e7cbe3b6032970dd7500bca5f478d35999e274c68007c73e179d4",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "home_raid.webp",
+      "b64_file": "home_raid.webp.b64",
+      "bytes": 63240,
+      "sha256": "0e63494992e2e29ae73d5519af2c90a8f73031d238550d567084848ba9d7ff3b",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "home_settings.webp",
+      "b64_file": "home_settings.webp.b64",
+      "bytes": 58750,
+      "sha256": "bc792805a7d2c3650e3b951a413d62234864c69b8aee15c6f083bc789921b0ab",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_area.webp",
+      "b64_file": "icon_area.webp.b64",
+      "bytes": 18950,
+      "sha256": "756f2ceec76fd404a77e299b03691cf8dd0de5e7ae007d06612c8abb4da4d1af",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_crit.webp",
+      "b64_file": "icon_crit.webp.b64",
+      "bytes": 18332,
+      "sha256": "3317823c203623e0a6fc6665c7de7856967f04dc918dbacf2b40f6107e95cda6",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_critdmg.webp",
+      "b64_file": "icon_critdmg.webp.b64",
+      "bytes": 19418,
+      "sha256": "47f7c381a3ef4b94bffc1d1b36be8505dc055210c2507400a5a466705e44037b",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_elite.webp",
+      "b64_file": "icon_elite.webp.b64",
+      "bytes": 18264,
+      "sha256": "68f3089cf04cf6d88d0240c2ec26630d40a150d7dca87be49d0b16cc00afcd47",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_energy.webp",
+      "b64_file": "icon_energy.webp.b64",
+      "bytes": 27994,
+      "sha256": "40091e83b32bf9f68088d6444fd82c353f7fc53ce5331210c263ac6c44a11c6b",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_gem.webp",
+      "b64_file": "icon_gem.webp.b64",
+      "bytes": 50588,
+      "sha256": "f60fe29f92389d1b82cfc92674443c57902882f817d751ffd59ea9e89faff5bf",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_gold.webp",
+      "b64_file": "icon_gold.webp.b64",
+      "bytes": 53142,
+      "sha256": "7e7a99c6945b454b2f84fcec858bde3acba78c2fbc9e63ef78d323ff3b015830",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_lightning.webp",
+      "b64_file": "icon_lightning.webp.b64",
+      "bytes": 18144,
+      "sha256": "4657dc8146dde3d4c668e83a3fccea52ef1cb97928724abd933cf59b76c73000",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_pierce.webp",
+      "b64_file": "icon_pierce.webp.b64",
+      "bytes": 19354,
+      "sha256": "0bb59fc29ecc23a245a7d5843daa6e99c172fa3e93d12c5539dc4a31599869cd",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_shard.webp",
+      "b64_file": "icon_shard.webp.b64",
+      "bytes": 44274,
+      "sha256": "9f9fbc2667b54a500c324b47b15c6f85e4e1050880529798606355cea61604b1",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_spread.webp",
+      "b64_file": "icon_spread.webp.b64",
+      "bytes": 17230,
+      "sha256": "15d3a39bec3afcea820fe7d2810622f595863ac8dd323208ebc98420e620607f",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    },
+    {
+      "file": "icon_ticket.webp",
+      "b64_file": "icon_ticket.webp.b64",
+      "bytes": 38482,
+      "sha256": "346d2d8d2b85a7fbb664bfed10742254fbc11deb3d04b8f04d9e1463dd57989c",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_chest_common.webp",
+      "b64_file": "item_chest_common.webp.b64",
+      "bytes": 52518,
+      "sha256": "4428ac887007329e28d552407457cc40779f7a1f0b092d2b0eac3d49941a436c",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_chest_epic.webp",
+      "b64_file": "item_chest_epic.webp.b64",
+      "bytes": 69330,
+      "sha256": "7cc87e0595dfddfb88bb9a87eb726f0b189d0c6e3c8ff7687a1db6d7e0a1fa4a",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_chest_rare.webp",
+      "b64_file": "item_chest_rare.webp.b64",
+      "bytes": 57096,
+      "sha256": "8c15cd2660d63ba1a21849d90f185b5d749e920370fbc4ebd8e2474e66d1ee3b",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_egg_common.webp",
+      "b64_file": "item_egg_common.webp.b64",
+      "bytes": 60452,
+      "sha256": "d7af3624027f0916b972d08f4d8aa695a8c9962f072e2a23bd5d33862ccf218a",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_egg_rare.webp",
+      "b64_file": "item_egg_rare.webp.b64",
+      "bytes": 69684,
+      "sha256": "b485fbb2b4dbe9fa4a8c1252553b9aded811112f37490766b5026a7ff9f324c1",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_gear_box.webp",
+      "b64_file": "item_gear_box.webp.b64",
+      "bytes": 63798,
+      "sha256": "e3751e52d162737152b5d47c68e9f0c85aa6cd8da56d1fda61cee3fd3b27cd51",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_gear_box_epic.webp",
+      "b64_file": "item_gear_box_epic.webp.b64",
+      "bytes": 71528,
+      "sha256": "5e902a6ed8a79860afa8abe46809a5ddd9f78f115e9400c2c6d2e0580d50761f",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "item_progress_chest.webp",
+      "b64_file": "item_progress_chest.webp.b64",
+      "bytes": 60256,
+      "sha256": "0aa073657934838eb3439815c02055833d0a9958cd5faaa57f1f6a924b022dd8",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_A.webp",
+      "b64_file": "preview_A.webp.b64",
+      "bytes": 113258,
+      "sha256": "889851e41c4a0b2d97c1d32bcdc2555b0f649d388ddfae0b276e28ebdf8fc6e0",
+      "width": 1800,
+      "height": 2150,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_A_stretch.webp",
+      "b64_file": "preview_A_stretch.webp.b64",
+      "bytes": 88720,
+      "sha256": "1d921e66558beebb207852ff8de8372ca0a11aca33f205698d15af0dac06f393",
+      "width": 2520,
+      "height": 1840,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_B.webp",
+      "b64_file": "preview_B.webp.b64",
+      "bytes": 385368,
+      "sha256": "f65d067f826a076ecd73d0e9e0b48a2d15a8d303a7911b075c9789fdfceb910f",
+      "width": 2048,
+      "height": 2888,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_C.webp",
+      "b64_file": "preview_C.webp.b64",
+      "bytes": 112424,
+      "sha256": "c3f44948bfdad6e82c207eed381ada52b287ab09678a39f7a9182a0fbfaf486f",
+      "width": 2160,
+      "height": 760,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_D.webp",
+      "b64_file": "preview_D.webp.b64",
+      "bytes": 137484,
+      "sha256": "e98849edc9b290333a88f9b720c51fc6d2fe3cbf3722b4d061c4f04ee85c479b",
+      "width": 1900,
+      "height": 2090,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_E.webp",
+      "b64_file": "preview_E.webp.b64",
+      "bytes": 210470,
+      "sha256": "2eb0f6a70b33f487d29faa6b94c274bd105a278b924e1c5fc8c1f3d98b3bc28e",
+      "width": 1792,
+      "height": 1540,
+      "format": "WEBP"
+    },
+    {
+      "file": "ui_button_confirm.png",
+      "b64_file": "ui_button_confirm.png.b64",
+      "bytes": 39832,
+      "sha256": "dd7b5807c4edef5d2c7509cdd82e3b19e4310d1a10396f11e7fcc06755ca6bde",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_confirm_pressed.png",
+      "b64_file": "ui_button_confirm_pressed.png.b64",
+      "bytes": 33849,
+      "sha256": "606412b1d8bf431d96f1017af830d23cc6e6cbbd6a9c51fc8ae93743c3e3d8c9",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_danger.png",
+      "b64_file": "ui_button_danger.png.b64",
+      "bytes": 35258,
+      "sha256": "ad1c292c3d96ef7ce14414b18d973979cb5ead118b8ad8498b71fe544e22ee09",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_danger_pressed.png",
+      "b64_file": "ui_button_danger_pressed.png.b64",
+      "bytes": 30072,
+      "sha256": "24bb6cab5a1fd13160a8a16ba9972152f369d5cc206fb9fb7926b03ba7158a5b",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_disabled.png",
+      "b64_file": "ui_button_disabled.png.b64",
+      "bytes": 24956,
+      "sha256": "be1e6d26eb03a8f09ec8a86f9f35e76302c596d4f0622c427b1030f4908dcc27",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_primary.png",
+      "b64_file": "ui_button_primary.png.b64",
+      "bytes": 37251,
+      "sha256": "6c465bf52c99b49aa10bfb9ce526383df63a84fface52296faf931135a03f9c7",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_primary_pressed.png",
+      "b64_file": "ui_button_primary_pressed.png.b64",
+      "bytes": 31411,
+      "sha256": "3c12c20471360b6496eb0e57328a800df6ef0520cb0e5e1c516731b8076d237a",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_secondary.png",
+      "b64_file": "ui_button_secondary.png.b64",
+      "bytes": 36823,
+      "sha256": "9bbee4f8f69cdf3b5b6075f56cee76dddeb7769fe23086887d6f4fc0dae2393c",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_secondary_pressed.png",
+      "b64_file": "ui_button_secondary_pressed.png.b64",
+      "bytes": 31285,
+      "sha256": "32e160f9eab77cf340ac3cfe63f8ee276bd65d8b7bd2d6c3738b248557fc7e91",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_selected.png",
+      "b64_file": "ui_button_selected.png.b64",
+      "bytes": 48927,
+      "sha256": "5704954b4b3a9ed4958ff81af7aff178592f52e35726a7f5920465bae47c7c38",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_selected_pressed.png",
+      "b64_file": "ui_button_selected_pressed.png.b64",
+      "bytes": 42011,
+      "sha256": "6222867740955a7279b37e84f28912fa68add30863910eb31973f5ff12c2fae9",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_yellow.png",
+      "b64_file": "ui_button_yellow.png.b64",
+      "bytes": 37237,
+      "sha256": "2f4ce1dbbf6c2c55e7c5b6529679e4f198f73b05b93a49f113ef6c08bb929582",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_button_yellow_pressed.png",
+      "b64_file": "ui_button_yellow_pressed.png.b64",
+      "bytes": 31544,
+      "sha256": "d5e627a6503bf7281e8c4496e50f42e7ff3ba2d1a829eb70de97debfe9b48119",
+      "width": 512,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_panel.png",
+      "b64_file": "ui_panel.png.b64",
+      "bytes": 31644,
+      "sha256": "fc9c1c959db86d8cb6776282c0c999e6bdc1fa1553a28f1e1a6892d85451b977",
+      "width": 512,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "file": "ui_plus.webp",
+      "b64_file": "ui_plus.webp.b64",
+      "bytes": 15182,
+      "sha256": "5efd5aef60ab0a03a2ad87c7585e34b5f9cc2a5b3599bc9bc10b35db825ae84a",
+      "width": 128,
+      "height": 128,
+      "format": "WEBP"
+    }
+  ]
+}
