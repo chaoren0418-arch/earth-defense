@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do7sq4emmt0iu"
-path="res://.godot/imported/chain_seg_splitter.webp-e8628524299176dfde16b3e10c5f2162.ctex"
+uid="uid://chet0h3v6g10b"
+path="res://.godot/imported/chain_seg_raid_storm_roc.webp-cb74afeb5ce79a174adb2ab50edb7aa2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/chain_seg_splitter.webp"
-dest_files=["res://.godot/imported/chain_seg_splitter.webp-e8628524299176dfde16b3e10c5f2162.ctex"]
+source_file="res://assets/art/chain_seg_raid_storm_roc.webp"
+dest_files=["res://.godot/imported/chain_seg_raid_storm_roc.webp-cb74afeb5ce79a174adb2ab50edb7aa2.ctex"]
 
 [params]
 

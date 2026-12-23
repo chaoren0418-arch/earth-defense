@@ -40,17 +40,18 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var font := ThemeDB.fallback_font
+	var font := Art.number_font()
 	for it in _items:
 		var k: float = float(it["age"]) / LIFE
 		var crit: bool = it["crit"]
 		var base := 46 if crit else 32
 		# 剛出現時放大一下再縮回來
 		var pop := 1.0 + 0.5 * maxf(0.0, 1.0 - float(it["age"]) / 0.1)
-		var fs := int(base * pop)
+		# 字級取 4 的倍數：每種字級＋外框都要各存一份字形，連續變化會一直產生新的
+		var fs := int(round(base * pop / 4.0)) * 4
 		var c: Color = Color(1.0, 0.85, 0.2) if crit else it["color"]
 		c.a = 1.0 - maxf(0.0, (k - 0.6) / 0.4)
 		var text := Art.format_number(int(it["value"]))
 		var p: Vector2 = it["pos"] - Vector2(150, 0)
-		draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_CENTER, 300, fs, 7, Color(0, 0, 0, c.a * 0.9))
+		draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_CENTER, 300, fs, maxi(8, fs / 3), Color(0.03, 0.02, 0.05, c.a))
 		draw_string(font, p, text, HORIZONTAL_ALIGNMENT_CENTER, 300, fs, c)

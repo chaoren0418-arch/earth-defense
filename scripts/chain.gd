@@ -37,6 +37,8 @@ class Track:
 	var knock_budget := 0.0
 	## 0.13：這條長龍的屬性。
 	var element := ""
+	## 身體節點的圖（跟這條龍的鏈頭同一隻妖怪；空的＝用那一區一般怪的身體）。
+	var body_art := ""
 	var end_point := Vector2.ZERO
 
 
@@ -124,6 +126,12 @@ func start(params: Dictionary) -> void:
 	var kinds: Array = params["kinds"]
 	var resist := float(params.get("resist_multiplier", 0.5))
 	var assign := Balance.assign_tracks(hps.size(), shares)
+	# REN 12/23：身體配色要跟鏈頭的妖怪一致。帶著關主（章節關主、副本關主、討伐巨獸）的那條龍，身體用關主自己的節點
+	for i in kinds.size():
+		if String(kinds[i]) == "boss":
+			var bid := boss_body_id(params)
+			if bid != "" and Art.texture("chain_seg_" + bid):
+				tracks[int(assign[i][0])].body_art = "chain_seg_" + bid
 	total_cells = hps.size()
 	_initial_cells = total_cells
 	# 0.12：從鏈尾往鏈頭生成，畫的順序就是鏈頭在最上面（鏈身一節壓一節，像參考圖）
@@ -148,6 +156,8 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	cell.seg_len = spacing
 	cell.track = track_index
 	cell.element = t.element
+	if t.body_art != "":
+		cell.body_art = t.body_art
 	cell.position = t.curve.sample_baked(0.0)
 	if mechanics.has("regen"):
 		var m := Balance.mechanic("regen")
@@ -159,6 +169,17 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	add_child(cell)
 	t.cells.append(cell)
 	return cell
+
+
+## 關主的身體節點 id：討伐巨獸 raid_<id>、副本關主 dungeon_<id>、一般關卡是那一章的關主。
+func boss_body_id(params: Dictionary) -> String:
+	if params.has("raid_boss"):
+		return "raid_" + String(params["raid_boss"])
+	if params.has("dungeon"):
+		return "dungeon_" + String(params["dungeon"])
+	if theme_stage > 0:
+		return String(Balance.chapter_boss(theme_stage)["id"])
+	return ""
 
 
 func stop() -> void:

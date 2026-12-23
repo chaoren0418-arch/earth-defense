@@ -88,3 +88,42 @@ static func sheet_frame(frames: int, t: float, loop := false) -> int:
 	if loop:
 		return int(floor(fposmod(t, 1.0) * frames)) % frames
 	return clampi(int(t * frames), 0, frames - 1)
+
+
+## REN 12/23：血量和傷害數字用標題那套粗圓遊戲字（外加粗黑框）。字型由 I18n 載入，沒有時用預設字。
+static var _num_font: Font
+
+
+static func number_font() -> Font:
+	if _num_font == null:
+		var tree := Engine.get_main_loop() as SceneTree
+		var n: Node = tree.root.get_node_or_null("I18n") if tree else null
+		if n and n.has_method("title_font"):
+			var tf: Font = n.title_font()
+			# 數字每幀畫上百次、還要粗黑框：改用 MSDF（同一張字形貼圖適用所有字級和外框粗細，
+			# 不必每種字級＋框各點陣化一次），也關掉次像素定位（每個小數位移各存一份字形）。
+			if tf is FontFile:
+				var f := (tf as FontFile).duplicate() as FontFile
+				f.multichannel_signed_distance_field = true
+				f.msdf_pixel_range = 32
+				f.msdf_size = 64
+				f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+				f.fallbacks = tf.fallbacks
+				_num_font = f
+			else:
+				_num_font = tf
+	return _num_font if _num_font else ThemeDB.fallback_font
+
+
+## 頭像、關主圖上血量數字的位置（圖中心為 0、寬高為 1），沒有記錄時回傳 null。
+static var _spots: Dictionary = {}
+
+
+static func label_spot(art_id: String) -> Variant:
+	if _spots.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/label_spots.json"))
+		_spots = d if typeof(d) == TYPE_DICTIONARY else {"_": 0}
+	var v = _spots.get(art_id)
+	if typeof(v) == TYPE_ARRAY and v.size() == 2:
+		return Vector2(float(v[0]), float(v[1]))
+	return null
