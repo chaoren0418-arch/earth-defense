@@ -1,0 +1,300 @@
+{
+ "batch": "art_batch13",
+ "count": 42,
+ "files": [
+  {
+   "file": "chain_seg_antler_king.webp",
+   "size": 19470,
+   "sha256": "80182e10dffe162d2a97f6032493d741747ce3d049c1c67d6d3d92756c6e7b30",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_chaos_king.webp",
+   "size": 20264,
+   "sha256": "4566abd06314eadb1f36413d4b9e7bfe40a2dab3590c3dfe42eef47541d00cb9",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_crow_tengu.webp",
+   "size": 15762,
+   "sha256": "5ad9872fa75c8be0f1f72ad5739ad76b0b042b73d7205e983c6298d28728c1c7",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_dungeon_egg.webp",
+   "size": 18240,
+   "sha256": "d8283a989f42937b82231b6ce5fdfeebad2b40ff6719cedb5d8b0925ae627dce",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_dungeon_gear.webp",
+   "size": 15272,
+   "sha256": "8e835a74eb36c447a3f64bdadc38d73315396b82ac916a9652f837e6d59157d6",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_dungeon_gold.webp",
+   "size": 18338,
+   "sha256": "197d4c9b281a31c655396c23dc36ae97e3c906bd785ef57ce6054eff690ea413",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_dungeon_shard.webp",
+   "size": 22110,
+   "sha256": "4efc4e89e3b585642fd35b150f93e9ad45755157d599bef4bd4e7b3fa9d1d0e4",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_eight_head_serpent.webp",
+   "size": 15822,
+   "sha256": "d43ec4f75bdfb9901c9ca21f877aaacc073303cda1a7bd5fd54c1954b8090119",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_falls_jiao.webp",
+   "size": 18028,
+   "sha256": "4e49d2f15c33b7693d67dc96d9c6c552f8bb121f2982b2f7b4c39eaeebccd657",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_flame_djinn.webp",
+   "size": 14630,
+   "sha256": "c882549277334a10647211a0357b6afd2e41ea4b21209c9428479480ae4d26e6",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_fox_lantern.webp",
+   "size": 19284,
+   "sha256": "44d80e86e455cabbf44391c2e03db9b18050672f6f2bd28a99fe5e4569d2f806",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_frost_wolf.webp",
+   "size": 18758,
+   "sha256": "481728e15d2061f2c544c99456751eb738f32d0788b80684dd1851dd7365c584",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_ghoul.webp",
+   "size": 23106,
+   "sha256": "220578c76f914abd42b7648dd417a0444f7ae47ab9eb2ffd995fc76cd55b8106",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_headless_rider.webp",
+   "size": 17910,
+   "sha256": "9fec0e2c35c0bb7378b92f582788675921ff4c42d505147fd07f4bf5ec28ef85",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_hen_hut_hag.webp",
+   "size": 19602,
+   "sha256": "595b6b6b222af4aea315824ee971b920c6c56824b4e01e67c3958e47ec52f540",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_icicle_princess.webp",
+   "size": 20486,
+   "sha256": "c44d3ddc229948f361db07a2bdafc9028263e2c5604792324174ec90f66c07d4",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_jackal_envoy.webp",
+   "size": 15496,
+   "sha256": "aac8d6ff24019714fa6f4ebefa91c518bfc324e4a4e1734fe834287908dfc0f1",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_kappa.webp",
+   "size": 15610,
+   "sha256": "217c62abaa8c6cf36b1f2101938d4e07bb1d2bee941c14afa70aa0669449afd4",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_kodama.webp",
+   "size": 17960,
+   "sha256": "696936ff9840192c8a9598455b7680ddcee4862e9f177dd9be48447dbab5ec9a",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_mist_kelpie.webp",
+   "size": 20396,
+   "sha256": "2e210bebe73ff820ad90fbf40a5cb0f0cf3ed5d7462266ea8fe92c8d07209fa4",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_nian_lion.webp",
+   "size": 19984,
+   "sha256": "74b5020ff6963744dc681578148c992bf18c586e51039169374a070be97acf8b",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_night_count.webp",
+   "size": 12404,
+   "sha256": "6e0d5e73d0e030703419c44150b8de3d37639a36d021bf1d6483f4dd28a0429d",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_poltergeist.webp",
+   "size": 10726,
+   "sha256": "b54dd6d02d770fe0b6e635561a86937de466bd51575ca6460b30cbbd72345470",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_raid_cloud_whale.webp",
+   "size": 14394,
+   "sha256": "81de0469c1cae2d58090f607ed26ca93a3d6c990a2deea3a20559dde5c18e90f",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_raid_drum_ape.webp",
+   "size": 20526,
+   "sha256": "f6e1c99182dec7b6cd30ce0a2fb477686aa27cbdbe2413c67a37074dadf1b068",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_raid_lava_centipede.webp",
+   "size": 15284,
+   "sha256": "a825df9f27015087d857e3a753bc8409d5567e7b9b16e9d438811e691113b10d",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_raid_moss_tortoise.webp",
+   "size": 19018,
+   "sha256": "f31ba772a127d03305a995fec95a66a357fc5acad9639379dc966fc636b932e8",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_raid_storm_roc.webp",
+   "size": 19038,
+   "sha256": "9c25f86d5b4e85aa8cfd5b39815787badf0d13ff102e1bf6fa4a89c1c1d4e3ff",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_riddle_sphinx.webp",
+   "size": 15044,
+   "sha256": "dbc744a9c9f0931a42aaf39b4d953759be277de025ef11ac0f9e1ca64e9d9eef",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_ridge_ape.webp",
+   "size": 17666,
+   "sha256": "e1842ddd48fb51ab3f149f29132f40b6f825ae1f2e016a8f06133cbaf5356dc6",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_salamander.webp",
+   "size": 17876,
+   "sha256": "8b592fa168506fce306601768938d06ce921f41b99e035f5dd036ee0886d45a5",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_sea_monk.webp",
+   "size": 15772,
+   "sha256": "e2269de09cac2f9134b26a984b88c4f115a88fd59f15066fcf75a2af63bf447c",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_smoke_genie.webp",
+   "size": 19630,
+   "sha256": "adcaee12da512fb1d94afa41c1a219b7fee67fe5af75210926c2f4646cd94afe",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_snowball.webp",
+   "size": 15216,
+   "sha256": "a967ada916581c37104b1d2696c1839b31d84b607a79df850b2e0aa90af786cb",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_tanuki.webp",
+   "size": 15128,
+   "sha256": "1c0c2cfec069c1efb910785f15d0ad7702c9d70f86e2315f15c424375e02cf51",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_tentacle_lord.webp",
+   "size": 27114,
+   "sha256": "5d775fab25a48f4abe924f260cd38543825f3fccc4cc7ae0d656d4deb63db743",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "chain_seg_water_monkey.webp",
+   "size": 22702,
+   "sha256": "798331f64b918607176671761a0088bd32abf252d7f387430ed80b14e5014221",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "item_gear_box.webp",
+   "size": 13600,
+   "sha256": "60b7af3ec77c0c31ce921095b7f094b571375e255ad3b54c7f55b6c3c83352dd",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "item_gear_box_epic.webp",
+   "size": 18680,
+   "sha256": "4714fed75bd8a308fab7ccd59a53468a2832324e1086e2ca2ba158eef63165df",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "seg_overlay_armored.webp",
+   "size": 13738,
+   "sha256": "437206aa7ef16407d678bb56514da7aaf7ff968b3203c7fc8d99357e25cfb284",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "seg_overlay_shielded.webp",
+   "size": 19764,
+   "sha256": "a2e14b2b2c0aa5a44d6945a4e0cc2b0daebcb37b02a82100a8b593926286cf75",
+   "width": 344,
+   "height": 160
+  },
+  {
+   "file": "seg_overlay_splitter.webp",
+   "size": 11848,
+   "sha256": "cb89461db67877b3b6f1020a21eb1a6a62fa9e12fccd0bfda07d2774ce80e213",
+   "width": 344,
+   "height": 160
+  }
+ ]
+}
