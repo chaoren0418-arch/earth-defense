@@ -140,7 +140,7 @@ func _draw_symbol(kind: String, c: Vector2, rad: float, ol: Color) -> void:
 			draw_circle(c + Vector2(rad * 0.25, -rad * 0.85), rad * 0.22, Color(1.0, 0.9, 0.5))
 
 
-## 0.13 介面小圖示（打勾、說明、斷線、手指、喇叭、音符、手機震動…），Muse 第十三批的圖到之前用。
+## 0.13 介面小圖示（打勾、說明、斷線、手指、喇叭、音符、手機震動…），Muse 第十四批的圖到之前用。
 func _draw_ui(kind: String, c: Vector2, rad: float, ol: Color) -> void:
 	var w := Color.WHITE
 	var k := rad / 40.0

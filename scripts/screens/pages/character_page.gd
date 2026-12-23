@@ -130,7 +130,7 @@ func _draw_skins() -> void:
 		elif (ch["skins"] as Array).has(id):
 			UiKit.label(b, I18n.t("character.owned"), Rect2(4, 198, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		else:
-			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 196, 188, 42), 36, "center")
+			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 194, 188, 46), 34, "center")
 		b.pressed.connect(func() -> void:
 			view_skin = id
 			refresh())

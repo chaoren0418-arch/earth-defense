@@ -35,7 +35,7 @@ const MECH_BG := Color(0.32, 0.09, 0.13, 0.95)
 const MECH_BORDER := Color(1.0, 0.5, 0.45)
 const MECH_TEXT := Color(1.0, 0.85, 0.8)
 
-## Muse 第十三批（docs/ART_BATCH13.md）的新圖示：圖到了自動換上，沒到之前用現有的圖頂替。
+## Muse 第十四批（docs/ART_BATCH14.md）的新圖示：圖到了自動換上，沒到之前用現有的圖頂替。
 const STAND_IN := {
 	"mech_enrage": "status_burn", "mech_regen": "ui_plus", "mech_splitter": "icon_spread", "mech_surge": "icon_velocity", "mech_evolve": "skill_kind_effect",
 	"dmg_physical": "skill_kind_weapon", "dmg_magic": "proj_magic", "dmg_explosive": "icon_burst",

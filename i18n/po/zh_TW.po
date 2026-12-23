@@ -140,7 +140,7 @@ msgid "battle.first_clear"
 msgstr "首通"
 
 msgid "battle.give_up"
-msgstr "放棄，回大廳"
+msgstr "放棄回大廳"
 
 #. {gold} 是金幣
 msgid "battle.gold_gained"

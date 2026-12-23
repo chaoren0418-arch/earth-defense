@@ -70,7 +70,7 @@ InfoKit.offline(parent, rect, reload)                    # 沒連線：斷線圖
 
 ## 還沒有圖的
 
-`InfoKit.STAND_IN` 列出 Muse 第十三批（`docs/ART_BATCH13.md`）的新圖和現在頂替的圖。新圖放進 `assets/art/` 就會自動換上，不用改程式。
+`InfoKit.STAND_IN` 列出 Muse 第十四批（`docs/ART_BATCH14.md`）的新圖和現在頂替的圖。新圖放進 `assets/art/` 就會自動換上，不用改程式。
 
 ## 加字的步驟
 

@@ -38,7 +38,7 @@ battle.remaining,{left} 剩餘，{total} 總數,剩餘 {left} / {total},Left {le
 battle.danger,,防線危險度,Defense line danger,防线危险度,防衛線の危険度,방어선 위험도,Mức nguy hiểm phòng tuyến
 battle.paused,,暫停,Paused,暂停,一時停止,일시정지,Tạm dừng
 battle.resume,,繼續,Resume,继续,再開,계속,Tiếp tục
-battle.give_up,,放棄，回大廳,Give up and return,放弃，回大厅,あきらめてロビーへ,포기하고 로비로,"Bỏ cuộc, về sảnh"
+battle.give_up,,放棄回大廳,Give up and return,放弃，回大厅,あきらめてロビーへ,포기하고 로비로,"Bỏ cuộc, về sảnh"
 battle.result_wait,結算中,結算中…,Calculating results…,结算中…,集計中…,정산 중…,Đang tính kết quả…
 battle.cleared,,過關！,Cleared!,过关！,クリア！,클리어!,Qua màn!
 battle.stage_clear,{n} 是關卡編號,第 {n} 關 通過！,Stage {n} cleared!,第 {n} 关 通过！,ステージ {n} クリア！,스테이지 {n} 클리어!,Đã qua màn {n}!

@@ -129,7 +129,7 @@ func build() -> void:
 		var x := TRACK_X + TRACK_W * float(m) / 100.0 - 56.0
 		var b := UiKit.button(self, "%d%%" % m, Rect2(x, TRACK_Y - 62, 112, 108), 32, "secondary")
 		var text := b.get_node("Text") as Label
-		UiKit.place(text, b, Rect2(0, 64, 112, 42))
+		UiKit.place(text, b, Rect2(-4, 62, 120, 50))
 		UiKit.icon(b, "item_progress_chest", Rect2(22, 2, 68, 66), Color(1.0, 0.7, 0.3))
 		b.pressed.connect(_on_chest.bind(m))
 		_chest_buttons[m] = b

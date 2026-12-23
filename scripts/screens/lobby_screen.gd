@@ -414,13 +414,13 @@ func _confirm_delete(step: int) -> void:
 	close_sheet()
 	_sheet = make_sheet(I18n.t("settings.delete_account"))
 	UiKit.label(_sheet, I18n.t("settings.delete_warn" if step == 1 else "settings.delete_warn2"), Rect2(80, 330, 920, 440), 52, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.6), true)
-	var yes := UiKit.button(_sheet, I18n.t("settings.delete_yes" if step == 1 else "settings.delete_final"), Rect2(140, 820, 800, 120), 38, "danger")
+	var yes := UiKit.button(_sheet, I18n.t("settings.delete_yes" if step == 1 else "settings.delete_final"), Rect2(140, 820, 800, 120), 46, "danger")
 	yes.pressed.connect(func() -> void:
 		if step == 1:
 			_confirm_delete(2)
 		else:
 			_do_delete())
-	var no := UiKit.button(_sheet, I18n.t("settings.delete_no"), Rect2(140, 970, 800, 120), 38, "secondary")
+	var no := UiKit.button(_sheet, I18n.t("settings.delete_no"), Rect2(140, 970, 800, 120), 46, "secondary")
 	no.pressed.connect(open_settings)
 
 
