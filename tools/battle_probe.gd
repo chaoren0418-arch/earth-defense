@@ -2,8 +2,9 @@ extends SceneTree
 ## 戰鬥畫面截圖（看路線、鏈身、HUD）：指定關卡和路線，等幾秒後截圖。
 ##   xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/battle_probe.gd -- \
 ##       stage=30 layouts=coil_pin_l,coil_spiral_cw secs=12 fire=0 subs=scatter,knives out=資料夾
+##   pets=ember_pig,thunder_ox（帶上陣的寵物）speed=3（倍速）shots=4（每隔 secs 秒拍一張，共幾張）
 
-var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots"}
+var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots", "pets": "", "speed": "1", "shots": "1"}
 
 
 func _initialize() -> void:
@@ -35,6 +36,9 @@ func _run() -> void:
 		flow.battle_subs = []
 		for s in String(_cfg["subs"]).split(",", false):
 			flow.battle_subs.append({"id": s, "level": 3})
+		flow.battle_pets = []
+		for pid in String(_cfg["pets"]).split(",", false):
+			flow.battle_pets.append({"id": pid, "level": 10, "star": 3, "power": Meta.pet_power(pid, 10, 3)})
 		flow.simulation = true
 		flow.sim_overrides = {"layout": lay} if lay != "" else {}
 		change_scene_to_file("res://scenes/battle.tscn")
@@ -44,11 +48,17 @@ func _run() -> void:
 		if _cfg["fire"] == "0":
 			for g in battle.gunners:
 				g.firing_enabled = false
-		var frames := int(float(_cfg["secs"]) * 60.0)
-		for i in frames:
-			await physics_frame
-			if battle.picker.visible:
-				battle.picker.choose(0)
-		var img := root.get_viewport().get_texture().get_image()
-		img.save_png("%s/%s.png" % [_cfg["out"], lay if lay != "" else "stage_" + String(_cfg["stage"])])
+		if int(_cfg["speed"]) > 1:
+			battle._set_speed(int(_cfg["speed"]))
+			battle.hud.set_speed(int(_cfg["speed"]))
+		var frames := int(float(_cfg["secs"]) * 60.0 / float(_cfg["speed"]))
+		var name: String = lay if lay != "" else "stage_" + String(_cfg["stage"])
+		for shot in int(_cfg["shots"]):
+			for i in frames:
+				await physics_frame
+				if battle.picker.visible:
+					battle.picker.choose(0)
+			var img := root.get_viewport().get_texture().get_image()
+			img.save_png("%s/%s%s.png" % [_cfg["out"], name, "" if int(_cfg["shots"]) == 1 else "_%d" % (shot + 1)])
+		Engine.time_scale = 1.0
 	quit()

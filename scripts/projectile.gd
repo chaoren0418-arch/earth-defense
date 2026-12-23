@@ -31,6 +31,8 @@ var homing_target: ChainCell = null
 var chain: Chain
 var effects_parent: Node
 var is_crit := false
+## 0.12.4：寵物的子彈命中時播那隻寵物的特效（PetFx），取代一般的命中火花。
+var hit_fx_pet := ""
 var ignore_rocks := false
 ## 主武器的子彈會帶武器 ID 與射手，命中後由 Player 處理專長（集火、擊退、凍結…）。
 var weapon_id := ""
@@ -185,7 +187,15 @@ func _on_area_entered(area: Area2D) -> void:
 		_splash(hit_pos, cell, burst_radius, amount * burst_ratio, "explosive", Color(1.0, 0.45, 0.2), {"weapon": weapon_id})
 	if player and weapon_id != "":
 		player.on_projectile_hit(cell, self)
-	if effects_parent:
+	if effects_parent and hit_fx_pet != "":
+		var pfx := PetFx.new()
+		pfx.pet_id = hit_fx_pet
+		pfx.color = color
+		pfx.position = hit_pos
+		effects_parent.add_child(pfx)
+	elif effects_parent:
+		if is_crit and weapon_id != "":
+			PetUnit.crit_flash(effects_parent, hit_pos)
 		# 特效加強：每一發都有命中火花，暴擊的更大
 		var fx := HitSpark.new()
 		fx.position = hit_pos + Vector2(0, cell.radius * 0.5)

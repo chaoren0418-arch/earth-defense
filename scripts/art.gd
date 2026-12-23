@@ -51,3 +51,19 @@ static func format_number(value: int) -> String:
 	var tree := Engine.get_main_loop() as SceneTree
 	var i18n: Node = tree.root.get_node_or_null("I18n") if tree else null
 	return i18n.format_compact(value) if i18n else str(value)
+
+
+## 0.12.4：自轉的 Q 版地球（tools/art/make_globe.py 產生的 ui_globe_spin，12 格橫排、每格 256）。
+## c 是球心，body_d 是地球本體的直徑（不含描邊和外圈光），turns 是轉了幾圈（每圈 12 格）。
+## 沒有圖時回傳 false，由呼叫端自己畫代替圖。
+static func draw_globe(ci: CanvasItem, c: Vector2, body_d: float, turns: float) -> bool:
+	var tex := texture("ui_globe_spin")
+	if tex == null:
+		return false
+	var frames := 12
+	var cell := float(tex.get_height())
+	var i := int(floor(fposmod(turns, 1.0) * frames)) % frames
+	var d := body_d * cell / 208.0
+	ci.draw_texture_rect_region(tex, Rect2(c - Vector2(d, d) * 0.5, Vector2(d, d)), Rect2(i * cell, 0, cell, cell))
+	return true
+
