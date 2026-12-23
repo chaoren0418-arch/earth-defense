@@ -1,0 +1,105 @@
+{
+  "batch": "art_batch9_fix3",
+  "count": 9,
+  "note": "Each <file>.b64 is base64 of original; decode and verify sha256/bytes. B boot_splash delivered as full-color WebP q92 (boot_splash_fullcolor.webp, use as boot_splash.webp); C login_keyart.webp WebP q92; boot layers WebP q92 alpha preserved. User approved 2026-12-23.",
+  "files": [
+    {
+      "file": "boot_splash_fullcolor.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_fullcolor.webp.b64",
+      "sha256": "f463b77cc19d29d28102b6e59746dc840eb8a33ff6c200feef8a113afad5682b",
+      "bytes": 616718,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "boot_splash_fullcolor.webp",
+      "note": "Full-color WebP q92 617KB, delivered instead of PNG: full-color PNG is 3.27MB over spec limit, quantized PNG has palette dither. Rename/use as boot_splash.webp in game; loader must read .webp."
+    },
+    {
+      "file": "login_keyart.webp",
+      "path": "tools/art_batch9_fix3/login_keyart.webp.b64",
+      "sha256": "0455fd8471cc69df0f815078e8d10c08b548d2e9f3c7be43b30afa04eb3c2924",
+      "bytes": 727786,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "login_keyart.webp"
+    },
+    {
+      "file": "01_background.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/01_background.webp.b64",
+      "sha256": "cb6bd46e52814303eb32715516f23584af781794f9915b2d8bbb3978d8c78938",
+      "bytes": 516752,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "01_background.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "02_monster_body.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/02_monster_body.webp.b64",
+      "sha256": "7b7a6857ebcc0378afa5e603fdec088837e639372801b4c310e6c473a5493a0d",
+      "bytes": 116336,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "02_monster_body.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "03_chest_chains.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/03_chest_chains.webp.b64",
+      "sha256": "19aff3972c69acc1c076ee825932139a6a0dde73255b7f1ad51a57a7a2ac53bc",
+      "bytes": 41848,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "03_chest_chains.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "04_monster_head.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/04_monster_head.webp.b64",
+      "sha256": "7dd593517ed3a28847ed5b22906a6a4abc4e835b1bd9829c5250f4f9a1cddafb",
+      "bytes": 76708,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "04_monster_head.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "05_hero.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/05_hero.webp.b64",
+      "sha256": "c6bb5104f9f351c2ef33976909d8403e2773d9d2242ef2d324d37664093802d0",
+      "bytes": 130762,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "05_hero.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "06_companion.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/06_companion.webp.b64",
+      "sha256": "ceb54c8699db1ced97e82ed409e9d1884e7f060f5e7ac69e4ac9c9e21c298836",
+      "bytes": 118698,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "06_companion.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    },
+    {
+      "file": "07_foreground_effects.webp",
+      "path": "tools/art_batch9_fix3/boot_splash_layers/07_foreground_effects.webp.b64",
+      "sha256": "402d719d2536bb6ef66546133a4980936517104bde8b0ac4ef3efdf261dff63a",
+      "bytes": 45514,
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP",
+      "source_file": "07_foreground_effects.png",
+      "note": "Layer delivered as WebP q92 (alpha preserved) converted from PNG source to keep bundle small."
+    }
+  ]
+}
