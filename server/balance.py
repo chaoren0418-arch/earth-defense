@@ -603,9 +603,19 @@ def raid_info(seed: str, level: int, phase: int = 1) -> dict:
     for k in range(min(int(c["mechanics"]), len(unlocked))):
         left = [x for x in unlocked if x not in mechs]
         mechs.append(left[(h >> (k * 5)) % len(left)])
-    if int(phase) >= 2 and str(c["phase2_mechanic"]) not in mechs:
-        mechs.append(str(c["phase2_mechanic"]))
-    return {"seed": seed, "level": level, "layout": lay, "mechanics": mechs, "phase": int(phase)}
+    boss = raid_boss(seed)
+    p2 = str(boss.get("phase2", c["phase2_mechanic"]))
+    if int(phase) >= 2 and p2 not in mechs:
+        mechs.append(p2)
+    return {"seed": seed, "level": level, "layout": lay, "mechanics": mechs, "phase": int(phase), "boss": str(boss.get("id", ""))}
+
+
+def raid_boss(seed: str) -> dict:
+    """0.12.6：這場討伐是哪一隻巨獸（五隻輪替，依 seed 決定，和客戶端一樣）。"""
+    bosses = raid_config().get("bosses", [])
+    if not bosses:
+        return {}
+    return bosses[fnv1a32("raid-b|" + seed) % len(bosses)]
 
 
 def raid_params(info: dict) -> dict:
@@ -625,6 +635,12 @@ def raid_params(info: dict) -> dict:
     hps[0] = max(1, int(round(sum(p["hps"]) / n * float(c["boss_hp_x"]))))
     p.update({"cells": len(hps), "hps": hps, "kinds": kinds, "chests": [i for i in chests if i != 0],
               "checkpoint": False, "boss": True, "raid": True})
+    bid = str(info.get("boss", ""))
+    if bid:
+        p["raid_boss"] = bid
+        p["boss_art"] = "raid_boss_%s%s" % (bid, "_p2" if int(info.get("phase", 1)) >= 2 else "")
+        p["bg_art"] = "raid_bg_" + bid
+        p["boss_radius"] = float(c.get("boss_radius", 0.0))
     return p
 
 

@@ -146,9 +146,7 @@ func build() -> void:
 	for k in side.size():
 		var sb2 := _icon_button(String(side[k][0]), I18n.t(String(side[k][1])), Rect2(6, SIDE_TOP + SIDE_STEP * (k + 1), SIDE_W, SIDE_H))
 		sb2.pressed.connect(Callable(lobby, String(side[k][2])))
-		var badge := UiKit.label(sb2, "", Rect2(SIDE_W - 50, -6, 56, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
-		badge.add_theme_color_override("font_outline_color", Color(0.85, 0.1, 0.1))
-		badge.add_theme_constant_override("outline_size", 14)
+		var badge := UiKit.badge(sb2, Rect2(SIDE_W - 44, -8, 46, 46))
 		_side_badges[String(side[k][2])] = badge
 	# 右邊直排：設定（0.12.2 從頂部移過來，放最上面）、每日挑戰、團隊討伐、商城
 	var gear := _icon_button("settings", I18n.t("lobby.settings"), Rect2(1080 - 6 - SIDE_W, SIDE_TOP, SIDE_W, SIDE_H))
@@ -276,6 +274,7 @@ func refresh() -> void:
 		UiKit.set_button_style(b, "yellow" if ready else ("selected" if done else "secondary"))
 		b.disabled = not ready or lobby.busy or not AccountService.can_progress()
 		b.modulate = Color(1, 1, 1, 0.55) if done else Color.WHITE
+		UiKit.set_claimable(b, ready and b.visible)
 	_bar_bg.visible = difficulty == "normal"
 	_best_label.visible = difficulty == "normal"
 	_bar_fill.visible = best > 0 and difficulty == "normal"
@@ -303,8 +302,8 @@ func refresh() -> void:
 			_slot_labels[k].text = I18n.t("home.slot_empty")
 		else:
 			_slot_labels[k].text = ""
-	(_side_badges["open_missions"] as Label).text = str(AccountService.missions_badge()) if AccountService.missions_badge() > 0 else ""
-	(_side_badges["open_mail"] as Label).text = str(AccountService.mail_unread) if AccountService.mail_unread > 0 else ""
+	(_side_badges["open_missions"] as BadgeDot).count = AccountService.missions_badge()
+	(_side_badges["open_mail"] as BadgeDot).count = AccountService.mail_unread
 	if offline_locked:
 		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
 
@@ -443,9 +442,9 @@ func _change(delta: int) -> void:
 
 func _on_chest(m: int) -> void:
 	var s := stage
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("stage_chest", {"stage": s, "milestone": m}), "kill_chest")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("stage_chest", {"stage": s, "milestone": m}), "ui_click")
 	if err == "":
-		lobby.show_note(I18n.t("home.chest_got", {"list": reward_text(AccountService.last_meta.get("reward", {}))}), UiKit.COLOR_GOLD)
+		RewardPopup.open(self, AccountService.last_meta.get("reward", {}), "chest_progress")
 
 
 func _on_start() -> void:

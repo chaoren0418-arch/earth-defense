@@ -645,6 +645,8 @@ func _fire_arc() -> void:
 	for k in hit.size():
 		var c := hit[k]
 		pts.append(c.position)
+		if k == 0:
+			SheetFx.spawn(effects_parent, "wfx_shock", c.position, 170.0, 0.3)
 		c.shock_until = c.clock + float(special["duration"])
 		c.shock_bonus = bonus
 		if awakened():
@@ -958,6 +960,7 @@ func _fire_quickdraw() -> void:
 			fx.angle = randf_range(-0.9, -0.3) if i % 2 == 0 else randf_range(0.3, 0.9)
 			fx.size = c.radius * 2.6
 			fx.color = Color(0.75, 0.95, 1.0)
+			fx.sheet_id = "wfx_quickdraw"
 			effects_parent.add_child(fx)
 	_swing = 0.18
 	Sfx.play("hit", -8.0, 0.1)
@@ -1082,6 +1085,7 @@ func _fire_quake() -> void:
 		if awakened():
 			chain.freeze(int(i), float(special["stun"]))
 	_spawn_explosion(position + Vector2(0, -40), reach if melee else 900.0, weapon["color"], 0)
+	SheetFx.spawn(effects_parent, "wfx_shockwave", position + Vector2(0, -40), minf(1000.0, (reach if melee else 900.0) * 1.4), 0.5)
 	_swing = 0.18
 	Battle.shake_current(6.0)
 
@@ -1107,6 +1111,7 @@ func _fire_flare() -> void:
 			c.take_damage(main_damage * (crit_mult if crit else 1.0), "energy", src)
 			c.add_dot("burn", burn, float(special["burn_time"]), "energy", {"weapon": weapon_id})
 		_spawn_explosion(at, r, Color(1.0, 0.75, 0.25), 10)
+		SheetFx.spawn(effects_parent, "wfx_corona", at, r * 2.2, 0.5)
 	Sfx.play("explode", -6.0, 0.1)
 	Battle.shake_current(5.0)
 
@@ -1214,7 +1219,14 @@ func _draw() -> void:
 		var w := (float(special["width"]) + float(special["width_lv"]) * sig) * width_x * area_x * (float(special["awaken_x"]) if awakened() else 1.0)
 		var top := _laser_top - position.y
 		var c: Color = weapon["color"]
-		draw_rect(Rect2(-w * 0.5, top, w, -90.0 - top), Color(c.r, c.g, c.b, 0.45))
+		# 0.12.6：聖光法杖的光柱圖（第十一批 wfx_laser，4 格閃爍）
+		var ltex := Art.texture("wfx_laser")
+		if ltex:
+			var fw := ltex.get_width() / 4.0
+			var f := int(Time.get_ticks_msec() / 60) % 4
+			draw_texture_rect_region(ltex, Rect2(-w * 0.9, top, w * 1.8, -90.0 - top), Rect2(f * fw, 0, fw, ltex.get_height()))
+		else:
+			draw_rect(Rect2(-w * 0.5, top, w, -90.0 - top), Color(c.r, c.g, c.b, 0.45))
 		draw_rect(Rect2(-w * 0.18, top, w * 0.36, -90.0 - top), Color(1, 1, 1, 0.85))
 		draw_circle(Vector2(0, -92), w * 0.7, Color(c.r, c.g, c.b, 0.7))
 	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
@@ -1562,6 +1574,8 @@ func _fire_sever() -> void:
 			fx.angle = -0.7
 			fx.size = c.radius * 4.0
 			fx.color = Color(1.0, 0.85, 0.85)
+			fx.sheet_id = "wfx_sever"
+			fx.sheet_duration = 0.4
 			effects_parent.add_child(fx)
 	_swing = 0.18
 	Battle.shake_current(3.0)
@@ -1641,6 +1655,7 @@ func _fire_glacier() -> void:
 	if hit_tracks.is_empty():
 		return
 	_screen_flash(Color(0.7, 0.95, 1.0))
+	SheetFx.spawn(effects_parent, "wfx_glacier", Vector2(540, 760), 1080.0, 0.7)
 	Sfx.play("shot_cryo", -6.0)
 	Battle.shake_current(5.0)
 
@@ -1671,6 +1686,8 @@ func _fire_whip() -> void:
 		fx.angle = randf_range(-0.3, 0.3)
 		fx.size = r * 1.6
 		fx.color = weapon["color"]
+		fx.sheet_id = "wfx_lash"
+		fx.sheet_duration = 0.36
 		effects_parent.add_child(fx)
 		for c in hit.slice(0, 8):
 			var sp := HitSpark.new()

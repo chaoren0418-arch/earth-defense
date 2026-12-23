@@ -100,6 +100,15 @@ func _draw() -> void:
 				draw_arc(Vector2.ZERO, 40.0, a, a + 4.0, 16, Color(color.r, color.g, color.b, fade), 10.0)
 		"wall":
 			var w := radius * 1.1
+			# 0.12.6：冰川長戟的冰牆圖（第十一批 wfx_icewall：長出來 → 完整 → 碎掉）
+			if Art.texture("wfx_icewall"):
+				var k := 1 if _t > 0.2 else 0
+				if duration - _t < 0.3:
+					k = 3
+				elif _t > 0.4:
+					k = 2
+				Art.draw_sheet(self, "wfx_icewall", 4, k, Vector2(0, -20), w * 1.6)
+				return
 			draw_rect(Rect2(-w * 0.5, -28, w, 56), Color(0.75, 0.95, 1.0, 0.75 * fade))
 			draw_rect(Rect2(-w * 0.5, -28, w, 56), Color(1, 1, 1, 0.9 * fade), false, 4.0)
 			for k in 5:

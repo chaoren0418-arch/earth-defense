@@ -291,18 +291,17 @@ func _draw_bag() -> void:
 
 func _on_open(id: String, is_egg: bool) -> void:
 	if is_egg:
-		var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": id}), "weapon_get")
+		var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": id}), "ui_click")
 		if err == "":
 			var r := AccountService.last_meta
-			lobby.show_note(I18n.t("pets.hatched_new" if bool(r.get("new", false)) else "pets.hatched_dup", {"pet": I18n.t("pet.%s.name" % String(r.get("pet", "")))}), UiKit.COLOR_GOLD)
+			var pet := String(r.get("pet", ""))
+			RewardPopup.open(self, {"pet": pet, "pet_rarity": String(r.get("rarity", ""))}, id,
+				I18n.t("pets.hatched_new" if bool(r.get("new", false)) else "pets.hatched_dup", {"pet": I18n.t("pet.%s.name" % pet)}))
 		return
-	var err2: String = await lobby.act(func() -> String: return await AccountService.open_item(id), "kill_chest")
+	var err2: String = await lobby.act(func() -> String: return await AccountService.open_item(id), "ui_click")
 	if err2 == "":
 		var r := AccountService.last_open
-		var text := reward_text({"gold": r.get("gold", 0), "shards": r.get("shards", {})})
-		for w in r.get("new_weapons", []):
-			text += "  " + I18n.t("battle.weapon_obtained", {"weapon": I18n.t(WeaponDB.name_key(String(w)))})
-		lobby.show_note(I18n.t("backpack.opened", {"list": text}), UiKit.COLOR_GOLD)
+		RewardPopup.open(self, {"gold": r.get("gold", 0), "shards": r.get("shards", {}), "new_weapons": r.get("new_weapons", [])}, id)
 
 
 ## 裝備圖：有該稀有度的圖（Muse 第十批 equip_<部位>_<稀有度>）就用，沒有就用部位的通用圖。

@@ -57,6 +57,11 @@ var total_cells := 0
 var killed := 0
 ## 第十階段：怪物主題用的關卡（副本、挑戰等沒有關卡的是 0 = 不套主題）。
 var theme_stage := 0
+## 0.12.6：副本關主、討伐巨獸的圖（鏈頭 kind 是 boss 時用）和半徑（0 = 照一般關主）。
+var boss_art := ""
+var boss_radius := 0.0
+## 0.12.6：副本鏈身的顏色（金幣副本偏金、碎片副本偏水晶藍）。
+var cell_tint := Color.WHITE
 var mechanics: Array = []
 var enraged := false
 ## 岩石：Vector3(x, y, 半徑)。
@@ -129,6 +134,12 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(hp, kind, offset, resist)
 	cell.apply_theme(theme_stage)
+	if kind != "boss" and kind != "chest":
+		cell.self_modulate = cell_tint
+	if kind == "boss" and boss_art != "":
+		cell.boss_art = boss_art
+		if boss_radius > 0.0:
+			cell.radius = boss_radius
 	cell.seg_len = spacing
 	cell.track = track_index
 	cell.position = t.curve.sample_baked(0.0)
@@ -317,6 +328,40 @@ func _draw_labels() -> void:
 				_label_layer.draw_set_transform(c.position, 0.0, c.scale)
 				c.draw_label(_label_layer, Vector2.ZERO)
 	_label_layer.draw_set_transform(Vector2.ZERO)
+	_draw_status_icons()
+
+
+## 0.12.6 狀態小圖示（第十一批 status_*）：怪物頭上顯示燃燒、中毒、流血、易傷（被標記）；
+## 減速、凍住是整條鏈的狀態，只畫在鏈頭上。沒有圖就不畫（照舊只有顏色圈）。
+const STATUS_ICON := 34.0
+
+
+func _draw_status_icons() -> void:
+	if Art.texture("status_burn") == null:
+		return
+	for t in tracks:
+		var head_done := false
+		for c in t.cells:
+			if not is_instance_valid(c) or not c.visible:
+				continue
+			var icons: Array[String] = []
+			for tag in ["burn", "poison", "bleed"]:
+				if c.has_dot(tag):
+					icons.append("status_" + tag)
+			if c.is_shocked():
+				icons.append("status_mark")
+			if not head_done and c.is_head:
+				head_done = true
+				if time < t.frozen_until:
+					icons.append("status_frozen")
+				elif t.chill > 0.05:
+					icons.append("status_slow")
+			if icons.is_empty():
+				continue
+			var y := c.position.y - c.radius * c.scale.y - 18.0
+			var x0 := c.position.x - (icons.size() - 1) * STATUS_ICON * 0.5
+			for k in icons.size():
+				Art.draw_centered(_label_layer, icons[k], Vector2(STATUS_ICON, STATUS_ICON), Color.WHITE, Vector2(x0 + k * STATUS_ICON, y))
 
 
 func _process(_delta: float) -> void:

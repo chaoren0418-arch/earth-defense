@@ -227,7 +227,7 @@ class SocialApiTest(unittest.TestCase):
             social.db.commit()
         status, start = self.call("POST", "/api/v1/raids/battle", {"raid_id": rid, "weapon": "cannon"}, tb)
         self.assertEqual(start["raid"]["phase"], 2)
-        self.assertIn(balance.raid_config()["phase2_mechanic"], start["raid"]["mechanics"])
+        self.assertIn(balance.raid_boss(rid)["phase2"], start["raid"]["mechanics"])
         self.clock[0] += 90
         # 還沒結束不能領獎
         self.assertEqual(self.call("POST", "/api/v1/raids/claim", {"raid_id": rid}, ta)[1]["error"], "raid_running")

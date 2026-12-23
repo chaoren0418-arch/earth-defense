@@ -4,6 +4,8 @@ extends Node2D
 ## 不搶怪物和路線的顏色。
 
 var biome := "grassland"
+## 0.12.6：副本、團隊討伐有自己的場地圖（bg_dungeon_<副本>、raid_bg_<巨獸>），有設就優先用。
+var art_id := ""
 
 ## 每種景色：底色、深一點的斑塊色、點綴色、點綴的形狀。
 const BIOMES := {
@@ -20,7 +22,9 @@ const BIOMES := {
 
 func _draw() -> void:
 	var size := GameConfig.SCREEN_SIZE
-	var tex := Art.texture("bg_" + biome)
+	var tex: Texture2D = Art.texture(art_id) if art_id != "" else null
+	if tex == null:
+		tex = Art.texture("bg_" + biome)
 	if tex == null:
 		tex = Art.texture("background")
 	if tex:

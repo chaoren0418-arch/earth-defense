@@ -43,6 +43,8 @@ var challenge: Dictionary = {}
 var raid: Dictionary = {}
 var damage_total := 0
 var raid_seconds := 90.0
+## 0.12.6 討伐巨獸下一次放招式的時間（畫面特效，第十二批 F 的招式圖）。
+var _next_skill := 6.0
 
 var numbers: DamageNumbers
 var _camera: Camera2D
@@ -50,6 +52,10 @@ var _trauma := 0.0
 var _pending_picks := 0
 var _user_paused := false
 var _spark_budget := 0.0
+
+
+## 0.12.6 副本鏈身的顏色：金幣副本偏金、碎片副本是水晶藍、裝備副本偏鐵灰。
+const DUNGEON_TINTS := {"gold": Color(1.0, 0.93, 0.62), "shard": Color(0.72, 0.86, 1.0), "gear": Color(0.86, 0.87, 0.92)}
 
 
 func _ready() -> void:
@@ -115,6 +121,7 @@ func _ready() -> void:
 	var bg := get_node_or_null("Background")
 	if bg and "biome" in bg:
 		bg.biome = Meta.biome(stage)
+		bg.art_id = String(params.get("bg_art", ""))
 		bg.queue_redraw()
 	chain.cell_died.connect(_on_cell_died)
 	chain.cell_damaged.connect(_on_cell_damaged)
@@ -133,6 +140,12 @@ func _ready() -> void:
 	_set_speed(1 if GameFlow.simulation else Settings.battle_speed)
 	if raid.is_empty() and challenge.is_empty() and GameFlow.battle_mode != "dungeon" and GameFlow.battle_mode != "hall":
 		chain.theme_stage = stage
+	elif not raid.is_empty() or GameFlow.battle_mode == "dungeon":
+		# 0.12.6：副本、討伐的鏈身也套那一章的怪物（原本是通用的粉紅鏈身），鏈頭是專屬關主／巨獸
+		chain.theme_stage = int(params.get("stage", stage))
+	chain.boss_art = String(params.get("boss_art", ""))
+	chain.boss_radius = float(params.get("boss_radius", 0.0))
+	chain.cell_tint = DUNGEON_TINTS.get(String(params.get("dungeon", "")), Color.WHITE)
 	chain.start(params)
 	# 武器等級夠高：開場就自帶 1 級專屬卡（啟用專長加成）
 	for g in gunners:
@@ -143,8 +156,10 @@ func _ready() -> void:
 	hud.set_stage(stage, difficulty, bool(params["checkpoint"]), GameFlow.battle_weapon, GameFlow.battle_turret_level, GameFlow.battle_weapon_level)
 	if not challenge.is_empty():
 		hud.set_challenge(stage)
+	if GameFlow.battle_mode == "dungeon":
+		hud.set_mode_title(I18n.t("dungeon.%s.name" % GameFlow.battle_key))
 	if not raid.is_empty():
-		hud.set_raid(int(raid["level"]), int(raid.get("phase", 1)))
+		hud.set_raid(int(raid["level"]), int(raid.get("phase", 1)), String(params.get("raid_boss", "")))
 	hud.set_mechanics(params["mechanics"])
 	hud.set_skills(weapon_ids(), skill_levels)
 	var banner := I18n.t("stage.title", {"n": stage}) if challenge.is_empty() else I18n.t("challenge.title")
@@ -153,10 +168,14 @@ func _ready() -> void:
 	elif GameFlow.battle_mode == "hall":
 		banner = I18n.t("hall.title") + " " + I18n.t("hall.tier_%s" % GameFlow.battle_key)
 	if not raid.is_empty():
-		banner = I18n.t("raid.title")
+		banner = I18n.t("raid.boss.%s.name" % String(params["raid_boss"])) if params.has("raid_boss") else I18n.t("raid.title")
 	if bool(params["boss"]):
 		banner = I18n.t("battle.boss_incoming")
 	hud.show_banner(banner)
+	if GameFlow.battle_mode == "dungeon" and not GameFlow.simulation:
+		get_tree().create_timer(1.8).timeout.connect(func():
+			if is_inside_tree():
+				hud.show_banner(I18n.t("dungeon.%s.rule" % GameFlow.battle_key), Color(1.0, 0.85, 0.4)))
 	_refresh_hud()
 	if not GameFlow.simulation:
 		Music.play("boss" if bool(params["boss"]) or not raid.is_empty() else "battle")
@@ -258,7 +277,23 @@ func _physics_process(delta: float) -> void:
 		elapsed += delta
 		if not raid.is_empty() and elapsed >= raid_seconds:
 			_end_raid()
+		elif not raid.is_empty() and elapsed >= _next_skill:
+			_next_skill = elapsed + float(Balance.raid_config().get("skill_every", 9.0))
+			_raid_skill()
 	_spark_budget = minf(40.0, _spark_budget + delta * 40.0)
+
+
+## 討伐巨獸放招式：橫幅、震動、招式圖（火雨、冰潮、刀羽風暴、雷鼓震、地裂）。純演出，傷害規則不變。
+func _raid_skill() -> void:
+	var bid := String(params.get("raid_boss", ""))
+	if bid == "" or GameFlow.simulation:
+		return
+	hud.show_banner(I18n.t("raid.skill_cast", {"boss": I18n.t("raid.boss.%s.name" % bid), "skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.55, 0.35))
+	Sfx.play("raid_skill", -4.0)
+	shake(8.0)
+	var fx := SheetFx.spawn(effects, "raid_skill_" + bid, Vector2(540, 760), 1000.0, 0.9)
+	if fx:
+		fx.z_index = 5
 
 
 func _process(delta: float) -> void:
@@ -362,6 +397,17 @@ func _on_cell_died(cell: ChainCell) -> void:
 			Sfx.play("kill", -8.0, 0.2)
 			shake(1.2)
 	effects.add_child.call_deferred(fx)
+	# 0.12.6：戰鬥中寶箱怪被打開的爆光（第十二批 B）；金幣副本每節噴金幣
+	if cell.kind == "chest":
+		_sheet_fx.call_deferred("fx_chest_monster_burst", cell.global_position, 220.0, 0.5)
+	elif String(params.get("dungeon", "")) == "gold" and cell.kind != "mini":
+		_sheet_fx.call_deferred("fx_coin_burst", cell.global_position + Vector2(0, -30), 170.0, 0.55)
+
+
+func _sheet_fx(id: String, pos: Vector2, w: float, dur: float) -> SheetFx:
+	if GameFlow.simulation:
+		return null
+	return SheetFx.spawn(effects, id, pos, w, dur)
 
 
 ## 停格：極短時間把遊戲時間放慢，強調重擊。自動測試與模擬時不做。

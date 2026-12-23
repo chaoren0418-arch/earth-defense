@@ -42,7 +42,9 @@ func _initialize() -> void:
 				r = {"extra": Meta.extra_offers(p, day), "key": Meta.shop_key(p, day), "week": Meta.week_of(day),
 					"preview": Meta.dungeon_reward_preview(p, "gold"), "chest": Meta.stage_chest_reward(int(st.get("stage", 10)), 100),
 					"biome": Meta.biome(int(st.get("stage", 10))), "hall": Meta.hall_params(p, "t2", Meta.week_of(day))["hps"].slice(0, 5),
-					"dparams": Meta.dungeon_params(p, "gear")["hps"].slice(0, 5)}
+					"dparams": Meta.dungeon_params(p, "gear")["hps"].slice(0, 5),
+					"dkinds": Meta.dungeon_params(p, "gear")["kinds"].slice(0, 30), "dshard": Meta.dungeon_params(p, "shard")["mechanics"],
+					"dspeed": snappedf(float(Meta.dungeon_params(p, "gold")["speed"]), 0.001)}
 		out.append({"result": r.duplicate(true) if typeof(r) == TYPE_DICTIONARY else r, "profile": p.duplicate(true)})
 	var f := FileAccess.open(args[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))

@@ -52,6 +52,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	# 0.12.6：風神戟的龍捲風圖（第十一批 wfx_tornado，4 格旋轉循環）
+	if Art.draw_sheet(self, "wfx_tornado", 4, Art.sheet_frame(4, _t / 0.4, true), Vector2(0, -60), 170.0):
+		return
 	for k in 5:
 		var y := -10.0 - k * 22.0
 		var w := 26.0 + k * 12.0

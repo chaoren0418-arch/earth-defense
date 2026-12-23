@@ -1,0 +1,7 @@
+reward.title|獲得彈窗上方緞帶的字|獲得獎勵
+reward.tap_close|獲得彈窗下方提示|點一下關閉
+reward.new|第一次拿到的武器|新！
+reward.name_gold|獲得彈窗物品格下的名稱|金幣
+reward.name_gems|獲得彈窗物品格下的名稱|寶石
+reward.name_tickets|獲得彈窗物品格下的名稱|挑戰券
+reward.name_energy|獲得彈窗物品格下的名稱|體力

@@ -160,14 +160,21 @@ func speed_button() -> Button:
 
 
 ## 每日挑戰：標題換成「每日挑戰」。
+## 0.12.6：副本的標題寫副本名稱（原本寫成「第 N 關」）。
+func set_mode_title(text: String) -> void:
+	_stage_label.text = text
+	_diff_label.visible = false
+
+
 func set_challenge(stage_number: int) -> void:
 	_stage_label.text = I18n.t("challenge.title_stage", {"n": stage_number})
 	_diff_label.text = I18n.t("challenge.title")
 
 
 ## 團隊討伐：標題、剩下秒數與這場傷害。
-func set_raid(level: int, phase: int) -> void:
-	_stage_label.text = I18n.t("raid.title_level", {"n": level}) + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
+func set_raid(level: int, phase: int, boss := "") -> void:
+	var title := I18n.t("raid.boss_level", {"boss": I18n.t("raid.boss.%s.name" % boss), "n": level}) if boss != "" else I18n.t("raid.title_level", {"n": level})
+	_stage_label.text = title + ("  " + I18n.t("raid.phase2") if phase >= 2 else "")
 
 
 func update_raid(seconds_left: float, damage: int) -> void:

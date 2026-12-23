@@ -30,6 +30,8 @@ const SIZES := {"boss": 92.0, "mini": 42.0}
 const RINGS := 3
 const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
+## 0.12.6：副本關主、討伐巨獸的專屬圖（空字串 = 照一般關主）。
+var boss_art := ""
 ## true：血量數字交給 Chain 的文字層畫（見 draw_label）。
 var labels_by_chain := false
 ## 最近一次受傷實際扣掉的血（不含溢出），團隊討伐用來算總傷害。
@@ -270,7 +272,9 @@ func _draw() -> void:
 		# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R），稍微往前、往前進方向歪頭，往左走時左右翻面
 		var art_size := Vector2(radius, radius) * (2.7 if kind == "chest" else (4.0 if head and kind != "boss" else 3.1))
 		var art_id := String(ART_IDS.get(kind, "enemy_cell"))
-		if head and kind != "boss" and head_theme != "" and Art.texture("monster_" + head_theme):
+		if kind == "boss" and boss_art != "" and Art.texture(boss_art):
+			art_id = boss_art
+		elif head and kind != "boss" and head_theme != "" and Art.texture("monster_" + head_theme):
 			art_id = "monster_" + head_theme
 		elif theme_id != "":
 			if Art.texture("monster_" + theme_id):

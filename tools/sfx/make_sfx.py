@@ -122,6 +122,12 @@ SOUNDS = {
     "weapon_get": lambda: seq(*[tone(f, f, 0.08, "square", 0.25) for f in (784, 988, 1175, 1568)], tone(2093, 2093, 0.3, "tri", 0.35)),
     "coin": lambda: seq(tone(1568, 1568, 0.05, "square", 0.25), tone(2093, 2093, 0.12, "square", 0.25)),
     "ui_click": lambda: tone(1200, 900, 0.04, "tri", 0.3),
+    # 0.12.6 獲得演出、開寶箱、孵蛋、討伐巨獸
+    "chest_shake": lambda: lowpass(tone(260, 200, 0.09, "sine", 0.5, noise=0.7, seed=31), 0.3),
+    "chest_open": lambda: mix(lowpass(tone(180, 90, 0.25, "sine", 0.6, noise=0.5, curve=2, seed=32), 0.25), seq(tone(1047, 1047, 0.06, "tri", 0.3), tone(1568, 1568, 0.08, "tri", 0.3), tone(2093, 2093, 0.25, "sine", 0.3, curve=1.6))),
+    "egg_crack": lambda: lowpass(tone(1800, 900, 0.05, "square", 0.25, noise=0.9, seed=33), 0.55),
+    "reward_pop": lambda: tone(1320, 1760, 0.08, "tri", 0.3, curve=2.2),
+    "raid_skill": lambda: mix(lowpass(tone(140, 50, 0.6, "sine", 0.8, noise=0.6, curve=1.5, seed=34), 0.2), tone(300, 900, 0.4, "saw", 0.12, curve=1.6)),
 }
 
 

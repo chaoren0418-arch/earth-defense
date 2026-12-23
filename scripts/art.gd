@@ -67,3 +67,24 @@ static func draw_globe(ci: CanvasItem, c: Vector2, body_d: float, turns: float) 
 	ci.draw_texture_rect_region(tex, Rect2(c - Vector2(d, d) * 0.5, Vector2(d, d)), Rect2(i * cell, 0, cell, cell))
 	return true
 
+
+
+## 橫排分格動畫（第十一、十二批的特效都是一列 N 格、每格一樣大）。
+## 畫第 frame 格，中心在 c、寬 w（高度照格子比例）。沒有圖回傳 false，呼叫的人自己畫代替圖。
+static func draw_sheet(ci: CanvasItem, id: String, frames: int, frame: int, c: Vector2, w: float, modulate := Color.WHITE) -> bool:
+	var tex := texture(id)
+	if tex == null:
+		return false
+	var fw := float(tex.get_width()) / frames
+	var fh := float(tex.get_height())
+	var h := w * fh / fw
+	var f := clampi(frame, 0, frames - 1)
+	ci.draw_texture_rect_region(tex, Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h)), Rect2(f * fw, 0, fw, fh), modulate)
+	return true
+
+
+## 播放進度 t（0～1）對應到第幾格；loop 時 t 可以超過 1。
+static func sheet_frame(frames: int, t: float, loop := false) -> int:
+	if loop:
+		return int(floor(fposmod(t, 1.0) * frames)) % frames
+	return clampi(int(t * frames), 0, frames - 1)

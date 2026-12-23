@@ -59,6 +59,10 @@ func _strike() -> void:
 
 func _draw() -> void:
 	var fade := clampf((duration - _t) / 0.3, 0.0, 1.0) * clampf(_t / 0.2, 0.0, 1.0)
+	# 0.12.6：雷雲法杖的招式圖（第十一批 wfx_storm：烏雲＋下劈的雷，4 格循環），雲畫在這裡，雷照舊另外劈
+	if Art.texture("wfx_storm"):
+		Art.draw_sheet(self, "wfx_storm", 4, Art.sheet_frame(4, _t / 0.6, true), Vector2(0, 40), 220.0, Color(1, 1, 1, fade))
+		return
 	var c := Color(0.35, 0.38, 0.55, 0.9 * fade)
 	draw_circle(Vector2(-40, 0), 34.0, c)
 	draw_circle(Vector2(0, -14), 44.0, c)

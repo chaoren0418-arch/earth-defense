@@ -41,6 +41,14 @@ func _draw() -> void:
 	var fade := clampf((duration - _t) / 0.2, 0.0, 1.0) * clampf(_t / 0.08, 0.0, 1.0)
 	var h := GameConfig.PLAYER_Y - 60.0
 	var w := width * (1.0 + 0.08 * sin(_t * 40.0))
+	# 0.12.6：雷霆神錘的雷柱圖（第十一批 wfx_orbital，4 格循環），拉長到整條光柱
+	var tex := Art.texture("wfx_orbital")
+	if tex:
+		var fw := tex.get_width() / 4.0
+		var f := Art.sheet_frame(4, _t / 0.32, true)
+		var bw := w * 2.6
+		draw_texture_rect_region(tex, Rect2(-bw * 0.5, -position.y, bw, h + w * 0.6), Rect2(f * fw, 0, fw, tex.get_height()), Color(1, 1, 1, fade))
+		return
 	draw_rect(Rect2(-w * 0.5, -position.y, w, h), Color(1.0, 0.9, 0.4, 0.3 * fade))
 	draw_rect(Rect2(-w * 0.18, -position.y, w * 0.36, h), Color(1.0, 1.0, 0.85, 0.85 * fade))
 	draw_circle(Vector2(0, h - position.y), w * 0.7, Color(1.0, 0.95, 0.6, 0.5 * fade))

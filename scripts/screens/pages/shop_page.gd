@@ -141,9 +141,12 @@ func _deal_card(rect: Rect2, o: Dictionary, extra: bool) -> void:
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_extra", {"slot": String(o["slot"])}))
 			if err == "":
-				lobby.show_note(reward_text(AccountService.last_meta) if not AccountService.last_meta.has("energy") else I18n.t("reward.energy", {"n": int(AccountService.last_meta["energy"])}), UiKit.COLOR_GOLD))
+				RewardPopup.open(self, AccountService.last_meta))
 	else:
-		b.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.buy(String(o["slot"]))))
+		b.pressed.connect(func() -> void:
+			var err: String = await lobby.act(func() -> String: return await AccountService.buy(String(o["slot"])))
+			if err == "" and not AccountService.last_buy.is_empty():
+				RewardPopup.open(self, RewardPopup.from_buy(AccountService.last_buy)))
 
 
 # --- 寶箱抽獎 ---
@@ -177,17 +180,10 @@ func _pull(count: int) -> void:
 	var err: String = await lobby.act(func() -> String: return await AccountService.meta("gacha", {"count": count}), "kill_chest")
 	if err != "":
 		return
-	var gold := 0
-	var shards := {}
-	var gear: Array = []
-	for r in AccountService.last_meta.get("results", []):
-		gold += int(r.get("gold", 0))
-		for w in r.get("shards", {}):
-			shards[w] = int(shards.get(w, 0)) + int(r["shards"][w])
-		if typeof(r.get("gear")) == TYPE_DICTIONARY and not (r["gear"] as Dictionary).is_empty():
-			gear.append(r["gear"])
-	_result = reward_text({"gold": gold, "shards": shards, "gear": gear})
+	var got := RewardPopup.from_gacha(AccountService.last_meta.get("results", []))
+	_result = reward_text(got)
 	refresh()
+	RewardPopup.open(self, got, "gacha")
 
 
 # --- 限時禮包（每週每種一次） ---
@@ -221,7 +217,9 @@ func _draw_limited() -> void:
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_limited", {"pack": id}), "kill_chest")
 			if err == "":
-				lobby.show_note(I18n.t("shop.bought", {"name": I18n.t("shop.pack_%s" % id)}), UiKit.COLOR_GOLD))
+				var got: Dictionary = (AccountService.last_meta.get("reward", {}) as Dictionary).duplicate()
+				got["energy"] = int(AccountService.last_meta.get("energy", 0))
+				RewardPopup.open(self, got, "", I18n.t("shop.bought", {"name": I18n.t("shop.pack_%s" % id)})))
 
 
 # --- 兌換（挑戰券） ---
@@ -258,7 +256,10 @@ func _draw_exchange() -> void:
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("exchange", {"offer": oid}), "weapon_get")
 			if err == "":
-				lobby.show_note(I18n.t("shop.bought", {"name": title}), UiKit.COLOR_GOLD))
+				if o.has("skin"):
+					lobby.show_note(I18n.t("shop.bought", {"name": title}), UiKit.COLOR_GOLD)
+				else:
+					RewardPopup.open(self, {"items": o.get("items", {}), "energy": int(o.get("energy", 0))}))
 
 
 # --- 儲值（還沒開放） ---

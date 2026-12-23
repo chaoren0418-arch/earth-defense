@@ -144,12 +144,16 @@ static func _stars(n: int) -> String:
 
 
 func _on_hatch(egg: String) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": egg}), "weapon_get")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": egg}), "ui_click")
 	if err == "":
 		var r := AccountService.last_meta
 		var pet := String(r.get("pet", ""))
-		lobby.show_note(I18n.t("pets.hatched_new" if bool(r.get("new", false)) else "pets.hatched_dup", {"pet": I18n.t("pet.%s.name" % pet)}), UiKit.COLOR_GOLD)
-		_open_detail(pet)
+		var popup := RewardPopup.open(self, {"pet": pet, "pet_rarity": String(r.get("rarity", ""))}, egg,
+			I18n.t("pets.hatched_new" if bool(r.get("new", false)) else "pets.hatched_dup", {"pet": I18n.t("pet.%s.name" % pet)}))
+		if popup:
+			await popup.closed
+		if is_inside_tree():
+			_open_detail(pet)
 
 
 ## 寵物詳情（整頁視窗）。

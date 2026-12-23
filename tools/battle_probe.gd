@@ -3,8 +3,10 @@ extends SceneTree
 ##   xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/battle_probe.gd -- \
 ##       stage=30 layouts=coil_pin_l,coil_spiral_cw secs=12 fire=0 subs=scatter,knives out=資料夾
 ##   pets=ember_pig,thunder_ox（帶上陣的寵物）speed=3（倍速）shots=4（每隔 secs 秒拍一張，共幾張）
+##   0.12.6：mode=dungeon:gold（副本，用 stage 當普通進度）或 mode=raid:種子:階段（團隊討伐，等級 = stage）；
+##   sim=0 關掉模擬模式（要拍副本噴金幣、巨獸招式這類演出時用）。
 
-var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots", "pets": "", "speed": "1", "shots": "1"}
+var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots", "pets": "", "speed": "1", "shots": "1", "mode": "", "sim": "1"}
 
 
 func _initialize() -> void:
@@ -39,8 +41,16 @@ func _run() -> void:
 		flow.battle_pets = []
 		for pid in String(_cfg["pets"]).split(",", false):
 			flow.battle_pets.append({"id": pid, "level": 10, "star": 3, "power": Meta.pet_power(pid, 10, 3)})
-		flow.simulation = true
+		flow.simulation = _cfg["sim"] != "0"
 		flow.sim_overrides = {"layout": lay} if lay != "" else {}
+		var mode := String(_cfg["mode"])
+		if mode.begins_with("dungeon:"):
+			pd.profile["progress"] = {"normal": int(_cfg["stage"])}
+			flow.battle_mode = "dungeon"
+			flow.battle_key = mode.substr(8)
+		elif mode.begins_with("raid:"):
+			var parts := mode.split(":")
+			flow.battle_raid = Balance.raid_info(parts[1], int(_cfg["stage"]), int(parts[2]) if parts.size() > 2 else 1)
 		change_scene_to_file("res://scenes/battle.tscn")
 		for i in 10:
 			await process_frame
@@ -52,7 +62,7 @@ func _run() -> void:
 			battle._set_speed(int(_cfg["speed"]))
 			battle.hud.set_speed(int(_cfg["speed"]))
 		var frames := int(float(_cfg["secs"]) * 60.0 / float(_cfg["speed"]))
-		var name: String = lay if lay != "" else "stage_" + String(_cfg["stage"])
+		var name: String = lay if lay != "" else ("stage_" + String(_cfg["stage"]) if mode == "" else mode.replace(":", "_"))
 		for shot in int(_cfg["shots"]):
 			for i in frames:
 				await physics_frame

@@ -720,11 +720,29 @@ static func check_dungeon_start(profile: Dictionary, dungeon: String, day: Strin
 	return ""
 
 
-## 副本戰鬥參數：用目前進度那關的血量，固定 60 隻、固定路線、沒有特殊機制。
+## 副本戰鬥參數：用目前進度那關的血量，固定 60 隻、固定路線。
+## 0.12.6：每種副本有自己的玩法（dungeons.play）：速度、血量、機制、前段穿盔甲，鏈頭換成副本關主。
 static func dungeon_params(profile: Dictionary, dungeon: String) -> Dictionary:
 	var c: Dictionary = cfg("dungeons")
-	var variant := {"layout": String(c["layout"][dungeon]), "mechanics": [], "cells": int(c["cells"]), "hp_x": float(c["hp_x"])}
-	return Balance.stage_params(dungeon_stage(profile), "normal", variant)
+	var play: Dictionary = c.get("play", {}).get(dungeon, {})
+	var variant := {"layout": String(c["layout"][dungeon]), "mechanics": Array(play.get("mechanics", [])).duplicate(), "cells": int(c["cells"]),
+		"hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0))}
+	var p := Balance.stage_params(dungeon_stage(profile), "normal", variant)
+	p["speed"] = float(p["speed"]) * float(play.get("speed_x", 1.0))
+	var kinds: Array = p["kinds"]
+	var hps: Array = p["hps"]
+	var front := int(floor(float(play.get("armored_front", 0.0)) * kinds.size()))
+	for i in range(1, mini(front + 1, kinds.size())):
+		if String(kinds[i]) == "normal":
+			kinds[i] = "armored"
+	var boss_x := float(play.get("boss_hp_x", 0.0))
+	if boss_x > 0.0 and kinds.size() > 1:
+		kinds[0] = "boss"
+		hps[0] = maxi(1, rnd(float(hps[0]) * boss_x))
+	p["dungeon"] = dungeon
+	p["boss_art"] = "dungeon_boss_" + dungeon
+	p["bg_art"] = "bg_dungeon_" + dungeon
+	return p
 
 
 ## 打完副本：照進度（擊殺比例 0～100）給獎勵，用掉一次次數。
