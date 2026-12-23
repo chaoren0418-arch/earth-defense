@@ -655,6 +655,13 @@ def skill_level(profile: dict, element: str, idx: int) -> int:
     return int(lv[idx])
 
 
+def skill_requires(idx: int) -> list:
+    nodes = cfg("skills")["nodes"]
+    if idx < 0 or idx >= len(nodes):
+        return []
+    return list(nodes[idx].get("requires", [idx - 1] if idx > 0 else []))
+
+
 def skill_learn_check(profile: dict, element: str, idx: int) -> str:
     ensure(profile)
     nodes = cfg("skills")["nodes"]
@@ -662,8 +669,9 @@ def skill_learn_check(profile: dict, element: str, idx: int) -> str:
         return "bad_request"
     if skill_level(profile, element, idx) >= int(nodes[idx]["max"]):
         return "max_level"
-    if idx > 0 and skill_level(profile, element, idx - 1) <= 0:
-        return "locked"
+    for r in skill_requires(idx):
+        if skill_level(profile, element, int(r)) <= 0:
+            return "locked"
     if skill_points_free(profile) <= 0:
         return "no_points"
     return ""

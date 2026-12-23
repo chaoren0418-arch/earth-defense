@@ -2405,7 +2405,7 @@
     }
   },
   "skills": {
-    "_note": "0.13 指揮官技能樹：中心往外 5 條屬性分支，每條 6 格（內圈點了才能點外圈）。點數＝普通進度每 points_normal 關 1 點＋困難、地獄每 points_hard 關 1 點。主動技能一次只裝一個（第 2 格解鎖、第 6 格進化）。",
+    "_note": "0.13 指揮官技能樹：中心往外 5 條屬性分支，每條 6 格：武器強化 → 主動技能 → 分岔成左（寵物強化 → 冷卻縮短）和右（屬性剋制），兩邊都點了才能點最外圈的進化。點數＝普通進度每 points_normal 關 1 點＋困難、地獄每 points_hard 關 1 點。主動技能一次只裝一個。",
     "points_normal": 5,
     "points_hard": 20,
     "points_hell": 20,
@@ -2414,70 +2414,88 @@
       {
         "kind": "weapon",
         "max": 3,
-        "value": 0.06
+        "value": 0.06,
+        "requires": []
       },
       {
         "kind": "active",
-        "max": 1
+        "max": 1,
+        "requires": [
+          0
+        ]
       },
       {
         "kind": "pet",
         "max": 3,
-        "value": 0.1
+        "value": 0.1,
+        "requires": [
+          1
+        ]
       },
       {
         "kind": "effect",
         "max": 2,
-        "value": 0.1
+        "value": 0.1,
+        "requires": [
+          1
+        ]
       },
       {
         "kind": "cooldown",
         "max": 2,
-        "value": 0.1
+        "value": 0.1,
+        "requires": [
+          2
+        ]
       },
       {
         "kind": "evolve",
         "max": 1,
-        "value": 0.5
+        "value": 0.5,
+        "requires": [
+          3,
+          4
+        ]
       }
     ],
     "active": {
       "fire": {
-        "cooldown": 10.0,
-        "damage": 3.0,
+        "cooldown": 12.0,
+        "damage": 0.2,
         "width": 150,
-        "burn": 0.6,
+        "burn": 0.06,
         "burn_time": 3.0
       },
       "earth": {
-        "cooldown": 14.0,
-        "damage": 3.0,
-        "radius": 280,
-        "knock": 70
+        "cooldown": 16.0,
+        "damage": 0.22,
+        "radius": 260,
+        "knock": 40
       },
       "thunder": {
-        "cooldown": 12.0,
-        "damage": 7.0,
+        "cooldown": 14.0,
+        "damage": 0.32,
         "bolts": 5,
-        "stun": 1.0,
+        "stun": 0.6,
         "bolts_evolved": 8
       },
       "water": {
-        "cooldown": 18.0,
-        "damage": 1.2,
-        "freeze": 1.5,
-        "freeze_evolved": 2.5,
+        "cooldown": 20.0,
+        "damage": 0.06,
+        "freeze": 1.0,
+        "freeze_evolved": 1.6,
         "max_cells": 40
       },
       "wind": {
-        "cooldown": 12.0,
-        "damage": 2.0,
+        "cooldown": 14.0,
+        "damage": 0.1,
         "blades": 3,
         "blades_evolved": 5,
-        "knock": 40,
+        "knock": 25,
         "width": 130
       }
     },
-    "cooldown_min_x": 0.5
+    "cooldown_min_x": 0.5,
+    "_note_damage": "傷害單位＝這場到目前為止全隊（武器＋寵物，不含技能自己）的每秒傷害；damage 是每打到一隻的倍率。模擬校準到主動技能約佔全場傷害的 1 成。"
   }
 }

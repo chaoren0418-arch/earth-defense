@@ -102,6 +102,8 @@ func _next_job() -> void:
 		if _cfg.get("tree", "0") == "1":
 			expected_tree(prof, Balance.weapon_element(String(_job["weapon"])))
 		flow.battle_bonus = Meta.battle_bonus(prof)
+		if _cfg.get("noskill", "0") == "1":
+			flow.battle_bonus["skill"] = ""
 		flow.battle_pets = Meta.battle_pets(prof)
 	else:
 		flow.battle_bonus = {}
@@ -139,6 +141,8 @@ func _report() -> void:
 		"total": _battle.chain.total_cells, "max_danger": snappedf(_max_danger, 0.001),
 		"skills": _battle.skill_levels,
 		"damage": _battle.damage_total,
+		"skill_damage": _battle.skill_damage_total,
+		"skill": String(_battle.player.meta.get("skill", "")),
 	}
 	print("SIM ", JSON.stringify(out))
 

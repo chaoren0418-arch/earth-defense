@@ -789,7 +789,7 @@ func _mid_game() -> void:
 	await tap(T("tab.events"), "點「活動」")
 	await tap(T("events.tab_hall"), "切到「挑戰大廳」")
 	var tk0: int = pd.tickets()
-	await tap("20%\n" + T("hall.ms_reward", {"n": 10}), "領 20% 獎勵")
+	await tap("20%", "領 20% 獎勵", false, true)
 	check(pd.tickets() - tk0 == 10, "挑戰券 +10")
 	await tap(T("events.tab_daily"), "切到「每日挑戰」")
 	await screen("events", "活動：每日挑戰")

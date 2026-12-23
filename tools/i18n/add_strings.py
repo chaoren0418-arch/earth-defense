@@ -22,8 +22,9 @@ def main() -> None:
         if not line.strip() or line.startswith("#"):
             continue
         key, comment, text = line.split("|", 2)
+        # 檔案裡寫 \n 代表換行（REN：說明用換行分開，不用逗號串成一長句）
+        text = text.replace("\\n", "\n")
         key = key.strip()
-        text = text.replace("\\n", "\n")  # 檔案裡寫 \n 代表換行
         if key in index:
             r = rows[index[key]]
             if r[zh] != text:

@@ -717,6 +717,14 @@ static func skill_level(profile: Dictionary, element: String, idx: int) -> int:
 	return int(lv[idx])
 
 
+## 這一格要先點亮哪幾格（內圈）。
+static func skill_requires(idx: int) -> Array:
+	var nodes: Array = cfg("skills")["nodes"]
+	if idx < 0 or idx >= nodes.size():
+		return []
+	return nodes[idx].get("requires", [idx - 1] if idx > 0 else [])
+
+
 ## 能不能點這一格：內圈（前一格）至少 1 級、還沒滿、有點數。回傳錯誤碼，空字串＝可以。
 static func skill_learn_check(profile: Dictionary, element: String, idx: int) -> String:
 	ensure(profile)
@@ -725,8 +733,9 @@ static func skill_learn_check(profile: Dictionary, element: String, idx: int) ->
 		return "bad_request"
 	if skill_level(profile, element, idx) >= int(nodes[idx]["max"]):
 		return "max_level"
-	if idx > 0 and skill_level(profile, element, idx - 1) <= 0:
-		return "locked"
+	for r in skill_requires(idx):
+		if skill_level(profile, element, int(r)) <= 0:
+			return "locked"
 	if skill_points_free(profile) <= 0:
 		return "no_points"
 	return ""

@@ -28,3 +28,37 @@ static func icon_id(slot: String, rarity: String) -> String:
 	if rarity != "" and Art.texture("equip_%s_%s" % [slot, rarity]):
 		return "equip_%s_%s" % [slot, rarity]
 	return "equip_" + slot
+
+
+## 0.13：增益的圖示（REN：能用圖就用圖）。屬性武器增傷用裝備自己的屬性徽章。
+static func stat_icon(stat: String, it: Dictionary) -> String:
+	match stat:
+		"attack_x":
+			return "icon_power"
+		"crit":
+			return "icon_crit"
+		"rate_x":
+			return "icon_rapid"
+		"elite_x":
+			return "icon_elite"
+		"chest_x":
+			return "item_chest_common"
+		"elem_x":
+			return "elem_" + Meta.gear_element(it)
+		"pet_x":
+			return "skill_kind_pet"
+		"skill_x":
+			return "skill_kind_effect"
+		"cd_x":
+			return "skill_kind_cooldown"
+	return "icon_power"
+
+
+static func value_text(stat: String, value: float) -> String:
+	return ("-" if stat == "cd_x" else "+") + ("%.1f%%" % (value * 100.0))
+
+
+## 標籤文字：兩到四個字＋數字（例如「暴擊 +6.7%」「冷卻 -7.8%」「雷武器 +12%」）。
+static func chip_text(stat: String, value: float, it: Dictionary) -> String:
+	var i18n := UiKit.i18n()
+	return i18n.t("gear.chip", {"word": i18n.t("gearshort." + stat, {"elem": i18n.t("element." + Meta.gear_element(it))}), "v": value_text(stat, value)})

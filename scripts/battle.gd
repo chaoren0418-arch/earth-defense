@@ -46,6 +46,8 @@ var raid_seconds := 90.0
 ## 0.12.6 討伐巨獸下一次放招式的時間（畫面特效，第十二批 F 的招式圖）。
 var _next_skill := 6.0
 var commander_skill: CommanderSkill
+## 0.13：主動技能打出的傷害（平衡模擬用）。
+var skill_damage_total := 0
 var _elem_fx_budget := 6.0
 
 var numbers: DamageNumbers
@@ -377,6 +379,8 @@ func _on_resume() -> void:
 
 func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
 	damage_total += cell.last_effective
+	if String(cell.last_source.get("weapon", "")) == "skill":
+		skill_damage_total += cell.last_effective
 	numbers.add(cell.position, amount, crit, cell.get_instance_id())
 	if _spark_budget >= 1.0:
 		_spark_budget -= 1.0

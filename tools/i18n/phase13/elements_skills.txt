@@ -93,3 +93,36 @@ gear.bonus_list|隨機增益列表，{list}|增益　{list}
 gearbonus.rate_x|裝備增益|射速 +{v}%
 gearbonus.elite_x|裝備增益|打首領、寶箱怪 +{v}%
 weapons.element_beats|武器詳情：{elem} 這把的屬性、{target} 它剋的屬性|{elem}屬性：打{target}屬性的怪傷害 +25%
+cskill.fire.desc|主動技能說明，\n 是換行|大火球直線往上\n穿過的怪受傷、燃燒
+cskill.water.desc|主動技能說明|冰浪從下往上推\n所有長龍凍住 1 秒
+cskill.wind.desc|主動技能說明|3 道風刃扇形飛出\n穿透並把長龍吹回去
+cskill.earth.desc|主動技能說明|最前面的怪周圍大地震\n受傷並往後推
+cskill.thunder.desc|主動技能說明|連劈 5 道雷\n打中的長龍麻痺
+cskill.fire.evolve|進化說明|火球變寬\n燃燒加倍
+cskill.water.evolve|進化說明|凍住 1.6 秒
+cskill.wind.evolve|進化說明|風刃變 5 道
+cskill.earth.evolve|進化說明|範圍更大\n推得更遠
+cskill.thunder.evolve|進化說明|落雷變 8 道
+skilltree.cooldown|冷卻秒數|冷卻 {n} 秒
+skilltree.evolve_dmg|進化說明第一行|傷害 ×1.5
+skilltree.per_level|每級加成，{v} 百分比|+{v}%／級
+skilltree.counter_line|剋制加成，{target} 被剋的屬性，{v} 例如 +10%／級|打{target}屬性 {v}
+skilltree.cd_line|冷卻縮短，{v} 例如 +10%／級|冷卻 {v}
+skilltree.respec|重置按鈕（旁邊是寶石圖示和數字）|重置
+skilltree.need_inner|要先點內圈|先點內圈
+skilltree.need_points|沒有點數，{n} 關數|每 {n} 關 +1 點
+skilltree.points_hint|技能分頁的點數說明，{n} 關數|每過 {n} 關 +1 點
+skilltree.no_active|還沒解鎖主動技能|技能樹點亮任一系第 2 格\n解鎖主動技能
+skilltree.active_now|{skill} 技能名|{skill}
+gear.level_up|裝備升級按鈕（旁邊是金幣圖示和花費）|升級
+gear.salvage_confirm|再按一次確定分解（旁邊是金幣圖示和拿回的數字）|確定
+gearshort.attack_x|裝備標籤的短字（後面接數字）|攻擊
+gearshort.crit|裝備標籤的短字|暴擊
+gearshort.rate_x|裝備標籤的短字|射速
+gearshort.elite_x|裝備標籤的短字（打首領和寶箱怪）|打王
+gearshort.chest_x|裝備標籤的短字|寶箱怪
+gearshort.elem_x|裝備標籤的短字，{elem} 裝備的屬性|{elem}武器
+gearshort.pet_x|裝備標籤的短字|寵物
+gearshort.skill_x|裝備標籤的短字（主動技能傷害）|技能
+gearshort.cd_x|裝備標籤的短字（主動技能冷卻）|冷卻
+gear.chip|裝備標籤：{word} 短字、{v} 數字|{word} {v}
