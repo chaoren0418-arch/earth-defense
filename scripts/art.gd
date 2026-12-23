@@ -99,5 +99,17 @@ static func number_font() -> Font:
 		var tree := Engine.get_main_loop() as SceneTree
 		var n: Node = tree.root.get_node_or_null("I18n") if tree else null
 		if n and n.has_method("title_font"):
-			_num_font = n.title_font()
+			var tf: Font = n.title_font()
+			# 數字每幀畫上百次、還要粗黑框：改用 MSDF（同一張字形貼圖適用所有字級和外框粗細，
+			# 不必每種字級＋框各點陣化一次），也關掉次像素定位（每個小數位移各存一份字形）。
+			if tf is FontFile:
+				var f := (tf as FontFile).duplicate() as FontFile
+				f.multichannel_signed_distance_field = true
+				f.msdf_pixel_range = 32
+				f.msdf_size = 64
+				f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+				f.fallbacks = tf.fallbacks
+				_num_font = f
+			else:
+				_num_font = tf
 	return _num_font if _num_font else ThemeDB.fallback_font
