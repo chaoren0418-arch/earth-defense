@@ -235,11 +235,20 @@ func tip_text() -> String:
 	return _tip_label.text if _tip and _tip.visible else ""
 
 
+var _banner_material: Material
+
+
 func show_banner(text: String, color := Color.WHITE) -> void:
 	if _banner_tween:
 		_banner_tween.kill()
 	_banner.text = text
 	_banner.add_theme_color_override("font_color", color)
+	# 0.12.6（高對比）：標題字的白→金漸層會把有顏色的字壓暗（招式名變成暗紅褐），有指定顏色時不套漸層，描邊加粗
+	if _banner_material == null and _banner.material:
+		_banner_material = _banner.material
+	_banner.material = _banner_material if color == Color.WHITE else null
+	_banner.add_theme_constant_override("outline_size", 18 if color != Color.WHITE else 12)
+	_banner.add_theme_color_override("font_outline_color", Color(0.12, 0.03, 0.02) if color != Color.WHITE else Color(0.2, 0.08, 0.03))
 	_banner.visible = true
 	_banner.modulate.a = 1.0
 	_banner_tween = create_tween()

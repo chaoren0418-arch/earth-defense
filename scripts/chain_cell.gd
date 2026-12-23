@@ -281,7 +281,9 @@ func _draw() -> void:
 				art_id = "monster_" + theme_id
 			else:
 				tint *= theme_tint
-		if head:
+		# 討伐巨獸的圖是正面朝下（面向指揮官），不歪頭、不左右翻面
+		var front := boss_art.begins_with("raid_boss_")
+		if head and not front:
 			var lean := deg_to_rad(22.0) * cos(facing)
 			var flip := -1.0 if cos(facing) < -0.2 else 1.0
 			draw_set_transform(fwd * seg_len * 0.12, lean, Vector2(flip, 1.0))
@@ -423,6 +425,9 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	if is_head and kind != "boss" and kind != "chest":
 		# 鏈頭的數字放在妖怪肚子（圖的深色區），跟著頭往前的位移
 		pos += Vector2.RIGHT.rotated(facing) * seg_len * 0.12 + Vector2(0, radius * 0.62)
+	elif kind == "boss" and boss_art != "":
+		# 0.12.6：副本關主、討伐巨獸的圖，肚子的暗區在中心偏下（原本數字落在臉上）
+		pos += Vector2(0, radius * (0.62 if boss_art.begins_with("raid_boss_") else 0.45))
 	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
 

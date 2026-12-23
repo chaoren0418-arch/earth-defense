@@ -6,6 +6,7 @@ extends Node2D
 var biome := "grassland"
 ## 0.12.6：副本、團隊討伐有自己的場地圖（bg_dungeon_<副本>、raid_bg_<巨獸>），有設就優先用。
 var art_id := ""
+const OVERSCAN := 32.0
 
 ## 每種景色：底色、深一點的斑塊色、點綴色、點綴的形狀。
 const BIOMES := {
@@ -28,7 +29,8 @@ func _draw() -> void:
 	if tex == null:
 		tex = Art.texture("background")
 	if tex:
-		draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false)
+		# 0.12.6：往外多畫一圈（畫面震動時鏡頭會偏移，兩側才不會露出底色）
+		draw_texture_rect(tex, Rect2(Vector2(-OVERSCAN, -OVERSCAN), size + Vector2(OVERSCAN, OVERSCAN) * 2.0), false)
 	else:
 		_draw_biome(size)
 	# 下方的防線區

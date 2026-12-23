@@ -49,6 +49,8 @@ static func open(host: Node, reward: Dictionary, intro_kind := "", note_text := 
 	p.note = note_text
 	var layer := CanvasLayer.new()
 	layer.layer = 60
+	# 戰鬥結算時遊戲是暫停的，彈窗要照樣動
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	var root := host.get_tree().current_scene if host.get_tree().current_scene else host
 	root.add_child(layer)
 	layer.add_child(p)

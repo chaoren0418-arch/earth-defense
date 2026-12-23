@@ -288,7 +288,7 @@ func _raid_skill() -> void:
 	var bid := String(params.get("raid_boss", ""))
 	if bid == "" or GameFlow.simulation:
 		return
-	hud.show_banner(I18n.t("raid.skill_cast", {"boss": I18n.t("raid.boss.%s.name" % bid), "skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.55, 0.35))
+	hud.show_banner(I18n.t("raid.skill_cast", {"boss": I18n.t("raid.boss.%s.name" % bid), "skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.92, 0.35))
 	Sfx.play("raid_skill", -4.0)
 	shake(8.0)
 	var fx := SheetFx.spawn(effects, "raid_skill_" + bid, Vector2(540, 760), 1000.0, 0.9)
@@ -533,10 +533,21 @@ func _finish(cleared: bool) -> void:
 	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id, chain.killed)
 	if is_mode():
 		hud.show_mode_result(GameFlow.battle_mode, GameFlow.battle_key, result)
+		_reward_popup(result)
 		return
 	if not (result.get("new_weapons", []) as Array).is_empty():
 		Sfx.play("weapon_get")
 	hud.show_result(cleared, stage, difficulty, result, cleared and challenge.is_empty() and stage < Balance.max_stage())
+	_reward_popup(result)
+
+
+## 0.12.6：結算拿到東西時，先蓋一層獲得彈窗（點掉後就是原本的結算框和按鈕）。
+func _reward_popup(r: Dictionary) -> void:
+	if r.has("error") or r.has("rejected") or bool(r.get("practice", false)):
+		return
+	if RewardPopup.build_entries(r).is_empty():
+		return
+	RewardPopup.open(self, r)
 
 
 ## 這場上陣的武器（第一把是主武器）。
