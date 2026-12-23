@@ -290,23 +290,14 @@ func _draw() -> void:
 		if head:
 			_draw_collar()
 		# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R），稍微往前、往前進方向歪頭，往左走時左右翻面
-		var art_size := Vector2(radius, radius) * (2.7 if kind == "chest" else (4.0 if head and kind != "boss" else 3.1))
-		var art_id := String(ART_IDS.get(kind, "enemy_cell"))
-		if kind == "boss" and boss_art != "" and Art.texture(boss_art):
-			art_id = boss_art
-		elif head and kind != "boss" and head_theme != "" and Art.texture("monster_" + head_theme):
-			art_id = "monster_" + head_theme
-		elif theme_id != "":
-			if Art.texture("monster_" + theme_id):
-				art_id = "monster_" + theme_id
-			else:
-				tint *= theme_tint
+		var art_size := _art_size(head)
+		var art_id := _art_id(head)
+		if art_id == String(ART_IDS.get(kind, "enemy_cell")) and theme_id != "" and kind != "boss":
+			tint *= theme_tint
 		# 討伐巨獸的圖是正面朝下（面向指揮官），不歪頭、不左右翻面
-		var front := boss_art.begins_with("raid_boss_")
-		if head and not front:
-			var lean := deg_to_rad(22.0) * cos(facing)
-			var flip := -1.0 if cos(facing) < -0.2 else 1.0
-			draw_set_transform(fwd * seg_len * 0.12, lean, Vector2(flip, 1.0))
+		var xf := _art_xform(head)
+		if xf != Transform2D.IDENTITY:
+			draw_set_transform_matrix(xf)
 		if not Art.draw_centered(self, art_id, art_size, tint):
 			_draw_placeholder()
 		elif _flash > 0.0:
@@ -331,6 +322,33 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
 	if not labels_by_chain:
 		draw_label(self, Vector2.ZERO)
+
+
+## 整隻畫的圖（鏈頭、關主、寶箱）用哪一張。
+func _art_id(head: bool) -> String:
+	var art_id := String(ART_IDS.get(kind, "enemy_cell"))
+	if kind == "boss" and boss_art != "" and Art.texture(boss_art):
+		art_id = boss_art
+	elif head and kind != "boss" and head_theme != "" and Art.texture("monster_" + head_theme):
+		art_id = "monster_" + head_theme
+	elif theme_id != "" and Art.texture("monster_" + theme_id):
+		art_id = "monster_" + theme_id
+	return art_id
+
+
+func _art_size(head: bool) -> Vector2:
+	# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R）
+	return Vector2(radius, radius) * (2.7 if kind == "chest" else (4.0 if head and kind != "boss" else 3.1))
+
+
+## 整隻畫的圖的位移：鏈頭稍微往前、往前進方向歪頭，往左走時左右翻面。
+## 討伐巨獸的圖是正面朝下（面向指揮官），不歪頭、不左右翻面。
+func _art_xform(head: bool) -> Transform2D:
+	if not head or boss_art.begins_with("raid_boss_"):
+		return Transform2D.IDENTITY
+	var lean := deg_to_rad(22.0) * cos(facing)
+	var flip := -1.0 if cos(facing) < -0.2 else 1.0
+	return Transform2D(lean, Vector2(flip, 1.0), 0.0, Vector2.RIGHT.rotated(facing) * seg_len * 0.12)
 
 
 ## 鏈頭下面的「領圈」：比身體節點大一號的兩圈，接在頭後面，讓頭和身體自然接起來。
@@ -481,12 +499,12 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 		base = 52
 	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
 	var pos := at + Vector2(-radius, size * 0.35)
-	if is_head and kind != "boss" and kind != "chest":
-		# 鏈頭的數字放在妖怪肚子（圖的深色區），跟著頭往前的位移
-		pos += Vector2.RIGHT.rotated(facing) * seg_len * 0.12 + Vector2(0, radius * 0.62)
-	elif kind == "boss" and boss_art != "":
-		# 0.12.6：副本關主、討伐巨獸的圖，肚子的暗區在中心偏下（原本數字落在臉上）
-		pos += Vector2(0, radius * (0.62 if boss_art.begins_with("raid_boss_") else 0.45))
+	# 鏈頭、關主：數字放在圖上為它留的深色橢圓（data/label_spots.json），跟著圖一起歪頭、翻面（REN 12/23：不要壓在臉上）
+	var head := is_head and kind != "chest" and not portrait
+	if head or kind == "boss":
+		var spot: Variant = Art.label_spot(_art_id(head))
+		if spot != null:
+			pos += _art_xform(head) * (Vector2(spot) * _art_size(head).x)
 	# 粗黑框（字的 1/3 粗），縮到手機大小也看得清楚
 	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, maxi(8, size / 3), Color(0.03, 0.02, 0.05))
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)

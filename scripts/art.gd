@@ -113,3 +113,17 @@ static func number_font() -> Font:
 			else:
 				_num_font = tf
 	return _num_font if _num_font else ThemeDB.fallback_font
+
+
+## 頭像、關主圖上血量數字的位置（圖中心為 0、寬高為 1），沒有記錄時回傳 null。
+static var _spots: Dictionary = {}
+
+
+static func label_spot(art_id: String) -> Variant:
+	if _spots.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/label_spots.json"))
+		_spots = d if typeof(d) == TYPE_DICTIONARY else {"_": 0}
+	var v = _spots.get(art_id)
+	if typeof(v) == TYPE_ARRAY and v.size() == 2:
+		return Vector2(float(v[0]), float(v[1]))
+	return null
