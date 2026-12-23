@@ -120,6 +120,17 @@ static func pic(parent: Node, spec: String, r: Rect2, dim := false) -> void:
 		UiKit.icon(parent, art(spec), r)
 
 
+## 長條形的圖（橫幅）：照 rect 拉滿，不縮成方形。
+static func wide(parent: Node, id: String, rect: Rect2) -> void:
+	var tr := TextureRect.new()
+	tr.texture = Art.texture(id)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(tr)
+	UiKit.place(tr, parent, rect)
+
+
 ## 特殊機制的紅圈徽章（紅圈表示「小心」，不會看成按鈕）。
 static func mech_badge(parent: Node, id: String, r: Rect2) -> void:
 	pill(parent, r, Color(0.42, 0.06, 0.1, 0.95), MECH_BORDER, int(r.size.y * 0.5))

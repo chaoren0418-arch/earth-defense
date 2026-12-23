@@ -27,7 +27,7 @@ func _ready() -> void:
 				"primary" if code == I18n.current else "secondary")
 		b.pressed.connect(_choose.bind(code))
 		y += 130.0
-	_status = UiKit.label(panel, "", Rect2(40, y, 720, 70), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
+	_status = UiKit.label(panel, "", Rect2(40, y, 720, 70), 36, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
 	var close := UiKit.button(panel, I18n.t("common.close"), Rect2(230, y + 80, 340, 90), 36, "secondary")
 	close.pressed.connect(queue_free)
 

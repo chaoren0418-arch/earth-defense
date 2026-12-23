@@ -41,14 +41,14 @@ battle.danger,,防線危險度,Defense line danger,防线危险度,防衛線の�
 battle.paused,,暫停,Paused,暂停,一時停止,일시정지,Tạm dừng
 battle.resume,,繼續,Resume,继续,再開,계속,Tiếp tục
 battle.give_up,,放棄，回大廳,Give up and return,放弃，回大厅,あきらめてロビーへ,포기하고 로비로,"Bỏ cuộc, về sảnh"
-battle.result_wait,,結算中…,Calculating results…,结算中…,集計中…,정산 중…,Đang tính kết quả…
+battle.result_wait,結算中,結算中…,Calculating results…,结算中…,集計中…,정산 중…,Đang tính kết quả…
 battle.cleared,,過關！,Cleared!,过关！,クリア！,클리어!,Qua màn!
 battle.stage_clear,{n} 是關卡編號,第 {n} 關 通過！,Stage {n} cleared!,第 {n} 关 通过！,ステージ {n} クリア！,스테이지 {n} 클리어!,Đã qua màn {n}!
 battle.all_clear,,全部通關！,All stages cleared!,全部通关！,全ステージクリア！,모든 스테이지 클리어!,Đã qua tất cả các màn!
 battle.defeat,失敗標題,防線失守,Defense line breached,防线失守,防衛線突破,방어선 붕괴,Phòng tuyến thất thủ
 battle.gold_gained,{gold} 是金幣,獲得金幣 {gold},Gold earned: {gold},获得金币 {gold},獲得ゴールド {gold},획득 골드 {gold},Nhận được {gold} vàng
 battle.first_clear,首通標籤,首通,,,,,
-battle.replay_note,,重複通關，獎勵 40%,Replay: 40% rewards,重复通关，奖励 40%,再クリア：報酬40%,재클리어: 보상 40%,Chơi lại: thưởng 40%
+battle.replay_note,重打舊關,重打獎勵 40%,,,,,
 battle.defeat_tip,失敗提示,到「角色」升級攻擊、帶上寵物，或換把武器再試試,,,,,
 battle.rejected,這場不算,這場沒有算進去,,,,,
 battle.next,,下一關,Next stage,下一关,次のステージ,다음 스테이지,Màn tiếp
@@ -264,8 +264,8 @@ challenge.done_today,今天打完了,今天已完成,,,,,
 challenge.reset_note,,每天台灣時間早上 8 點（UTC 0 點）換新，輸了可以一直重打,Changes daily at 00:00 UTC; retry as often as you like,每天北京时间早上 8 点（UTC 0 点）换新，输了可以一直重打,毎日 UTC 0 時に更新。何度でも再挑戦できます,매일 UTC 0시에 바뀝니다. 몇 번이든 재도전 가능,Đổi mỗi ngày lúc 00:00 UTC; thua thì chơi lại thoải mái
 challenge.start,按鈕,開始挑戰,Start challenge,开始挑战,挑戦する,도전 시작,Bắt đầu
 challenge.clear,結算標題,挑戰成功！,Challenge cleared!,挑战成功！,チャレンジ成功！,도전 성공!,Thử thách hoàn thành!
-challenge.reward_claimed,,今天的挑戰獎勵已領取,Today's challenge reward claimed,今天的挑战奖励已领取,本日のチャレンジ報酬を受け取りました,오늘의 도전 보상을 받았습니다,Đã nhận thưởng thử thách hôm nay
-challenge.already_claimed,,今天已經領過獎勵了，這次只算練習,Already claimed today; this one was practice,今天已经领过奖励了，这次只算练习,本日は受け取り済み。今回は練習扱いです,오늘 이미 받았습니다. 이번은 연습입니다,Hôm nay đã nhận rồi; lần này chỉ là luyện tập
+challenge.reward_claimed,每日挑戰第一次過關,今天的獎勵到手,,,,,
+challenge.already_claimed,每日挑戰再打一次,今天領過了,,,,,
 raid.title,活動頁標題,團隊討伐,Team Raid,团队讨伐,チームレイド,팀 레이드,Đột kích nhóm
 raid.desc,,隊伍或公會一起打同一隻巨獸：每個人各自出擊，傷害都加在同一條血條上，3 天內打倒就全隊拿獎勵。所有計算都在伺服器。,,,,,
 error.offline_challenge,錯誤,要連線才能挑戰,,,,,
@@ -320,7 +320,7 @@ raid.card_title,{group} 是隊伍或公會，{n} 是等級,{group}討伐・Lv{n}
 raid.title_level,戰鬥畫面標題,團隊討伐・Lv{n},,,,,
 raid.phase2,巨獸血量剩一半以下,第二階段,,,,,
 raid.timer,戰鬥中右上角,剩 {sec} 秒,,,,,
-raid.damage_now,戰鬥中,這場傷害 {damage},,,,,
+raid.damage_now,戰鬥中：這場傷害,傷害 {damage},,,,,
 raid.hp_and_time,,巨獸血量 {pct}%・還有 {hours} 小時,,,,,
 raid.killed,打倒了,巨獸打倒了！,,,,,
 raid.expired,時間到,時間到,,,,,
@@ -337,7 +337,7 @@ raid.attempt_over,結算標題,出擊結束,,,,,
 raid.damage_done,,這場打出 {damage} 傷害,,,,,
 raid.damage_capped,傷害被扣,超過上限的不算,,,,,
 raid.hp_left,,巨獸還剩 {pct}% 血量,,,,,
-raid.attempts_left,,今天還能免費出擊 {n} 次,,,,,
+raid.attempts_left,結算,剩餘 {n} 次,,,,,
 error.needs_server,錯誤,要連線才能用,,,,,
 error.connection_lost,錯誤,斷線了，這場不算,,,,,
 error.google_unavailable,錯誤,這個版本不能用 Google,,,,,
@@ -643,7 +643,7 @@ gear.none,這個部位沒穿裝備,（沒有）,,,,,
 gear.empty,背包沒有裝備,還沒有裝備。打「裝備副本」、開裝備箱（關主關、挑戰大廳、討伐、成就）都能拿到。,,,,,
 gear.equip,穿上裝備,穿上,,,,,
 gear.merge,合成按鈕,3 件合成 1 件更高稀有度,,,,,
-pets.battle_slots,寵物出戰位置標題,出戰寵物,,,,,
+pets.battle_slots,出戰寵物,出戰寵物,,,,,
 pets.slot_empty,空的出戰位,點寵物放進來,,,,,
 pets.slot_locked,還沒開的寵物位,第 {n} 關解鎖,,,,,
 pets.level_star,{level} 等級、{star} 是星星,Lv.{level}　{star},,,,,
@@ -1002,7 +1002,7 @@ home.big_boss,首頁大圖：這一關是關主關時，名字前的標籤,關�
 home.big_main,首頁大圖：一般關，名字前的標籤,本關主角,,,,,
 home.details_show,首頁：展開關卡詳情（長鏈數、機制、獎勵）的按鈕,詳情 ▼,,,,,
 home.details_hide,首頁：收合關卡詳情的按鈕,收合 ▲,,,,,
-weapons.battle_title,武器頁上方展示台的標題（0.12）,上陣武器,,,,,
+weapons.battle_title,上陣武器,上陣武器,,,,,
 weapons.details,按鈕,詳情,,,,,
 weapons.owned_count,收集,{have}/{total},,,,,
 weapons.shard_bar,碎片進度條，{have}/{need},碎片 {have}/{need},,,,,
@@ -1061,7 +1061,7 @@ weapons.is_main,詳情頁：這把已是主武器,主武器,,,,,
 weapons.in_sub,詳情頁：這把在副武器格,副武器 {n},,,,,
 error.is_main,錯誤,已經是主武器,,,,,
 weapons.pick_hint,空格提示,選一把放副武器 {n},,,,,
-weapons.sub_tag,武器卡片上的小標：這把是副武器,副武器,,,,,
+weapons.sub_tag,副武器標籤,副武器,,,,,
 battle.progress,戰鬥上方：怪物已消滅的百分比,進度 {pct}%,,,,,
 battle.speed_normal,戰鬥加速按鈕：1 倍,原速,,,,,
 battle.speed_x,戰鬥加速按鈕：{n} 倍,倍速 ×{n},,,,,
@@ -1204,7 +1204,7 @@ weapons.element_beats,武器詳情：{elem} 這把的屬性、{target} 它剋的
 common.uses_left,還能用幾次,剩餘 {n} 次,,,,,
 common.unlock_stage,鎖頭旁邊的短字,第 {n} 關解鎖,,,,,
 common.time_dh,剩下的時間（天、時）,{d} 天 {h} 時,,,,,
-common.renews_in,沙漏旁邊：多久後換新,{time}後換新,,,,,
+common.renews_in,沙漏旁邊：多久後換新,{time} 後換新,,,,,
 common.need_online,沒連線的共用畫面,要連線才能用,,,,,
 common.reconnect,重新連線按鈕,重新連線,,,,,
 common.now,現在的數值,現在,,,,,
@@ -1285,7 +1285,7 @@ shop.tickets_have,挑戰券,我有 {n},,,,,
 shop.tickets_from,挑戰券哪裡來,打挑戰大廳拿,,,,,
 shop.soon,儲值,即將開放,,,,,
 shop.gems_from,寶石哪裡來,打關主關拿寶石,,,,,
-character.attack_val,攻擊倍數,傷害 {x},,,,,
+character.attack_val,攻擊倍數,傷害 ×{x},,,,,
 character.crit_val,暴擊率,機率 {v}%,,,,,
 character.haste_val,射速,加快 {v}%,,,,,
 character.to_exchange,去兌換,去兌換,,,,,
@@ -1465,3 +1465,13 @@ weapon.glacier.p1,武器特色（短）,長龍全停,,,,,
 weapon.glacier.p2,武器特色（短）,結冰時更痛,,,,,
 weapon.glacier.top,每升級（短）,凍得更久,,,,,
 settings.language_short,設定項目,語言,,,,,
+shop.refresh_short,刷新按鈕,刷新,,,,,
+shop.gacha_shard,抽卡會拿到,碎片,,,,,
+character.skin_bonus,造型加成,加成,,,,,
+character.buy,買造型,購買,,,,,
+pets.hatch_short,孵蛋,孵化,,,,,
+character.info_owned,說明,收集到就有加成,,,,,
+stage.counter_mine,武器詳情：這把武器的屬性,這把,,,,,
+battle.checkpoint_short,檢定關,檢定關,,,,,
+card.chest.short,三選一上面的字,選一張,,,,,
+hall.tier_title,挑戰大廳結算標題,挑戰大廳 {tier},,,,,

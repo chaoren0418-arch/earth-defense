@@ -2,7 +2,7 @@
 common.uses_left|還能用幾次|剩餘 {n} 次
 common.unlock_stage|鎖頭旁邊的短字|第 {n} 關解鎖
 common.time_dh|剩下的時間（天、時）|{d} 天 {h} 時
-common.renews_in|沙漏旁邊：多久後換新|{time}後換新
+common.renews_in|沙漏旁邊：多久後換新|{time} 後換新
 common.need_online|沒連線的共用畫面|要連線才能用
 common.reconnect|重新連線按鈕|重新連線
 common.now|現在的數值|現在
@@ -187,7 +187,7 @@ shop.gems_from|寶石哪裡來|打關主關拿寶石
 character.attack|能力名稱|攻擊 Lv {n}
 character.crit|能力名稱|暴擊 Lv {n}
 character.haste|能力名稱|射速 Lv {n}
-character.attack_val|攻擊倍數|傷害 {x}
+character.attack_val|攻擊倍數|傷害 ×{x}
 character.crit_val|暴擊率|機率 {v}%
 character.haste_val|射速|加快 {v}%
 character.wearing|穿著|穿著中
@@ -377,3 +377,22 @@ error.no_points|錯誤|沒有技能點
 error.nothing|錯誤|還沒點技能
 error.equipped|錯誤|先脫下來再分解
 settings.language_short|設定項目|語言
+shop.refresh_short|刷新按鈕|刷新
+shop.gacha_shard|抽卡會拿到|碎片
+character.skin_bonus|造型加成|加成
+character.buy|買造型|購買
+pets.hatch_short|孵蛋|孵化
+pets.battle_slots|出戰寵物|出戰寵物
+weapons.battle_title|上陣武器|上陣武器
+character.info_owned|說明|收集到就有加成
+stage.counter_mine|武器詳情：這把武器的屬性|這把
+weapons.sub_tag|副武器標籤|副武器
+battle.replay_note|重打舊關|重打獎勵 40%
+challenge.reward_claimed|每日挑戰第一次過關|今天的獎勵到手
+challenge.already_claimed|每日挑戰再打一次|今天領過了
+raid.damage_now|戰鬥中：這場傷害|傷害 {damage}
+raid.attempts_left|結算|剩餘 {n} 次
+battle.result_wait|結算中|結算中…
+battle.checkpoint_short|檢定關|檢定關
+card.chest.short|三選一上面的字|選一張
+hall.tier_title|挑戰大廳結算標題|挑戰大廳 {tier}

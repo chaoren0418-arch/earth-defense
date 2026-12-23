@@ -117,6 +117,10 @@ msgstr "Đã qua tất cả các màn!"
 msgid "battle.boss_incoming"
 msgstr "Trùm xuất hiện!"
 
+#. 檢定關
+msgid "battle.checkpoint_short"
+msgstr "檢定關"
+
 msgid "battle.cleared"
 msgstr "Qua màn!"
 
@@ -197,9 +201,11 @@ msgstr "這場沒有算進去"
 msgid "battle.remaining"
 msgstr "Còn {left} / {total}"
 
+#. 重打舊關
 msgid "battle.replay_note"
-msgstr "Chơi lại: thưởng 40%"
+msgstr "重打獎勵 40%"
 
+#. 結算中
 msgid "battle.result_wait"
 msgstr "Đang tính kết quả…"
 
@@ -318,6 +324,10 @@ msgstr "範圍擴大"
 #. 覺醒
 msgid "card.awaken"
 msgstr "覺醒！"
+
+#. 三選一上面的字
+msgid "card.chest.short"
+msgstr "選一張"
 
 #. 卡片效果
 msgid "card.crit.desc"
@@ -443,8 +453,9 @@ msgstr "攻擊變寬 +{value}%，一次打到更多怪"
 msgid "card.width.name"
 msgstr "攻擊加寬"
 
+#. 每日挑戰再打一次
 msgid "challenge.already_claimed"
-msgstr "Hôm nay đã nhận rồi; lần này chỉ là luyện tập"
+msgstr "今天領過了"
 
 #. 結算標題
 msgid "challenge.clear"
@@ -476,8 +487,9 @@ msgstr "Mở sau khi qua Màn {n} độ khó Thường"
 msgid "challenge.reset_note"
 msgstr "Đổi mỗi ngày lúc 00:00 UTC; thua thì chơi lại thoải mái"
 
+#. 每日挑戰第一次過關
 msgid "challenge.reward_claimed"
-msgstr "Đã nhận thưởng thử thách hôm nay"
+msgstr "今天的獎勵到手"
 
 #. {list} 是獎勵清單
 msgid "challenge.rewards"
@@ -505,7 +517,7 @@ msgstr "全部武器傷害 {x}"
 
 #. 攻擊倍數
 msgid "character.attack_val"
-msgstr "傷害 {x}"
+msgstr "傷害 ×{x}"
 
 #. {list} 是加成清單
 msgid "character.bonus"
@@ -514,6 +526,10 @@ msgstr "穿上或收集加成：{list}"
 #. 沒有加成
 msgid "character.bonus_none"
 msgstr "只換外觀"
+
+#. 買造型
+msgid "character.buy"
+msgstr "購買"
 
 #. 購買按鈕，{n} 是寶石
 msgid "character.buy_gems"
@@ -551,6 +567,10 @@ msgstr "射速 +{v}%（每級 +{per}%）"
 msgid "character.haste_val"
 msgstr "加快 {v}%"
 
+#. 說明
+msgid "character.info_owned"
+msgstr "收集到就有加成"
+
 #. 已擁有
 msgid "character.owned"
 msgstr "已擁有"
@@ -562,6 +582,10 @@ msgstr "{n} 寶石"
 #. {n} 是挑戰券
 msgid "character.price_tickets"
 msgstr "{n} 挑戰券"
+
+#. 造型加成
+msgid "character.skin_bonus"
+msgstr "加成"
 
 #. 角色能力標題
 msgid "character.stats"
@@ -632,7 +656,7 @@ msgstr "重新連線"
 
 #. 沙漏旁邊：多久後換新
 msgid "common.renews_in"
-msgstr "{time}後換新"
+msgstr "{time} 後換新"
 
 #. 剩下的時間（天、時）
 msgid "common.time_dh"
@@ -1573,6 +1597,10 @@ msgstr "精英"
 #. 挑戰大廳難度
 msgid "hall.tier_t4"
 msgstr "傳說"
+
+#. 挑戰大廳結算標題
+msgid "hall.tier_title"
+msgstr "挑戰大廳 {tier}"
 
 #. 挑戰大廳
 msgid "hall.title"
@@ -2802,7 +2830,7 @@ msgstr "雷角牛"
 msgid "pet.thunder_ox.skill"
 msgstr "讓長龍停住"
 
-#. 寵物出戰位置標題
+#. 出戰寵物
 msgid "pets.battle_slots"
 msgstr "出戰寵物"
 
@@ -2820,6 +2848,10 @@ msgstr "{have}/{need} 隻"
 
 #. 孵蛋按鈕
 msgid "pets.hatch"
+msgstr "孵化"
+
+#. 孵蛋
+msgid "pets.hatch_short"
 msgstr "孵化"
 
 #. 孵到重複的
@@ -2900,8 +2932,9 @@ msgstr "出擊結束"
 msgid "raid.attempts"
 msgstr "今天還能免費出擊 {n} 次"
 
+#. 結算
 msgid "raid.attempts_left"
-msgstr "今天還能免費出擊 {n} 次"
+msgstr "剩餘 {n} 次"
 
 #. 討伐巨獸名稱（水）
 msgid "raid.boss.cloud_whale.name"
@@ -2986,9 +3019,9 @@ msgstr "超過上限的不算"
 msgid "raid.damage_done"
 msgstr "這場打出 {damage} 傷害"
 
-#. 戰鬥中
+#. 戰鬥中：這場傷害
 msgid "raid.damage_now"
-msgstr "這場傷害 {damage}"
+msgstr "傷害 {damage}"
 
 #. 結算：這場傷害
 msgid "raid.dealt"
@@ -3369,6 +3402,10 @@ msgstr "抽 1 次　{n} 寶石"
 msgid "shop.gacha_one_short"
 msgstr "抽 1 次"
 
+#. 抽卡會拿到
+msgid "shop.gacha_shard"
+msgstr "碎片"
+
 #. {n} 是寶石
 msgid "shop.gacha_ten"
 msgstr "抽 10 次　{n} 寶石"
@@ -3442,6 +3479,10 @@ msgstr "明天再刷"
 
 msgid "shop.refresh_note"
 msgstr "Đổi mặt hàng lúc 0 giờ UTC mỗi ngày"
+
+#. 刷新按鈕
+msgid "shop.refresh_short"
+msgstr "刷新"
 
 #. {time} 是到換日的倒數
 msgid "shop.resets_in"
@@ -4289,6 +4330,10 @@ msgstr "過關獎勵"
 #. 屬性相剋：剋它
 msgid "stage.counter"
 msgstr "剋它"
+
+#. 武器詳情：這把武器的屬性
+msgid "stage.counter_mine"
+msgstr "這把"
 
 #. 屬性相剋：敵人
 msgid "stage.enemy"
@@ -5484,7 +5529,7 @@ msgstr "暗器"
 msgid "weapons.awaken"
 msgstr "覺醒"
 
-#. 武器頁上方展示台的標題（0.12）
+#. 上陣武器
 msgid "weapons.battle_title"
 msgstr "上陣武器"
 
@@ -5628,7 +5673,7 @@ msgstr "副武器 {n}"
 msgid "weapons.stats"
 msgstr "Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發"
 
-#. 武器卡片上的小標：這把是副武器
+#. 副武器標籤
 msgid "weapons.sub_tag"
 msgstr "副武器"
 

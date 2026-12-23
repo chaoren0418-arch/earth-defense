@@ -25,8 +25,7 @@ func _ready() -> void:
 	_root.size = GameConfig.SCREEN_SIZE
 	add_child(_root)
 
-	UiKit.label(_root, I18n.t("picker.title"), Rect2(40, 330, 1000, 120), 68, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.label(_root, I18n.t("card.held"), Rect2(40, 456, 1000, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7))
+	UiKit.label(_root, I18n.t("picker.title"), Rect2(40, 340, 1000, 130), 88, HORIZONTAL_ALIGNMENT_CENTER)
 	_held = LoadoutCards.new()
 	_held.badge_size = 100.0
 	_held.icon_size = 44.0
@@ -89,7 +88,8 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 	card.add_child(face)
 
 	var w := CARD_SIZE.x - 20
-	UiKit.label(card, I18n.t("rarity." + rarity), Rect2(10, 12, w, 40), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	# 稀有度用星星：綠 1 顆到金 5 顆
+	UiKit.label(card, "★".repeat(Balance.rarity_index(rarity) + 1), Rect2(10, 8, w, 44), 32, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 	# 中間的大圓：這張卡強化的武器
 	var badge := WeaponBadge.new()
 	badge.position = Vector2((CARD_SIZE.x - 168) * 0.5, 48)
@@ -98,7 +98,7 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 	badge.set_weapon(weapon)
 	# 右下角的小圖：強化什麼（專屬卡是「專長」字樣）
 	if SkillDB.is_signature(id):
-		var pill := UiKit.label(card, I18n.t("card.sig_tag"), Rect2(CARD_SIZE.x * 0.5 + 18, 168, 96, 40), 24, HORIZONTAL_ALIGNMENT_CENTER, Color(0.25, 0.12, 0.0))
+		var pill := UiKit.label(card, I18n.t("card.sig_tag"), Rect2(CARD_SIZE.x * 0.5 + 14, 164, 112, 50), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(0.25, 0.12, 0.0))
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1.0, 0.82, 0.3)
 		sb.border_color = Color(0.45, 0.25, 0.0)
@@ -112,14 +112,21 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 		icon.size = Vector2(76, 76)
 		icon.set_skill(id, current_level)
 		card.add_child(icon)
-	var wname := UiKit.label(card, I18n.t(WeaponDB.name_key(weapon)), Rect2(10, 220, w, 34), 26, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(WeaponDB.rarity(weapon)).lightened(0.25))
+	var wname := UiKit.label(card, I18n.t(WeaponDB.name_key(weapon)), Rect2(10, 218, w, 44), 34, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(WeaponDB.rarity(weapon)).lightened(0.25))
 	wname.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.06))
 	wname.add_theme_constant_override("outline_size", 8)
-	UiKit.label(card, card_name(id), Rect2(10, 252, w, 52), 40, HORIZONTAL_ALIGNMENT_CENTER)
-	var level_text := I18n.t("picker.new") if current_level == 0 else I18n.t("picker.level_up", {"from": current_level, "to": current_level + 1})
-	UiKit.label(card, level_text, Rect2(10, 300, w, 40), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 0.92, 0.5))
-	var desc := UiKit.label(card, describe(id, rarity, current_level, weapon), Rect2(26, 348, CARD_SIZE.x - 52, 196), 27, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.95), true)
-	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	# 一張卡只有四行：名字、大大的數字、累積多少（第一次拿寫「新」）
+	if SkillDB.is_signature(id):
+		_signature_face(card, SkillDB.weapon_of(id), current_level, w)
+	else:
+		var v := SkillDB.value_of(id, rarity)
+		var total := float((_values.get(weapon, {}) as Dictionary).get(id, 0.0)) + v
+		InfoKit.big(card, card_name(id), Rect2(10, 264, w, 60), 46)
+		InfoKit.big(card, _value_text(id, v), Rect2(10, 346, w, 100), 76, InfoKit.GREEN)
+		if current_level > 0:
+			InfoKit.big(card, I18n.t("card.total", {"v": _value_text(id, total)}), Rect2(10, 462, w, 56), 42)
+		else:
+			InfoKit.big(card, I18n.t("picker.new"), Rect2(10, 462, w, 56), 42, UiKit.COLOR_YELLOW)
 	# 出場動畫：依序彈出（暫停中也要動，所以用 ALWAYS 的 tween）
 	card.pivot_offset = CARD_SIZE * 0.5
 	card.scale = Vector2(0.6, 0.6)
@@ -139,18 +146,25 @@ static func card_name(id: String) -> String:
 	return I18n.t("card.%s.name" % id)
 
 
-## 卡片說明：把這張卡這個稀有度的數值（和這把武器目前累積的總數）填進說明文字。
-func describe(id: String, rarity: String, current_level: int, weapon := "") -> String:
-	if SkillDB.is_signature(id):
-		var wpn := SkillDB.weapon_of(id)
-		var key := "card.sig.awaken" if current_level + 1 >= SkillDB.SIGNATURE_MAX else "card.sig.desc"
-		return I18n.t(key, {"special": I18n.t(WeaponDB.special_key(wpn))})
-	var value := SkillDB.value_of(id, rarity)
-	var total := float((_values.get(weapon, {}) as Dictionary).get(id, 0.0)) + value
-	var key := "card.%s.desc" % id
-	if id == "spread":
-		key = "card.spread.%s" % String(Balance.config()["weapons"].get(weapon, {}).get("category", "bow"))
-	return I18n.t(key, {"value": _fmt(value), "total": _fmt(total)})
+## 專屬卡：這把武器的特色（圖＋短句）；第三張是覺醒。
+func _signature_face(card: Control, wpn: String, current_level: int, w: float) -> void:
+	var pts := WeaponPoints.icons(wpn)
+	if current_level + 1 >= SkillDB.SIGNATURE_MAX:
+		InfoKit.big(card, I18n.t("card.awaken"), Rect2(10, 264, w, 80), 60, UiKit.COLOR_YELLOW)
+		InfoKit.pic(card, "s:" + wpn, Rect2(w * 0.5 - 30, 350, 80, 80))
+		InfoKit.big(card, I18n.t("weapon.%s.top" % wpn), Rect2(16, 440, w - 12, 60), 42, InfoKit.GREEN)
+		return
+	InfoKit.big(card, I18n.t(SkillDB.name_key(SkillDB.signature_for(wpn))), Rect2(10, 264, w, 60), 44)
+	InfoKit.pic(card, String(pts[1]), Rect2(w * 0.5 - 35, 334, 90, 90))
+	InfoKit.big(card, I18n.t("weapon.%s.p2" % wpn), Rect2(16, 430, w - 12, 56), 42, InfoKit.GREEN)
+	InfoKit.big(card, "★".repeat(current_level + 1) + "☆".repeat(maxi(0, SkillDB.SIGNATURE_MAX - current_level - 1)), Rect2(10, 488, w, 50), 40, UiKit.COLOR_YELLOW)
+
+
+## 卡片的數字：多重攻擊寫「多 1 道」、穿透寫「多穿 1 隻」，其他都是「+32%」。
+static func _value_text(id: String, v: float) -> String:
+	if id == "spread" or id == "pierce":
+		return InfoKit.t("card.%s.short" % id, {"n": _fmt(v)})
+	return "+%s%%" % _fmt(v)
 
 
 static func _fmt(v: float) -> String:

@@ -38,7 +38,8 @@ func _ready() -> void:
 	_message.z_index = 5
 	PlayerData.changed.connect(refresh)
 	AccountService.status_changed.connect(refresh)
-	show_tab("battle")
+	show_tab(GameFlow.lobby_tab if TABS.has(GameFlow.lobby_tab) else "battle")
+	GameFlow.lobby_tab = ""
 	Music.play("lobby")
 	_load_badges()
 	_keep_reconnecting()
