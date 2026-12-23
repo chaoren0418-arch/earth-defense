@@ -131,7 +131,7 @@ func _deal_card(rect: Rect2, o: Dictionary, extra: bool) -> void:
 	var left := int(o["limit"]) - int(o.get("bought", 0))
 	UiKit.label(card, InfoKit.uses_left(left), Rect2(4, 278, 240, 46), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	var gems := String(o["currency"]) == "gems"
-	var price := Art.format_number(int(o["price"]))
+	var price := Art.format_price(int(o["price"]))
 	var b := UiKit.button(card, I18n.t("shop.sold_out"), Rect2(8, 330, 232, 98), 40, "yellow" if gems else "confirm")
 	if left > 0:
 		InfoKit.face(b, [["icon_gem" if gems else "icon_gold", price]], I18n.t("shop.price_gems" if gems else "shop.price_gold", {"price": price}), 42, 58.0)
@@ -170,11 +170,11 @@ func _draw_gacha() -> void:
 	InfoKit.big(card, I18n.t("shop.gacha_get"), Rect2(40, 548, 952, 60), 44, UiKit.COLOR_GOLD)
 	InfoKit.slots(card, [["icon_shard", I18n.t("shop.gacha_shard"), "blue"], ["icon_gold", I18n.t("reward.name_gold"), "blue"], ["item_gear", "%d%%" % pct, "purple"]], Rect2(0, 618, 1032, 200), 44.0, "center", 42)
 	var one := UiKit.button(card, "", Rect2(40, 900, 460, 210), 34, "yellow")
-	InfoKit.face(one, [[["", I18n.t("shop.gacha_one_short")]], [["icon_gem", str(int(g["single"]))]]], I18n.t("shop.gacha_one", {"n": int(g["single"])}), 56, 78.0)
+	InfoKit.face(one, [[["", I18n.t("shop.gacha_one_short")]], [["icon_gem", Art.format_price(int(g["single"]))]]], I18n.t("shop.gacha_one", {"n": int(g["single"])}), 56, 78.0)
 	one.disabled = PlayerData.gems() < int(g["single"]) or not _can()
 	one.pressed.connect(_pull.bind(1))
 	var ten := UiKit.button(card, "", Rect2(532, 900, 460, 210), 34, "confirm")
-	InfoKit.face(ten, [[["", I18n.t("shop.gacha_ten_short")]], [["icon_gem", str(int(g["ten"]))]]], I18n.t("shop.gacha_ten", {"n": int(g["ten"])}), 56, 78.0)
+	InfoKit.face(ten, [[["", I18n.t("shop.gacha_ten_short")]], [["icon_gem", Art.format_price(int(g["ten"]))]]], I18n.t("shop.gacha_ten", {"n": int(g["ten"])}), 56, 78.0)
 	ten.disabled = PlayerData.gems() < int(g["ten"]) or not _can()
 	ten.pressed.connect(_pull.bind(10))
 	InfoKit.tag(card, I18n.t("shop.gacha_off"), Rect2(826, 862, 186, 72), 44)
@@ -214,7 +214,7 @@ func _draw_limited() -> void:
 		var done := bought.has(id)
 		var b := UiKit.button(card, I18n.t("shop.sold_out"), Rect2(560, 298, 440, 112), 46, "yellow")
 		if not done:
-			InfoKit.face(b, [["icon_gem", str(int(p["gems"]))]], I18n.t("shop.price_gems", {"price": int(p["gems"])}), 54, 74.0)
+			InfoKit.face(b, [["icon_gem", Art.format_price(int(p["gems"]))]], I18n.t("shop.price_gems", {"price": int(p["gems"])}), 54, 74.0)
 		b.disabled = done or PlayerData.gems() < int(p["gems"]) or not _can()
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_limited", {"pack": id}), "kill_chest")
@@ -264,7 +264,7 @@ func _draw_exchange() -> void:
 			InfoKit.big(card, qty, Rect2(120, 186, 180, 64), 50, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 		var b := UiKit.button(card, I18n.t("character.owned"), Rect2(20, 334, 296, 98), 42, "primary")
 		if not owned:
-			InfoKit.face(b, [["icon_ticket", str(int(o["tickets"]))]], I18n.t("shop.price_tickets", {"price": int(o["tickets"])}), 50, 66.0)
+			InfoKit.face(b, [["icon_ticket", Art.format_price(int(o["tickets"]))]], I18n.t("shop.price_tickets", {"price": int(o["tickets"])}), 50, 66.0)
 		b.disabled = owned or PlayerData.tickets() < int(o["tickets"]) or not _can()
 		var oid := String(o["id"])
 		b.pressed.connect(func() -> void:

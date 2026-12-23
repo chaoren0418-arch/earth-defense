@@ -518,7 +518,7 @@ func open_energy() -> void:
 		used = int(s2.get("refills", 0))
 	var left := int(r["daily_limit"]) - used
 	var b := UiKit.button(sheet, I18n.t("energy.refill", {"gems": int(r["gems"]), "n": int(r["amount"])}), Rect2(140, 1120, 800, 180), 40, "yellow")
-	InfoKit.face(b, [["icon_gem", str(int(r["gems"]))], ["to", ""], ["icon_energy", "+%d" % int(r["amount"])]], I18n.t("energy.refill", {"gems": int(r["gems"]), "n": int(r["amount"])}), 64, 96.0)
+	InfoKit.face(b, [["icon_gem", Art.format_price(int(r["gems"]))], ["to", ""], ["icon_energy", "+%d" % int(r["amount"])]], I18n.t("energy.refill", {"gems": int(r["gems"]), "n": int(r["amount"])}), 64, 96.0)
 	b.disabled = left <= 0 or PlayerData.gems() < int(r["gems"]) or busy or not AccountService.can_progress()
 	b.pressed.connect(func() -> void:
 		var err: String = await act(func() -> String: return await AccountService.meta("energy_refill"), "coin")

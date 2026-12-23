@@ -198,7 +198,7 @@ func _open_detail(id: String) -> void:
 	if lv < int(pc["level_max"]):
 		var cost := Meta.pet_level_cost(lv)
 		var up := UiKit.button(sheet, "", Rect2(60, 1070, 470, 170), 30, "primary")
-		InfoKit.face(up, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", Art.format_number(cost)]]], I18n.t("pets.level_up", {"cost": Art.format_number(cost)}), 48, 64.0)
+		InfoKit.face(up, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", Art.format_price(cost)]]], I18n.t("pets.level_up", {"cost": Art.format_price(cost)}), 48, 64.0)
 		up.disabled = lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void:
 			await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}))

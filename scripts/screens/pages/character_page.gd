@@ -83,7 +83,7 @@ func refresh() -> void:
 
 ## 升級按鈕：上面「升級」、下面金幣和價格。
 func _cost_face(b: Button, cost: int) -> void:
-	var n := Art.format_number(cost)
+	var n := Art.format_price(cost)
 	InfoKit.face(b, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", n]]], I18n.t("character.upgrade_cost", {"cost": n}), 42, 52.0)
 
 
@@ -178,9 +178,9 @@ func _draw_skins() -> void:
 
 func _price_chip(price: Dictionary) -> Array:
 	if price.has("tickets"):
-		return ["icon_ticket", str(int(price["tickets"]))]
+		return ["icon_ticket", Art.format_price(int(price["tickets"]))]
 	if price.has("gems"):
-		return ["icon_gem", str(int(price["gems"]))]
+		return ["icon_gem", Art.format_price(int(price["gems"]))]
 	return ["", I18n.t("character.free")]
 
 

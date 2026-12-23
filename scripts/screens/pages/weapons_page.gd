@@ -314,12 +314,12 @@ func _open_detail(w: String) -> void:
 		var price := Rules.weapon_upgrade_price(PlayerData.profile, w)
 		var short := int(price["missing"]) > 0  # 碎片不夠：旁邊多一顆用金幣補的按鈕
 		var up := UiKit.button(sheet, "", Rect2(60 if short else 305, 1440, 470, 140), 34, "primary")
-		InfoKit.face(up, [["", I18n.t("lobby.upgrade")], ["icon_shard", str(int(price["shards"]))]], I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), 50, 76.0)
+		InfoKit.face(up, [["", I18n.t("lobby.upgrade")], ["icon_shard", Art.format_price(int(price["shards"]))]], I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), 50, 76.0)
 		up.disabled = lobby.busy or int(price["missing"]) > 0 or not AccountService.can_progress()
 		up.pressed.connect(_on_upgrade.bind(w, false))
 		if short:
 			var gold := UiKit.button(sheet, "", Rect2(550, 1440, 470, 140), 28, "yellow")
-			var gold_text := Art.format_number(int(price["gold"]))
+			var gold_text := Art.format_price(int(price["gold"]))
 			InfoKit.face(gold, [["", I18n.t("lobby.upgrade")], ["icon_gold", gold_text]], I18n.t("lobby.weapon_upgrade_gold", {"gold": gold_text, "n": int(price["missing"])}), 48, 72.0)
 			gold.disabled = lobby.busy or PlayerData.gold() < int(price["gold"]) or not AccountService.can_progress()
 			gold.pressed.connect(_on_upgrade.bind(w, true))
