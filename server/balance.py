@@ -237,7 +237,31 @@ def stage_params(stage: int, difficulty: str = "normal", variant: dict | None = 
         "layout": str(variant.get("layout", layout_id(s))),
         "mechanics": mechs,
         "spacing": float(config()["layouts"]["spacing"]) * merge,
+        "elements": stage_elements(s, str(variant.get("element", ""))),
     }
+
+
+# --- 0.13 屬性（和 scripts/data/balance.gd 一致）---------------------------
+
+def elements() -> list:
+    return config()["elements"]["order"]
+
+
+def norm_element(e: str) -> str:
+    return "water" if e == "ice" else e
+
+
+def weapon_element(wid: str) -> str:
+    return str(config()["weapons"].get(wid, {}).get("element", ""))
+
+
+def element_beats(a: str, b: str) -> bool:
+    return a != "" and b != "" and str(config()["elements"]["beats"].get(norm_element(a), "")) == norm_element(b)
+
+
+def stage_elements(stage: int, fixed: str = "") -> list:
+    order = elements()
+    return [fixed if fixed else str(order[fnv1a32("elem|%d|%d" % (stage, i)) % len(order)]) for i in range(3)]
 
 
 def assign_tracks(cells: int, shares: list) -> list:
@@ -641,6 +665,9 @@ def raid_params(info: dict) -> dict:
         p["boss_art"] = "raid_boss_%s%s" % (bid, "_p2" if int(info.get("phase", 1)) >= 2 else "")
         p["bg_art"] = "raid_bg_" + bid
         p["boss_radius"] = float(c.get("boss_radius", 0.0))
+        for b in c.get("bosses", []):
+            if str(b["id"]) == bid:
+                p["elements"] = stage_elements(level, str(b.get("element", "")))
     return p
 
 

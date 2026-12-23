@@ -64,6 +64,19 @@ def ensure(profile: dict) -> None:
     for k in ("dungeons", "hall", "stage_best", "stage_claims", "shop2"):
         if not isinstance(profile.get(k), dict):
             profile[k] = {}
+    # 0.13：舊裝備補上 seed（決定屬性和隨機增益）
+    for it in gear["bag"]:
+        if "seed" not in it:
+            it["seed"] = gear_seed_for(profile, int(it["uid"]))
+    if not isinstance(profile.get("skills"), dict):
+        profile["skills"] = {}
+    sk = profile["skills"]
+    if not isinstance(sk.get("levels"), dict):
+        sk["levels"] = {}
+    for e in balance.elements():
+        if not isinstance(sk["levels"].get(e), list):
+            sk["levels"][e] = [0, 0, 0, 0, 0, 0]
+    sk.setdefault("active", "")
 
 
 def pick_weighted(weights: dict, rng) -> str:
@@ -395,6 +408,7 @@ def gear_add(profile: dict, slot: str, rarity: str) -> dict:
     ensure(profile)
     g = profile["gear"]
     item = {"uid": int(g["next_id"]), "slot": slot, "rarity": rarity, "level": 1}
+    item["seed"] = gear_seed_for(profile, int(item["uid"]))
     g["next_id"] = int(g["next_id"]) + 1
     g["bag"].append(item)
     if int(g["equipped"].get(slot, 0)) == 0:
@@ -407,6 +421,87 @@ def gear_roll(profile: dict, level: int, rng) -> dict:
     slot = str(slots[rng.randint(0, len(slots) - 1)])
     rarity = pick_weighted(gear_drop_table(level), rng)
     return gear_add(profile, slot, rarity)
+
+
+def gear_seed_for(profile: dict, uid: int) -> int:
+    return balance.fnv1a32("gear|%s|%d" % (str(profile.get("player_id", "")), uid))
+
+
+def gear_element(it: dict) -> str:
+    order = balance.elements()
+    return str(order[int(it.get("seed", 0)) % len(order)])
+
+
+def _snapped(x: float, step: float) -> float:
+    return math.floor(x / step + 0.5) * step
+
+
+def gear_bonuses(it: dict) -> list:
+    """隨機增益：條數＝稀有度（綠 1 … 金 5），同一件不重複；數值隨等級提高（和客戶端一樣）。"""
+    e = cfg("equipment")
+    pool = e["bonus_pool"]
+    keys = list(pool.keys())
+    ri = RARITY_ORDER.index(str(it["rarity"]))
+    tier = float(e["tier_x"][ri])
+    lv_x = 1.0 + float(e["level_x"]) * 0.5 * (int(it.get("level", 1)) - 1)
+    seed = int(it.get("seed", 0))
+    used, out = [], []
+    for k in range(ri + 1):
+        h = balance.fnv1a32("gb|%d|%d" % (seed, k))
+        idx = h % len(keys)
+        while idx in used:
+            idx = (idx + 1) % len(keys)
+        used.append(idx)
+        roll = 0.6 + 0.4 * float((h >> 8) % 1000) / 999.0
+        stat = str(keys[idx])
+        out.append({"stat": stat, "value": _snapped(float(pool[stat]) * tier * roll * lv_x, 0.0001)})
+    return out
+
+
+def gear_salvage_gold(it: dict) -> int:
+    e = cfg("equipment")
+    ri = RARITY_ORDER.index(str(it["rarity"]))
+    spent = sum(gear_level_cost(str(it["rarity"]), lv) for lv in range(1, int(it["level"])))
+    return int(e["salvage_gold"][ri]) + rnd(spent * float(e["salvage_refund"]))
+
+
+def salvage_gear(profile: dict, uids: list) -> dict:
+    ensure(profile)
+    if not uids or len(uids) > 20:
+        return {"error": "bad_request"}
+    g = profile["gear"]
+    items = []
+    for u in uids:
+        it = _gear_find(profile, int(u))
+        if not it or any(x is it for x in items):
+            return {"error": "not_owned"}
+        if int(g["equipped"].get(str(it["slot"]), 0)) == int(it["uid"]):
+            return {"error": "equipped"}
+        items.append(it)
+    gold = 0
+    for it in items:
+        gold += gear_salvage_gold(it)
+        g["bag"] = [x for x in g["bag"] if x is not it]
+    profile["gold"] = int(profile.get("gold", 0)) + gold
+    return {"error": "", "gold": gold, "count": len(items)}
+
+
+def open_gear_box(profile: dict, item_id: str, rng) -> dict:
+    ensure(profile)
+    info = balance.item_info(item_id)
+    if str(info.get("kind", "")) != "gear":
+        return {"error": "bad_item"}
+    bag = profile.get("items", {})
+    if int(bag.get(item_id, 0)) <= 0:
+        return {"error": "no_item"}
+    bag[item_id] = int(bag[item_id]) - 1
+    if int(bag[item_id]) <= 0:
+        del bag[item_id]
+    item = gear_roll(profile, dungeon_level(profile), rng)
+    floor_r = RARITY_ORDER.index(str(info.get("min", "green")))
+    if RARITY_ORDER.index(str(item["rarity"])) < floor_r:
+        item["rarity"] = RARITY_ORDER[floor_r]
+    return {"error": "", "gear": [item]}
 
 
 def _gear_find(profile: dict, uid: int) -> dict:
@@ -480,7 +575,8 @@ def merge_gear(profile: dict, uids: list) -> dict:
 
 def battle_bonus(profile: dict) -> dict:
     ensure(profile)
-    out = {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0}
+    out = {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0,
+           "pet_x": 1.0, "skill_x": 1.0, "cd_x": 1.0, "elem_x": {}, "pet_elem_x": {}, "counter_x": {}, "skill": "", "skill_evolved": False}
     ch = profile["character"]
     st = cfg("character")["stats"]
     out["crit"] += float(st["crit"]["per_level"]) * int(ch.get("crit", 0))
@@ -491,11 +587,19 @@ def battle_bonus(profile: dict) -> dict:
         out[k] += float(v)
     g = profile["gear"]
     stat_of = cfg("equipment")["stat"]
+    gsum = {"elem_x": {}}
     for slot in g["equipped"]:
         it = _gear_find(profile, int(g["equipped"][slot]))
         if not it:
             continue
         out[str(stat_of[str(it["slot"])])] += gear_stat_value(str(it["slot"]), str(it["rarity"]), int(it["level"]))
+        ge = gear_element(it)
+        for bonus in gear_bonuses(it):
+            bs, bv = str(bonus["stat"]), float(bonus["value"])
+            if bs == "elem_x":
+                gsum["elem_x"][ge] = float(gsum["elem_x"].get(ge, 0.0)) + bv
+            else:
+                gsum[bs] = float(gsum.get(bs, 0.0)) + bv
     for pet in battle_pets(profile):
         info = pet_info(pet["id"])
         s = info["stats"]
@@ -507,6 +611,117 @@ def battle_bonus(profile: dict) -> dict:
             out["rate_x"] += float(s["rate"]) + float(s["per_level"]) * (lv - 1)
         elif role == "chest":
             out["chest_x"] += float(s["chest_x"])
+    caps = cfg("equipment")["caps"]
+    for k in ("attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x"):
+        v = float(gsum.get(k, 0.0))
+        if k in caps:
+            v = min(v, float(caps[k]))
+        out[k] = float(out[k]) + v
+    out["cd_x"] = 1.0 - min(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"]))
+    tree = skill_bonus(profile)
+    for e in balance.elements():
+        out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e])
+        out["pet_elem_x"][e] = 1.0 + float(tree["pet"][e])
+        out["counter_x"][e] = float(tree["counter"][e])
+    act = str(profile["skills"].get("active", ""))
+    if act and skill_level(profile, act, 1) > 0:
+        out["skill"] = act
+        out["skill_evolved"] = skill_level(profile, act, 5) > 0
+        out["cd_x"] = max(float(cfg("skills")["cooldown_min_x"]), float(out["cd_x"]) - float(tree["cd"][act]))
+    return out
+
+
+# --- 0.13 指揮官技能樹（和客戶端 Meta 一致）---------------------------------
+
+def skill_points_total(profile: dict) -> int:
+    c = cfg("skills")
+    pr = profile.get("progress", {})
+    return int(pr.get("normal", 0)) // int(c["points_normal"]) + int(pr.get("hard", 0)) // int(c["points_hard"]) + int(pr.get("hell", 0)) // int(c["points_hell"])
+
+
+def skill_points_used(profile: dict) -> int:
+    ensure(profile)
+    return sum(int(v) for e in profile["skills"]["levels"] for v in profile["skills"]["levels"][e])
+
+
+def skill_points_free(profile: dict) -> int:
+    return skill_points_total(profile) - skill_points_used(profile)
+
+
+def skill_level(profile: dict, element: str, idx: int) -> int:
+    lv = profile.get("skills", {}).get("levels", {}).get(element)
+    if not isinstance(lv, list) or idx < 0 or idx >= len(lv):
+        return 0
+    return int(lv[idx])
+
+
+def skill_requires(idx: int) -> list:
+    nodes = cfg("skills")["nodes"]
+    if idx < 0 or idx >= len(nodes):
+        return []
+    return list(nodes[idx].get("requires", [idx - 1] if idx > 0 else []))
+
+
+def skill_learn_check(profile: dict, element: str, idx: int) -> str:
+    ensure(profile)
+    nodes = cfg("skills")["nodes"]
+    if element not in balance.elements() or idx < 0 or idx >= len(nodes):
+        return "bad_request"
+    if skill_level(profile, element, idx) >= int(nodes[idx]["max"]):
+        return "max_level"
+    for r in skill_requires(idx):
+        if skill_level(profile, element, int(r)) <= 0:
+            return "locked"
+    if skill_points_free(profile) <= 0:
+        return "no_points"
+    return ""
+
+
+def learn_skill(profile: dict, element: str, idx: int) -> dict:
+    err = skill_learn_check(profile, element, idx)
+    if err:
+        return {"error": err}
+    lv = profile["skills"]["levels"][element]
+    lv[idx] = int(lv[idx]) + 1
+    if str(cfg("skills")["nodes"][idx]["kind"]) == "active" and str(profile["skills"]["active"]) == "":
+        profile["skills"]["active"] = element
+    return {"error": "", "level": int(lv[idx]), "free": skill_points_free(profile)}
+
+
+def respec_skills(profile: dict) -> dict:
+    ensure(profile)
+    if skill_points_used(profile) <= 0:
+        return {"error": "nothing"}
+    cost = int(cfg("skills")["respec_gems"])
+    if int(profile.get("gems", 0)) < cost:
+        return {"error": "not_enough_gems"}
+    profile["gems"] = int(profile["gems"]) - cost
+    for e in profile["skills"]["levels"]:
+        profile["skills"]["levels"][e] = [0, 0, 0, 0, 0, 0]
+    profile["skills"]["active"] = ""
+    return {"error": "", "free": skill_points_free(profile)}
+
+
+def set_active_skill(profile: dict, element: str) -> dict:
+    ensure(profile)
+    if element and skill_level(profile, element, 1) <= 0:
+        return {"error": "locked"}
+    profile["skills"]["active"] = element
+    return {"error": ""}
+
+
+def skill_bonus(profile: dict) -> dict:
+    nodes = cfg("skills")["nodes"]
+    out = {"weapon": {}, "pet": {}, "counter": {}, "cd": {}}
+    kind_key = {"weapon": "weapon", "pet": "pet", "effect": "counter", "cooldown": "cd"}
+    for e in balance.elements():
+        for k in kind_key.values():
+            out[k][e] = 0.0
+        for i, n in enumerate(nodes):
+            kind = str(n["kind"])
+            if kind in kind_key:
+                key = kind_key[kind]
+                out[key][e] = float(out[key][e]) + float(n["value"]) * skill_level(profile, e, i)
     return out
 
 
@@ -603,6 +818,14 @@ def after_battle(profile: dict, stage: int, difficulty: str, cleared: bool, kill
         if balance.fnv1a32("%s|egg|%d" % (str(profile.get("player_id", "")), n)) % 100 < int(eco["egg"] * 100.0):
             out["items"] = {"egg_common": 1}
             add_items(profile, out["items"])
+    # 0.13：關主關（每 10 關）過關有機會掉裝備箱
+    bd = cfg("equipment")["boss_drop"]
+    if cleared and stage % int(bd["every"]) == 0:
+        n2 = int(profile.get("stats", {}).get("battles", 0))
+        if balance.fnv1a32("%s|gearbox|%d|%d" % (str(profile.get("player_id", "")), stage, n2)) % 100 < int(bd.get(difficulty, 0)):
+            items = out["items"]
+            items["gear_box"] = int(items.get("gear_box", 0)) + 1
+            add_items(profile, {"gear_box": 1})
     if not cleared and now >= 0:
         refund = min(stage_energy_cost(stage, difficulty), int(cfg("energy")["fail_refund"]))
         if refund > 0:
@@ -666,7 +889,7 @@ def dungeon_params(profile: dict, dungeon: str) -> dict:
     c = cfg("dungeons")
     play = c.get("play", {}).get(dungeon, {})
     variant = {"layout": str(c["layout"][dungeon]), "mechanics": list(play.get("mechanics", [])), "cells": int(c["cells"]),
-               "hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0))}
+               "hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0)), "element": str(cfg("elements")["dungeon"].get(dungeon, ""))}
     p = balance.stage_params(dungeon_stage(profile), "normal", variant)
     p["speed"] = float(p["speed"]) * float(play.get("speed_x", 1.0))
     kinds = p["kinds"]
@@ -775,7 +998,10 @@ def hall_reward(tier: str, milestone: int) -> dict:
         if str(t["id"]) == tier:
             ti = k
     x = int(c["reward"]["tier_x"][ti])
-    return {"tickets": int(c["reward"]["tickets"][i]) * x, "gems": int(c["reward"]["gems"][i]) * x, "gold": 0, "items": {}}
+    items = {}
+    if milestone == int(c["reward"].get("gear_box_at", -1)):
+        items[str(c["reward"]["gear_box"][ti])] = 1
+    return {"tickets": int(c["reward"]["tickets"][i]) * x, "gems": int(c["reward"]["gems"][i]) * x, "gold": 0, "items": items}
 
 
 def apply_hall(profile: dict, tier: str, percent: int, week: str) -> dict:
@@ -1034,6 +1260,21 @@ def dispatch(profile: dict, action: str, args: dict, now: int, day: str, rng) ->
         except (TypeError, ValueError):
             return {"error": "bad_request"}
         return merge_gear(profile, uids)
+    if action == "salvage_gear":
+        uids = a.get("uids", [])
+        try:
+            uids = [int(u) for u in uids]
+        except (TypeError, ValueError):
+            return {"error": "bad_request"}
+        return salvage_gear(profile, uids)
+    if action == "open_gear":
+        return open_gear_box(profile, str(a.get("item", "")), rng)
+    if action == "learn_skill":
+        return learn_skill(profile, str(a.get("element", "")), _int("node", -1))
+    if action == "respec_skills":
+        return respec_skills(profile)
+    if action == "active_skill":
+        return set_active_skill(profile, str(a.get("element", "")))
     if action == "stage_chest":
         return claim_stage_chest(profile, _int("stage"), _int("milestone"))
     if action == "hall_claim":

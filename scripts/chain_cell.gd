@@ -76,6 +76,11 @@ var shock_until := 0.0
 var shock_bonus := 0.0
 ## 最後一擊的來源資料（飛彈專長「誘爆」用）。
 var last_source: Dictionary = {}
+## 0.13：這隻怪的屬性（整條長龍同一種）；last_counter＝最後一下是被剋的。
+var element := ""
+var last_counter := false
+## 0.13：技能樹「屬性效果」：{攻擊方屬性: 額外剋制倍率}（整場戰鬥共用）。
+static var counter_bonus: Dictionary = {}
 ## 自己的時鐘（秒），感電計時用。
 var clock := 0.0
 ## 持續傷害（流血、中毒、灼燒）：[{"dps": 每秒傷害, "until": 結束時間, "type": 屬性, "tag": 種類, "src": 來源}]。
@@ -158,7 +163,21 @@ func damage_multiplier(damage_type: String, source: Dictionary = {}) -> float:
 		m *= float(source.get("vs_elite", 1.0))
 	if kind == "chest":
 		m *= float(source.get("vs_chest", 1.0))
+	# 0.13 屬性相剋：攻擊方的屬性剋這隻怪 → 傷害 × counter_x（＋技能樹加成）
+	var ae := String(source.get("elem", ""))
+	if ae == "" and source.has("weapon"):
+		ae = Balance.weapon_element(String(source["weapon"]))
+	if element != "" and Balance.element_beats(ae, element):
+		m *= float(Balance.config()["elements"]["counter_x"]) + float(counter_bonus.get(ae, 0.0))
 	return m
+
+
+## 這一下會不會剋到（傷害數字變色、屬性命中特效用）。
+func is_countered_by(source: Dictionary) -> bool:
+	var ae := String(source.get("elem", ""))
+	if ae == "" and source.has("weapon"):
+		ae = Balance.weapon_element(String(source["weapon"]))
+	return element != "" and Balance.element_beats(ae, element)
 
 
 ## 加上一段持續傷害。同一種 tag 只留一段：新的覆蓋舊的（取較高的每秒傷害、時間重算）。
@@ -211,6 +230,7 @@ func take_damage(amount: float, damage_type: String, source: Dictionary = {}) ->
 	_punch = 1.0
 	_since_hit = 0.0
 	last_source = source
+	last_counter = is_countered_by(source)
 	damaged.emit(self, dealt, bool(source.get("crit", false)))
 	queue_redraw()
 	if hp <= 0:

@@ -45,6 +45,10 @@ var damage_total := 0
 var raid_seconds := 90.0
 ## 0.12.6 討伐巨獸下一次放招式的時間（畫面特效，第十二批 F 的招式圖）。
 var _next_skill := 6.0
+var commander_skill: CommanderSkill
+## 0.13：主動技能打出的傷害（平衡模擬用）。
+var skill_damage_total := 0
+var _elem_fx_budget := 6.0
 
 var numbers: DamageNumbers
 var _camera: Camera2D
@@ -118,6 +122,7 @@ func _ready() -> void:
 		skill_levels[g.weapon_id] = {}
 		skill_values[g.weapon_id] = {}
 	_spawn_pets()
+	_setup_commander_skill()
 	var bg := get_node_or_null("Background")
 	if bg and "biome" in bg:
 		bg.biome = Meta.biome(stage)
@@ -146,6 +151,7 @@ func _ready() -> void:
 	chain.boss_art = String(params.get("boss_art", ""))
 	chain.boss_radius = float(params.get("boss_radius", 0.0))
 	chain.cell_tint = DUNGEON_TINTS.get(String(params.get("dungeon", "")), Color.WHITE)
+	ChainCell.counter_bonus = player.meta.get("counter_x", {})
 	chain.start(params)
 	# 武器等級夠高：開場就自帶 1 級專屬卡（啟用專長加成）
 	for g in gunners:
@@ -280,7 +286,25 @@ func _physics_process(delta: float) -> void:
 		elif not raid.is_empty() and elapsed >= _next_skill:
 			_next_skill = elapsed + float(Balance.raid_config().get("skill_every", 9.0))
 			_raid_skill()
+		if commander_skill:
+			commander_skill.tick(delta)
 	_spark_budget = minf(40.0, _spark_budget + delta * 40.0)
+	_elem_fx_budget = minf(8.0, _elem_fx_budget + delta * 8.0)
+
+
+## 0.13 指揮官主動技能：技能樹解鎖、身上裝的那一招；右下按鈕＋自動開關。
+func _setup_commander_skill() -> void:
+	if String(player.meta.get("skill", "")) == "":
+		return
+	commander_skill = CommanderSkill.new()
+	add_child(commander_skill)
+	commander_skill.setup(self, player.meta)
+	commander_skill.auto = Settings.skill_auto or GameFlow.simulation
+	commander_skill.cast.connect(func(e: String) -> void:
+		if not GameFlow.simulation:
+			# 寒潮的冰浪是淺藍色，招式名稱用白字才看得清楚
+			hud.show_banner(I18n.t("cskill.%s.name" % e), Color(1, 1, 0.98) if e == "water" else CommanderSkill.color_of(e)))
+	hud.set_commander_skill(commander_skill)
 
 
 ## 討伐巨獸放招式：橫幅、震動、招式圖（火雨、冰潮、刀羽風暴、雷鼓震、地裂）。純演出，傷害規則不變。
@@ -355,6 +379,8 @@ func _on_resume() -> void:
 
 func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
 	damage_total += cell.last_effective
+	if String(cell.last_source.get("weapon", "")) == "skill":
+		skill_damage_total += cell.last_effective
 	numbers.add(cell.position, amount, crit, cell.get_instance_id())
 	if _spark_budget >= 1.0:
 		_spark_budget -= 1.0
@@ -363,10 +389,23 @@ func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
 		fx.color = Color(1.0, 0.85, 0.3) if crit else WeaponDB.info(player.weapon_id)["color"]
 		effects.add_child.call_deferred(fx)
 	Sfx.play("hit_crit" if crit else "hit", -14.0, 0.15)
+	# 0.13：剋到屬性時冒出那個屬性的命中特效（有上限，避免滿畫面）
+	if cell.last_counter and _elem_fx_budget >= 1.0:
+		_elem_fx_budget -= 1.0
+		var ae := String(cell.last_source.get("elem", Balance.weapon_element(String(cell.last_source.get("weapon", "")))))
+		var hf := SheetFx.spawn(effects, "hit_" + ae, cell.position, 150.0, 0.3)
+		if hf:
+			hf.z_index = 3
 
 
 func _on_cell_died(cell: ChainCell) -> void:
 	_refresh_hud()
+	# 0.13：怪物消失時播自己屬性的消失特效
+	if cell.element != "" and _elem_fx_budget >= 1.0:
+		_elem_fx_budget -= 1.0
+		var df := SheetFx.spawn(effects, "death_" + cell.element, cell.global_position, cell.radius * 3.4, 0.45)
+		if df:
+			df.z_index = 3
 	var fx := Explosion.new()
 	fx.position = cell.global_position
 	fx.debris = 8

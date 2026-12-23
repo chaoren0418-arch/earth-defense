@@ -161,6 +161,16 @@ func speed_button() -> Button:
 
 ## 每日挑戰：標題換成「每日挑戰」。
 ## 0.12.6：副本的標題寫副本名稱（原本寫成「第 N 關」）。
+## 0.13：指揮官技能按鈕（右下）。
+func set_commander_skill(skill: CommanderSkill) -> void:
+	var b := SkillButton.new()
+	b.skill = skill
+	b.position = Vector2(890, 1652)
+	b.size = Vector2(168, 168)
+	b.pressed_skill.connect(func() -> void: skill.try_cast())
+	(get_child(0) as Control).add_child(b)
+
+
 func set_mode_title(text: String) -> void:
 	_stage_label.text = text
 	_diff_label.visible = false

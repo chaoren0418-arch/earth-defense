@@ -74,7 +74,15 @@ func damage_type() -> String:
 func base_damage() -> float:
 	if player == null:
 		return 1.0
-	return player.skill_base * power * float(_stats.get("damage", 2.0)) * PET_SCALE
+	# 0.13：寵物傷害吃技能樹（該屬性寵物增傷）和裝備（寵物傷害）
+	var e := Balance.norm_element(String(_info.get("element", "earth")))
+	var x := float(player.meta.get("pet_x", 1.0)) * float(player.meta.get("pet_elem_x", {}).get(e, 1.0))
+	return player.skill_base * power * float(_stats.get("damage", 2.0)) * PET_SCALE * x
+
+
+## 0.13：寵物攻擊的來源資料（帶屬性，讓相剋生效）。
+func src() -> Dictionary:
+	return {"weapon": "pet", "elem": Balance.norm_element(String(_info.get("element", "earth")))}
 
 
 func _physics_process(delta: float) -> void:
@@ -117,14 +125,14 @@ func _act() -> void:
 		"burn":
 			var r := float(_stats["radius"])
 			for c in chain.cells_near(target.position, r):
-				c.add_dot("burn", player.skill_base * power * float(_stats["dps"]) * PET_SCALE * 3.0, float(_stats["time"]), "explosive", {"weapon": "pet"})
+				c.add_dot("burn", player.skill_base * power * float(_stats["dps"]) * PET_SCALE * 3.0, float(_stats["time"]), "explosive", src())
 			_pet_fx(target.position)
 		"knock":
-			target.take_damage(base_damage(), damage_type(), {"weapon": "pet"})
+			target.take_damage(base_damage(), damage_type(), src())
 			chain.knock_back(target.track, float(_stats["px"]))
 			_pet_fx(target.position)
 		"stun":
-			target.take_damage(base_damage(), damage_type(), {"weapon": "pet"})
+			target.take_damage(base_damage(), damage_type(), src())
 			chain.freeze(target.track, float(_stats["time"]))
 			_pet_fx(target.position)
 		"chain":
@@ -142,7 +150,7 @@ func _act() -> void:
 			var pts := PackedVector2Array([position + Vector2(0, -40)])
 			for k in hit.size():
 				pts.append(hit[k].position)
-				hit[k].take_damage(base_damage() * pow(0.85, k), "energy", {"weapon": "pet"})
+				hit[k].take_damage(base_damage() * pow(0.85, k), "energy", src())
 				_pet_fx(hit[k].position)
 			_zap(pts)
 		"pierce", "beam":
@@ -183,7 +191,7 @@ func _on_splash(shell: MortarShell) -> void:
 	if chain == null:
 		return
 	for c in chain.cells_near(shell.position, float(_stats["radius"])):
-		c.take_damage(base_damage(), "explosive", {"weapon": "pet"})
+		c.take_damage(base_damage(), "explosive", src())
 	_pet_fx(shell.position)
 
 

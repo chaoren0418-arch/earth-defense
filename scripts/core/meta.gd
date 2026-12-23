@@ -77,6 +77,20 @@ static func ensure(profile: Dictionary) -> void:
 	for k in ["dungeons", "hall", "stage_best", "stage_claims", "shop2"]:
 		if typeof(profile.get(k)) != TYPE_DICTIONARY:
 			profile[k] = {}
+	# 0.13：舊裝備補上 seed（決定屬性和隨機增益）
+	for it in gear["bag"]:
+		if not it.has("seed"):
+			it["seed"] = gear_seed_for(profile, int(it["uid"]))
+	if typeof(profile.get("skills")) != TYPE_DICTIONARY:
+		profile["skills"] = {}
+	var sk: Dictionary = profile["skills"]
+	if typeof(sk.get("levels")) != TYPE_DICTIONARY:
+		sk["levels"] = {}
+	for e in Balance.elements():
+		if typeof(sk["levels"].get(e)) != TYPE_ARRAY:
+			sk["levels"][e] = [0, 0, 0, 0, 0, 0]
+	if not sk.has("active"):
+		sk["active"] = ""
 
 
 static func pick_weighted(weights: Dictionary, rng) -> String:
@@ -438,6 +452,7 @@ static func gear_add(profile: Dictionary, slot: String, rarity: String) -> Dicti
 	ensure(profile)
 	var g: Dictionary = profile["gear"]
 	var item := {"uid": int(g["next_id"]), "slot": slot, "rarity": rarity, "level": 1}
+	item["seed"] = gear_seed_for(profile, int(item["uid"]))
 	g["next_id"] = int(g["next_id"]) + 1
 	g["bag"].append(item)
 	# 那個部位還沒穿就直接穿上
@@ -451,6 +466,89 @@ static func gear_roll(profile: Dictionary, level: int, rng) -> Dictionary:
 	var slot := String(slots[rng.randi_range(0, slots.size() - 1)])
 	var rarity := pick_weighted(gear_drop_table(level), rng)
 	return gear_add(profile, slot, rarity)
+
+
+## 0.13：裝備的 seed（屬性、隨機增益都由它決定；兩端算法相同，不用存增益本身）。
+static func gear_seed_for(profile: Dictionary, uid: int) -> int:
+	return Balance.fnv1a32("gear|%s|%d" % [String(profile.get("player_id", "")), uid])
+
+
+static func gear_element(it: Dictionary) -> String:
+	var order := Balance.elements()
+	return String(order[int(it.get("seed", 0)) % order.size()])
+
+
+## 隨機增益：條數＝稀有度（綠 1 … 金 5），同一件不重複；數值隨等級提高（每級 +5%）。
+static func gear_bonuses(it: Dictionary) -> Array:
+	var e: Dictionary = cfg("equipment")
+	var pool: Dictionary = e["bonus_pool"]
+	var keys := pool.keys()
+	var ri := RARITY_ORDER.find(String(it["rarity"]))
+	var tier := float(e["tier_x"][ri])
+	var lv_x := 1.0 + float(e["level_x"]) * 0.5 * (int(it.get("level", 1)) - 1)
+	var seed := int(it.get("seed", 0))
+	var used: Array = []
+	var out: Array = []
+	for k in ri + 1:
+		var h := Balance.fnv1a32("gb|%d|%d" % [seed, k])
+		var idx := h % keys.size()
+		while used.has(idx):
+			idx = (idx + 1) % keys.size()
+		used.append(idx)
+		var roll := 0.6 + 0.4 * float((h >> 8) % 1000) / 999.0
+		var stat := String(keys[idx])
+		out.append({"stat": stat, "value": snappedf(float(pool[stat]) * tier * roll * lv_x, 0.0001)})
+	return out
+
+
+## 分解：給金幣（稀有度底價＋已花升級金幣的一半）。穿著的不能分解。
+static func gear_salvage_gold(it: Dictionary) -> int:
+	var e: Dictionary = cfg("equipment")
+	var ri := RARITY_ORDER.find(String(it["rarity"]))
+	var spent := 0
+	for lv in range(1, int(it["level"])):
+		spent += gear_level_cost(String(it["rarity"]), lv)
+	return int(e["salvage_gold"][ri]) + rnd(spent * float(e["salvage_refund"]))
+
+
+static func salvage_gear(profile: Dictionary, uids: Array) -> Dictionary:
+	ensure(profile)
+	if uids.is_empty() or uids.size() > 20:
+		return {"error": "bad_request"}
+	var g: Dictionary = profile["gear"]
+	var items: Array = []
+	for u in uids:
+		var it := _gear_find(profile, int(u))
+		if it.is_empty() or items.has(it):
+			return {"error": "not_owned"}
+		if int(g["equipped"].get(String(it["slot"]), 0)) == int(it["uid"]):
+			return {"error": "equipped"}
+		items.append(it)
+	var gold := 0
+	for it in items:
+		gold += gear_salvage_gold(it)
+		g["bag"].erase(it)
+	profile["gold"] = int(profile.get("gold", 0)) + gold
+	return {"error": "", "gold": gold, "count": items.size()}
+
+
+## 開裝備箱：依目前副本等級的掉落表抽一件；gear_box_epic 至少紅色。
+static func open_gear_box(profile: Dictionary, item_id: String, rng) -> Dictionary:
+	ensure(profile)
+	var info := Balance.item_info(item_id)
+	if String(info.get("kind", "")) != "gear":
+		return {"error": "bad_item"}
+	var bag: Dictionary = profile.get("items", {})
+	if int(bag.get(item_id, 0)) <= 0:
+		return {"error": "no_item"}
+	bag[item_id] = int(bag[item_id]) - 1
+	if int(bag[item_id]) <= 0:
+		bag.erase(item_id)
+	var item := gear_roll(profile, dungeon_level(profile), rng)
+	var floor_r := RARITY_ORDER.find(String(info.get("min", "green")))
+	if RARITY_ORDER.find(String(item["rarity"])) < floor_r:
+		item["rarity"] = RARITY_ORDER[floor_r]
+	return {"error": "", "gear": [item]}
 
 
 static func _gear_find(profile: Dictionary, uid: int) -> Dictionary:
@@ -526,7 +624,8 @@ static func merge_gear(profile: Dictionary, uids: Array) -> Dictionary:
 ## 開場時給 Player 的加成（指揮官能力、造型、裝備、寵物的被動）。
 static func battle_bonus(profile: Dictionary) -> Dictionary:
 	ensure(profile)
-	var out := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0}
+	var out := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0,
+		"pet_x": 1.0, "skill_x": 1.0, "cd_x": 1.0, "elem_x": {}, "pet_elem_x": {}, "counter_x": {}, "skill": "", "skill_evolved": false}
 	var ch: Dictionary = profile["character"]
 	var st: Dictionary = cfg("character")["stats"]
 	out["crit"] = float(out["crit"]) + float(st["crit"]["per_level"]) * int(ch.get("crit", 0))
@@ -541,12 +640,21 @@ static func battle_bonus(profile: Dictionary) -> Dictionary:
 		out[k] = float(out[k]) + float(skin_bonus[k])
 	var g: Dictionary = profile["gear"]
 	var stat_of: Dictionary = cfg("equipment")["stat"]
+	var gsum := {"elem_x": {}}
 	for slot in g["equipped"]:
 		var it := _gear_find(profile, int(g["equipped"][slot]))
 		if it.is_empty():
 			continue
 		var k := String(stat_of[String(it["slot"])])
 		out[k] = float(out[k]) + gear_stat_value(String(it["slot"]), String(it["rarity"]), int(it["level"]))
+		var ge := gear_element(it)
+		for bonus in gear_bonuses(it):
+			var bs := String(bonus["stat"])
+			var bv := float(bonus["value"])
+			if bs == "elem_x":
+				gsum["elem_x"][ge] = float(gsum["elem_x"].get(ge, 0.0)) + bv
+			else:
+				gsum[bs] = float(gsum.get(bs, 0.0)) + bv
 	# 寵物被動（霹靂貓的暴擊、雲朵羊的射速、尋寶犬的寶箱傷害）
 	for pet in battle_pets(profile):
 		var info := pet_info(String(pet["id"]))
@@ -559,6 +667,127 @@ static func battle_bonus(profile: Dictionary) -> Dictionary:
 				out["rate_x"] = float(out["rate_x"]) + float(s["rate"]) + float(s["per_level"]) * (lv - 1)
 			"chest":
 				out["chest_x"] = float(out["chest_x"]) + float(s["chest_x"])
+	# 0.13：裝備的隨機增益（加總有上限）
+	var caps: Dictionary = cfg("equipment")["caps"]
+	for k in ["attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x"]:
+		var v := float(gsum.get(k, 0.0))
+		if caps.has(k):
+			v = minf(v, float(caps[k]))
+		out[k] = float(out[k]) + v
+	out["cd_x"] = 1.0 - minf(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"]))
+	# 0.13：技能樹
+	var tree := skill_bonus(profile)
+	for e in Balance.elements():
+		out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e])
+		out["pet_elem_x"][e] = 1.0 + float(tree["pet"][e])
+		out["counter_x"][e] = float(tree["counter"][e])
+	var act := String(profile["skills"].get("active", ""))
+	if act != "" and skill_level(profile, act, 1) > 0:
+		out["skill"] = act
+		out["skill_evolved"] = skill_level(profile, act, 5) > 0
+		out["cd_x"] = maxf(float(cfg("skills")["cooldown_min_x"]), float(out["cd_x"]) - float(tree["cd"][act]))
+	return out
+
+
+# --- 0.13 指揮官技能樹 -----------------------------------------------------
+
+static func skill_points_total(profile: Dictionary) -> int:
+	var c: Dictionary = cfg("skills")
+	var pr: Dictionary = profile.get("progress", {})
+	return int(pr.get("normal", 0)) / int(c["points_normal"]) + int(pr.get("hard", 0)) / int(c["points_hard"]) + int(pr.get("hell", 0)) / int(c["points_hell"])
+
+
+static func skill_points_used(profile: Dictionary) -> int:
+	ensure(profile)
+	var n := 0
+	for e in profile["skills"]["levels"]:
+		for v in profile["skills"]["levels"][e]:
+			n += int(v)
+	return n
+
+
+static func skill_points_free(profile: Dictionary) -> int:
+	return skill_points_total(profile) - skill_points_used(profile)
+
+
+static func skill_level(profile: Dictionary, element: String, idx: int) -> int:
+	var lv = profile.get("skills", {}).get("levels", {}).get(element)
+	if typeof(lv) != TYPE_ARRAY or idx < 0 or idx >= (lv as Array).size():
+		return 0
+	return int(lv[idx])
+
+
+## 這一格要先點亮哪幾格（內圈）。
+static func skill_requires(idx: int) -> Array:
+	var nodes: Array = cfg("skills")["nodes"]
+	if idx < 0 or idx >= nodes.size():
+		return []
+	return nodes[idx].get("requires", [idx - 1] if idx > 0 else [])
+
+
+## 能不能點這一格：內圈（前一格）至少 1 級、還沒滿、有點數。回傳錯誤碼，空字串＝可以。
+static func skill_learn_check(profile: Dictionary, element: String, idx: int) -> String:
+	ensure(profile)
+	var nodes: Array = cfg("skills")["nodes"]
+	if not Balance.elements().has(element) or idx < 0 or idx >= nodes.size():
+		return "bad_request"
+	if skill_level(profile, element, idx) >= int(nodes[idx]["max"]):
+		return "max_level"
+	for r in skill_requires(idx):
+		if skill_level(profile, element, int(r)) <= 0:
+			return "locked"
+	if skill_points_free(profile) <= 0:
+		return "no_points"
+	return ""
+
+
+static func learn_skill(profile: Dictionary, element: String, idx: int) -> Dictionary:
+	var err := skill_learn_check(profile, element, idx)
+	if err != "":
+		return {"error": err}
+	var lv: Array = profile["skills"]["levels"][element]
+	lv[idx] = int(lv[idx]) + 1
+	# 第一次解鎖主動技能、身上還沒裝：直接裝上
+	if String(cfg("skills")["nodes"][idx]["kind"]) == "active" and String(profile["skills"]["active"]) == "":
+		profile["skills"]["active"] = element
+	return {"error": "", "level": int(lv[idx]), "free": skill_points_free(profile)}
+
+
+static func respec_skills(profile: Dictionary) -> Dictionary:
+	ensure(profile)
+	if skill_points_used(profile) <= 0:
+		return {"error": "nothing"}
+	var cost := int(cfg("skills")["respec_gems"])
+	if int(profile.get("gems", 0)) < cost:
+		return {"error": "not_enough_gems"}
+	profile["gems"] = int(profile["gems"]) - cost
+	for e in profile["skills"]["levels"]:
+		profile["skills"]["levels"][e] = [0, 0, 0, 0, 0, 0]
+	profile["skills"]["active"] = ""
+	return {"error": "", "free": skill_points_free(profile)}
+
+
+static func set_active_skill(profile: Dictionary, element: String) -> Dictionary:
+	ensure(profile)
+	if element != "" and skill_level(profile, element, 1) <= 0:
+		return {"error": "locked"}
+	profile["skills"]["active"] = element
+	return {"error": ""}
+
+
+## 技能樹的被動加成：{weapon: {屬性: +x}, pet, counter, cd}。
+static func skill_bonus(profile: Dictionary) -> Dictionary:
+	var nodes: Array = cfg("skills")["nodes"]
+	var out := {"weapon": {}, "pet": {}, "counter": {}, "cd": {}}
+	var kind_key := {"weapon": "weapon", "pet": "pet", "effect": "counter", "cooldown": "cd"}
+	for e in Balance.elements():
+		for k in kind_key.values():
+			out[k][e] = 0.0
+		for i in nodes.size():
+			var kind := String(nodes[i]["kind"])
+			if kind_key.has(kind):
+				var key := String(kind_key[kind])
+				out[key][e] = float(out[key][e]) + float(nodes[i]["value"]) * skill_level(profile, e, i)
 	return out
 
 
@@ -659,6 +888,14 @@ static func after_battle(profile: Dictionary, stage: int, difficulty: String, cl
 		if Balance.fnv1a32("%s|egg|%d" % [String(profile.get("player_id", "")), n]) % 100 < int(float(eco["egg"]) * 100.0):
 			out["items"] = {"egg_common": 1}
 			Rules.add_items(profile, out["items"])
+	# 0.13：關主關（每 10 關）過關有機會掉裝備箱
+	var bd: Dictionary = cfg("equipment")["boss_drop"]
+	if cleared and stage % int(bd["every"]) == 0:
+		var n2 := int(profile.get("stats", {}).get("battles", 0))
+		if Balance.fnv1a32("%s|gearbox|%d|%d" % [String(profile.get("player_id", "")), stage, n2]) % 100 < int(bd.get(difficulty, 0)):
+			var items: Dictionary = out["items"]
+			items["gear_box"] = int(items.get("gear_box", 0)) + 1
+			Rules.add_items(profile, {"gear_box": 1})
 	if not cleared and now >= 0:
 		var refund := mini(stage_energy_cost(stage, difficulty), int(cfg("energy")["fail_refund"]))
 		if refund > 0:
@@ -726,7 +963,7 @@ static func dungeon_params(profile: Dictionary, dungeon: String) -> Dictionary:
 	var c: Dictionary = cfg("dungeons")
 	var play: Dictionary = c.get("play", {}).get(dungeon, {})
 	var variant := {"layout": String(c["layout"][dungeon]), "mechanics": Array(play.get("mechanics", [])).duplicate(), "cells": int(c["cells"]),
-		"hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0))}
+		"hp_x": float(c["hp_x"]) * float(play.get("hp_x", 1.0)), "element": String(cfg("elements")["dungeon"].get(dungeon, ""))}
 	var p := Balance.stage_params(dungeon_stage(profile), "normal", variant)
 	p["speed"] = float(p["speed"]) * float(play.get("speed_x", 1.0))
 	var kinds: Array = p["kinds"]
@@ -840,7 +1077,10 @@ static func hall_reward(tier: String, milestone: int) -> Dictionary:
 	if i < 0:
 		return {}
 	var x := int(c["reward"]["tier_x"][ti])
-	return {"tickets": int(c["reward"]["tickets"][i]) * x, "gems": int(c["reward"]["gems"][i]) * x, "gold": 0, "items": {}}
+	var items := {}
+	if milestone == int(c["reward"].get("gear_box_at", -1)):
+		items[String(c["reward"]["gear_box"][ti])] = 1
+	return {"tickets": int(c["reward"]["tickets"][i]) * x, "gems": int(c["reward"]["gems"][i]) * x, "gold": 0, "items": items}
 
 
 static func apply_hall(profile: Dictionary, tier: String, percent: int, week: String) -> Dictionary:
@@ -1114,6 +1354,16 @@ static func dispatch(profile: Dictionary, action: String, args: Dictionary, now:
 			return equip_gear(profile, int(args.get("uid", 0)))
 		"merge_gear":
 			return merge_gear(profile, args.get("uids", []))
+		"salvage_gear":
+			return salvage_gear(profile, args.get("uids", []))
+		"open_gear":
+			return open_gear_box(profile, String(args.get("item", "")), rng)
+		"learn_skill":
+			return learn_skill(profile, String(args.get("element", "")), int(args.get("node", -1)))
+		"respec_skills":
+			return respec_skills(profile)
+		"active_skill":
+			return set_active_skill(profile, String(args.get("element", "")))
 		"stage_chest":
 			return claim_stage_chest(profile, int(args.get("stage", 0)), int(args.get("milestone", 0)))
 		"hall_claim":

@@ -136,8 +136,12 @@ def view(profile: dict, day: str, online: bool) -> dict:
 
 def _ach_reward(a: dict, tier: int) -> dict:
     r = {"gems": int(a["gems"][tier])}
+    items = {str(k): int(v) for k, v in a.get("items_each", {}).items()}
     if tier == len(a["goals"]) - 1 and a.get("items_last"):
-        r["items"] = dict(a["items_last"])
+        for k, v in a["items_last"].items():
+            items[str(k)] = items.get(str(k), 0) + int(v)
+    if items:
+        r["items"] = items
     return r
 
 

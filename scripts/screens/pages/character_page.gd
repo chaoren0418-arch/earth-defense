@@ -11,6 +11,7 @@ var _stat_rows: Dictionary = {}
 var _tabs: Dictionary = {}
 var _body: Control
 var _bag_page := 0
+var _confirm_uid := 0
 
 
 func build() -> void:
@@ -30,7 +31,7 @@ func build() -> void:
 		b.pressed.connect(_on_stat.bind(stat))
 		_stat_rows[stat] = [name_l, val_l, b]
 		y += 156.0
-	_tabs = sub_tabs(["skins", "gear", "bag"], 590, _on_tab, "character.tab_")
+	_tabs = sub_tabs(["skins", "skills", "gear", "bag"], 590, _on_tab, "character.tab_")
 	_body = Control.new()
 	_body.position = Vector2(0, 690)
 	_body.size = Vector2(1080, 870)
@@ -72,6 +73,8 @@ func refresh() -> void:
 	match tab:
 		"skins":
 			_draw_skins()
+		"skills":
+			_draw_skills()
 		"gear":
 			_draw_gear()
 		"bag":
@@ -199,37 +202,67 @@ func _draw_gear() -> void:
 		var box := UiKit.rarity_box(_body, rect, String(it.get("rarity", "green")) if not it.is_empty() else "green")
 		box.modulate = Color.WHITE if not it.is_empty() else Color(1, 1, 1, 0.4)
 		UiKit.icon(box, _gear_icon(slot, String(it.get("rarity", "")) if not it.is_empty() else ""), Rect2(74, 10, 100, 100), Color(0.7, 0.75, 0.85))
-		UiKit.label(box, I18n.t("equip." + slot), Rect2(8, 110, 232, 36), 24, HORIZONTAL_ALIGNMENT_CENTER)
-		UiKit.label(box, _gear_line(it) if not it.is_empty() else I18n.t("gear.empty"), Rect2(8, 146, 232, 48), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
+		if not it.is_empty():
+			UiKit.icon(box, "elem_" + Meta.gear_element(it), Rect2(176, 8, 52, 52), Color.WHITE)
+		UiKit.label(box, GearText.name_of(it) if not it.is_empty() else I18n.t("equip." + slot), Rect2(8, 108, 232, 40), 28, HORIZONTAL_ALIGNMENT_CENTER)
+		if not it.is_empty():
+			var st := String(Balance.config()["equipment"]["stat"][slot])
+			var mv := Meta.gear_stat_value(slot, String(it["rarity"]), int(it["level"]))
+			gear_chip(box, Rect2(10, 148, 228, 46), GearText.stat_icon(st, it), GearText.chip_text(st, mv, it), UiKit.COLOR_YELLOW, 24)
 	# 背包裡的裝備（每頁 6 件）
 	var bag: Array = (g["bag"] as Array).duplicate()
 	bag.sort_custom(func(a, b): return Balance.rarity_index(String(a["rarity"])) > Balance.rarity_index(String(b["rarity"])) or (a["rarity"] == b["rarity"] and int(a["level"]) > int(b["level"])))
 	if bag.is_empty():
 		UiKit.label(_body, I18n.t("gear.none"), Rect2(40, 260, 1000, 120), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
 		return
-	var per := 5
+	var per := 3
 	var pages := int(ceil(bag.size() / float(per)))
 	_bag_page = clampi(_bag_page, 0, pages - 1)
-	var y := 220.0
+	var y := 214.0
 	for k in range(_bag_page * per, mini(bag.size(), _bag_page * per + per)):
 		var it: Dictionary = bag[k]
-		var row := UiKit.panel(_body, Rect2(24, y, 1032, 100))
+		var row := UiKit.panel(_body, Rect2(24, y, 1032, 176))
 		var worn := int(g["equipped"].get(String(it["slot"]), 0)) == int(it["uid"])
 		# 0.12.5：Muse 第十批的裝備圖依稀有度各一張（equip_<部位>_<稀有度>）
-		UiKit.icon(row, _gear_icon(String(it["slot"]), String(it["rarity"])), Rect2(12, 10, 80, 80), Color(0.7, 0.75, 0.85))
-		UiKit.label(row, I18n.t("rarity." + String(it["rarity"])) + " " + I18n.t("equip." + String(it["slot"])) + "  Lv " + str(int(it["level"])),
-			Rect2(104, 4, 440, 50), 28, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
-		UiKit.label(row, _gear_line(it), Rect2(104, 52, 440, 40), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
+		UiKit.icon(row, _gear_icon(String(it["slot"]), String(it["rarity"])), Rect2(12, 40, 104, 104), Color(0.7, 0.75, 0.85))
+		UiKit.icon(row, "elem_" + Meta.gear_element(it), Rect2(74, 28, 48, 48), Color.WHITE)
+		UiKit.label(row, I18n.t("gear.row_title", {"name": GearText.name_of(it), "n": int(it["level"])}),
+			Rect2(124, 6, 350, 58), 30, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
+		# 0.13（REN：能用圖就用圖）：主屬性（黃框）＋隨機增益（條數＝稀有度），每條是「圖示＋數字」的小標籤，一排 3 個
+		var chips: Array = []
+		var st := String(Balance.config()["equipment"]["stat"][String(it["slot"])])
+		chips.append([GearText.stat_icon(st, it), GearText.chip_text(st, Meta.gear_stat_value(String(it["slot"]), String(it["rarity"]), int(it["level"])), it), UiKit.COLOR_YELLOW])
+		for bonus in Meta.gear_bonuses(it):
+			chips.append([GearText.stat_icon(String(bonus["stat"]), it), GearText.chip_text(String(bonus["stat"]), float(bonus["value"]), it), Color(0.55, 0.85, 1.0)])
+		# 標籤：圖示＋兩到四個字＋數字，一排 3 個、最多兩排（主屬性黃框在第一個）
+		for ci in chips.size():
+			var c: Array = chips[ci]
+			gear_chip(row, Rect2(124 + (ci % 3) * 300, 66 + (ci / 3) * 54, 292, 48), String(c[0]), String(c[1]), c[2], 26)
 		var uid := int(it["uid"])
-		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(550, 12, 200, 76), 26, "selected" if worn else "confirm")
+		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(480, 8, 110, 56), 28, "selected" if worn else "confirm")
 		wear.disabled = worn or lobby.busy
 		wear.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_click"))
 		var maxed := int(it["level"]) >= Meta.gear_level_max(String(it["rarity"]))
 		var cost := Meta.gear_level_cost(String(it["rarity"]), int(it["level"]))
-		var up := UiKit.button(row, I18n.t("lobby.upgrade_max") if maxed else I18n.t("character.upgrade_cost", {"cost": Art.format_number(cost)}), Rect2(760, 12, 256, 76), 24, "primary")
+		var up := UiKit.button(row, I18n.t("lobby.upgrade_max") if maxed else "", Rect2(598, 8, 230, 56), 28, "primary")
+		if not maxed:
+			_cost_content(up, I18n.t("gear.level_up"), cost)
 		up.disabled = maxed or lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid})))
-		y += 108.0
+		# 0.13 分解：按一下變「確定分解」，再按一次才分解（穿著的不能分解）
+		var confirming := _confirm_uid == uid
+		var sv := UiKit.button(row, "" if confirming else I18n.t("gear.salvage"), Rect2(836, 8, 180, 56), 28, "danger" if confirming else "secondary")
+		if confirming:
+			_cost_content(sv, I18n.t("gear.salvage_confirm"), Meta.gear_salvage_gold(it), true)
+		sv.disabled = worn or lobby.busy or not AccountService.can_progress()
+		sv.pressed.connect(func() -> void:
+			if _confirm_uid != uid:
+				_confirm_uid = uid
+				refresh()
+				return
+			_confirm_uid = 0
+			await lobby.act(func() -> String: return await AccountService.meta("salvage_gear", {"uids": [uid]})))
+		y += 182.0
 	# 合成：同部位同稀有度 3 件 → 高一階
 	var groups := {}
 	for it in bag:
@@ -258,6 +291,32 @@ func _draw_gear() -> void:
 		refresh())
 
 
+## 0.13：圖示＋數字的小標籤（裝備主屬性、隨機增益）。
+static func gear_chip(parent: Control, rect: Rect2, icon_id: String, text: String, border: Color, font := 30) -> Panel:
+	var chip := Panel.new()
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.04, 0.05, 0.12, 0.85)
+	sb.border_color = border
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(int(rect.size.y * 0.5))
+	chip.add_theme_stylebox_override("panel", sb)
+	parent.add_child(chip)
+	UiKit.place(chip, parent, rect)
+	var h := rect.size.y
+	UiKit.icon(chip, icon_id, Rect2(6, 4, h - 8, h - 8), border)
+	UiKit.label(chip, text, Rect2(h, 0, rect.size.x - h - 8, h), font, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	return chip
+
+
+## 按鈕裡放「字＋金幣圖示＋數字」（升級花費、分解拿回的金幣）。
+func _cost_content(b: Button, word: String, gold: int, plus := false) -> void:
+	var w := b.size.x
+	UiKit.label(b, word, Rect2(4, 0, w * 0.36, b.size.y), 24, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.icon(b, "icon_gold", Rect2(w * 0.36 + 6, b.size.y * 0.5 - 18, 36, 36), UiKit.COLOR_GOLD)
+	UiKit.label(b, ("+" if plus else "") + Art.format_number(gold), Rect2(w * 0.36 + 44, 0, w * 0.64 - 50, b.size.y), 28, HORIZONTAL_ALIGNMENT_LEFT)
+
+
 func _gear_line(it: Dictionary) -> String:
 	var stat := String(Balance.config()["equipment"]["stat"][String(it["slot"])])
 	var v := Meta.gear_stat_value(String(it["slot"]), String(it["rarity"]), int(it["level"]))
@@ -281,9 +340,13 @@ func _draw_bag() -> void:
 		UiKit.label(row, I18n.t("item.%s.name" % id) + "  ×" + str(int(items[item])), Rect2(130, 6, 560, 56), 32, HORIZONTAL_ALIGNMENT_LEFT, c)
 		UiKit.label(row, I18n.t("item.%s.desc" % id), Rect2(130, 62, 560, 56), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
 		var is_egg := String(info.get("kind", "")) == "egg"
+		var is_gear := String(info.get("kind", "")) == "gear"
 		var b := UiKit.button(row, I18n.t("pets.hatch") if is_egg else I18n.t("backpack.open"), Rect2(720, 18, 290, 88), 32, "confirm")
 		b.disabled = lobby.busy or not AccountService.can_progress()
-		b.pressed.connect(_on_open.bind(id, is_egg))
+		if is_gear:
+			b.pressed.connect(_on_open_gear.bind(id))
+		else:
+			b.pressed.connect(_on_open.bind(id, is_egg))
 		y += 134.0
 		if y > 760:
 			break
@@ -302,6 +365,60 @@ func _on_open(id: String, is_egg: bool) -> void:
 	if err2 == "":
 		var r := AccountService.last_open
 		RewardPopup.open(self, {"gold": r.get("gold", 0), "shards": r.get("shards", {}), "new_weapons": r.get("new_weapons", [])}, id)
+
+
+## 0.13：開裝備箱 → 獲得彈窗。
+func _on_open_gear(id: String) -> void:
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("open_gear", {"item": id}), "ui_click")
+	if err == "":
+		RewardPopup.open(self, {"gear": AccountService.last_meta.get("gear", [])}, "chest_epic" if id == "gear_box_epic" else "chest_rare")
+
+
+# --- 0.13 技能 --------------------------------------------------------------
+
+func _draw_skills() -> void:
+	var p := PlayerData.profile
+	Meta.ensure(p)
+	var act := String(p["skills"].get("active", ""))
+	var top := UiKit.panel(_body, Rect2(24, 0, 1032, 240))
+	if act == "":
+		UiKit.lock_icon(top, Rect2(40, 70, 100, 100))
+		UiKit.label(top, I18n.t("skilltree.no_active"), Rect2(170, 20, 840, 200), 34, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
+	else:
+		var col := CommanderSkill.color_of(act)
+		var bonus := Meta.battle_bonus(p)
+		UiKit.icon(top, "skill_" + act, Rect2(24, 30, 180, 180), col)
+		UiKit.label(top, I18n.t("cskill.%s.name" % act), Rect2(228, 12, 520, 64), 44, HORIZONTAL_ALIGNMENT_LEFT, col)
+		var cd := float(Balance.config()["skills"]["active"][act]["cooldown"]) * float(bonus["cd_x"])
+		UiKit.icon(top, "skill_kind_cooldown", Rect2(780, 18, 52, 52), Color.WHITE)
+		UiKit.label(top, I18n.t("skilltree.cooldown", {"n": "%d" % roundi(cd)}), Rect2(836, 12, 190, 64), 32, HORIZONTAL_ALIGNMENT_LEFT)
+		UiKit.label(top, I18n.t("cskill.%s.desc" % act), Rect2(228, 80, 790, 100), 32, HORIZONTAL_ALIGNMENT_LEFT, Color.WHITE, true)
+		if bool(bonus["skill_evolved"]):
+			UiKit.icon(top, "skill_kind_effect", Rect2(228, 186, 44, 44), UiKit.COLOR_YELLOW)
+			UiKit.label(top, I18n.t("skilltree.evolve_dmg"), Rect2(280, 180, 400, 56), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	# 五種主動技能：解鎖了就能換
+	for i in Balance.elements().size():
+		var e := String(Balance.elements()[i])
+		var unlocked := Meta.skill_level(p, e, 1) > 0
+		var rect := Rect2(24 + i * 208, 260, 196, 250)
+		var b := UiKit.button(_body, "", rect, 22, "selected" if e == act else "secondary")
+		UiKit.icon(b, "skill_" + e, Rect2(28, 10, 140, 140), CommanderSkill.color_of(e))
+		if not unlocked:
+			b.modulate = Color(0.6, 0.6, 0.65)
+			UiKit.lock_icon(b, Rect2(126, 96, 60, 60))
+		UiKit.label(b, I18n.t("cskill.%s.name" % e), Rect2(4, 152, 188, 44), 30, HORIZONTAL_ALIGNMENT_CENTER, CommanderSkill.color_of(e))
+		UiKit.label(b, I18n.t("skilltree.equipped") if e == act else (I18n.t("skilltree.equip") if unlocked else I18n.t("skilltree.locked")), Rect2(4, 198, 188, 44), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM if e == act else UiKit.COLOR_TEXT_DIM)
+		b.disabled = not unlocked or e == act or lobby.busy or not AccountService.can_progress()
+		b.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("active_skill", {"element": e}), "ui_click"))
+	# 點數、開啟技能樹
+	var free := Meta.skill_points_free(p)
+	UiKit.icon(_body, "skill_point", Rect2(60, 534, 100, 100), Color(0.8, 0.7, 1.0))
+	UiKit.label(_body, "%d" % free, Rect2(170, 534, 200, 100), 56, HORIZONTAL_ALIGNMENT_LEFT)
+	UiKit.label(_body, I18n.t("skilltree.points_hint", {"n": int(Balance.config()["skills"]["points_normal"])}), Rect2(380, 534, 640, 100), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+	var open := UiKit.button(_body, I18n.t("skilltree.open"), Rect2(240, 670, 600, 130), 44, "yellow")
+	open.name = "OpenSkillTree"
+	UiKit.set_claimable(open, free > 0)
+	open.pressed.connect(func() -> void: lobby.open_skill_tree())
 
 
 ## 裝備圖：有該稀有度的圖（Muse 第十批 equip_<部位>_<稀有度>）就用，沒有就用部位的通用圖。

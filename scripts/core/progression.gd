@@ -83,8 +83,16 @@ static func kills_cap(stage: int, variant: Dictionary = {}) -> int:
 
 static func _ach_reward(a: Dictionary, tier: int) -> Dictionary:
 	var r := {"gems": int(a["gems"][tier])}
+	var items := {}
+	# 0.13：關卡進度成就每一階都給裝備箱
+	var each: Dictionary = a.get("items_each", {})
+	for k in each:
+		items[String(k)] = int(each[k])
 	if tier == a["goals"].size() - 1 and a.has("items_last"):
-		r["items"] = a["items_last"]
+		for k in a["items_last"]:
+			items[String(k)] = int(items.get(String(k), 0)) + int(a["items_last"][k])
+	if not items.is_empty():
+		r["items"] = items
 	return r
 
 
