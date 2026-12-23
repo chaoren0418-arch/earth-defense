@@ -1,0 +1,59 @@
+{
+  "count": 6,
+  "files": [
+    {
+      "file": "tab_battle.webp",
+      "sha256": "c082b13aeb942aaed1cea937b74841ce5a21917061fcb6cefbe70fc9d6f8496b",
+      "bytes": 35148,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_battle.webp.b64",
+      "format": "WEBP"
+    },
+    {
+      "file": "tab_character.webp",
+      "sha256": "cf35bca8c3f4fa40f721448e1ceaaf3f83205350a1644b9b0d346fc60854200f",
+      "bytes": 35666,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_character.webp.b64",
+      "format": "WEBP"
+    },
+    {
+      "file": "tab_events.webp",
+      "sha256": "1e417134d3e8918a1c9d03f4700dd7ffdeca3f6574f98bf2849e427349d28037",
+      "bytes": 33502,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_events.webp.b64",
+      "format": "WEBP"
+    },
+    {
+      "file": "tab_pets.webp",
+      "sha256": "390c5d6a5cc5b958b80561da216a0e6cf3f3aef94ede5b3c9175dac538c7b85f",
+      "bytes": 42944,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_pets.webp.b64",
+      "format": "WEBP"
+    },
+    {
+      "file": "tab_shop.webp",
+      "sha256": "72f9755b2e9cad87af11bd6f45dfa1257066d8d75679501614022d198028903f",
+      "bytes": 37088,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_shop.webp.b64",
+      "format": "WEBP"
+    },
+    {
+      "file": "tab_weapons.webp",
+      "sha256": "87f63e05e98779c56152c3898253f4461eed9dcbbc6c90cfeb8f629c41f10547",
+      "bytes": 22786,
+      "width": 192,
+      "height": 192,
+      "b64_file": "tab_weapons.webp.b64",
+      "format": "WEBP"
+    }
+  ]
+}

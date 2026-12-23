@@ -1,0 +1,32 @@
+{
+  "count": 3,
+  "files": [
+    {
+      "file": "login_keyart.webp",
+      "b64_file": "login_keyart.webp.b64",
+      "bytes": 566980,
+      "sha256": "e1c727bc8f33288f0855bfbb8775e270b15cb4b985b739d19af7d5415b3bd39f",
+      "width": 1080,
+      "height": 1920,
+      "format": "WEBP"
+    },
+    {
+      "file": "skin_general.webp",
+      "b64_file": "skin_general.webp.b64",
+      "bytes": 62906,
+      "sha256": "dff6fb48de4c299b81a9608091b64190d1f1f093b1cacce08b1f74574d0f21c0",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "skin_musketeer.webp",
+      "b64_file": "skin_musketeer.webp.b64",
+      "bytes": 77904,
+      "sha256": "386ab0ea3bc5e20e03e4794bb65100bfb182af242458b1b5f753f6bc5bef4919",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    }
+  ]
+}
