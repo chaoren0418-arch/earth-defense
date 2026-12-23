@@ -198,7 +198,7 @@ func _draw_gear() -> void:
 		var rect := Rect2(24 + i * 260, 0, 248, 200)
 		var box := UiKit.rarity_box(_body, rect, String(it.get("rarity", "green")) if not it.is_empty() else "green")
 		box.modulate = Color.WHITE if not it.is_empty() else Color(1, 1, 1, 0.4)
-		UiKit.icon(box, "equip_" + slot, Rect2(74, 10, 100, 100), Color(0.7, 0.75, 0.85))
+		UiKit.icon(box, _gear_icon(slot, String(it.get("rarity", "")) if not it.is_empty() else ""), Rect2(74, 10, 100, 100), Color(0.7, 0.75, 0.85))
 		UiKit.label(box, I18n.t("equip." + slot), Rect2(8, 110, 232, 36), 24, HORIZONTAL_ALIGNMENT_CENTER)
 		UiKit.label(box, _gear_line(it) if not it.is_empty() else I18n.t("gear.empty"), Rect2(8, 146, 232, 48), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
 	# 背包裡的裝備（每頁 6 件）
@@ -215,9 +215,11 @@ func _draw_gear() -> void:
 		var it: Dictionary = bag[k]
 		var row := UiKit.panel(_body, Rect2(24, y, 1032, 100))
 		var worn := int(g["equipped"].get(String(it["slot"]), 0)) == int(it["uid"])
+		# 0.12.5：Muse 第十批的裝備圖依稀有度各一張（equip_<部位>_<稀有度>）
+		UiKit.icon(row, _gear_icon(String(it["slot"]), String(it["rarity"])), Rect2(12, 10, 80, 80), Color(0.7, 0.75, 0.85))
 		UiKit.label(row, I18n.t("rarity." + String(it["rarity"])) + " " + I18n.t("equip." + String(it["slot"])) + "  Lv " + str(int(it["level"])),
-			Rect2(20, 4, 520, 50), 28, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
-		UiKit.label(row, _gear_line(it), Rect2(20, 52, 520, 40), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
+			Rect2(104, 4, 440, 50), 28, HORIZONTAL_ALIGNMENT_LEFT, SkillDB.rarity_color(String(it["rarity"])))
+		UiKit.label(row, _gear_line(it), Rect2(104, 52, 440, 40), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM)
 		var uid := int(it["uid"])
 		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(550, 12, 200, 76), 26, "selected" if worn else "confirm")
 		wear.disabled = worn or lobby.busy
@@ -301,3 +303,10 @@ func _on_open(id: String, is_egg: bool) -> void:
 		for w in r.get("new_weapons", []):
 			text += "  " + I18n.t("battle.weapon_obtained", {"weapon": I18n.t(WeaponDB.name_key(String(w)))})
 		lobby.show_note(I18n.t("backpack.opened", {"list": text}), UiKit.COLOR_GOLD)
+
+
+## 裝備圖：有該稀有度的圖（Muse 第十批 equip_<部位>_<稀有度>）就用，沒有就用部位的通用圖。
+func _gear_icon(slot: String, rarity: String) -> String:
+	if rarity != "" and Art.texture("equip_%s_%s" % [slot, rarity]):
+		return "equip_%s_%s" % [slot, rarity]
+	return "equip_" + slot

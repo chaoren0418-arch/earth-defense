@@ -225,7 +225,8 @@ func _draw_bar() -> void:
 
 
 func _draw_runner(feet: Vector2) -> void:
-	var sheet := Art.texture("loading_runner")
+	# loading_runner 是男版旅行者劍客（預設造型）的跑步四格；換了其他造型的玩家用自己的造型跳著跑
+	var sheet: Texture2D = Art.texture("loading_runner") if _skin == "commander" else null
 	var s := 120.0
 	if sheet:
 		var frame := int(_t * 10.0) % 4
