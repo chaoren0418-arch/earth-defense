@@ -3094,7 +3094,7 @@ msgstr "羅馬百夫長"
 
 #. 皮膚說明
 msgid "skin.commander.desc"
-msgstr "守護地球的年輕指揮官，戴著幸運鴨舌帽。"
+msgstr "戴斗笠、背行囊的少年劍客，拿著木劍一路旅行守護地球。"
 
 #. 皮膚名稱
 msgid "skin.commander.name"
@@ -3102,7 +3102,7 @@ msgstr "指揮官阿遠"
 
 #. 皮膚說明
 msgid "skin.commander_f.desc"
-msgstr "綁著馬尾的指揮官，一出手就很準。"
+msgstr "綁高馬尾、背著太鼓的祭典鼓手少女，鼓聲一響就衝第一。"
 
 #. 皮膚名稱
 msgid "skin.commander_f.name"
