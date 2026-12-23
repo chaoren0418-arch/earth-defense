@@ -174,7 +174,9 @@ static func chips(parent: Node, list: Array, rect: Rect2, fs := NUM, align := "l
 		if m[0] == "pic":
 			pic(box, m[1], Rect2(m[2], 0, m[3], h))
 		else:
-			UiKit.place(m[1], box, Rect2(m[2], 0, m[3], h))
+			# 字框可能比 h 高（UiKit.label 會放寬到放得下一行字），中心對齊就好
+			var lh := maxf(h, (m[1] as Label).size.y)
+			UiKit.place(m[1], box, Rect2(m[2], (h - lh) * 0.5, m[3], lh))
 	var k := minf(1.0, rect.size.x / x)
 	box.scale = Vector2(k, k)
 	var free := rect.size.x - x * k
