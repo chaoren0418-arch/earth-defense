@@ -67,6 +67,7 @@ func _draw_hero() -> void:
 	ic.size = Vector2(320, 320)
 	box.add_child(ic)
 	_bob(ic, 10.0)
+	UiKit.icon(box, "elem_" + Balance.weapon_element(w), Rect2(36, 30, 72, 72), Color.WHITE)
 	var badge := UiKit.label(box, I18n.t("weapons.slot_main"), Rect2(36, 400, 180, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM)
 	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	badge.add_theme_constant_override("outline_size", 6)
@@ -159,6 +160,8 @@ func _draw_grid() -> void:
 		ic.position = Vector2(30, 14)
 		ic.size = Vector2(190, 180)
 		b.add_child(ic)
+		# 0.13：左上角屬性徽章
+		UiKit.icon(b, "elem_" + Balance.weapon_element(id), Rect2(10, 10, 48, 48), Color.WHITE).modulate = Color.WHITE if level > 0 else Color(1, 1, 1, 0.5)
 		var slot_tag := ""
 		if id == PlayerData.selected_weapon():
 			slot_tag = I18n.t("weapons.slot_main")
@@ -210,7 +213,7 @@ func _shard_bar(parent: Control, w: String, rect: Rect2, font: int) -> void:
 
 func _tags(w: String) -> String:
 	var info := WeaponDB.info(w)
-	return " · ".join([I18n.t("rarity." + WeaponDB.rarity(w)), I18n.t("weaponcat." + String(Balance.config()["weapons"][w].get("category", ""))),
+	return " · ".join([I18n.t("rarity." + WeaponDB.rarity(w)), I18n.t("element." + Balance.weapon_element(w)), I18n.t("weaponcat." + String(Balance.config()["weapons"][w].get("category", ""))),
 		I18n.t("damage." + String(info["damage_type"])), I18n.t("pattern." + String(info["pattern"]))])
 
 
@@ -246,6 +249,11 @@ func _open_detail(w: String) -> void:
 	ic.position = Vector2(300, 300)
 	ic.size = Vector2(480, 480)
 	sheet.add_child(ic)
+	# 0.13：屬性徽章（右上）＋剋誰
+	var we := Balance.weapon_element(w)
+	UiKit.icon(sheet, "elem_" + we, Rect2(800, 280, 120, 120), Color.WHITE)
+	UiKit.label(sheet, I18n.t("weapons.element_beats", {"elem": I18n.t("element." + we), "target": I18n.t("element." + String(Balance.config()["elements"]["beats"][we]))}),
+		Rect2(700, 404, 320, 70), 24, HORIZONTAL_ALIGNMENT_CENTER, CommanderSkill.color_of(we), true)
 	var t := ic.create_tween().set_loops()
 	t.tween_property(ic, "position:y", 286.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(ic, "position:y", 300.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

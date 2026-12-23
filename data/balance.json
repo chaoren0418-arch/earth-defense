@@ -167,252 +167,302 @@
     "cannon": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "bow"
+      "category": "bow",
+      "element": "wind"
     },
     "twin": {
       "unlock_stage": 4,
       "rarity": "green",
-      "category": "bow"
+      "category": "bow",
+      "element": "thunder"
     },
     "scatter": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "wind"
     },
     "dart": {
       "unlock_stage": 8,
       "rarity": "green",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "thunder"
     },
     "knives": {
       "unlock_stage": 0,
       "rarity": "green",
-      "category": "sword"
+      "category": "sword",
+      "element": "water"
     },
     "axe": {
       "unlock_stage": 12,
       "rarity": "green",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "earth"
     },
     "grenade": {
       "unlock_stage": 16,
       "rarity": "green",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "firecracker": {
       "unlock_stage": 20,
       "rarity": "green",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "venom": {
       "unlock_stage": 24,
       "rarity": "green",
-      "category": "sword"
+      "category": "sword",
+      "element": "water"
     },
     "thorn": {
       "unlock_stage": 28,
       "rarity": "green",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "earth"
     },
     "hunter": {
       "unlock_stage": 32,
       "rarity": "blue",
-      "category": "bow"
+      "category": "bow",
+      "element": "thunder"
     },
     "shotgun": {
       "unlock_stage": 36,
       "rarity": "blue",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "earth"
     },
     "beam": {
       "unlock_stage": 40,
       "rarity": "blue",
-      "category": "bow"
+      "category": "bow",
+      "element": "earth"
     },
     "javelin": {
       "unlock_stage": 44,
       "rarity": "blue",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "wind"
     },
     "swordwave": {
       "unlock_stage": 48,
       "rarity": "blue",
-      "category": "sword"
+      "category": "sword",
+      "element": "wind"
     },
     "whip": {
       "unlock_stage": 52,
       "rarity": "blue",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "water"
     },
     "missile": {
       "unlock_stage": 56,
       "rarity": "blue",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "rocket": {
       "unlock_stage": 60,
       "rarity": "blue",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "fire"
     },
     "cryo": {
       "unlock_stage": 64,
       "rarity": "blue",
-      "category": "sword"
+      "category": "sword",
+      "element": "water"
     },
     "cloud": {
       "unlock_stage": 68,
       "rarity": "blue",
-      "category": "staff"
+      "category": "staff",
+      "element": "thunder"
     },
     "sniper": {
       "unlock_stage": 72,
       "rarity": "red",
-      "category": "bow"
+      "category": "bow",
+      "element": "wind"
     },
     "revolver": {
       "unlock_stage": 76,
       "rarity": "red",
-      "category": "bow"
+      "category": "bow",
+      "element": "earth"
     },
     "lance": {
       "unlock_stage": 80,
       "rarity": "red",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "water"
     },
     "laser": {
       "unlock_stage": 84,
       "rarity": "red",
-      "category": "staff"
+      "category": "staff",
+      "element": "thunder"
     },
     "iaido": {
       "unlock_stage": 88,
       "rarity": "red",
-      "category": "sword"
+      "category": "sword",
+      "element": "wind"
     },
     "scythe": {
       "unlock_stage": 92,
       "rarity": "red",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "earth"
     },
     "cluster": {
       "unlock_stage": 96,
       "rarity": "red",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "fire"
     },
     "mine": {
       "unlock_stage": 100,
       "rarity": "red",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "arc": {
       "unlock_stage": 104,
       "rarity": "red",
-      "category": "sword"
+      "category": "sword",
+      "element": "thunder"
     },
     "icewall": {
       "unlock_stage": 108,
       "rarity": "red",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "water"
     },
     "gatling": {
       "unlock_stage": 112,
       "rarity": "purple",
-      "category": "bow"
+      "category": "bow",
+      "element": "thunder"
     },
     "smartgun": {
       "unlock_stage": 116,
       "rarity": "purple",
-      "category": "bow"
+      "category": "bow",
+      "element": "thunder"
     },
     "prism": {
       "unlock_stage": 120,
       "rarity": "purple",
-      "category": "sword"
+      "category": "sword",
+      "element": "water"
     },
     "grid": {
       "unlock_stage": 124,
       "rarity": "purple",
-      "category": "sword"
+      "category": "sword",
+      "element": "earth"
     },
     "chakram": {
       "unlock_stage": 128,
       "rarity": "purple",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "wind"
     },
     "phantom": {
       "unlock_stage": 132,
       "rarity": "purple",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "water"
     },
     "mortar": {
       "unlock_stage": 136,
       "rarity": "purple",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "bomber": {
       "unlock_stage": 140,
       "rarity": "purple",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "quake": {
       "unlock_stage": 144,
       "rarity": "purple",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "earth"
     },
     "tornado": {
       "unlock_stage": 148,
       "rarity": "purple",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "wind"
     },
     "railgun": {
       "unlock_stage": 152,
       "rarity": "gold",
-      "category": "bow"
+      "category": "bow",
+      "element": "earth"
     },
     "chrono": {
       "unlock_stage": 156,
       "rarity": "gold",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "water"
     },
     "orbital": {
       "unlock_stage": 160,
       "rarity": "gold",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "thunder"
     },
     "holy": {
       "unlock_stage": 164,
       "rarity": "gold",
-      "category": "bow"
+      "category": "bow",
+      "element": "thunder"
     },
     "swordrain": {
       "unlock_stage": 168,
       "rarity": "gold",
-      "category": "sword"
+      "category": "sword",
+      "element": "wind"
     },
     "zantetsu": {
       "unlock_stage": 172,
       "rarity": "gold",
-      "category": "sword"
+      "category": "sword",
+      "element": "wind"
     },
     "singularity": {
       "unlock_stage": 176,
       "rarity": "gold",
-      "category": "thrown"
+      "category": "thrown",
+      "element": "earth"
     },
     "meteor": {
       "unlock_stage": 180,
       "rarity": "gold",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "sunflare": {
       "unlock_stage": 184,
       "rarity": "gold",
-      "category": "staff"
+      "category": "staff",
+      "element": "fire"
     },
     "glacier": {
       "unlock_stage": 188,
       "rarity": "gold",
-      "category": "polearm"
+      "category": "polearm",
+      "element": "water"
     }
   },
   "weapon_levels": {
@@ -806,6 +856,15 @@
     "egg_rare": {
       "rarity": "blue",
       "kind": "egg"
+    },
+    "gear_box": {
+      "rarity": "blue",
+      "kind": "gear"
+    },
+    "gear_box_epic": {
+      "rarity": "purple",
+      "kind": "gear",
+      "min": "red"
     }
   },
   "boss_chest": {
@@ -829,11 +888,31 @@
     "phase2_mechanic": "surge",
     "_note_bosses": "0.12.6 五隻輪替的討伐巨獸（依討伐的 seed 決定）：每隻一種屬性，血量一半後變身（_p2 圖）並多一種自己的機制（phase2，取代 phase2_mechanic），每隔 skill_every 秒放一次招式（畫面特效）。",
     "bosses": [
-      {"id": "lava_centipede", "element": "fire", "phase2": "splitter"},
-      {"id": "cloud_whale", "element": "water", "phase2": "regen"},
-      {"id": "storm_roc", "element": "wind", "phase2": "surge"},
-      {"id": "drum_ape", "element": "thunder", "phase2": "enrage"},
-      {"id": "moss_tortoise", "element": "earth", "phase2": "evolve"}
+      {
+        "id": "lava_centipede",
+        "element": "fire",
+        "phase2": "splitter"
+      },
+      {
+        "id": "cloud_whale",
+        "element": "water",
+        "phase2": "regen"
+      },
+      {
+        "id": "storm_roc",
+        "element": "wind",
+        "phase2": "surge"
+      },
+      {
+        "id": "drum_ape",
+        "element": "thunder",
+        "phase2": "enrage"
+      },
+      {
+        "id": "moss_tortoise",
+        "element": "earth",
+        "phase2": "evolve"
+      }
     ],
     "boss_radius": 120.0,
     "skill_every": 9.0,
@@ -854,12 +933,14 @@
         "gems": 30,
         "gold_x": 5.0,
         "items": {
-          "chest_epic": 1
+          "chest_epic": 1,
+          "gear_box_epic": 1
         }
       },
       "top": {
         "items": {
-          "chest_rare": 1
+          "chest_rare": 1,
+          "gear_box": 1
         }
       },
       "expire": {
@@ -996,7 +1077,10 @@
           60,
           80,
           120
-        ]
+        ],
+        "items_each": {
+          "gear_box": 1
+        }
       },
       {
         "id": "a_hard",
@@ -1012,7 +1096,10 @@
           40,
           80,
           150
-        ]
+        ],
+        "items_each": {
+          "gear_box": 1
+        }
       },
       {
         "id": "a_hell",
@@ -1031,6 +1118,9 @@
         ],
         "items_last": {
           "chest_epic": 1
+        },
+        "items_each": {
+          "gear_box": 1
         }
       },
       {
@@ -1402,7 +1492,7 @@
       },
       "frost_sheep": {
         "family": "sheep",
-        "element": "ice",
+        "element": "water",
         "rarity": "blue",
         "role": "slow",
         "stats": {
@@ -1479,7 +1569,7 @@
       },
       "moon_rabbit": {
         "family": "rabbit",
-        "element": "ice",
+        "element": "water",
         "rarity": "purple",
         "role": "beam",
         "stats": {
@@ -1559,7 +1649,8 @@
       "thunder": "energy",
       "ice": "kinetic",
       "earth": "kinetic",
-      "wind": "energy"
+      "wind": "energy",
+      "water": "kinetic"
     },
     "eggs": {
       "egg_common": {
@@ -1661,6 +1752,44 @@
         "purple": 16,
         "gold": 4
       }
+    },
+    "_note_bonus": "0.13：每件裝備有屬性（elem）和隨機增益條數＝稀有度（綠 1 … 金 5）。增益由裝備的 seed 決定（兩端算法相同，舊裝備用 uid 補 seed）。數值＝pool 的 base × tier_x[稀有度] × (0.6～1.0)。總和有上限 caps。",
+    "bonus_pool": {
+      "attack_x": 0.02,
+      "crit": 0.01,
+      "rate_x": 0.02,
+      "elite_x": 0.04,
+      "chest_x": 0.05,
+      "elem_x": 0.05,
+      "pet_x": 0.05,
+      "skill_x": 0.06,
+      "cd_x": 0.03
+    },
+    "tier_x": [
+      1.0,
+      1.4,
+      1.9,
+      2.5,
+      3.2
+    ],
+    "caps": {
+      "crit": 0.5,
+      "cd_x": 0.35,
+      "rate_x": 2.0
+    },
+    "salvage_gold": [
+      40,
+      120,
+      300,
+      700,
+      1600
+    ],
+    "salvage_refund": 0.5,
+    "boss_drop": {
+      "every": 10,
+      "normal": 25,
+      "hard": 40,
+      "hell": 60
     }
   },
   "dungeons": {
@@ -1675,10 +1804,35 @@
     "hp_x": 0.85,
     "_note_play": "0.12.6 每種副本自己的玩法：gold 快、血少；shard 水晶會回血（要連續打同一條）；egg 偷蛋狐鼬打掉一半會加速逃跑；gear 前段穿盔甲。鏈頭是副本關主（血量 = 鏈頭原本的血 × boss_hp_x）。",
     "play": {
-      "gold": {"speed_x": 1.3, "hp_x": 0.75, "mechanics": [], "boss_hp_x": 6.0},
-      "shard": {"speed_x": 1.0, "hp_x": 0.95, "mechanics": ["regen"], "boss_hp_x": 6.0},
-      "egg": {"speed_x": 1.05, "hp_x": 0.95, "mechanics": ["enrage"], "boss_hp_x": 6.0},
-      "gear": {"speed_x": 1.0, "hp_x": 0.85, "mechanics": [], "armored_front": 0.35, "boss_hp_x": 6.0}
+      "gold": {
+        "speed_x": 1.3,
+        "hp_x": 0.75,
+        "mechanics": [],
+        "boss_hp_x": 6.0
+      },
+      "shard": {
+        "speed_x": 1.0,
+        "hp_x": 0.95,
+        "mechanics": [
+          "regen"
+        ],
+        "boss_hp_x": 6.0
+      },
+      "egg": {
+        "speed_x": 1.05,
+        "hp_x": 0.95,
+        "mechanics": [
+          "enrage"
+        ],
+        "boss_hp_x": 6.0
+      },
+      "gear": {
+        "speed_x": 1.0,
+        "hp_x": 0.85,
+        "mechanics": [],
+        "armored_front": 0.35,
+        "boss_hp_x": 6.0
+      }
     },
     "layout": {
       "gold": "wander_a",
@@ -1752,6 +1906,13 @@
         2,
         3,
         5
+      ],
+      "gear_box_at": 100,
+      "gear_box": [
+        "gear_box",
+        "gear_box",
+        "gear_box_epic",
+        "gear_box_epic"
       ]
     }
   },
@@ -2217,5 +2378,105 @@
       "singularity": 1.6,
       "sunflare": 1.0
     }
+  },
+  "elements": {
+    "_note": "0.13 屬性：武器、寵物、怪物長龍、裝備各一種。相剋一圈：水剋火、火剋風、風剋地、地剋雷、雷剋水，剋到的傷害 × counter_x（技能樹「屬性效果」節點再加）。不剋的不扣傷害。",
+    "order": [
+      "fire",
+      "water",
+      "wind",
+      "earth",
+      "thunder"
+    ],
+    "beats": {
+      "water": "fire",
+      "fire": "wind",
+      "wind": "earth",
+      "earth": "thunder",
+      "thunder": "water"
+    },
+    "counter_x": 1.25,
+    "dungeon": {
+      "gold": "earth",
+      "shard": "water",
+      "egg": "wind",
+      "gear": "fire"
+    }
+  },
+  "skills": {
+    "_note": "0.13 指揮官技能樹：中心往外 5 條屬性分支，每條 6 格（內圈點了才能點外圈）。點數＝普通進度每 points_normal 關 1 點＋困難、地獄每 points_hard 關 1 點。主動技能一次只裝一個（第 2 格解鎖、第 6 格進化）。",
+    "points_normal": 5,
+    "points_hard": 20,
+    "points_hell": 20,
+    "respec_gems": 50,
+    "nodes": [
+      {
+        "kind": "weapon",
+        "max": 3,
+        "value": 0.06
+      },
+      {
+        "kind": "active",
+        "max": 1
+      },
+      {
+        "kind": "pet",
+        "max": 3,
+        "value": 0.1
+      },
+      {
+        "kind": "effect",
+        "max": 2,
+        "value": 0.1
+      },
+      {
+        "kind": "cooldown",
+        "max": 2,
+        "value": 0.1
+      },
+      {
+        "kind": "evolve",
+        "max": 1,
+        "value": 0.5
+      }
+    ],
+    "active": {
+      "fire": {
+        "cooldown": 10.0,
+        "damage": 3.0,
+        "width": 150,
+        "burn": 0.6,
+        "burn_time": 3.0
+      },
+      "earth": {
+        "cooldown": 14.0,
+        "damage": 3.0,
+        "radius": 280,
+        "knock": 70
+      },
+      "thunder": {
+        "cooldown": 12.0,
+        "damage": 7.0,
+        "bolts": 5,
+        "stun": 1.0,
+        "bolts_evolved": 8
+      },
+      "water": {
+        "cooldown": 18.0,
+        "damage": 1.2,
+        "freeze": 1.5,
+        "freeze_evolved": 2.5,
+        "max_cells": 40
+      },
+      "wind": {
+        "cooldown": 12.0,
+        "damage": 2.0,
+        "blades": 3,
+        "blades_evolved": 5,
+        "knock": 40,
+        "width": 130
+      }
+    },
+    "cooldown_min_x": 0.5
   }
 }

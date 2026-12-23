@@ -259,6 +259,17 @@ func act(action: Callable, ok_sound := "coin") -> String:
 
 # --- 蓋在上面的整頁視窗：任務、信箱、排行榜、社交、設定 -------------------------
 
+## 0.13：指揮官技能樹（角色頁「技能」子分頁的按鈕開啟）。
+func open_skill_tree() -> void:
+	close_sheet()
+	var sheet := SkillTreeSheet.new()
+	sheet.lobby = self
+	sheet.closed.connect(refresh)
+	sheet.z_index = 10
+	add_child(sheet)
+	_sheet = sheet
+
+
 func open_missions() -> void:
 	close_sheet()
 	Settings.mark_tutorial("lobby_missions")

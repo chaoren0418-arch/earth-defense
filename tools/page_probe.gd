@@ -4,7 +4,7 @@ extends SceneTree
 ##     progress=60 tabs=battle,weapons,pets out=資料夾 [stages=10,61] [pets=1]
 ## progress：普通難度通關到第幾關（武器會依解鎖關卡給一級）；pets=1 時孵兩隻寵物放上出戰位。
 
-var _cfg := {"progress": "60", "tabs": "battle", "out": "/tmp/page_shots", "stages": "", "pets": "1"}
+var _cfg := {"progress": "60", "tabs": "battle", "out": "/tmp/page_shots", "stages": "", "pets": "1", "meta13": "0"}
 
 
 func _initialize() -> void:
@@ -35,6 +35,18 @@ func _run() -> void:
 		p["items"]["egg_rare"] = 6
 		for k in 6:
 			Meta.hatch(p, "egg_rare", rng, Rules.today())
+	if _cfg["meta13"] == "1":
+		# 0.13：點一些技能、給幾件不同稀有度的裝備和裝備箱
+		for e in ["thunder", "fire", "water"]:
+			for i in (6 if e == "thunder" else 2):
+				Meta.learn_skill(p, e, i)
+		Meta.learn_skill(p, "thunder", 0)
+		Meta.set_active_skill(p, "thunder")
+		for r in ["gold", "purple", "red", "blue", "green", "purple"]:
+			var it := Meta.gear_add(p, ["armor", "helmet", "gloves", "boots", "armor", "boots"][["gold", "purple", "red", "blue", "green", "purple"].find(r)], r)
+			it["level"] = 5
+		p["items"]["gear_box"] = 2
+		p["items"]["gear_box_epic"] = 1
 	root.get_node("AccountService").logged_in = true
 	DirAccess.make_dir_recursive_absolute(String(_cfg["out"]))
 	change_scene_to_file("res://scenes/lobby.tscn")
@@ -50,7 +62,12 @@ func _run() -> void:
 			await process_frame
 		if parts.size() > 1:
 			var pg = lobby.get("_page")
-			pg.sub = String(parts[1])
+			if parts[1] == "tree":
+				lobby.open_skill_tree()
+			elif "sub" in pg:
+				pg.sub = String(parts[1])
+			else:
+				pg.tab = String(parts[1])
 			pg.refresh()
 			for i in 30:
 				await process_frame

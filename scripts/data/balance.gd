@@ -245,7 +245,46 @@ static func stage_params(stage: int, difficulty := "normal", variant: Dictionary
 		"layout": String(variant.get("layout", layout_id(s))),
 		"mechanics": mechs,
 		"spacing": float(config()["layouts"]["spacing"]) * merge,
+		"elements": stage_elements(s, String(variant.get("element", ""))),
 	}
+
+
+# --- 0.13 屬性 --------------------------------------------------------------
+
+static func elements() -> Array:
+	return config()["elements"]["order"]
+
+
+## 舊資料的 ice 算水屬性。
+static func norm_element(e: String) -> String:
+	return "water" if e == "ice" else e
+
+
+static func weapon_element(weapon_id: String) -> String:
+	return String(config()["weapons"].get(weapon_id, {}).get("element", ""))
+
+
+## a 剋 b？（水剋火、火剋風、風剋地、地剋雷、雷剋水）
+static func element_beats(a: String, b: String) -> bool:
+	return a != "" and b != "" and String(config()["elements"]["beats"].get(norm_element(a), "")) == norm_element(b)
+
+
+## 剋 e 的那個屬性。
+static func element_counter_of(e: String) -> String:
+	var beats: Dictionary = config()["elements"]["beats"]
+	for k in beats:
+		if String(beats[k]) == norm_element(e):
+			return String(k)
+	return ""
+
+
+## 關卡每條長龍的屬性（最多 3 條）。fixed 不是空的就全部用那個屬性（副本、討伐）。
+static func stage_elements(stage: int, fixed := "") -> Array:
+	var order := elements()
+	var out: Array = []
+	for i in 3:
+		out.append(fixed if fixed != "" else String(order[fnv1a32("elem|%d|%d" % [stage, i]) % order.size()]))
+	return out
 
 
 ## 把怪物依路線的 share 分到各條鏈：回傳每隻怪的 [鏈編號, 在那條鏈上的第幾隻]。
@@ -744,6 +783,9 @@ static func raid_params(info: Dictionary) -> Dictionary:
 		p["boss_art"] = "raid_boss_%s%s" % [bid, "_p2" if int(info.get("phase", 1)) >= 2 else ""]
 		p["bg_art"] = "raid_bg_" + bid
 		p["boss_radius"] = float(c.get("boss_radius", 0.0))
+		for b in c.get("bosses", []):
+			if String(b["id"]) == bid:
+				p["elements"] = stage_elements(level, String(b.get("element", "")))
 	return p
 
 

@@ -5,8 +5,9 @@ extends SceneTree
 ##   pets=ember_pig,thunder_ox（帶上陣的寵物）speed=3（倍速）shots=4（每隔 secs 秒拍一張，共幾張）
 ##   0.12.6：mode=dungeon:gold（副本，用 stage 當普通進度）或 mode=raid:種子:階段（團隊討伐，等級 = stage）；
 ##   sim=0 關掉模擬模式（要拍副本噴金幣、巨獸招式這類演出時用）。
+##   0.13：skill=fire（或 fire:evo 進化）帶上指揮官主動技能，每張截圖前 lead 秒放一次。
 
-var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots", "pets": "", "speed": "1", "shots": "1", "mode": "", "sim": "1"}
+var _cfg := {"stage": "30", "layouts": "", "secs": "10", "fire": "0", "subs": "", "weapon": "cannon", "out": "/tmp/battle_shots", "pets": "", "speed": "1", "shots": "1", "mode": "", "sim": "1", "skill": "", "lead": "0.3", "auto": "0"}
 
 
 func _initialize() -> void:
@@ -42,6 +43,11 @@ func _run() -> void:
 		for pid in String(_cfg["pets"]).split(",", false):
 			flow.battle_pets.append({"id": pid, "level": 10, "star": 3, "power": Meta.pet_power(pid, 10, 3)})
 		flow.simulation = _cfg["sim"] != "0"
+		flow.battle_bonus = {}
+		root.get_node("Settings").skill_auto = _cfg["auto"] == "1"
+		if String(_cfg["skill"]) != "":
+			var sk := String(_cfg["skill"]).split(":")
+			flow.battle_bonus = {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0, "skill": sk[0], "skill_evolved": sk.size() > 1, "cd_x": 1.0, "skill_x": 1.0}
 		flow.sim_overrides = {"layout": lay} if lay != "" else {}
 		var mode := String(_cfg["mode"])
 		if mode.begins_with("dungeon:"):
@@ -64,8 +70,12 @@ func _run() -> void:
 		var frames := int(float(_cfg["secs"]) * 60.0 / float(_cfg["speed"]))
 		var name: String = lay if lay != "" else ("stage_" + String(_cfg["stage"]) if mode == "" else mode.replace(":", "_"))
 		for shot in int(_cfg["shots"]):
+			var lead := int(float(_cfg["lead"]) * 60.0 / float(_cfg["speed"]))
 			for i in frames:
 				await physics_frame
+				if i == frames - lead and battle.commander_skill:
+					battle.commander_skill.ready_at = battle.commander_skill.clock
+					battle.commander_skill.try_cast()
 				if battle.picker.visible:
 					battle.picker.choose(0)
 			var img := root.get_viewport().get_texture().get_image()

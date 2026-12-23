@@ -494,6 +494,10 @@ msgid "character.tab_gear"
 msgstr "裝備"
 
 #. 角色子分頁
+msgid "character.tab_skills"
+msgstr "技能"
+
+#. 角色子分頁
 msgid "character.tab_skins"
 msgstr "皮膚"
 
@@ -527,6 +531,66 @@ msgstr "下一頁"
 #. 換頁按鈕
 msgid "common.prev_page"
 msgstr "上一頁"
+
+#. {cd} 冷卻秒數
+msgid "cskill.earth.desc"
+msgstr "以最前面的怪為中心大範圍地震，受傷並把長龍往後推。冷卻 {cd} 秒。"
+
+#. 技能樹最外圈
+msgid "cskill.earth.evolve"
+msgstr "進化：傷害 ×1.5，範圍變大、推得更遠。"
+
+#. 指揮官主動技能（地）
+msgid "cskill.earth.name"
+msgstr "大地震"
+
+#. {cd} 冷卻秒數
+msgid "cskill.fire.desc"
+msgstr "一顆大火球從指揮官前方直線往上，穿過的怪受重創並持續燃燒。冷卻 {cd} 秒。"
+
+#. 技能樹最外圈
+msgid "cskill.fire.evolve"
+msgstr "進化：傷害 ×1.5，火球變寬，燃燒加倍。"
+
+#. 指揮官主動技能（火）
+msgid "cskill.fire.name"
+msgstr "烈焰彈"
+
+#. {cd} 冷卻秒數
+msgid "cskill.thunder.desc"
+msgstr "天上連劈 5 道雷，各打一隻最前面的怪，打中的長龍麻痺 1 秒。冷卻 {cd} 秒。"
+
+#. 技能樹最外圈
+msgid "cskill.thunder.evolve"
+msgstr "進化：傷害 ×1.5，落雷變成 8 道。"
+
+#. 指揮官主動技能（雷）
+msgid "cskill.thunder.name"
+msgstr "召喚雷電"
+
+#. {cd} 冷卻秒數
+msgid "cskill.water.desc"
+msgstr "一道冰浪從畫面下方往上推，所有長龍凍住 1.5 秒，碰到的怪受傷。冷卻 {cd} 秒。"
+
+#. 技能樹最外圈
+msgid "cskill.water.evolve"
+msgstr "進化：傷害 ×1.5，凍住 2.5 秒。"
+
+#. 指揮官主動技能（水）
+msgid "cskill.water.name"
+msgstr "寒潮"
+
+#. {cd} 冷卻秒數
+msgid "cskill.wind.desc"
+msgstr "3 道巨大的風刃扇形飛出，穿透整排的怪並把長龍往後吹。冷卻 {cd} 秒。"
+
+#. 技能樹最外圈
+msgid "cskill.wind.evolve"
+msgstr "進化：傷害 ×1.5，風刃變成 5 道。"
+
+#. 指揮官主動技能（風）
+msgid "cskill.wind.name"
+msgstr "天風斬"
 
 #. 傷害類型
 msgid "damage.energy"
@@ -632,9 +696,9 @@ msgstr "水晶沒挨打會長回來：盯著同一條打！"
 msgid "dungeon.start"
 msgstr "挑戰"
 
-#. 屬性
+#. 屬性（REN：地水火風雷）
 msgid "element.earth"
-msgstr "土"
+msgstr "地"
 
 #. 屬性
 msgid "element.fire"
@@ -647,6 +711,10 @@ msgstr "冰"
 #. 屬性
 msgid "element.thunder"
 msgstr "雷"
+
+#. 屬性
+msgid "element.water"
+msgstr "水"
 
 #. 屬性
 msgid "element.wind"
@@ -793,6 +861,10 @@ msgid "error.db_unavailable"
 msgstr "伺服器暫時無法使用，請稍後再試。"
 
 #. 錯誤
+msgid "error.equipped"
+msgstr "穿著的裝備不能分解"
+
+#. 錯誤
 msgid "error.exchange_only"
 msgstr "這個皮膚要用挑戰券兌換"
 
@@ -892,6 +964,10 @@ msgstr "找不到這個隊伍"
 msgid "error.no_player"
 msgstr "找不到這個好友碼"
 
+#. 錯誤
+msgid "error.no_points"
+msgstr "沒有技能點數"
+
 #. 錯誤訊息
 msgid "error.no_raid"
 msgstr "沒有這場討伐"
@@ -947,6 +1023,10 @@ msgstr "還沒擁有"
 #. 錯誤訊息
 msgid "error.not_participant"
 msgstr "沒有參加這場討伐"
+
+#. 錯誤
+msgid "error.nothing"
+msgstr "還沒有點任何技能"
 
 #. 錯誤訊息
 msgid "error.nothing_to_claim"
@@ -1072,21 +1152,181 @@ msgstr "兔"
 msgid "family.sheep"
 msgstr "羊"
 
+#. 隨機增益列表，{list}
+msgid "gear.bonus_list"
+msgstr "增益　{list}"
+
 #. 背包沒有裝備
 msgid "gear.empty"
-msgstr "還沒有裝備。打「裝備副本」或抽寶箱可以拿到。"
+msgstr "還沒有裝備。打「裝備副本」、開裝備箱（關主關、挑戰大廳、討伐、成就）都能拿到。"
 
 #. 穿上裝備
 msgid "gear.equip"
 msgstr "穿上"
 
+#. 裝備主屬性，{stat} 例如「攻擊 +30%」
+msgid "gear.main_stat"
+msgstr "主屬性　{stat}"
+
 #. 合成按鈕
 msgid "gear.merge"
 msgstr "3 件合成 1 件更高稀有度"
 
+#. 裝備名稱：{prefix} 屬性字首、{noun} 部位
+msgid "gear.name"
+msgstr "{prefix}{noun}"
+
 #. 這個部位沒穿裝備
 msgid "gear.none"
 msgstr "（沒有）"
+
+#. 鎧甲（藍）
+msgid "gear.noun.armor.blue"
+msgstr "鎖子甲"
+
+#. 鎧甲（金）
+msgid "gear.noun.armor.gold"
+msgstr "黃金聖鎧"
+
+#. 鎧甲（綠）
+msgid "gear.noun.armor.green"
+msgstr "皮背心"
+
+#. 鎧甲（紫）
+msgid "gear.noun.armor.purple"
+msgstr "魔紋鎧"
+
+#. 鎧甲（紅）
+msgid "gear.noun.armor.red"
+msgstr "紅玉板甲"
+
+#. 靴子（藍）
+msgid "gear.noun.boots.blue"
+msgstr "鐵靴"
+
+#. 靴子（金）
+msgid "gear.noun.boots.gold"
+msgstr "黃金戰靴"
+
+#. 靴子（綠）
+msgid "gear.noun.boots.green"
+msgstr "皮靴"
+
+#. 靴子（紫）
+msgid "gear.noun.boots.purple"
+msgstr "魔紋戰靴"
+
+#. 靴子（紅）
+msgid "gear.noun.boots.red"
+msgstr "鋼靴"
+
+#. 手套（藍）
+msgid "gear.noun.gloves.blue"
+msgstr "鐵護手"
+
+#. 手套（金）
+msgid "gear.noun.gloves.gold"
+msgstr "黃金臂鎧"
+
+#. 手套（綠）
+msgid "gear.noun.gloves.green"
+msgstr "布手套"
+
+#. 手套（紫）
+msgid "gear.noun.gloves.purple"
+msgstr "魔紋手甲"
+
+#. 手套（紅）
+msgid "gear.noun.gloves.red"
+msgstr "尖刺護手"
+
+#. 頭盔（藍）
+msgid "gear.noun.helmet.blue"
+msgstr "鐵盔"
+
+#. 頭盔（金）
+msgid "gear.noun.helmet.gold"
+msgstr "王冠盔"
+
+#. 頭盔（綠）
+msgid "gear.noun.helmet.green"
+msgstr "皮帽"
+
+#. 頭盔（紫）
+msgid "gear.noun.helmet.purple"
+msgstr "魔翼盔"
+
+#. 頭盔（紅）
+msgid "gear.noun.helmet.red"
+msgstr "角盔"
+
+#. 裝備名稱字首（地）
+msgid "gear.prefix.earth"
+msgstr "磐石"
+
+#. 裝備名稱字首（火）
+msgid "gear.prefix.fire"
+msgstr "烈焰"
+
+#. 裝備名稱字首（雷）
+msgid "gear.prefix.thunder"
+msgstr "雷鳴"
+
+#. 裝備名稱字首（水）
+msgid "gear.prefix.water"
+msgstr "潮汐"
+
+#. 裝備名稱字首（風）
+msgid "gear.prefix.wind"
+msgstr "疾風"
+
+#. 裝備列標題：{name} 名稱、{n} 等級
+msgid "gear.row_title"
+msgstr "{name}  Lv {n}"
+
+#. 分解按鈕
+msgid "gear.salvage"
+msgstr "分解"
+
+#. 再按一次確定，{gold} 金幣
+msgid "gear.salvage_confirm"
+msgstr "確定分解（得 {gold} 金幣）"
+
+#. 裝備增益，{v} 百分比
+msgid "gearbonus.attack_x"
+msgstr "攻擊 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.cd_x"
+msgstr "主動技能冷卻 -{v}%"
+
+#. 裝備增益
+msgid "gearbonus.chest_x"
+msgstr "打寶箱怪 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.crit"
+msgstr "暴擊 +{v}%"
+
+#. 裝備增益，{elem} 這件裝備的屬性
+msgid "gearbonus.elem_x"
+msgstr "{elem}屬性武器 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.elite_x"
+msgstr "打首領、寶箱怪 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.pet_x"
+msgstr "寵物傷害 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.rate_x"
+msgstr "射速 +{v}%"
+
+#. 裝備增益
+msgid "gearbonus.skill_x"
+msgstr "主動技能傷害 +{v}%"
 
 #. {n} 是本週最佳
 msgid "hall.best"
@@ -1265,6 +1505,22 @@ msgstr "稀有寵物蛋"
 #. 道具簡稱
 msgid "item.egg_rare.short"
 msgstr "稀有蛋"
+
+#. 道具說明
+msgid "item.gear_box.desc"
+msgstr "開出一件隨機裝備（稀有度看目前的副本等級）"
+
+#. 道具
+msgid "item.gear_box.name"
+msgstr "裝備箱"
+
+#. 道具說明
+msgid "item.gear_box_epic.desc"
+msgstr "開出一件紅色以上的隨機裝備"
+
+#. 道具
+msgid "item.gear_box_epic.name"
+msgstr "精良裝備箱"
 
 msgid "language.download_failed"
 msgstr "언어 팩을 받을 수 없어 시스템 글꼴로 표시합니다"
@@ -1454,6 +1710,10 @@ msgstr[0] "보물상자 {n}"
 
 msgid "lobby.stage_cleared"
 msgstr "클리어함 (재도전 보상 40%)"
+
+#. 關卡詳情：{list} 長龍的屬性、{counter} 剋它們的屬性
+msgid "lobby.stage_elements"
+msgstr "長龍屬性：{list}（用{counter}屬性武器打傷害較高）"
 
 #. {list} 是機制名稱清單
 msgid "lobby.stage_mechanics"
@@ -3173,6 +3433,106 @@ msgstr "강화"
 msgid "skillcat.summon"
 msgstr "소환"
 
+#. {skill} 技能名
+msgid "skilltree.active_now"
+msgstr "目前主動技能：{skill}"
+
+#. {skill} 技能名、{v} 百分比
+msgid "skilltree.desc.cooldown"
+msgstr "每級{skill}冷卻 -{v}%。"
+
+#. {elem} 屬性、{v} 百分比
+msgid "skilltree.desc.effect"
+msgstr "每級{elem}屬性剋到敵人時的傷害再 +{v}%（基本 +25%）。"
+
+#. {elem} 屬性、{v} 百分比
+msgid "skilltree.desc.pet"
+msgstr "每級{elem}屬性寵物傷害 +{v}%。"
+
+#. {elem} 屬性、{v} 百分比
+msgid "skilltree.desc.weapon"
+msgstr "每級{elem}屬性武器傷害 +{v}%。"
+
+#. 裝上主動技能
+msgid "skilltree.equip"
+msgstr "裝上"
+
+#. 目前裝著的主動技能
+msgid "skilltree.equipped"
+msgstr "使用中"
+
+#. 已進化
+msgid "skilltree.evolved"
+msgstr "已進化：傷害 ×1.5"
+
+#. 技能樹學習按鈕
+msgid "skilltree.learn"
+msgstr "學習"
+
+#. {n} 等級、{max} 最高
+msgid "skilltree.level"
+msgstr "等級 {n}／{max}"
+
+#. 還沒解鎖的主動技能
+msgid "skilltree.locked"
+msgstr "未解鎖"
+
+#. 要先點內圈
+msgid "skilltree.need_inner"
+msgstr "先點亮內圈那一格"
+
+#. 沒有點數，{n} 關數
+msgid "skilltree.need_points"
+msgstr "沒有點數（每過 {n} 關得 1 點）"
+
+#. 還沒解鎖任何主動技能
+msgid "skilltree.no_active"
+msgstr "還沒有主動技能。到技能樹點亮任一屬性的第 2 格，就能解鎖那個屬性的招式，戰鬥時在右下角按一下放出去（也可以開自動）。"
+
+#. {skill} 技能名
+msgid "skilltree.node.active"
+msgstr "主動技能：{skill}"
+
+#. {skill} 技能名
+msgid "skilltree.node.cooldown"
+msgstr "{skill}冷卻縮短"
+
+#. {elem} 屬性
+msgid "skilltree.node.effect"
+msgstr "{elem}屬性剋制"
+
+#. {skill} 技能名
+msgid "skilltree.node.evolve"
+msgstr "{skill}進化"
+
+#. {elem} 屬性
+msgid "skilltree.node.pet"
+msgstr "{elem}屬性寵物強化"
+
+#. {elem} 屬性
+msgid "skilltree.node.weapon"
+msgstr "{elem}屬性武器強化"
+
+#. 角色頁按鈕
+msgid "skilltree.open"
+msgstr "開啟技能樹"
+
+#. {n} 可用點數、{total} 總點數
+msgid "skilltree.points"
+msgstr "可用點數 {n}／{total}"
+
+#. {n} 關數
+msgid "skilltree.points_hint"
+msgstr "普通難度每過 {n} 關得 1 點；困難、地獄每 20 關各再 1 點。"
+
+#. 重置按鈕，{n} 寶石
+msgid "skilltree.respec"
+msgstr "重置（{n} 寶石）"
+
+#. 技能樹標題
+msgid "skilltree.title"
+msgstr "技能樹"
+
 #. 皮膚說明
 msgid "skin.archer.desc"
 msgstr "英格蘭森林的長弓手，箭又快又準。"
@@ -4065,6 +4425,10 @@ msgstr "已收集 {have}/{total}"
 #. 武器頁展示台的按鈕：打開詳情
 msgid "weapons.details"
 msgstr "詳情・升級"
+
+#. 武器詳情：{elem} 這把的屬性、{target} 它剋的屬性
+msgid "weapons.element_beats"
+msgstr "{elem}屬性：打{target}屬性的怪傷害 +25%"
 
 #. 詳情頁按鈕（0.12 有副武器後改名）
 msgid "weapons.equip"

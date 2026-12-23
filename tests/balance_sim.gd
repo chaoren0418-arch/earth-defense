@@ -99,6 +99,8 @@ func _next_job() -> void:
 	flow.battle_mode = "stage"
 	if _cfg.get("meta", "0") == "1":
 		var prof := expected_profile(int(_job["stage"]))
+		if _cfg.get("tree", "0") == "1":
+			expected_tree(prof, Balance.weapon_element(String(_job["weapon"])))
 		flow.battle_bonus = Meta.battle_bonus(prof)
 		flow.battle_pets = Meta.battle_pets(prof)
 	else:
@@ -139,6 +141,21 @@ func _report() -> void:
 		"damage": _battle.damage_total,
 	}
 	print("SIM ", JSON.stringify(out))
+
+
+## 0.13 技能樹的預期點法（-- tree=1）：點數全部先點主武器的屬性，由內往外
+## （武器 1 → 主動技能 → 武器滿 → 寵物 → 剋制 → 冷卻 → 進化），點滿了換下一個屬性。
+static func expected_tree(p: Dictionary, first: String) -> void:
+	var order: Array = [first]
+	for e in Balance.elements():
+		if not order.has(e):
+			order.append(e)
+	var plan := [0, 1, 0, 0, 2, 2, 2, 3, 3, 4, 4, 5]
+	for e in order:
+		for i in plan:
+			if Meta.skill_points_free(p) <= 0:
+				return
+			Meta.learn_skill(p, String(e), int(i))
 
 
 ## 照進度正常養成的玩家（平衡用的「預期」模型，故意偏保守）：

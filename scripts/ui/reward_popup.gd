@@ -93,7 +93,7 @@ static func build_entries(r: Dictionary) -> Array:
 		var slot := String(g.get("slot", "armor"))
 		var rar := String(g.get("rarity", "green"))
 		var art := "equip_%s_%s" % [slot, rar] if Art.texture("equip_%s_%s" % [slot, rar]) else "equip_" + slot
-		out.append({"kind": "icon", "art": art, "text": "", "name": UiKit.i18n().t("equip." + slot), "rarity": rar})
+		out.append({"kind": "icon", "art": art, "text": "", "name": GearText.name_of(g), "rarity": rar, "elem": Meta.gear_element(g) if g.has("seed") else ""})
 	return out
 
 
@@ -317,6 +317,8 @@ func _draw_slot(i: int) -> void:
 	elif not Art.draw_centered(self, String(e["art"]), Vector2(inner, inner), Color.WHITE, c):
 		if not Art.draw_centered(self, String(e.get("fallback_art", "")), Vector2(inner, inner), Color.WHITE, c):
 			draw_circle(c, inner * 0.4, col)
+	if String(e.get("elem", "")) != "":
+		Art.draw_centered(self, "elem_" + String(e["elem"]), Vector2(s, s) * 0.3, Color.WHITE, c + Vector2(s, -s) * 0.34)
 	if t < 0.4:
 		Art.draw_sheet(self, "reward_sparkle", 4, Art.sheet_frame(4, t / 0.4), c, s * 1.6)
 

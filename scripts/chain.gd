@@ -35,6 +35,8 @@ class Track:
 	var frozen_until := 0.0
 	## 散射砲專長：這一秒內還能被擊退幾像素。
 	var knock_budget := 0.0
+	## 0.13：這條長龍的屬性。
+	var element := ""
 	var end_point := Vector2.ZERO
 
 
@@ -99,6 +101,9 @@ func start(params: Dictionary) -> void:
 		t.head = -float(tdef.get("delay", 0.0))
 		var pts := t.curve.get_baked_points()
 		t.end_point = pts[pts.size() - 1]
+		var els: Array = params.get("elements", [])
+		if not els.is_empty():
+			t.element = String(els[tracks.size() % els.size()])
 		tracks.append(t)
 		shares.append(float(tdef["share"]))
 	curve = tracks[0].curve
@@ -142,6 +147,7 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 			cell.radius = boss_radius
 	cell.seg_len = spacing
 	cell.track = track_index
+	cell.element = t.element
 	cell.position = t.curve.sample_baked(0.0)
 	if mechanics.has("regen"):
 		var m := Balance.mechanic("regen")
@@ -334,12 +340,14 @@ func _draw_labels() -> void:
 ## 0.12.6 狀態小圖示（第十一批 status_*）：怪物頭上顯示燃燒、中毒、流血、易傷（被標記）；
 ## 減速、凍住是整條鏈的狀態，只畫在鏈頭上。沒有圖就不畫（照舊只有顏色圈）。
 const STATUS_ICON := 34.0
+const ELEM_ICON := 58.0
 
 
 func _draw_status_icons() -> void:
 	if Art.texture("status_burn") == null:
 		return
 	for t in tracks:
+		_draw_track_element(t)
 		var head_done := false
 		for c in t.cells:
 			if not is_instance_valid(c) or not c.visible:
@@ -362,6 +370,17 @@ func _draw_status_icons() -> void:
 			var x0 := c.position.x - (icons.size() - 1) * STATUS_ICON * 0.5
 			for k in icons.size():
 				Art.draw_centered(_label_layer, icons[k], Vector2(STATUS_ICON, STATUS_ICON), Color.WHITE, Vector2(x0 + k * STATUS_ICON, y))
+
+
+## 0.13：鏈頭旁邊畫這條長龍的屬性徽章（左上角）。
+func _draw_track_element(t: Track) -> void:
+	if t.element == "":
+		return
+	for c in t.cells:
+		if is_instance_valid(c) and c.visible and c.is_head:
+			var r := c.radius * c.scale.x
+			Art.draw_centered(_label_layer, "elem_" + t.element, Vector2(ELEM_ICON, ELEM_ICON), Color.WHITE, c.position + Vector2(-r * 0.95, -r * 0.95))
+			return
 
 
 func _process(_delta: float) -> void:

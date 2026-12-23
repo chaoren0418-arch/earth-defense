@@ -139,6 +139,8 @@ func _recompute() -> void:
 	# 0.12.3：彈速卡也加一點傷害（原本幾乎沒有效果）：每 1% 彈速 +0.33% 傷害
 	var vel_dmg := 1.0 + pct("velocity") * float(cards.get("velocity_damage_x", 0.0))
 	damage_mult = Balance.turret_multiplier(turret_level) * Balance.weapon_multiplier(weapon_level) * (1.0 + pct("power")) * vel_dmg * float(meta.get("attack_x", 1.0)) * loadout_x
+	# 0.13：該屬性武器增傷（技能樹＋裝備）
+	damage_mult *= float(meta.get("elem_x", {}).get(Balance.weapon_element(weapon_id), 1.0))
 	# 0.12.3：稀有度越高的武器基礎傷害多一點（藍 +5% … 金 +20%），解鎖和升級比較貴才划算
 	var rar_x := float(Balance.config()["rarities"].get("damage_x", {}).get(Balance.weapon_rarity(weapon_id), 1.0))
 	main_damage = float(weapon["damage"]) * damage_mult * rar_x

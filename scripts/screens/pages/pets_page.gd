@@ -67,6 +67,7 @@ func refresh() -> void:
 		pv.position = Vector2(80, 10)
 		pv.size = Vector2(340, 330)
 		b.add_child(pv)
+		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(20, 20, 72, 72), Color.WHITE)
 		UiKit.label(b, I18n.t("pet.%s.name" % id), Rect2(10, 350, 480, 56), 44, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])))
 		UiKit.label(b, I18n.t("rarity." + String(info["rarity"])) + " · " + I18n.t("family." + String(info["family"])) + " · " + I18n.t("element." + String(info["element"])),
 			Rect2(10, 406, 480, 36), 24, HORIZONTAL_ALIGNMENT_CENTER, CharacterArt.element_color(id))
@@ -118,6 +119,7 @@ func refresh() -> void:
 		pv.position = Vector2(4, 22)
 		pv.size = Vector2(150, 150)
 		b.add_child(pv)
+		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(6, 6, 40, 40), Color.WHITE).modulate = Color.WHITE if owned else Color(1, 1, 1, 0.5)
 		var x := 146.0
 		var pname := I18n.t("pet.%s.name" % id)
 		UiKit.label(b, pname, Rect2(x - 4, 26, 104, 40), 26 if pname.length() <= 3 else 21, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])) if owned else UiKit.COLOR_TEXT_DIM)

@@ -29,7 +29,7 @@ const SKINS := {
 }
 
 const ELEMENT_COLORS := {
-	"fire": Color(1.0, 0.48, 0.24), "thunder": Color(1.0, 0.85, 0.3), "ice": Color(0.56, 0.89, 1.0),
+	"fire": Color(1.0, 0.48, 0.24), "thunder": Color(1.0, 0.85, 0.3), "ice": Color(0.56, 0.89, 1.0), "water": Color(0.45, 0.78, 1.0),
 	"earth": Color(0.69, 0.48, 0.29), "wind": Color(0.66, 0.94, 0.78),
 }
 const FAMILY_COLORS := {

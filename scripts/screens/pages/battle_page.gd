@@ -347,6 +347,12 @@ static func _kind_counts(p: Dictionary) -> Array:
 func _draw_monsters(p: Dictionary) -> void:
 	clear(_monsters)
 	var x := 0.0
+	# 0.13：這關每條長龍的屬性
+	for e in _stage_elements(p):
+		UiKit.icon(_monsters, "elem_" + String(e), Rect2(x, 8, 56, 56), Color.WHITE)
+		x += 62.0
+	if x > 0.0:
+		x += 10.0
 	for kc in _kind_counts(p):
 		var k := String(kc[0])
 		var bg := Panel.new()
@@ -385,6 +391,17 @@ func _draw_monsters(p: Dictionary) -> void:
 	_monsters.position.x = 150.0 + maxf(0.0, (650.0 - (x - 8.0)) * 0.5)
 
 
+## 這關實際上場的長龍屬性（照路線的長龍數，重複的只列一次）。
+static func _stage_elements(p: Dictionary) -> Array:
+	var tracks: int = (Balance.layouts()[p["layout"]]["tracks"] as Array).size()
+	var out: Array = []
+	var els: Array = p.get("elements", [])
+	for i in mini(tracks, els.size()):
+		if not out.has(els[i]):
+			out.append(els[i])
+	return out
+
+
 ## 關卡詳情（整頁）：每種怪物的名字、數量、特色，長鏈數、機制、獎勵。
 func _open_details() -> void:
 	var p := Balance.stage_params(stage, difficulty)
@@ -414,7 +431,15 @@ func _open_details() -> void:
 	if not (Balance.layouts()[p["layout"]]["rocks"] as Array).is_empty():
 		parts.append(I18n.t("lobby.stage_rocks"))
 	y += 10.0
-	UiKit.label(sheet, I18n.t("common.list_separator").join(parts), Rect2(60, y, 960, 44), 28, HORIZONTAL_ALIGNMENT_CENTER)
+	var els: Array[String] = []
+	var counters: Array[String] = []
+	for e in _stage_elements(p):
+		els.append(I18n.t("element." + String(e)))
+		counters.append(I18n.t("element." + Balance.element_counter_of(String(e))))
+	if not els.is_empty():
+		parts.append(I18n.t("lobby.stage_elements", {"list": I18n.t("common.list_separator").join(els), "counter": I18n.t("common.list_separator").join(counters)}))
+	UiKit.label(sheet, I18n.t("common.list_separator").join(parts), Rect2(60, y, 960, 90), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
+	y += 46.0
 	var mechs: Array[String] = []
 	for m in p["mechanics"]:
 		mechs.append(I18n.t("mechanic.%s.name" % m))
