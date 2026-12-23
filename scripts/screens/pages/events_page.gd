@@ -144,7 +144,7 @@ func _draw_hall() -> void:
 				rows.append([["icon_ticket", str(int(r["tickets"]))]])
 				if int(r["gems"]) > 0:
 					rows.append([["icon_gem", str(int(r["gems"]))]])
-			InfoKit.face(b, rows, "%d%%" % m, 34, 46.0)
+			InfoKit.face(b, rows, "%d%%" % m, 32, 42.0)
 			b.disabled = not able or not _can()
 			UiKit.set_claimable(b, able)
 			b.pressed.connect(func() -> void:

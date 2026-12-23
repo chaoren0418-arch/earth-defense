@@ -181,7 +181,7 @@ func _draw_grid() -> void:
 		else:
 			# 鎖頭放在圖上，字自己一行才夠大
 			UiKit.icon(b, "ui_lock", Rect2(170, 98, 66, 66))
-			UiKit.label(b, InfoKit.unlock_text(Balance.weapon_unlock_stage(id)), Rect2(2, 210, 246, 46), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.86, 0.5))
+			UiKit.label(b, InfoKit.unlock_text(Balance.weapon_unlock_stage(id)), Rect2(2, 210, 246, 46), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.86, 0.5))
 		_shard_bar(b, id, Rect2(18, 256, 214, 36), 30)
 		b.pressed.connect(_on_view.bind(id))
 

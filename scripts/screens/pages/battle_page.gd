@@ -441,7 +441,14 @@ func _open_details() -> void:
 		InfoKit.big(c, I18n.t(Balance.monster_name_key(stage, k)), Rect2(4, 212, w - 8, 50), 38 if w > 200 else 34, UiKit.COLOR_GOLD if gold else Color.WHITE)
 		if traits.has(k):
 			var hard: bool = k == "armored" or k == "shielded"
-			InfoKit.chips(c, [[traits[k], I18n.t("monster.trait." + k), InfoKit.RED if hard else UiKit.COLOR_GOLD]], Rect2(8, 276, w - 16, 58), 38, "center", 10.0)
+			var tc: Color = InfoKit.RED if hard else UiKit.COLOR_GOLD
+			if w > 200:
+				InfoKit.chips(c, [[traits[k], I18n.t("monster.trait." + k), tc]], Rect2(8, 276, w - 16, 58), 38, "center", 10.0)
+			else:
+				# 5 張卡比較窄：小圖移到怪物旁邊，字自己一行才夠大
+				if k != "chest":
+					InfoKit.pic(c, String(traits[k]), Rect2(w - 66, 148, 58, 58))
+				InfoKit.big(c, I18n.t("monster.trait." + k), Rect2(4, 276, w - 8, 56), 36, tc)
 		x += w + 14.0
 	# 屬性相剋：敵人 ← 剋它 +25%
 	var els := _stage_elements(p)
