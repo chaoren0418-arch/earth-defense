@@ -179,6 +179,7 @@ func set_commander_skill(skill: CommanderSkill) -> void:
 	b.size = Vector2(168, 168)
 	b.pressed_skill.connect(func() -> void: skill.try_cast())
 	(get_child(0) as Control).add_child(b)
+	(get_child(0) as Control).move_child(b, _overlay.get_index())  # 放在暫停、結算的下面
 
 
 func set_mode_title(text: String) -> void:
@@ -199,7 +200,9 @@ func set_raid(level: int, phase: int, boss := "") -> void:
 
 func update_raid(seconds_left: float, damage: int) -> void:
 	_remain_label.text = I18n.t("raid.timer", {"sec": ceili(seconds_left)})
-	_weapon_label.text = I18n.t("raid.damage_now", {"damage": Art.format_number(damage)})
+	# 難度膠囊借來寫這場傷害（討伐沒有難度），深色底在怪物上面也看得清楚
+	_diff_label.text = I18n.t("raid.damage_now", {"damage": Art.format_number(damage)})
+	_diff_label.add_theme_color_override("font_color", UiKit.COLOR_YELLOW)
 
 
 ## result 來自 AccountService.report_raid()：{accepted, raid:{hp_left, hp_max, state}, killed, attempts_left, error}

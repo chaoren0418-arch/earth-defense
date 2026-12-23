@@ -94,26 +94,29 @@ func _sub_slot(parent: Control, i: int, wid: String, is_open: bool, unlock: int,
 	box.show_behind_parent = true
 	if wid == "":
 		box.modulate = Color(0.6, 0.65, 0.75, 0.8)
-	UiKit.label(b, I18n.t("weapons.slot_sub", {"n": i + 1}), Rect2(0, 8, rect.size.x, 46), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	# 字都放在外框裡面：上緣中間有菱形飾，下緣有粗邊
+	if wid == "":
+		UiKit.label(b, I18n.t("weapons.slot_sub", {"n": i + 1}), Rect2(0, 20, rect.size.x, 46), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
 	if not is_open:
-		UiKit.lock_icon(b, Rect2(rect.size.x * 0.5 - 40, 58, 80, 80))
-		UiKit.label(b, InfoKit.unlock_text(unlock), Rect2(4, 146, rect.size.x - 8, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.86, 0.5))
+		UiKit.lock_icon(b, Rect2(rect.size.x * 0.5 - 38, 68, 76, 76))
+		UiKit.label(b, InfoKit.unlock_text(unlock), Rect2(14, 144, rect.size.x - 28, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.86, 0.5))
 		b.pressed.connect(func() -> void: lobby.show_note(InfoKit.unlock_text(unlock), UiKit.COLOR_YELLOW))
 		return
 	if wid == "":
-		UiKit.icon(b, "ui_plus", Rect2(rect.size.x * 0.5 - 42, 60, 84, 84))
-		UiKit.label(b, I18n.t("weapons.slot_empty"), Rect2(6, 152, rect.size.x - 12, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+		UiKit.icon(b, "ui_plus", Rect2(rect.size.x * 0.5 - 38, 68, 76, 76))
+		UiKit.label(b, I18n.t("weapons.slot_empty"), Rect2(14, 144, rect.size.x - 28, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		b.pressed.connect(func() -> void:
 			Sfx.play("ui_click")
 			lobby.show_note(I18n.t("weapons.pick_hint", {"n": i + 1}), UiKit.COLOR_YELLOW))
 		return
 	var badge := WeaponBadge.new()
-	badge.position = Vector2(14, 54)
+	badge.position = Vector2(16, 40)
 	badge.size = Vector2(104, 104)
 	b.add_child(badge)
 	badge.set_weapon(wid)
-	UiKit.label(b, I18n.t("lobby.weapon_level", {"level": PlayerData.weapon_level(wid)}), Rect2(126, 74, rect.size.x - 134, 60), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
-	UiKit.label(b, I18n.t(WeaponDB.name_key(wid)), Rect2(6, 160, rect.size.x - 12, 48), 38, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(wid))
+	UiKit.label(b, I18n.t("weapons.slot_sub", {"n": i + 1}), Rect2(124, 42, rect.size.x - 138, 46), 36, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	UiKit.label(b, I18n.t("lobby.weapon_level", {"level": PlayerData.weapon_level(wid)}), Rect2(124, 86, rect.size.x - 138, 52), 42, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	UiKit.label(b, I18n.t(WeaponDB.name_key(wid)), Rect2(14, 146, rect.size.x - 28, 48), 38, HORIZONTAL_ALIGNMENT_CENTER, WeaponDB.rarity_color(wid))
 	b.pressed.connect(_on_view.bind(wid))
 
 
@@ -307,11 +310,12 @@ func _open_detail(w: String) -> void:
 		sb.pressed.connect(_on_set_sub.bind(i, "" if in_slot else w, w))
 	if level < Balance.weapon_level_max():
 		var price := Rules.weapon_upgrade_price(PlayerData.profile, w)
-		var up := UiKit.button(sheet, "", Rect2(60, 1440, 470, 140), 34, "primary")
+		var short := int(price["missing"]) > 0  # 碎片不夠：旁邊多一顆用金幣補的按鈕
+		var up := UiKit.button(sheet, "", Rect2(60 if short else 305, 1440, 470, 140), 34, "primary")
 		InfoKit.face(up, [["", I18n.t("lobby.upgrade")], ["icon_shard", str(int(price["shards"]))]], I18n.t("lobby.weapon_upgrade", {"need": int(price["shards"])}), 50, 76.0)
 		up.disabled = lobby.busy or int(price["missing"]) > 0 or not AccountService.can_progress()
 		up.pressed.connect(_on_upgrade.bind(w, false))
-		if int(price["missing"]) > 0:
+		if short:
 			var gold := UiKit.button(sheet, "", Rect2(550, 1440, 470, 140), 28, "yellow")
 			var gold_text := Art.format_number(int(price["gold"]))
 			InfoKit.face(gold, [["", I18n.t("lobby.upgrade")], ["icon_gold", gold_text]], I18n.t("lobby.weapon_upgrade_gold", {"gold": gold_text, "n": int(price["missing"])}), 48, 72.0)
