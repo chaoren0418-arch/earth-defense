@@ -122,7 +122,7 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 		var v := SkillDB.value_of(id, rarity)
 		var total := float((_values.get(weapon, {}) as Dictionary).get(id, 0.0)) + v
 		InfoKit.big(card, card_name(id), Rect2(10, 264, w, 60), 46)
-		InfoKit.big(card, _value_text(id, v), Rect2(10, 346, w, 100), 76, InfoKit.GREEN)
+		InfoKit.big(card, _value_text(id, v), Rect2(14, 346, w - 8, 100), 58 if id == "spread" or id == "pierce" else 76, InfoKit.GREEN)
 		if current_level > 0:
 			InfoKit.big(card, I18n.t("card.total", {"v": _value_text(id, total)}), Rect2(10, 462, w, 56), 42)
 		else:
