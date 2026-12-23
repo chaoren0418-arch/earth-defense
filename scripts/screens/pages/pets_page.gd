@@ -10,6 +10,9 @@ const GRID_Y := 724.0
 const CARD_W := 250.0
 const CARD_H := 196.0
 
+## 寵物能力的圖（依 role）。
+const ROLE_ICONS := {"slow": "status_slow", "burn": "status_burn", "knock": "eff_push", "stun": "status_stun", "rate": "icon_rapid", "chest": "ui_chest_monster", "bolt": "elem_fire", "chain": "icon_lightning", "gold": "icon_gold", "crit": "icon_crit", "pierce": "icon_pierce", "beam": "icon_width", "splash": "icon_burst", "rapid": "icon_rapid", "egg": "item_egg_common"}
+
 var view := ""
 
 var _slots_box: Control
@@ -20,7 +23,7 @@ var _detail: Control
 
 func build() -> void:
 	UiKit.panel(self, Rect2(24, 0, 1032, STAGE_H))
-	UiKit.label(self, I18n.t("pets.battle_slots"), Rect2(52, 12, 600, 48), 34, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	UiKit.label(self, I18n.t("pets.battle_slots"), Rect2(52, 10, 600, 56), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
 	_slots_box = Control.new()
 	_slots_box.position = Vector2(24, 56)
 	_slots_box.size = Vector2(1032, STAGE_H - 60)
@@ -47,11 +50,12 @@ func refresh() -> void:
 		b.flat = true
 		var id := String(pets["slots"][i]) if i < (pets["slots"] as Array).size() else ""
 		if i >= open:
-			UiKit.label(b, I18n.t("pets.slot_locked", {"n": unlocks[i]}), Rect2(20, 200, 460, 100), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+			InfoKit.lock(b, InfoKit.unlock_text(unlocks[i]), Rect2(20, 200, 460, 90), 46)
 			b.disabled = true
 			continue
 		if id == "":
-			UiKit.label(b, I18n.t("pets.slot_empty"), Rect2(20, 200, 460, 100), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+			UiKit.icon(b, "ui_plus", Rect2(190, 130, 120, 120))
+			InfoKit.big(b, I18n.t("pets.slot_empty"), Rect2(20, 270, 460, 70), 44, UiKit.COLOR_TEXT_DIM)
 			continue
 		var info := Meta.pet_info(id)
 		var p: Dictionary = pets["owned"][id]
@@ -67,12 +71,10 @@ func refresh() -> void:
 		pv.position = Vector2(80, 10)
 		pv.size = Vector2(340, 330)
 		b.add_child(pv)
-		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(20, 20, 72, 72), Color.WHITE)
-		UiKit.label(b, I18n.t("pet.%s.name" % id), Rect2(10, 350, 480, 56), 44, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])))
-		UiKit.label(b, I18n.t("rarity." + String(info["rarity"])) + " · " + I18n.t("family." + String(info["family"])) + " · " + I18n.t("element." + String(info["element"])),
-			Rect2(10, 406, 480, 36), 24, HORIZONTAL_ALIGNMENT_CENTER, CharacterArt.element_color(id))
-		UiKit.label(b, I18n.t("pets.level_star", {"level": int(p["level"]), "star": _stars(int(p["star"]))}), Rect2(10, 444, 480, 40), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
-		UiKit.label(b, I18n.t("pets.power", {"x": "%.2f" % Meta.pet_power(id, int(p["level"]), int(p["star"]))}), Rect2(10, 484, 480, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM)
+		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(20, 20, 84, 84), Color.WHITE)
+		UiKit.label(b, I18n.t("pet.%s.name" % id), Rect2(10, 344, 480, 62), 50, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])))
+		InfoKit.chips(b, [["", "Lv %d" % int(p["level"]), UiKit.COLOR_YELLOW], ["", _stars(int(p["star"])), UiKit.COLOR_GOLD]], Rect2(10, 408, 480, 54), 42, "center", 24.0)
+		InfoKit.chips(b, [["icon_power", I18n.t("pets.power", {"x": "%.2f" % Meta.pet_power(id, int(p["level"]), int(p["star"]))}), UiKit.COLOR_GEM]], Rect2(10, 466, 480, 56), 40, "center")
 		b.pressed.connect(_open_detail.bind(id))
 	# 孵蛋
 	clear(_hatch_box)
@@ -83,8 +85,9 @@ func refresh() -> void:
 		var n := int(items.get(egg, 0))
 		var row := UiKit.panel(_hatch_box, Rect2(24 + i * 520, 0, 512, 100))
 		UiKit.icon(row, "item_" + egg, Rect2(10, 8, 84, 84), Color(0.55, 0.85, 0.5) if i == 0 else Color(0.5, 0.7, 1.0))
-		UiKit.label(row, I18n.t("item.%s.name" % egg) + "  ×" + str(n), Rect2(100, 0, 220, 100), 26).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		var b := UiKit.button(row, I18n.t("pets.hatch"), Rect2(316, 16, 180, 68), 28, "confirm")
+		UiKit.label(row, I18n.t("item.%s.short" % egg), Rect2(100, 4, 200, 50), 38)
+		UiKit.label(row, "×%d" % n, Rect2(100, 50, 200, 46), 38, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+		var b := UiKit.button(row, I18n.t("pets.hatch"), Rect2(306, 8, 194, 84), 42, "confirm")
 		b.disabled = n <= 0 or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(_on_hatch.bind(egg))
 	# 圖鑑：已擁有的排前面
@@ -100,7 +103,7 @@ func refresh() -> void:
 		var fa := families.find(String(Meta.pet_info(a)["family"]))
 		var fb := families.find(String(Meta.pet_info(b)["family"]))
 		return fa < fb or (fa == fb and Balance.rarity_index(String(Meta.pet_info(a)["rarity"])) < Balance.rarity_index(String(Meta.pet_info(b)["rarity"]))))
-	UiKit.label(_grid, I18n.t("pets.collection", {"have": owned_all.size(), "total": ids.size()}), Rect2(40, -4, 1000, 40), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	UiKit.label(_grid, I18n.t("pets.collection", {"have": owned_all.size(), "total": ids.size()}), Rect2(40, -8, 1000, 46), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	for i in ids.size():
 		var id := String(ids[i])
 		var info := Meta.pet_info(id)
@@ -116,24 +119,22 @@ func refresh() -> void:
 		var pv := PetView.new()
 		pv.pet = id
 		pv.locked = not owned
-		pv.position = Vector2(4, 22)
-		pv.size = Vector2(150, 150)
+		pv.position = Vector2(10, 8)
+		pv.size = Vector2(136, 136)
 		b.add_child(pv)
-		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(6, 6, 40, 40), Color.WHITE).modulate = Color.WHITE if owned else Color(1, 1, 1, 0.5)
+		UiKit.icon(b, "elem_" + Balance.norm_element(String(info["element"])), Rect2(6, 6, 48, 48), Color.WHITE).modulate = Color.WHITE if owned else Color(1, 1, 1, 0.5)
 		var x := 146.0
-		var pname := I18n.t("pet.%s.name" % id)
-		UiKit.label(b, pname, Rect2(x - 4, 26, 104, 40), 26 if pname.length() <= 3 else 21, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])) if owned else UiKit.COLOR_TEXT_DIM)
-		UiKit.label(b, I18n.t("family." + String(info["family"])) + "·" + I18n.t("element." + String(info["element"])), Rect2(x, 66, 98, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, CharacterArt.element_color(id) if owned else UiKit.COLOR_TEXT_DIM)
+		var tint := SkillDB.rarity_color(String(info["rarity"])) if owned else UiKit.COLOR_TEXT_DIM
+		UiKit.label(b, I18n.t("pet.%s.name" % id), Rect2(6, 148, CARD_W - 12, 46), 36, HORIZONTAL_ALIGNMENT_CENTER, tint)
 		if owned:
 			var p: Dictionary = owned_all[id]
-			UiKit.label(b, "Lv" + str(int(p["level"])), Rect2(x, 100, 98, 34), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
-			UiKit.label(b, _stars(int(p["star"])), Rect2(x, 134, 98, 30), 18, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD)
+			UiKit.label(b, "Lv %d" % int(p["level"]), Rect2(x - 8, 44, 108, 46), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+			UiKit.label(b, _stars(int(p["star"])), Rect2(x - 10, 90, 112, 40), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD)
 			if slots_have(pets, id):
-				var tag := UiKit.label(b, I18n.t("pets.battle_tag"), Rect2(12, 8, 120, 30), 20, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_CONFIRM)
-				tag.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-				tag.add_theme_constant_override("outline_size", 5)
+				InfoKit.tag(b, I18n.t("pets.battle_tag"), Rect2(CARD_W - 104, -4, 104, 46), 32, Color(0.1, 0.55, 0.25))
 		else:
-			UiKit.label(b, I18n.t("pets.not_owned_short"), Rect2(x, 104, 98, 30), 20, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+			UiKit.lock_icon(b, Rect2(x + 22, 36, 56, 56))
+			UiKit.label(b, I18n.t("pets.not_owned_short"), Rect2(x - 8, 92, 108, 42), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		b.pressed.connect(_open_detail.bind(id))
 
 
@@ -178,21 +179,26 @@ func _open_detail(id: String) -> void:
 	pv.position = Vector2(290, 270)
 	pv.size = Vector2(500, 500)
 	sheet.add_child(pv)
-	var tags := [I18n.t("rarity." + String(info["rarity"])), I18n.t("family." + String(info["family"])), I18n.t("element." + String(info["element"]))]
-	UiKit.label(sheet, " · ".join(tags), Rect2(40, 780, 1000, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(String(info["rarity"])))
-	UiKit.label(sheet, I18n.t("pet.%s.skill" % id), Rect2(80, 840, 920, 120), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM, true)
+	# 屬性徽章、能力（圖＋短句）
+	UiKit.icon(sheet, "elem_" + Balance.norm_element(String(info["element"])), Rect2(800, 290, 120, 120))
+	var role := InfoKit.pill(sheet, Rect2(170, 800, 740, 124), InfoKit.CARD_BG, SkillDB.rarity_color(String(info["rarity"])), 28)
+	InfoKit.chips(role, [[ROLE_ICONS.get(String(info["role"]), "icon_power"), I18n.t("pet.%s.skill" % id)]], Rect2(20, 20, 700, 84), 50, "center", 16.0)
 	if not owned:
-		UiKit.label(sheet, I18n.t("pets.not_owned"), Rect2(80, 980, 920, 100), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		InfoKit.lock(sheet, I18n.t("pets.not_owned"), Rect2(80, 990, 920, 90), 50)
+		var eggs := UiKit.button(sheet, "", Rect2(290, 1120, 500, 140), 50, "confirm")
+		InfoKit.face(eggs, [["item_egg_rare", I18n.t("pets.to_eggs")]], I18n.t("pets.to_eggs"), 52, 90.0)
+		eggs.pressed.connect(func() -> void: lobby.open_shop("exchange"))
 		return
 	var p: Dictionary = pets["owned"][id]
 	var lv := int(p["level"])
 	var star := int(p["star"])
-	UiKit.label(sheet, I18n.t("pets.level_star", {"level": lv, "star": _stars(star)}) + "   " + I18n.t("pets.power", {"x": "%.2f" % Meta.pet_power(id, lv, star)}), Rect2(80, 980, 920, 56), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	InfoKit.chips(sheet, [["", "Lv %d" % lv, UiKit.COLOR_YELLOW], ["", _stars(star), UiKit.COLOR_GOLD], ["icon_power", I18n.t("pets.power", {"x": "%.2f" % Meta.pet_power(id, lv, star)}), UiKit.COLOR_GEM]], Rect2(40, 960, 1000, 74), 50, "center", 40.0)
 	var pc: Dictionary = Balance.config()["pets"]
 	# 升級
 	if lv < int(pc["level_max"]):
 		var cost := Meta.pet_level_cost(lv)
-		var up := UiKit.button(sheet, I18n.t("pets.level_up", {"cost": Art.format_number(cost)}), Rect2(80, 1060, 440, 120), 30, "primary")
+		var up := UiKit.button(sheet, "", Rect2(60, 1070, 470, 170), 30, "primary")
+		InfoKit.face(up, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", Art.format_number(cost)]]], I18n.t("pets.level_up", {"cost": Art.format_number(cost)}), 48, 64.0)
 		up.disabled = lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void:
 			await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}))
@@ -200,7 +206,8 @@ func _open_detail(id: String) -> void:
 	# 升星
 	if star < int(pc["star_max"]):
 		var need := int(pc["star_copies"][star - 1])
-		var st := UiKit.button(sheet, I18n.t("pets.star_up", {"have": int(p.get("copies", 0)), "need": need}), Rect2(560, 1060, 440, 120), 30, "yellow")
+		var st := UiKit.button(sheet, "", Rect2(550, 1070, 470, 170), 30, "yellow")
+		InfoKit.face(st, [[["", I18n.t("pets.star_short") + " ★"]], [["p:" + id, I18n.t("pets.copies", {"have": int(p.get("copies", 0)), "need": need})]]], I18n.t("pets.star_up", {"have": int(p.get("copies", 0)), "need": need}), 48, 64.0)
 		st.disabled = lobby.busy or int(p.get("copies", 0)) < need or not AccountService.can_progress()
 		st.pressed.connect(func() -> void:
 			await lobby.act(func() -> String: return await AccountService.meta("star_pet", {"pet": id}), "weapon_get")
@@ -209,7 +216,11 @@ func _open_detail(id: String) -> void:
 	var open := Meta.pet_slots_open(PlayerData.profile)
 	for i in 2:
 		var in_slot := i < (pets["slots"] as Array).size() and String(pets["slots"][i]) == id
-		var b := UiKit.button(sheet, I18n.t("pets.in_slot", {"n": i + 1}) if in_slot else I18n.t("pets.to_slot", {"n": i + 1}), Rect2(80 + i * 480, 1210, 440, 110), 30, "selected" if in_slot else "confirm")
+		var rect := Rect2(60 + i * 490, 1270, 470, 130)
+		var b := UiKit.button(sheet, I18n.t("pets.in_slot", {"n": i + 1}) if in_slot else I18n.t("pets.to_slot", {"n": i + 1}), rect, 48, "selected" if in_slot else "confirm")
+		if i >= open:
+			var need_stage: int = Meta.ints(Balance.config()["pets"]["slots"])[i]
+			InfoKit.face(b, [["ui_lock", InfoKit.unlock_text(need_stage), Color(1.0, 0.86, 0.5)]], InfoKit.unlock_text(need_stage), 42, 64.0)
 		b.disabled = in_slot or i >= open or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
 			await lobby.act(func() -> String: return await AccountService.meta("pet_slot", {"slot": i, "pet": id}), "ui_click")

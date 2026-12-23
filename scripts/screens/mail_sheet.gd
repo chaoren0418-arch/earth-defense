@@ -14,7 +14,7 @@ func _ready() -> void:
 	color = Color(0.02, 0.03, 0.08, 0.96)
 	size = GameConfig.SCREEN_SIZE
 	UiKit.label(self, I18n.t("mail.title"), Rect2(40, 150, 1000, 100), 68, HORIZONTAL_ALIGNMENT_CENTER)
-	_message = UiKit.label(self, "", Rect2(40, 1620, 1000, 70), 28, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
+	_message = UiKit.label(self, "", Rect2(40, 1626, 1000, 64), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
 	close.pressed.connect(func() -> void:
 		closed.emit()
@@ -53,46 +53,53 @@ func _redraw() -> void:
 	for c in _body.get_children():
 		c.queue_free()
 	if not AccountService.is_online():
-		UiKit.label(_body, I18n.t("mail.needs_server"), Rect2(80, 420, 920, 200), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.8), true)
+		InfoKit.offline(_body, Rect2(80, 520, 920, 520), reload)
 		return
 	var mails: Array = AccountService.mailbox.get("mails", [])
 	if mails.is_empty():
-		UiKit.label(_body, I18n.t("mail.empty"), Rect2(80, 420, 920, 120), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.7), true)
+		UiKit.icon(_body, "home_mail", Rect2(400, 520, 280, 280)).modulate = Color(1, 1, 1, 0.6)
+		InfoKit.big(_body, I18n.t("mail.empty"), Rect2(80, 820, 920, 80), 52, UiKit.COLOR_TEXT_DIM)
 		return
 	var any_reward := false
 	for m in mails:
 		if bool(m["has_reward"]) and not bool(m["claimed"]):
 			any_reward = true
-	var all := UiKit.button(_body, I18n.t("mail.claim_all"), Rect2(640, 270, 400, 80), 30, "primary" if any_reward else "secondary")
+	var all := UiKit.button(_body, I18n.t("mail.claim_all"), Rect2(680, 262, 360, 100), 42, "yellow" if any_reward else "secondary")
 	all.disabled = not any_reward or _busy
 	all.pressed.connect(_do.bind("claim", -1))
-	var y := 370.0
+	UiKit.set_claimable(all, not all.disabled)
+	var y := 382.0
 	for m in mails:
-		if y > 1500:
+		if y > 1470:
 			break
 		var id := int(m["id"])
 		var opened := id == _open_id
-		var h := 330.0 if opened else 120.0
+		var h := 400.0 if opened else 150.0
 		var row := UiKit.panel(_body, Rect2(40, y, 1000, h))
 		var unread := not bool(m["read"])
-		UiKit.label(row, ("● " if unread else "") + title_of(m), Rect2(20, 8, 640, 52), 32, HORIZONTAL_ALIGNMENT_LEFT,
-			UiKit.COLOR_GEM if unread else Color.WHITE)
+		UiKit.label(row, title_of(m), Rect2(24, 8, 660, 66), 40, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GEM if unread else Color.WHITE)
+		if unread:
+			UiKit.badge(row, Rect2(-10, -12, 46, 46)).count = 1
+		# 第二行：獎勵圖示（領過打勾）和剩幾天
 		var days := maxi(0, ceili((float(m["expires_at"]) - Time.get_unix_time_from_system()) / 86400.0))
-		var sub := I18n.t("mail.expires", {"n": days})
-		if bool(m["has_reward"]):
-			sub = MissionsSheet.reward_text(m["rewards"]) + "　" + (I18n.t("mail.claimed") if bool(m["claimed"]) else sub)
-		UiKit.label(row, sub, Rect2(20, 62, 640, 48), 22, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_GOLD if bool(m["has_reward"]) else Color(1, 1, 1, 0.6), true)
-		var open := UiKit.button(row, I18n.t("mail.close") if opened else I18n.t("mail.open"), Rect2(690, 16, 290, 88), 28, "secondary")
+		var got := bool(m["claimed"])
+		var line: Array = InfoKit.reward_chips(m["rewards"]) if bool(m["has_reward"]) else []
+		if not line.is_empty() and got:
+			line.append(["ui_check", I18n.t("missions.done"), InfoKit.GREEN])
+		else:
+			line.append(["ui_time", I18n.t("mail.expires", {"n": days}), UiKit.COLOR_TEXT_DIM])
+		InfoKit.chips(row, line, Rect2(24, 80, 660, 56), 36, "left", 22.0)
+		var open := UiKit.button(row, I18n.t("mail.close") if opened else I18n.t("mail.open"), Rect2(716, 24, 264, 102), 42, "secondary")
 		open.pressed.connect(_toggle.bind(id, unread))
 		if opened:
-			var body := UiKit.label(row, body_of(m), Rect2(20, 120, 960, 120), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.85), true)
-			body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			if bool(m["has_reward"]) and not bool(m["claimed"]):
-				var claim := UiKit.button(row, I18n.t("missions.claim"), Rect2(20, 246, 460, 72), 28, "primary")
+			UiKit.label(row, body_of(m), Rect2(30, 146, 940, 136), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.95), true)
+			if bool(m["has_reward"]) and not got:
+				var claim := UiKit.button(row, I18n.t("missions.claim"), Rect2(280, 288, 440, 100), 44, "yellow")
 				claim.disabled = _busy
+				UiKit.set_claimable(claim, not _busy)
 				claim.pressed.connect(_do.bind("claim", id))
 			else:
-				var del := UiKit.button(row, I18n.t("mail.delete"), Rect2(20, 246, 460, 72), 26, "secondary")
+				var del := UiKit.button(row, I18n.t("mail.delete"), Rect2(280, 288, 440, 100), 42, "secondary")
 				del.disabled = _busy
 				del.pressed.connect(_do.bind("delete", id))
 		y += h + 10.0
@@ -119,7 +126,6 @@ func _do(action: String, id: int) -> void:
 	var text := ""
 	if action == "claim" and err == "":
 		Sfx.play("coin")
-		text = I18n.t("missions.got", {"list": MissionsSheet.reward_text(AccountService.last_claim)})
 		RewardPopup.open(self, AccountService.last_claim)
 	_show(err, text)
 	_redraw()

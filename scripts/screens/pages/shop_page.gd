@@ -8,8 +8,7 @@ const SUBS := ["deals", "gacha", "limited", "exchange", "topup"]
 var sub := "deals"
 var _tabs: Dictionary = {}
 var _box: Control
-var _timer: Label
-var _result := ""
+var _timer: Control
 
 
 func build() -> void:
@@ -23,7 +22,6 @@ func build() -> void:
 
 func _pick(id: String) -> void:
 	sub = id
-	_result = ""
 	refresh()
 
 
@@ -47,13 +45,15 @@ func refresh() -> void:
 func _tick() -> void:
 	while is_inside_tree():
 		if _timer and is_instance_valid(_timer):
-			_timer.text = _timer_text()
+			_draw_timer()
 		await get_tree().create_timer(1.0).timeout
 
 
-func _timer_text() -> String:
+## 沙漏＋「21:09:33 後換新」，每秒重畫。
+func _draw_timer() -> void:
+	clear(_timer)
 	var left := Rules.seconds_to_daily_reset(AccountService.now_unix())
-	return I18n.t("shop.resets_in", {"time": "%d:%02d:%02d" % [left / 3600, (left / 60) % 60, left % 60]})
+	InfoKit.chips(_timer, [["ui_time", I18n.t("common.renews_in", {"time": "%d:%02d:%02d" % [left / 3600, (left / 60) % 60, left % 60]}), UiKit.COLOR_YELLOW]], Rect2(0, 0, 600, 64), InfoKit.NUM)
 
 
 func _can() -> bool:
@@ -64,9 +64,15 @@ func _can() -> bool:
 
 func _draw_deals() -> void:
 	var day := Rules.today()
-	_timer = UiKit.label(_box, _timer_text(), Rect2(40, 0, 600, 50), 28, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	_timer = Control.new()
+	_timer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_timer.position = Vector2(40, 0)
+	_box.add_child(_timer)
+	_draw_timer()
 	var cost := Meta.shop_refresh_cost(PlayerData.profile, day)
-	var rb := UiKit.button(_box, I18n.t("shop.refresh", {"n": cost}) if cost >= 0 else I18n.t("shop.refresh_none"), Rect2(660, -6, 380, 66), 26, "yellow")
+	var rb := UiKit.button(_box, I18n.t("shop.refresh", {"n": cost}) if cost >= 0 else I18n.t("shop.refresh_none"), Rect2(690, -8, 350, 82), 40, "yellow")
+	if cost >= 0:
+		InfoKit.face(rb, [["ui_refresh", I18n.t("shop.refresh_short")], ["icon_gem", str(cost)]], I18n.t("shop.refresh", {"n": cost}), 42, 52.0)
 	rb.disabled = cost < 0 or PlayerData.gems() < cost or not _can()
 	rb.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("shop_refresh")))
 	var cards: Array = []
@@ -79,64 +85,58 @@ func _draw_deals() -> void:
 	for i in cards.size():
 		var c: Dictionary = cards[i]
 		var o: Dictionary = c["o"]
-		var rect := Rect2(24 + (i % 4) * 260, 70 + (i / 4) * 420, 248, 408)
+		var rect := Rect2(24 + (i % 4) * 260, 92 + (i / 4) * 448, 248, 436)
 		_deal_card(rect, o, c["kind"] == "extra")
-	UiKit.label(_box, I18n.t("shop.refresh_note"), Rect2(40, 70 + ceili(cards.size() / 4.0) * 420, 1000, 60), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
 
 
 func _deal_card(rect: Rect2, o: Dictionary, extra: bool) -> void:
 	var card := UiKit.panel(_box, rect)
 	var title := ""
+	var qty := ""
 	var color := Color.WHITE
-	var art := ""
+	var spec := ""
 	var item := String(o.get("item", ""))
-	if extra:
-		match item:
-			"energy":
-				title = I18n.t("shop.energy_pack", {"n": int(o["amount"])})
-				color = UiKit.COLOR_ENERGY
-				art = "icon_energy"
-			"gear":
-				title = I18n.t("shop.gear_pack")
-				color = SkillDB.rarity_color("blue")
-				art = "item_gear"
-			_:
-				title = I18n.t("item.%s.name" % item)
-				color = SkillDB.rarity_color(String(Balance.item_info(item).get("rarity", "green")))
-				art = "item_" + item
+	if item == "energy":
+		title = I18n.t("reward.name_energy")
+		qty = "×%d" % int(o["amount"])
+		color = UiKit.COLOR_ENERGY
+		spec = "icon_energy"
+	elif item == "gear":
+		title = I18n.t("shop.gear_pack")
+		qty = "×1"
+		color = SkillDB.rarity_color("blue")
+		spec = "item_gear"
 	elif item == "gold":
-		title = I18n.t("shop.gold_pack", {"gold": Art.format_number(int(o["gold"]))})
+		title = I18n.t("reward.name_gold")
+		qty = Art.format_number(int(o["gold"]))
 		color = UiKit.COLOR_GOLD
-		art = "icon_gold"
+		spec = "icon_gold"
 	elif item != "":
 		title = I18n.t("item.%s.name" % item)
 		color = SkillDB.rarity_color(String(Balance.item_info(item).get("rarity", "green")))
-		art = "item_" + item
+		spec = "item_" + item
 	else:
 		var w := String(o["weapon"])
-		title = I18n.t(WeaponDB.name_key(w)) + " ×" + str(int(o["shards"]))
+		title = I18n.t(WeaponDB.name_key(w))
+		qty = "×%d" % int(o["shards"])
 		color = WeaponDB.rarity_color(w)
-		var wi := WeaponIcon.new()
-		wi.weapon_id = w
-		wi.position = Vector2(54, 50)
-		wi.size = Vector2(140, 140)
-		card.add_child(wi)
-	if art != "":
-		UiKit.icon(card, art, Rect2(54, 50, 140, 140), color)
+		spec = "s:" + w
+	InfoKit.pic(card, spec, Rect2(39, 36, 170, 170))
+	if qty != "":
+		InfoKit.big(card, qty, Rect2(40, 158, 200, 60), 46, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 	var disc := float(o.get("discount", 1.0))
 	if disc < 0.999:
-		var tag := UiKit.label(card, I18n.t("shop.discount", {"n": roundi((1.0 - disc) * 100.0)}), Rect2(0, 4, 130, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_DANGER)
-		tag.add_theme_constant_override("outline_size", 8)
-	UiKit.label(card, title, Rect2(6, 200, 236, 84), 24, HORIZONTAL_ALIGNMENT_CENTER, color, true)
+		InfoKit.tag(card, I18n.t("shop.discount", {"n": roundi((1.0 - disc) * 100.0)}), Rect2(-6, -8, 132, 60), 38)
+	InfoKit.big(card, title, Rect2(4, 222, 240, 56), 38, color)
 	var left := int(o["limit"]) - int(o.get("bought", 0))
-	UiKit.label(card, I18n.t("shop.limit", {"left": left, "limit": int(o["limit"])}), Rect2(6, 286, 236, 34), 19, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	UiKit.label(card, InfoKit.uses_left(left), Rect2(4, 278, 240, 46), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	var gems := String(o["currency"]) == "gems"
-	var price_key := "shop.price_gems" if gems else "shop.price_gold"
-	var b := UiKit.button(card, I18n.t(price_key, {"price": Art.format_number(int(o["price"]))}), Rect2(14, 322, 220, 74), 24, "yellow" if gems else "confirm")
+	var price := Art.format_number(int(o["price"]))
+	var b := UiKit.button(card, I18n.t("shop.sold_out"), Rect2(8, 330, 232, 98), 40, "yellow" if gems else "confirm")
+	if left > 0:
+		InfoKit.face(b, [["icon_gem" if gems else "icon_gold", price]], I18n.t("shop.price_gems" if gems else "shop.price_gold", {"price": price}), 42, 58.0)
 	var wallet := PlayerData.gems() if gems else PlayerData.gold()
 	b.disabled = left <= 0 or wallet < int(o["price"]) or not _can()
-	if left <= 0:
-		UiKit.set_text(b, I18n.t("shop.sold_out"))
 	if extra:
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_extra", {"slot": String(o["slot"])}))
@@ -156,24 +156,28 @@ func _draw_gacha() -> void:
 	var lv := Meta.gacha_level(PlayerData.profile)
 	var levels := Meta.ints(g["levels"])
 	var pulls := int(PlayerData.profile.get("shop2", {}).get("pulls", 0))
-	var card := UiKit.panel(_box, Rect2(24, 0, 1032, 980))
-	UiKit.label(card, I18n.t("shop.gacha_title"), Rect2(20, 14, 992, 70), 48, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
-	UiKit.icon(card, "item_chest_rare", Rect2(366, 100, 300, 300), Color(0.6, 0.5, 1.0))
-	UiKit.label(card, I18n.t("shop.gacha_level", {"n": lv}), Rect2(20, 410, 992, 56), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM)
-	var next_text := I18n.t("shop.gacha_max")
+	var pct := roundi(float(g["gear_chance"]) * 100.0)
+	var card := UiKit.panel(_box, Rect2(24, 0, 1032, 1190))
+	InfoKit.info_button(card, Rect2(930, 24, 76, 76), I18n.t("shop.gacha_title"), [I18n.t("shop.gacha_info1"), I18n.t("shop.gacha_info2", {"pct": pct}), I18n.t("shop.gacha_info3")])
+	UiKit.icon(card, "item_chest_rare", Rect2(316, 26, 400, 400), Color(0.6, 0.5, 1.0))
+	# 寶箱等級：Lv 1 [進度條 3/10] Lv 2
 	if lv < levels.size():
-		next_text = I18n.t("shop.gacha_next", {"n": levels[lv] - pulls})
-	UiKit.label(card, next_text, Rect2(20, 466, 992, 44), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
-	UiKit.label(card, I18n.t("shop.gacha_desc", {"pct": roundi(float(g["gear_chance"]) * 100.0)}), Rect2(60, 516, 912, 120), 26, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.85), true)
-	var one := UiKit.button(card, I18n.t("shop.gacha_one", {"n": int(g["single"])}), Rect2(60, 650, 430, 130), 34, "yellow")
+		InfoKit.big(card, "Lv %d" % lv, Rect2(40, 450, 180, 72), 54, UiKit.COLOR_GEM)
+		InfoKit.bar(card, Rect2(226, 462, 580, 50), float(pulls) / maxf(1.0, levels[lv]), UiKit.COLOR_CONFIRM, "%d / %d" % [pulls, levels[lv]], 38)
+		InfoKit.big(card, "Lv %d" % (lv + 1), Rect2(812, 450, 180, 72), 54, UiKit.COLOR_YELLOW)
+	else:
+		InfoKit.big(card, I18n.t("shop.gacha_max"), Rect2(40, 450, 952, 72), 54, UiKit.COLOR_YELLOW)
+	InfoKit.big(card, I18n.t("shop.gacha_get"), Rect2(40, 548, 952, 60), 44, UiKit.COLOR_GOLD)
+	InfoKit.slots(card, [["icon_shard", I18n.t("shop.gacha_shard"), "blue"], ["icon_gold", I18n.t("reward.name_gold"), "blue"], ["item_gear", "%d%%" % pct, "purple"]], Rect2(0, 618, 1032, 200), 44.0, "center", 42)
+	var one := UiKit.button(card, "", Rect2(40, 900, 460, 210), 34, "yellow")
+	InfoKit.face(one, [[["", I18n.t("shop.gacha_one_short")]], [["icon_gem", str(int(g["single"]))]]], I18n.t("shop.gacha_one", {"n": int(g["single"])}), 56, 78.0)
 	one.disabled = PlayerData.gems() < int(g["single"]) or not _can()
 	one.pressed.connect(_pull.bind(1))
-	var ten := UiKit.button(card, I18n.t("shop.gacha_ten", {"n": int(g["ten"])}), Rect2(542, 650, 430, 130), 34, "confirm")
+	var ten := UiKit.button(card, "", Rect2(532, 900, 460, 210), 34, "confirm")
+	InfoKit.face(ten, [[["", I18n.t("shop.gacha_ten_short")]], [["icon_gem", str(int(g["ten"]))]]], I18n.t("shop.gacha_ten", {"n": int(g["ten"])}), 56, 78.0)
 	ten.disabled = PlayerData.gems() < int(g["ten"]) or not _can()
 	ten.pressed.connect(_pull.bind(10))
-	UiKit.label(card, I18n.t("shop.gacha_ten_note"), Rect2(542, 786, 430, 40), 22, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_DANGER)
-	if _result != "":
-		UiKit.label(card, _result, Rect2(40, 836, 952, 140), 24, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	InfoKit.tag(card, I18n.t("shop.gacha_off"), Rect2(826, 862, 186, 72), 44)
 
 
 func _pull(count: int) -> void:
@@ -181,7 +185,6 @@ func _pull(count: int) -> void:
 	if err != "":
 		return
 	var got := RewardPopup.from_gacha(AccountService.last_meta.get("results", []))
-	_result = reward_text(got)
 	refresh()
 	RewardPopup.open(self, got, "gacha")
 
@@ -192,46 +195,52 @@ func _draw_limited() -> void:
 	var day := Rules.today()
 	var s: Dictionary = PlayerData.profile.get("shop2", {})
 	var bought: Array = s.get("limited", []) if String(s.get("week", "")) == Meta.week_of(day) else []
-	UiKit.label(_box, I18n.t("shop.limited_note"), Rect2(40, 0, 1000, 50), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_YELLOW)
+	InfoKit.timer(_box, Rules.seconds_to_weekly_reset(AccountService.now_unix()), Rect2(40, 0, 620, 68), 42, "left")
+	UiKit.label(_box, I18n.t("shop.limited_once"), Rect2(680, 0, 360, 68), 40, HORIZONTAL_ALIGNMENT_RIGHT, UiKit.COLOR_TEXT_DIM)
 	var packs := Meta.limited_offers()
 	var colors := [SkillDB.rarity_color("blue"), SkillDB.rarity_color("purple"), SkillDB.rarity_color("gold")]
 	for i in packs.size():
 		var p: Dictionary = packs[i]
 		var id := String(p["id"])
-		var card := UiKit.panel(_box, Rect2(24, 60 + i * 300, 1032, 284))
-		UiKit.icon(card, "item_pack_" + id, Rect2(20, 30, 220, 220), colors[mini(i, 2)])
-		UiKit.label(card, I18n.t("shop.pack_%s" % id), Rect2(260, 14, 740, 60), 38, HORIZONTAL_ALIGNMENT_LEFT, colors[mini(i, 2)])
+		var color: Color = colors[mini(i, 2)]
+		var card := UiKit.panel(_box, Rect2(24, 82 + i * 440, 1032, 424))
+		UiKit.icon(card, "item_pack_" + id, Rect2(16, 70, 310, 310), color)
+		InfoKit.big(card, I18n.t("shop.pack_%s" % id), Rect2(340, 16, 660, 68), 50, color, HORIZONTAL_ALIGNMENT_LEFT)
 		var c: Dictionary = p["contents"]
-		var parts: Array[String] = []
-		if c.has("energy"):
-			parts.append(I18n.t("reward.energy", {"n": int(c["energy"])}))
+		var inside := {"energy": int(c.get("energy", 0)), "items": c.get("items", {})}
 		if c.has("gold_x"):
-			var gold := Meta.rnd(Balance.first_clear_gold(maxi(1, PlayerData.highest("normal"))) * float(c["gold_x"]))
-			parts.append(I18n.t("lobby.reward_gold", {"gold": Art.format_number(gold)}))
-		for it in c.get("items", {}):
-			parts.append(I18n.t("mode.item_gained", {"item": I18n.t("item.%s.name" % String(it)), "n": int(c["items"][it])}))
-		UiKit.label(card, I18n.t("common.list_separator").join(parts), Rect2(260, 80, 740, 100), 26, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.9), true)
+			inside["gold"] = Meta.rnd(Balance.first_clear_gold(maxi(1, PlayerData.highest("normal"))) * float(c["gold_x"]))
+		InfoKit.slots(card, InfoKit.rewards(inside), Rect2(340, 96, 660, 184), 30.0, "left", 42)
 		var done := bought.has(id)
-		var b := UiKit.button(card, I18n.t("shop.sold_out") if done else I18n.t("shop.price_gems", {"price": int(p["gems"])}), Rect2(640, 186, 370, 84), 30, "yellow")
+		var b := UiKit.button(card, I18n.t("shop.sold_out"), Rect2(560, 298, 440, 112), 46, "yellow")
+		if not done:
+			InfoKit.face(b, [["icon_gem", str(int(p["gems"]))]], I18n.t("shop.price_gems", {"price": int(p["gems"])}), 54, 74.0)
 		b.disabled = done or PlayerData.gems() < int(p["gems"]) or not _can()
 		b.pressed.connect(func() -> void:
 			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_limited", {"pack": id}), "kill_chest")
 			if err == "":
 				var got: Dictionary = (AccountService.last_meta.get("reward", {}) as Dictionary).duplicate()
 				got["energy"] = int(AccountService.last_meta.get("energy", 0))
-				RewardPopup.open(self, got, "", I18n.t("shop.bought", {"name": I18n.t("shop.pack_%s" % id)})))
+				RewardPopup.open(self, got, "", I18n.t("shop.pack_%s" % id)))
 
 
 # --- 兌換（挑戰券） ---
 
 func _draw_exchange() -> void:
-	UiKit.label(_box, I18n.t("shop.exchange_note", {"n": PlayerData.tickets()}), Rect2(40, 0, 1000, 80), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TICKET, true)
+	InfoKit.chips(_box, [["icon_ticket", I18n.t("shop.tickets_have", {"n": PlayerData.tickets()}), UiKit.COLOR_TICKET]], Rect2(40, 0, 480, 76), 46)
+	var hall := UiKit.button(_box, "", Rect2(560, -6, 480, 86), 40, "secondary")
+	InfoKit.face(hall, [["home_hall", I18n.t("shop.tickets_from")]], I18n.t("shop.tickets_from"), 38, 58.0)
+	hall.pressed.connect(func() -> void:
+		lobby.show_tab("events")
+		lobby._page.sub = "hall"
+		lobby._page.refresh())
 	var offers: Array = Balance.config()["shop2"]["exchange"]
 	for i in offers.size():
 		var o: Dictionary = offers[i]
 		var rect := Rect2(24 + (i % 3) * 348, 90 + (i / 3) * 450, 336, 440)
 		var card := UiKit.panel(_box, rect)
 		var title := ""
+		var qty := ""
 		var owned := false
 		if o.has("skin"):
 			var sk := String(o["skin"])
@@ -243,14 +252,19 @@ func _draw_exchange() -> void:
 			cv.size = Vector2(240, 230)
 			card.add_child(cv)
 		elif o.has("energy"):
-			title = I18n.t("reward.energy", {"n": int(o["energy"])})
+			title = I18n.t("reward.name_energy")
+			qty = "×%d" % int(o["energy"])
 			UiKit.icon(card, "icon_energy", Rect2(78, 40, 180, 180), UiKit.COLOR_ENERGY)
 		else:
 			var it := String((o["items"] as Dictionary).keys()[0])
 			title = I18n.t("item.%s.name" % it)
 			UiKit.icon(card, "item_" + it, Rect2(78, 40, 180, 180), SkillDB.rarity_color(String(Balance.item_info(it).get("rarity", "green"))))
-		UiKit.label(card, title, Rect2(8, 256, 320, 90), 28, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
-		var b := UiKit.button(card, I18n.t("character.owned") if owned else I18n.t("shop.price_tickets", {"price": int(o["tickets"])}), Rect2(20, 360, 296, 80), 28, "primary")
+		UiKit.label(card, title, Rect2(8, 256, 320, 70), 42, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		if qty != "":
+			InfoKit.big(card, qty, Rect2(120, 186, 180, 64), 50, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
+		var b := UiKit.button(card, I18n.t("character.owned"), Rect2(20, 334, 296, 98), 42, "primary")
+		if not owned:
+			InfoKit.face(b, [["icon_ticket", str(int(o["tickets"]))]], I18n.t("shop.price_tickets", {"price": int(o["tickets"])}), 50, 66.0)
 		b.disabled = owned or PlayerData.tickets() < int(o["tickets"]) or not _can()
 		var oid := String(o["id"])
 		b.pressed.connect(func() -> void:
@@ -265,13 +279,12 @@ func _draw_exchange() -> void:
 # --- 儲值（還沒開放） ---
 
 func _draw_topup() -> void:
-	var card := UiKit.panel(_box, Rect2(24, 0, 1032, 760))
-	UiKit.label(card, I18n.t("shop.topup"), Rect2(20, 20, 992, 70), 44, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GEM)
+	var card := UiKit.panel(_box, Rect2(24, 0, 1032, 900))
+	InfoKit.big(card, I18n.t("shop.soon"), Rect2(20, 24, 992, 90), 64, UiKit.COLOR_YELLOW)
 	var packs := [60, 330, 680, 1280, 3280, 6480]
 	for i in packs.size():
-		var b := UiKit.button(card, I18n.t("lobby.gems", {"gems": Art.format_number(packs[i])}), Rect2(40 + (i % 3) * 324, 110 + (i / 3) * 230, 304, 210), 30, "secondary")
+		var b := UiKit.button(card, Art.format_number(packs[i]), Rect2(40 + (i % 3) * 324, 140 + (i / 3) * 280, 304, 256), 52, "secondary")
 		b.disabled = true
-		UiKit.icon(b, "icon_gem", Rect2(102, 20, 100, 100), UiKit.COLOR_GEM)
-		var t := b.get_node("Text") as Label
-		UiKit.place(t, b, Rect2(0, 130, 304, 60))
-	UiKit.label(card, I18n.t("shop.gems_note"), Rect2(40, 590, 952, 150), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		UiKit.icon(b, "icon_gem", Rect2(82, 24, 140, 140), UiKit.COLOR_GEM)
+		UiKit.place(b.get_node("Text"), b, Rect2(0, 166, 304, 76))
+	InfoKit.chips(card, [["icon_elite", I18n.t("shop.gems_from"), UiKit.COLOR_GEM]], Rect2(20, 736, 992, 90), 50, "center")

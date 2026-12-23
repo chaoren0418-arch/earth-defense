@@ -150,20 +150,20 @@ func _ready() -> void:
 		var c := _slot_center(i)
 		var e: Dictionary = entries[i]
 		var sl := SLOT * _k
-		var nl := UiKit.label(self, String(e["name"]), Rect2(c.x - SLOT_GAP * 0.5, c.y + sl * 0.5 + 2, SLOT_GAP, 40), 22 if _k == 1.0 else 30, HORIZONTAL_ALIGNMENT_CENTER, rarity_color(String(e["rarity"])).lightened(0.25), true)
-		var cl := UiKit.label(self, String(e["text"]), Rect2(c.x - sl * 0.5, c.y + sl * 0.5 - 52, sl - 10, 44), 28, HORIZONTAL_ALIGNMENT_RIGHT, Color.WHITE)
+		var nl := UiKit.label(self, String(e["name"]), Rect2(c.x - SLOT_GAP * 0.5, c.y + sl * 0.5 + 2, SLOT_GAP, 48), 32 if _k == 1.0 else 44, HORIZONTAL_ALIGNMENT_CENTER, rarity_color(String(e["rarity"])).lightened(0.25), true)
+		var cl := UiKit.label(self, String(e["text"]), Rect2(c.x - sl * 0.5, c.y + sl * 0.5 - 58, sl - 6, 56), 42 if _k == 1.0 else 56, HORIZONTAL_ALIGNMENT_RIGHT, Color.WHITE)
 		cl.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.12))
-		cl.add_theme_constant_override("outline_size", 8)
+		cl.add_theme_constant_override("outline_size", 12)
 		var tag: Label = null
 		if bool(e.get("new", false)):
-			tag = UiKit.label(self, UiKit.i18n().t("reward.new"), Rect2(c.x - sl * 0.5 - 6, c.y - sl * 0.5 - 14, 90, 40), 24, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.4))
+			tag = UiKit.label(self, UiKit.i18n().t("reward.new"), Rect2(c.x - sl * 0.5 - 6, c.y - sl * 0.5 - 18, 110, 50), 36, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.4))
 			tag.add_theme_color_override("font_outline_color", Color(0.7, 0.1, 0.1))
 			tag.add_theme_constant_override("outline_size", 10)
 		_labels.append([nl, cl, tag])
 	var rows := ceili(entries.size() / float(PER_ROW))
 	var bottom := PANEL_Y + (rows - 1) * (SLOT_GAP + 40) * 0.5 + SLOT * _k * 0.5 + 60
-	_note_label = UiKit.label(self, note, Rect2(80, bottom, 920, 60), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
-	_hint = UiKit.label(self, UiKit.i18n().t("reward.tap_close"), Rect2(240, minf(bottom + 90, 1700), 600, 50), 26, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	_note_label = UiKit.label(self, note, Rect2(80, bottom, 920, 66), 44, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
+	_hint = UiKit.label(self, UiKit.i18n().t("reward.tap_close"), Rect2(240, minf(bottom + 90, 1700), 600, 56), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	_apply_visibility()
 	if intro.begins_with("egg"):
 		var rng := RandomNumberGenerator.new()

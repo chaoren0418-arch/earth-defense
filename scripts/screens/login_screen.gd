@@ -48,16 +48,9 @@ func _ready() -> void:
 	_google_button = UiKit.button(self, I18n.t("login.google"), Rect2(170, 1250, 740, 110), 40, "secondary")
 	_google_button.pressed.connect(_on_google)
 
-	_status = UiKit.label(self, _server_hint(), Rect2(170, 1380, 740, 120), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
+	_status = UiKit.label(self, "", Rect2(170, 1380, 740, 120), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)
 
-	UiKit.label(self, I18n.t("app.version", {"version": VERSION}), Rect2(30, 1840, 1020, 50), 26, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1, 0.4))
-
-
-func _server_hint() -> String:
-	var url := String(AccountService.server_url())
-	if url == "":
-		return I18n.t("login.server_none")
-	return I18n.t("login.server_url", {"url": url})
+	UiKit.label(self, I18n.t("app.version", {"version": VERSION}), Rect2(30, 1840, 1020, 50), 30, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1, 0.4))
 
 
 func _on_start() -> void:

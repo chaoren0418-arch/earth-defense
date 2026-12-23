@@ -40,6 +40,8 @@ func _log(action: String, ok: bool, detail := "", shot := "") -> void:
 
 
 func _shot(name: String) -> String:
+	var drawing := RenderingServer.render_loop_enabled
+	RenderingServer.render_loop_enabled = true
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
@@ -49,6 +51,7 @@ func _shot(name: String) -> String:
 	# 存成 540×960，文件和手機上看得清楚，檔案也小
 	img.resize(540, 960, Image.INTERPOLATE_LANCZOS)
 	img.save_png(_dir.path_join(file))
+	RenderingServer.render_loop_enabled = drawing
 	return file
 
 
@@ -90,7 +93,9 @@ func _buttons(node: Node, out: Array) -> void:
 
 static func btn_text(b: Button) -> String:
 	var l := b.get_node_or_null("Text") as Label
-	return l.text if l else b.text
+	var t := l.text if l else b.text
+	# 只有圖示和數字的按鈕（InfoKit.face）：完整說法放在無障礙名稱裡
+	return t if t != "" else b.accessibility_name
 
 
 ## 找畫面上看得到、文字符合的按鈕（同名時取最後一個＝最上層）。
@@ -110,7 +115,8 @@ func _find(text: String, contains := false, first := false) -> Button:
 ## 在按鈕中心「點一下」（滑鼠移過去 → 按下 → 放開），回傳按鈕有沒有收到。
 ## 同時檢查手指底下最上層的元件是不是這顆按鈕（被別的東西蓋住就算失敗）。
 func _tap_node(b: Button) -> Dictionary:
-	if b == null:
+	await _close_popup()
+	if b == null or not is_instance_valid(b):
 		return {"ok": false, "why": "找不到按鈕"}
 	if b.disabled:
 		return {"ok": false, "why": "按鈕停用中", "disabled": true}
@@ -147,6 +153,35 @@ func _tap_node(b: Button) -> Dictionary:
 	return {"ok": fired[0], "why": why}
 
 
+## 獲得獎勵彈窗蓋在最上面時，像玩家一樣點一下關掉（演出中點一下會先跳到最後，所以最多點 4 次）。
+func _close_popup() -> void:
+	for i in 4:
+		var p := _popup(root)
+		if p == null:
+			return
+		var pos: Vector2 = root.get_final_transform() * (p.get_canvas_transform() * p.get_global_rect().get_center())
+		for down in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.pressed = down
+			e.position = pos
+			e.global_position = pos
+			Input.parse_input_event(e)
+			await process_frame
+		await _frames(3)
+	check(_popup(root) == null, "點一下關掉獲得獎勵彈窗")
+
+
+func _popup(node: Node) -> RewardPopup:
+	for c in node.get_children():
+		if c is RewardPopup and not c.is_queued_for_deletion():
+			return c
+		var x := _popup(c)
+		if x:
+			return x
+	return null
+
+
 ## 只在 node 底下找按鈕（例如大廳開著的分頁），避免找到後面被蓋住的同名按鈕。
 func _find_in(node: Node, text: String) -> Button:
 	var all: Array = []
@@ -170,6 +205,7 @@ func _find_with_label(node: Node, text: String) -> Button:
 
 ## 點文字是 text 的按鈕，記一筆結果。
 func tap(text: String, action := "", contains := false, first := false) -> bool:
+	await _close_popup()
 	var b := _find(text, contains, first)
 	var r: Dictionary = await _tap_node(b)
 	_log(action if action != "" else "點「%s」" % text, r["ok"], r.get("why", ""))
@@ -208,6 +244,8 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 	var tapped := 0
 	var frames := 0
 	var pick_shot := ""
+	# 打的過程不用畫出來（要截圖時 _shot 會自己打開），沒有顯示卡的機器快很多；規則和點擊照跑
+	RenderingServer.render_loop_enabled = false
 	while frames < 60 * 420 and not battle.hud.is_overlay_visible():
 		if battle.picker.visible:
 			await _frames(2)
@@ -234,6 +272,7 @@ func play(battle, win := true, shot_pick := "") -> Dictionary:
 			TestBot.steer(battle)
 		await physics_frame
 		frames += 1
+	RenderingServer.render_loop_enabled = true
 	await _wait_until(func() -> bool: return battle.hud.primary_action() != "")
 	return {"picks": picks, "tapped": tapped, "pick_shot": pick_shot}
 
@@ -265,7 +304,7 @@ func _leave_battle(battle) -> void:
 
 
 func overlay_text(battle) -> String:
-	return String(battle.hud._overlay_lines.text)
+	return String(battle.hud.result_summary())
 
 
 # --- 主流程 -----------------------------------------------------------------
@@ -288,9 +327,15 @@ func _run() -> void:
 	print("[audit] mode=", _mode)
 
 	var parts := 0
-	if _mode == "dev" and OS.get_environment("AUDIT_PART") == "mid":
-		parts = 1  # 只跑中期存檔那段（改審查腳本時用）
-		await _mid_game()
+	var only := OS.get_environment("AUDIT_PART")  # 只跑其中一段：new、rewards、mid（可以同時開三個，比較快）
+	if _mode == "dev" and only != "":
+		parts = 1
+		match only:
+			"new": await _new_player()
+			"rewards":
+				await acc.login("審查指揮官")
+				await _rewards_matrix()
+			_: await _mid_game()
 	elif _mode == "dev":
 		parts = 3
 		await _new_player()
@@ -545,7 +590,10 @@ func _mid_game() -> void:
 	await tap(T("home.stage_list"), "點「選關」")
 	await _frames(5)
 	await screen("stage_list", "選關列表（每頁 10 關、最佳進度）")
-	await tap(T("home.older"), "點「前面的關卡」換頁")
+	await tap(T("home.older"), "點「前 10 關」換頁")
+	await _frames(3)
+	check(_find_with_label(lobby._sheet, T("stage.title", {"n": 54})) != null, "換到前 10 關")
+	await tap(T("home.newer"), "點「後 10 關」換回來")
 	await _frames(3)
 	await tap_node(_find_with_label(lobby._sheet, T("stage.title", {"n": 60})), "選第 60 關（關主關）")
 	await _frames(5)
@@ -650,6 +698,7 @@ func _mid_game() -> void:
 	await tap(T("shop.gacha_one", {"n": int(Balance.config()["shop2"]["gacha"]["single"])}), "點「抽 1 次」")
 	await _frames(5)
 	check(gm0 - pd.gems() == int(Balance.config()["shop2"]["gacha"]["single"]), "抽 1 次扣 60 寶石、顯示開出的東西")
+	await _frames(150)
 	await screen("shop_gacha", "商城：寶箱抽獎結果")
 	await tap(T("shop.tab_limited"), "切到「限時」")
 	await screen("shop_limited", "商城：限時禮包")
@@ -677,11 +726,11 @@ func _mid_game() -> void:
 	check((pd.character()["skins"] as Array).has("samurai") and gm0 - pd.gems() == 300, "買到武士皮膚")
 	await tap(T("character.wear"), "點「換上」")
 	check(String(pd.character()["skin"]) == "samurai", "穿上武士皮膚")
-	await tap(T("common.next_page"), "造型第 2 頁（第九階段：共 20 套）")
+	await tap_node(_find_in(lobby._page._body, ">"), "造型第 2 頁（第九階段：共 20 套）")
 	check(_find_with_label(lobby._page, T("skin.valkyrie.name")) != null, "第 2 頁看得到女武神")
 	await tap_node(_find_with_label(lobby._page, T("skin.valkyrie.name")), "點「女武神」皮膚")
 	await screen("character_skin_p2", "角色：造型第 2 頁（新 10 套歷史戰士）")
-	await tap(T("common.prev_page"), "回到造型第 1 頁")
+	await tap_node(_find_in(lobby._page._body, "<"), "回到造型第 1 頁")
 	await tap(T("character.tab_gear"), "切到「裝備」")
 	await screen("character_gear", "角色：裝備（4 個部位、背包、合成）")
 	var n_gear: int = (pd.profile["gear"]["bag"] as Array).size()
@@ -702,6 +751,9 @@ func _mid_game() -> void:
 	await _frames(5)
 	var owned: Dictionary = pd.profile["pets"]["owned"]
 	check(int(pd.items().get("egg_common", 0)) == eggs0 - 1 and owned.size() >= 1, "孵出寵物、自動放進出戰位置", str(owned.keys()))
+	await screen("hatch_popup", "孵蛋：獲得新寵物")
+	await _close_popup()
+	await _frames(5)
 	await screen("pet_detail", "寵物詳情（能力、升級、升星、出戰位置）")
 	var pid := String(owned.keys()[0])
 	var plv := int(owned[pid]["level"])
@@ -737,7 +789,7 @@ func _mid_game() -> void:
 	await tap(T("tab.events"), "點「活動」")
 	await tap(T("events.tab_hall"), "切到「挑戰大廳」")
 	var tk0: int = pd.tickets()
-	await tap("20%\n" + T("hall.ms_reward", {"n": 10}), "領 20% 獎勵")
+	await tap("20%", "領 20% 獎勵", false, true)
 	check(pd.tickets() - tk0 == 10, "挑戰券 +10")
 	await tap(T("events.tab_daily"), "切到「每日挑戰」")
 	await screen("events", "活動：每日挑戰")
@@ -832,17 +884,17 @@ func _mid_game() -> void:
 	s.sfx_volume = 1.0  # 之前跑過的審查可能把音量存成 50%，先還原，「50%」按鈕才會是可以按的
 	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await screen("settings", "設定")
-	await tap_node(_find_in(lobby._sheet, "50%"), "音效點「50%」")
+	await tap_node(_find_in(lobby._sheet, "50"), "音效點「50%」")
 	check(is_equal_approx(s.sfx_volume, 0.5), "音效音量變 50%")
 	var shake0: bool = s.screen_shake
 	var toggles: Array = []
 	_buttons(lobby._sheet, toggles)
 	for b in toggles:
-		if btn_text(b) == (T("settings.on") if shake0 else T("settings.off")) and b.get_global_rect().position.y < 820 and b.get_global_rect().position.y > 680:
+		if btn_text(b) == (T("settings.on") if shake0 else T("settings.off")) and b.get_global_rect().position.y < 640 and b.get_global_rect().position.y > 530:
 			await tap_node(b, "畫面震動點「開／關」")
 			break
 	check(s.screen_shake != shake0, "畫面震動切換")
-	await tap(T("settings.language", {"name": i18n.locale_info()["native"]}), "點「語言」")
+	await tap_node(_find_in(lobby._sheet, String(i18n.locale_info()["native"])), "點「語言」右邊的按鈕")
 	check(_find(T("language.title")) == null and _has_label(lobby, T("language.title")), "語言選單打開")
 	await tap(T("common.close"), "關閉語言選單")
 	await tap(T("settings.delete_account"), "點「刪除帳號」")
@@ -857,7 +909,7 @@ func _mid_game() -> void:
 	await tap(T("tab.battle"), "點下方「戰鬥」分頁")
 	await tap(T("lobby.social"), "點「社交」")
 	await _frames(5)
-	check(_has_label(lobby, T("social.needs_server")), "沒連伺服器時顯示說明")
+	check(_has_label(lobby, T("common.need_online")), "沒連伺服器時顯示斷線圖和重新連線")
 	await tap(T("common.close"), "關閉社交")
 	await tap(T("lobby.mail"), "點「信箱」")
 	await _frames(10)

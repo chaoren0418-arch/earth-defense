@@ -37,11 +37,11 @@ func show_cards(weapons: Array, levels: Dictionary) -> void:
 		b.set_weapon(wid)
 		var sig := int(lv.get(SkillDB.signature_for(wid), 0))
 		if sig > 0:
-			var star := UiKit.label(g, "★%d" % sig, Rect2(badge_size * 0.48, badge_size * 0.62, badge_size * 0.6, badge_size * 0.4), int(badge_size * 0.26), HORIZONTAL_ALIGNMENT_RIGHT, Color(1.0, 0.85, 0.3))
+			var star := UiKit.label(g, "★%d" % sig, Rect2(badge_size * 0.48, badge_size * 0.62, badge_size * 0.6, badge_size * 0.4), int(badge_size * 0.32), HORIZONTAL_ALIGNMENT_RIGHT, Color(1.0, 0.85, 0.3))
 			star.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.0))
 			star.add_theme_constant_override("outline_size", 8)
 		if i == 0 and n > 1:
-			var tag := UiKit.label(g, I18n.t("weapons.slot_main_short"), Rect2(-badge_size * 0.12, -badge_size * 0.1, badge_size * 0.44, badge_size * 0.4), int(badge_size * 0.28), HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.3))
+			var tag := UiKit.label(g, I18n.t("weapons.slot_main_short"), Rect2(-badge_size * 0.12, -badge_size * 0.1, badge_size * 0.44, badge_size * 0.4), int(badge_size * 0.34), HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.85, 0.3))
 			tag.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.0))
 			tag.add_theme_constant_override("outline_size", 9)
 		var k := 0

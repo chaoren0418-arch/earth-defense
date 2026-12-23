@@ -27,7 +27,7 @@ func sub_tabs(ids: Array, y: float, on_pick: Callable, prefix: String) -> Dictio
 	var w := 1040.0 / ids.size()
 	for i in ids.size():
 		var id := String(ids[i])
-		var b := UiKit.button(self, I18n.t(prefix + id), Rect2(20 + i * w + 4, y, w - 8, 84), 30, "secondary")
+		var b := UiKit.button(self, I18n.t(prefix + id), Rect2(20 + i * w + 4, y, w - 8, 90), 40, "secondary")
 		b.pressed.connect(on_pick.bind(id))
 		out[id] = b
 	return out
