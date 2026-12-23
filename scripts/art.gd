@@ -88,3 +88,16 @@ static func sheet_frame(frames: int, t: float, loop := false) -> int:
 	if loop:
 		return int(floor(fposmod(t, 1.0) * frames)) % frames
 	return clampi(int(t * frames), 0, frames - 1)
+
+
+## REN 12/23：血量和傷害數字用標題那套粗圓遊戲字（外加粗黑框）。字型由 I18n 載入，沒有時用預設字。
+static var _num_font: Font
+
+
+static func number_font() -> Font:
+	if _num_font == null:
+		var tree := Engine.get_main_loop() as SceneTree
+		var n: Node = tree.root.get_node_or_null("I18n") if tree else null
+		if n and n.has_method("title_font"):
+			_num_font = n.title_font()
+	return _num_font if _num_font else ThemeDB.fallback_font

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqcgjvviupr3d"
-path="res://.godot/imported/chain_seg_shielded.webp-7cdf9da8f8c4779155f7fb890ac7bec3.ctex"
+uid="uid://6j5ncgnlt4si"
+path="res://.godot/imported/chain_seg_frost_wolf.webp-98d6480a9681e052839e1a1b6d23d9fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/chain_seg_shielded.webp"
-dest_files=["res://.godot/imported/chain_seg_shielded.webp-7cdf9da8f8c4779155f7fb890ac7bec3.ctex"]
+source_file="res://assets/art/chain_seg_frost_wolf.webp"
+dest_files=["res://.godot/imported/chain_seg_frost_wolf.webp-98d6480a9681e052839e1a1b6d23d9fa.ctex"]
 
 [params]
 

@@ -373,31 +373,28 @@ func _draw_segment() -> void:
 	# 0.12.1：一隻怪 = 前、中、後三圈（間距 1/3），只有中間那圈上面顯示一個血量數字
 	var along := seg_len * 0.24
 	var col := body_tint
-	match kind:
-		"armored":
-			col = Color(0.62, 0.64, 0.7)
-		"shielded":
-			col = col.lerp(Color(0.45, 0.7, 1.0), 0.55)
-		"splitter":
-			col = col.lerp(Color(1.0, 0.55, 0.2), 0.55)
-		"mini":
-			col = col.lerp(Color(1.0, 0.7, 0.35), 0.4)
 	if _flash > 0.0:
 		col = col.lerp(Color.WHITE, 0.7)
-	# 圖：特殊怪先找 chain_seg_<種類>，再找這區的 chain_seg_<主題>，最後通用的 chain_seg（一張圖 = 一圈）
+	# REN 12/23：特殊怪不再整節換成固定顏色的圖，而是「這隻妖怪自己的身體」上面疊一層（鐵甲、護盾、裂紋）。
+	# 有 Muse 的 seg_overlay_<種類> 就用圖，沒有就用程式畫的代替。
 	var tex: Texture2D = null
-	if kind in ["armored", "shielded", "splitter", "mini"]:
-		tex = Art.texture("chain_seg_" + kind)
-	if tex == null and body_art != "":
+	if body_art != "":
 		tex = Art.texture(body_art)
 	if tex == null:
 		tex = Art.texture("chain_seg")
 	var rot := facing + PI * 0.5
 	if tex:
 		var fw := Vector2.RIGHT.rotated(facing)
+		var mod := Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE
+		var sc := 0.86 if kind == "mini" else 1.0
+		var over: Texture2D = Art.texture("seg_overlay_" + kind) if kind in ["armored", "shielded", "splitter"] else null
 		for k in RINGS:
-			draw_set_transform(fw * seg_len * _ring_at(k), rot, Vector2.ONE)
-			draw_texture_rect(tex, Rect2(-across, -along, across * 2.0, along * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
+			draw_set_transform(fw * seg_len * _ring_at(k), rot, Vector2(sc, sc))
+			draw_texture_rect(tex, Rect2(-across, -along, across * 2.0, along * 2.0), false, mod)
+			if over:
+				draw_texture_rect(over, Rect2(-across, -along, across * 2.0, along * 2.0), false)
+			elif kind in ["armored", "shielded", "splitter"]:
+				_draw_overlay(across, along, k)
 		draw_set_transform(Vector2.ZERO)
 		return
 	var squash := Vector2(1.0, along / across)
@@ -425,6 +422,48 @@ func _draw_segment() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
+## 特殊節點的疊加層（還沒有 Muse 的圖時用程式畫）：在目前的座標轉換裡、一節的範圍內畫。
+func _draw_overlay(across: float, along: float, k: int) -> void:
+	match kind:
+		"armored":
+			# 兩條左右橫跨的鐵箍＋鉚釘
+			for yy in [along * 0.4]:
+				var band := Rect2(-across * 0.96, yy - along * 0.16, across * 1.92, along * 0.32)
+				draw_rect(band.grow(3.0), Color(0.12, 0.13, 0.17))
+				draw_rect(band, Color(0.62, 0.66, 0.74))
+				draw_rect(Rect2(band.position, Vector2(band.size.x, band.size.y * 0.35)), Color(0.86, 0.89, 0.95))
+				for j in 5:
+					var x := -across * 0.8 + across * 1.6 * j / 4.0
+					draw_circle(Vector2(x, yy), along * 0.12, Color(0.12, 0.13, 0.17))
+					draw_circle(Vector2(x, yy), along * 0.08, Color(0.9, 0.92, 0.96))
+		"shielded":
+			# 沿外形一圈淺藍發光邊＋上方一道反光
+			var ring := PackedVector2Array()
+			for j in 33:
+				var a := TAU * j / 32.0
+				ring.append(Vector2(cos(a) * across * 0.97, sin(a) * along * 0.93))
+			var fill := PackedVector2Array(ring)
+			fill.remove_at(fill.size() - 1)
+			draw_colored_polygon(fill, Color(0.45, 0.8, 1.0, 0.18))
+			draw_polyline(ring, Color(0.3, 0.7, 1.0, 0.55), 12.0)
+			draw_polyline(ring, Color(0.62, 0.9, 1.0, 0.95), 5.0)
+			var arc := PackedVector2Array()
+			for j in 9:
+				var a := PI * 1.15 + PI * 0.45 * j / 8.0
+				arc.append(Vector2(cos(a) * across * 0.8, sin(a) * along * 0.72))
+			draw_polyline(arc, Color(1, 1, 1, 0.8), 5.0)
+		"splitter":
+			if k == RINGS - 1:
+				var c := Color(1.0, 0.55, 0.15)
+				var pts := [Vector2(-across * 0.9, -along * 0.1), Vector2(-across * 0.55, along * 0.25), Vector2(-across * 0.35, -along * 0.05), Vector2(-across * 0.2, along * 0.45)]
+				var pts2 := [Vector2(across * 0.92, along * 0.05), Vector2(across * 0.6, -along * 0.3), Vector2(across * 0.4, along * 0.1), Vector2(across * 0.25, -along * 0.4)]
+				for pl in [pts, pts2]:
+					for i in pl.size() - 1:
+						draw_line(pl[i], pl[i + 1], Color(0.2, 0.05, 0.0), 10.0)
+						draw_line(pl[i], pl[i + 1], c, 6.0)
+						draw_line(pl[i], pl[i + 1], Color(1.0, 0.92, 0.5), 2.0)
+
+
 ## 第 k 圈（0 = 最後面）在沿路線方向的位置，以 seg_len 為單位：-1/3、0、+1/3。
 func _ring_at(k: int) -> float:
 	return (float(k) - float(RINGS - 1) * 0.5) / float(RINGS)
@@ -433,7 +472,7 @@ func _ring_at(k: int) -> float:
 ## 血量數字。平常由 Chain 的文字層一次畫完所有怪物的數字（同一張字型貼圖可以合併成少數幾次繪圖呼叫，
 ## 手機上比每隻怪物各畫一次省很多）；單獨使用時畫在自己身上。
 func draw_label(canvas: CanvasItem, at: Vector2) -> void:
-	var font := ThemeDB.fallback_font
+	var font := Art.number_font()
 	var text := Art.format_number(hp)
 	var base := 36
 	if kind == "mini":
@@ -448,7 +487,8 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	elif kind == "boss" and boss_art != "":
 		# 0.12.6：副本關主、討伐巨獸的圖，肚子的暗區在中心偏下（原本數字落在臉上）
 		pos += Vector2(0, radius * (0.62 if boss_art.begins_with("raid_boss_") else 0.45))
-	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, 8, Color(0, 0, 0, 0.85))
+	# 粗黑框（字的 1/3 粗），縮到手機大小也看得清楚
+	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, maxi(8, size / 3), Color(0.03, 0.02, 0.05))
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
 
 

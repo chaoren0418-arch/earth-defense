@@ -43,7 +43,7 @@ def main() -> None:
     rows = list(csv.reader((ROOT / "i18n" / "strings.csv").open(encoding="utf-8")))
     zh = rows[0].index("zh_TW")
     want = {ord(c) for r in rows[1:] for c in r[zh]}
-    want |= set(range(0x20, 0x7F)) | set(range(0x3000, 0x3040)) | set(range(0xFF00, 0xFF60)) | set(range(0x2000, 0x2070)) | {0x00D7, 0x2605, 0x25B2, 0x25BC}
+    want |= set(range(0x20, 0x7F)) | set(range(0x3000, 0x3040)) | set(range(0xFF00, 0xFF60)) | set(range(0x2000, 0x2070)) | {0x00D7, 0x2605, 0x25B2, 0x25BC, ord("萬"), ord("億")}  # 血量、傷害數字的單位
     got = bf.subset(src, want, OUT)
     missing = sorted(c for c in want if c > 0x2E80 and c not in got)
     print(f"缺 {len(missing)} 字（退回加粗粉圓）：", "".join(chr(c) for c in missing))

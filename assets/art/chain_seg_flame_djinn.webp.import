@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1qwuusw0dtcg"
-path="res://.godot/imported/chain_seg_armored.webp-6f089e7efd0899102ef33e3870ae2a65.ctex"
+uid="uid://ika41d652wqy"
+path="res://.godot/imported/chain_seg_flame_djinn.webp-2980712c385a714e550c7492f4ec2d3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/chain_seg_armored.webp"
-dest_files=["res://.godot/imported/chain_seg_armored.webp-6f089e7efd0899102ef33e3870ae2a65.ctex"]
+source_file="res://assets/art/chain_seg_flame_djinn.webp"
+dest_files=["res://.godot/imported/chain_seg_flame_djinn.webp-2980712c385a714e550c7492f4ec2d3b.ctex"]
 
 [params]
 

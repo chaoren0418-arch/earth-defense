@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5csbmpr1mgxf"
-path="res://.godot/imported/chain_seg_mini.webp-c99aecd438649f1c76a9ef2fa9854eec.ctex"
+uid="uid://d3ucvo26tg5nr"
+path="res://.godot/imported/chain_seg_nian_lion.webp-51f0cde4c5cb5c8fafade3e153cc8a86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/chain_seg_mini.webp"
-dest_files=["res://.godot/imported/chain_seg_mini.webp-c99aecd438649f1c76a9ef2fa9854eec.ctex"]
+source_file="res://assets/art/chain_seg_nian_lion.webp"
+dest_files=["res://.godot/imported/chain_seg_nian_lion.webp-51f0cde4c5cb5c8fafade3e153cc8a86.ctex"]
 
 [params]
 
