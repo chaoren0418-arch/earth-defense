@@ -5,7 +5,6 @@ common.time_dh|剩下的時間（天、時）|{d} 天 {h} 時
 common.renews_in|沙漏旁邊：多久後換新|{time} 後換新
 common.need_online|沒連線的共用畫面|要連線才能用
 common.reconnect|重新連線按鈕|重新連線
-common.now|現在的數值|現在
 mechanic.enrage.short|機制短說明|剩一半會加速
 mechanic.regen.short|機制短說明|停手就回血
 mechanic.splitter.short|機制短說明|打倒變兩隻
@@ -73,8 +72,6 @@ mission.d_raid|每日任務|團隊討伐
 missions.bonus_short|全勤獎|全勤獎
 missions.go|還沒完成：帶玩家過去|前往
 missions.done|已領|已領
-missions.all_done|成就全部完成|全部完成
-missions.login_title|七日登入|七日登入
 achievement.a_stage|成就|普通第 {n} 關
 achievement.a_hard|成就|困難第 {n} 關
 achievement.a_hell|成就|地獄第 {n} 關
@@ -134,7 +131,6 @@ dungeon.info1|說明|每種每天 {n} 次
 dungeon.info2|說明|不花體力
 dungeon.info3|說明|普通每過 10 關升 1 級
 dungeon.info4|說明|沒打完也有獎勵
-hall.title_tab|挑戰大廳|挑戰大廳
 hall.hp|怪物血量倍數|血量 {x}
 hall.info1|說明|每週換關卡和機制
 hall.info2|說明|不花體力，次數不限
@@ -233,8 +229,6 @@ pet.rocket_rabbit.skill|寵物能力|火箭炸一片
 pet.peck_chick.skill|寵物能力|一直啄不停
 pet.egg_hen.skill|寵物能力|過關掉寵物蛋
 # 武器
-weapons.locked_at|還沒拿到|第 {n} 關解鎖
-weapons.slot_locked|副武器格還沒開|第 {n} 關解鎖
 weapons.slot_empty|空的副武器格|放武器
 weapons.details|按鈕|詳情
 weapons.owned_count|收集|{have}/{total}
@@ -276,9 +270,7 @@ battle.tip_upgrade|失敗建議|升級
 battle.tip_pets|失敗建議|帶寵物
 battle.tip_weapon|失敗建議|換武器
 battle.new_weapon|新武器標籤|新武器
-battle.reward_done|挑戰獎勵領過了|今天領過了
 battle.no_reward|沒有獎勵|沒打到獎勵
-battle.progress_short|進度|進度 {n}%
 tutorial.move|戰鬥提示（8 個字以內）|左右拖曳移動
 tutorial.defense_line|戰鬥提示|別讓龍頭到底線
 tutorial.chest|戰鬥提示|打寶箱怪抽卡
@@ -381,7 +373,6 @@ shop.refresh_short|刷新按鈕|刷新
 shop.gacha_shard|抽卡會拿到|碎片
 character.skin_bonus|造型加成|加成
 character.buy|買造型|購買
-pets.hatch_short|孵蛋|孵化
 pets.battle_slots|出戰寵物|出戰寵物
 weapons.battle_title|上陣武器|上陣武器
 character.info_owned|說明|收集到就有加成
@@ -391,8 +382,6 @@ battle.replay_note|重打舊關|重打獎勵 40%
 challenge.reward_claimed|每日挑戰第一次過關|今天的獎勵到手
 challenge.already_claimed|每日挑戰再打一次|今天領過了
 raid.damage_now|戰鬥中：這場傷害|傷害 {damage}
-raid.attempts_left|結算|剩餘 {n} 次
 battle.result_wait|結算中|結算中…
-battle.checkpoint_short|檢定關|檢定關
 card.chest.short|三選一上面的字|選一張
 hall.tier_title|挑戰大廳結算標題|挑戰大廳 {tier}

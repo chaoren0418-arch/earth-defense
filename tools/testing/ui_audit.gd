@@ -884,17 +884,17 @@ func _mid_game() -> void:
 	s.sfx_volume = 1.0  # 之前跑過的審查可能把音量存成 50%，先還原，「50%」按鈕才會是可以按的
 	await tap(T("lobby.settings"), "點首頁右側的「設定」圖示")
 	await screen("settings", "設定")
-	await tap_node(_find_in(lobby._sheet, "50%"), "音效點「50%」")
+	await tap_node(_find_in(lobby._sheet, "50"), "音效點「50%」")
 	check(is_equal_approx(s.sfx_volume, 0.5), "音效音量變 50%")
 	var shake0: bool = s.screen_shake
 	var toggles: Array = []
 	_buttons(lobby._sheet, toggles)
 	for b in toggles:
-		if btn_text(b) == (T("settings.on") if shake0 else T("settings.off")) and b.get_global_rect().position.y < 820 and b.get_global_rect().position.y > 680:
+		if btn_text(b) == (T("settings.on") if shake0 else T("settings.off")) and b.get_global_rect().position.y < 640 and b.get_global_rect().position.y > 530:
 			await tap_node(b, "畫面震動點「開／關」")
 			break
 	check(s.screen_shake != shake0, "畫面震動切換")
-	await tap(T("settings.language", {"name": i18n.locale_info()["native"]}), "點「語言」")
+	await tap_node(_find_in(lobby._sheet, String(i18n.locale_info()["native"])), "點「語言」右邊的按鈕")
 	check(_find(T("language.title")) == null and _has_label(lobby, T("language.title")), "語言選單打開")
 	await tap(T("common.close"), "關閉語言選單")
 	await tap(T("settings.delete_account"), "點「刪除帳號」")
@@ -909,7 +909,7 @@ func _mid_game() -> void:
 	await tap(T("tab.battle"), "點下方「戰鬥」分頁")
 	await tap(T("lobby.social"), "點「社交」")
 	await _frames(5)
-	check(_has_label(lobby, T("social.needs_server")), "沒連伺服器時顯示說明")
+	check(_has_label(lobby, T("common.need_online")), "沒連伺服器時顯示斷線圖和重新連線")
 	await tap(T("common.close"), "關閉社交")
 	await tap(T("lobby.mail"), "點「信箱」")
 	await _frames(10)

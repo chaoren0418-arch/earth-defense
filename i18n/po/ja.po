@@ -117,10 +117,6 @@ msgstr "全ステージクリア！"
 msgid "battle.boss_incoming"
 msgstr "ボス接近！"
 
-#. 檢定關
-msgid "battle.checkpoint_short"
-msgstr "檢定關"
-
 msgid "battle.cleared"
 msgstr "クリア！"
 
@@ -135,10 +131,6 @@ msgstr "防衛線の危険度"
 msgid "battle.defeat"
 msgstr "防衛線突破"
 
-#. 失敗提示
-msgid "battle.defeat_tip"
-msgstr "到「角色」升級攻擊、帶上寵物，或換把武器再試試"
-
 #. 戰鬥畫面：怪物路線終點的標記（怪物走到這裡就輸）
 msgid "battle.end_mark"
 msgstr "怪物終點"
@@ -146,9 +138,6 @@ msgstr "怪物終點"
 #. 首通標籤
 msgid "battle.first_clear"
 msgstr "首通"
-
-msgid "battle.gems_gained"
-msgstr "ジェム +{n}"
 
 msgid "battle.give_up"
 msgstr "あきらめてロビーへ"
@@ -159,9 +148,6 @@ msgstr "獲得ゴールド {gold}"
 
 msgid "battle.lobby"
 msgstr "ロビーへ"
-
-msgid "battle.mechanics"
-msgstr "ルール：{list}"
 
 #. 音樂開關
 msgid "battle.music"
@@ -189,10 +175,6 @@ msgstr "離線練習沒有獎勵"
 msgid "battle.progress"
 msgstr "進度 {pct}%"
 
-#. 進度
-msgid "battle.progress_short"
-msgstr "進度 {n}%"
-
 #. 這場不算
 msgid "battle.rejected"
 msgstr "這場沒有算進去"
@@ -215,16 +197,9 @@ msgstr "再開"
 msgid "battle.retry"
 msgstr "もう一度"
 
-#. 挑戰獎勵領過了
-msgid "battle.reward_done"
-msgstr "今天領過了"
-
 #. 音效開關
 msgid "battle.sfx"
 msgstr "音效"
-
-msgid "battle.shards_gained"
-msgstr "{weapon}のかけら +{n}"
 
 #. 暫停畫面按鈕，{name} 是音效或音樂，{state} 是開或關
 msgid "battle.sound_toggle"
@@ -257,9 +232,6 @@ msgstr "換武器"
 #. 戰鬥左上：武器等級、攻擊（原砲台）等級
 msgid "battle.weapon_line2"
 msgstr "{weapon} Lv {wlevel}　攻擊 Lv {level}"
-
-msgid "battle.weapon_obtained"
-msgstr "新しい武器：{weapon}！"
 
 #. 地球景色
 msgid "biome.beach"
@@ -461,9 +433,6 @@ msgstr "今天領過了"
 msgid "challenge.clear"
 msgstr "チャレンジ成功！"
 
-msgid "challenge.desc"
-msgstr "毎日ルートと特殊ルール 2 つが変わります。ステージはノーマルの進行度に合わせます。1 日 1 回クリア報酬がもらえます。"
-
 #. 今天打完了
 msgid "challenge.done_today"
 msgstr "今天已完成"
@@ -480,20 +449,9 @@ msgstr "輸了可以一直重打"
 msgid "challenge.info3"
 msgstr "獎勵每天領一次"
 
-#. {n} 是關卡
-msgid "challenge.locked"
-msgstr "ノーマルでステージ {n} をクリアすると開放"
-
-msgid "challenge.reset_note"
-msgstr "毎日 UTC 0 時に更新。何度でも再挑戦できます"
-
 #. 每日挑戰第一次過關
 msgid "challenge.reward_claimed"
 msgstr "今天的獎勵到手"
-
-#. {list} 是獎勵清單
-msgid "challenge.rewards"
-msgstr "クリア報酬：{list}"
 
 #. 按鈕
 msgid "challenge.start"
@@ -637,18 +595,6 @@ msgstr "・"
 #. 沒連線的共用畫面
 msgid "common.need_online"
 msgstr "要連線才能用"
-
-#. 換頁按鈕
-msgid "common.next_page"
-msgstr "下一頁"
-
-#. 現在的數值
-msgid "common.now"
-msgstr "現在"
-
-#. 換頁按鈕
-msgid "common.prev_page"
-msgstr "上一頁"
 
 #. 重新連線按鈕
 msgid "common.reconnect"
@@ -930,17 +876,9 @@ msgstr "每場"
 msgid "energy.refill"
 msgstr "{gems} 寶石補 {n} 體力"
 
-#. 今天還能買幾次
-msgid "energy.refill_left"
-msgstr "今天還能買 {n}/{max} 次（用買的可以超過上限）"
-
 #. 沒過關退還
 msgid "energy.refund"
 msgstr "沒過退還"
-
-#. {min} 分鐘回 1 點、上限 {max}、每場 {cost}、普通前 {free} 關免費、失敗退 {refund}
-msgid "energy.rules"
-msgstr "每 {min} 分鐘回復 1 點，自然回復最多到 {max}。\n普通第 {free} 關以後、困難和地獄每場花 {cost} 點；沒過關退還 {refund} 點。副本、挑戰大廳、每日挑戰不花體力。"
 
 #. 補充體力視窗標題
 msgid "energy.title"
@@ -1330,38 +1268,6 @@ msgstr "挑戰大廳"
 msgid "events.tab_raid"
 msgstr "團隊討伐"
 
-#. 動物家族
-msgid "family.cat"
-msgstr "貓"
-
-#. 動物家族
-msgid "family.chicken"
-msgstr "雞"
-
-#. 動物家族
-msgid "family.dog"
-msgstr "狗"
-
-#. 動物家族
-msgid "family.mouse"
-msgstr "鼠"
-
-#. 動物家族
-msgid "family.ox"
-msgstr "牛"
-
-#. 動物家族
-msgid "family.pig"
-msgstr "豬"
-
-#. 動物家族
-msgid "family.rabbit"
-msgstr "兔"
-
-#. 動物家族
-msgid "family.sheep"
-msgstr "羊"
-
 #. 隨機增益列表，{list}
 msgid "gear.bonus_list"
 msgstr "增益　{list}"
@@ -1606,22 +1512,6 @@ msgstr "不花體力，次數不限"
 msgid "hall.info3"
 msgstr "打到每個 % 各領一次"
 
-#. {n} 是開放關卡
-msgid "hall.locked"
-msgstr "過普通第 {n} 關開放挑戰大廳"
-
-#. {n} 是挑戰券
-msgid "hall.ms_reward"
-msgstr "券 {n}"
-
-#. {days} 天 {hours} 小時後換規則
-msgid "hall.note"
-msgstr "每週換路線和機制，{days} 天 {hours} 小時後換新。打到 20%、40%、60%、80%、100% 各領一次獎勵。"
-
-#. {x} 是血量倍率，{list} 是機制
-msgid "hall.rule"
-msgstr "怪物血量 {x}　機制：{list}"
-
 #. 開始挑戰
 msgid "hall.start"
 msgstr "挑戰"
@@ -1650,10 +1540,6 @@ msgstr "挑戰大廳 {tier}"
 msgid "hall.title"
 msgstr "挑戰大廳"
 
-#. 挑戰大廳
-msgid "hall.title_tab"
-msgstr "挑戰大廳"
-
 #. 首頁關卡橫幅：{n} 是第幾關、{boss} 是章節關主
 msgid "home.banner"
 msgstr "第 {n} 關．{boss}來襲"
@@ -1661,10 +1547,6 @@ msgstr "第 {n} 關．{boss}來襲"
 #. {n} 是最佳進度百分比
 msgid "home.best"
 msgstr "最佳 {n}%"
-
-#. 首頁：這一關最高打到幾 %
-msgid "home.best_progress"
-msgstr "最高生存進度：{n}%"
 
 #. 首頁大圖：這一關是關主關時，名字前的標籤
 msgid "home.big_boss"
@@ -1685,14 +1567,6 @@ msgstr "領到：{list}"
 #. 寶箱怪數
 msgid "home.chests"
 msgstr "寶箱 ×{n}"
-
-#. 開始戰鬥按鈕下方：要花的體力
-msgid "home.cost_energy"
-msgstr "體力 ×{n}"
-
-#. 開始戰鬥按鈕下方：這一關不花體力
-msgid "home.cost_free"
-msgstr "不花體力"
 
 #. 首頁：打開本關詳情（怪物、長鏈、機制、獎勵）
 msgid "home.details"
@@ -1717,10 +1591,6 @@ msgstr "本關怪物"
 #. 選關換頁
 msgid "home.newer"
 msgstr "後 10 關"
-
-#. 首頁：這一關沒有特殊機制
-msgid "home.no_mechanics"
-msgstr "沒有特殊機制"
 
 #. 選關換頁
 msgid "home.older"
@@ -1925,10 +1795,6 @@ msgstr "{time} 後 +1"
 msgid "lobby.events"
 msgstr "イベント"
 
-#. {gems} 是寶石數量
-msgid "lobby.gems"
-msgstr "ジェム {gems}"
-
 #. {gold} 是金幣數量
 msgid "lobby.gold"
 msgstr "ゴールド {gold}"
@@ -1948,10 +1814,6 @@ msgstr "任務"
 msgid "lobby.offline_practice_only"
 msgstr "離線只能重打舊關"
 
-#. 戰力 = 砲台等級加上武器等級換算
-msgid "lobby.power"
-msgstr "推奨戦力 {need}（現在 {mine}）"
-
 #. 按鈕
 msgid "lobby.quit_no"
 msgstr "繼續玩"
@@ -1968,19 +1830,11 @@ msgstr "離開遊戲"
 msgid "lobby.ranking"
 msgstr "排行榜"
 
-#. 第一次過關的獎勵
-msgid "lobby.reward_first"
-msgstr "初回クリア：{list}"
-
 msgid "lobby.reward_gems"
 msgstr "ジェム ×{n}"
 
 msgid "lobby.reward_gold"
 msgstr "{gold} ゴールド"
-
-#. 重打的獎勵
-msgid "lobby.reward_replay"
-msgstr "再挑戦：{list}"
 
 #. {weapon} 武器名
 msgid "lobby.reward_shards"
@@ -2019,21 +1873,9 @@ msgstr[0] "宝箱 {n}"
 msgid "lobby.stage_cleared"
 msgstr "已過關"
 
-#. 關卡詳情：{list} 長龍的屬性、{counter} 剋它們的屬性
-msgid "lobby.stage_elements"
-msgstr "長龍屬性：{list}（用{counter}屬性武器打傷害較高）"
-
-#. {list} 是機制名稱清單
-msgid "lobby.stage_mechanics"
-msgstr "特殊ルール：{list}"
-
 #. 選關列表狀態
 msgid "lobby.stage_new"
 msgstr "還沒過"
-
-#. 有擋子彈的岩石
-msgid "lobby.stage_rocks"
-msgstr "岩場"
 
 #. {n} 是數量
 msgid "lobby.stage_shielded"
@@ -2068,9 +1910,6 @@ msgstr "最大"
 msgid "lobby.weapon_collect"
 msgstr "かけら {have}/{need} で入手"
 
-msgid "lobby.weapon_get_at"
-msgstr "ステージ {n} 前後で入手"
-
 msgid "lobby.weapon_level"
 msgstr "Lv {level}"
 
@@ -2082,9 +1921,6 @@ msgstr "最大レベル"
 
 msgid "lobby.weapon_shards"
 msgstr "かけら {have}/{need}"
-
-msgid "lobby.weapon_special"
-msgstr "特技：{special}"
 
 #. 武器名・稀有度・屬性・型態
 msgid "lobby.weapon_title"
@@ -2114,13 +1950,6 @@ msgstr "司令官名"
 msgid "login.name_placeholder"
 msgstr "12文字まで"
 
-msgid "login.server_none"
-msgstr "サーバー未設定：進行状況はこの端末に保存されます"
-
-#. {url} 是伺服器網址
-msgid "login.server_url"
-msgstr "サーバー：{url}"
-
 msgid "login.signing_in"
 msgstr "ログイン中…"
 
@@ -2130,9 +1959,6 @@ msgstr "スタート"
 #. 按鈕
 msgid "mail.claim_all"
 msgstr "全部領取"
-
-msgid "mail.claimed"
-msgstr "已領取"
 
 #. 按鈕
 msgid "mail.close"
@@ -2149,9 +1975,6 @@ msgstr "沒有信"
 #. 信的期限
 msgid "mail.expires"
 msgstr "剩 {n} 天"
-
-msgid "mail.needs_server"
-msgstr "信箱要連上伺服器才能使用。"
 
 #. 按鈕
 msgid "mail.open"
@@ -2260,14 +2083,6 @@ msgstr "團隊討伐"
 msgid "mission.d_upgrade"
 msgstr "升級 {n} 次"
 
-#. 成就全部完成
-msgid "missions.all_done"
-msgstr "全部完成"
-
-#. {done}/{need} 已完成的任務數
-msgid "missions.bonus"
-msgstr "全勤獎：完成 {done}/{need} 個任務"
-
 #. 全勤獎
 msgid "missions.bonus_short"
 msgstr "全勤獎"
@@ -2275,10 +2090,6 @@ msgstr "全勤獎"
 #. 按鈕
 msgid "missions.claim"
 msgstr "領取"
-
-#. 按鈕（已經領過）
-msgid "missions.claimed"
-msgstr "已領取"
 
 #. 已領
 msgid "missions.done"
@@ -2288,40 +2099,6 @@ msgstr "已領"
 msgid "missions.go"
 msgstr "前往"
 
-#. {list} 是獎勵清單
-msgid "missions.got"
-msgstr "領到：{list}"
-
-#. 一格的標題，{n} 是 1～7
-msgid "missions.login_day"
-msgstr "第 {n} 天"
-
-msgid "missions.login_note"
-msgstr "每天登入領一次，不用連續，七天一輪。"
-
-#. 七日登入
-msgid "missions.login_title"
-msgstr "七日登入"
-
-#. 按鈕（還沒完成）
-msgid "missions.not_done"
-msgstr "未完成"
-
-msgid "missions.reset_note"
-msgstr "每日任務在台灣時間早上 8 點（UTC 0 點）重新開始，和商店同時換。"
-
-#. {item} 道具名稱，{n} 數量
-msgid "missions.reward_item"
-msgstr "{item} ×{n}"
-
-#. 七日登入格子裡（很窄）
-msgid "missions.short_gems"
-msgstr "寶石 {n}"
-
-#. 七日登入格子裡（很窄）
-msgid "missions.short_gold"
-msgstr "金幣 {n}"
-
 #. 分頁
 msgid "missions.tab_achievements"
 msgstr "成就"
@@ -2329,10 +2106,6 @@ msgstr "成就"
 #. 分頁
 msgid "missions.tab_daily"
 msgstr "每日"
-
-#. 成就的第幾階
-msgid "missions.tier"
-msgstr "第 {n}/{max} 階"
 
 #. 任務頁標題
 msgid "missions.title"
@@ -2626,126 +2399,6 @@ msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
 msgid "monster.water_monkey.name"
 msgstr "瀑潭水猴"
 
-#. 攻擊型態
-msgid "pattern.area"
-msgstr "範囲"
-
-#. 攻擊型態
-msgid "pattern.bomber"
-msgstr "轟炸"
-
-#. 攻擊型態
-msgid "pattern.boomerang"
-msgstr "迴旋"
-
-#. 攻擊型態
-msgid "pattern.chain"
-msgstr "連鎖"
-
-#. 攻擊型態
-msgid "pattern.cloud"
-msgstr "雷雲"
-
-#. 攻擊型態
-msgid "pattern.direct"
-msgstr "直射"
-
-#. 攻擊型態
-msgid "pattern.flare"
-msgstr "爆發"
-
-#. 攻擊型態
-msgid "pattern.frost"
-msgstr "氷結"
-
-#. 攻擊型態
-msgid "pattern.glacier"
-msgstr "冰河"
-
-#. 攻擊型態
-msgid "pattern.gravity"
-msgstr "重力"
-
-#. 攻擊型態
-msgid "pattern.grid"
-msgstr "十字光"
-
-#. 攻擊型態
-msgid "pattern.icewall"
-msgstr "冰牆"
-
-#. 攻擊型態
-msgid "pattern.instant"
-msgstr "瞬斬"
-
-#. 攻擊型態
-msgid "pattern.laser"
-msgstr "雷射"
-
-#. 攻擊型態
-msgid "pattern.lob"
-msgstr "曲射"
-
-#. 攻擊型態
-msgid "pattern.meteor"
-msgstr "隕石"
-
-#. 攻擊型態
-msgid "pattern.mine"
-msgstr "地雷"
-
-#. 攻擊型態
-msgid "pattern.orbital"
-msgstr "軌道"
-
-#. 攻擊型態
-msgid "pattern.pierce"
-msgstr "貫通"
-
-#. 攻擊型態
-msgid "pattern.quake"
-msgstr "震波"
-
-#. 攻擊型態
-msgid "pattern.rail"
-msgstr "レール"
-
-#. 攻擊型態
-msgid "pattern.rain"
-msgstr "天降"
-
-#. 攻擊型態
-msgid "pattern.ricochet"
-msgstr "反彈"
-
-#. 攻擊型態
-msgid "pattern.scythe"
-msgstr "迴旋斬"
-
-#. 攻擊型態
-msgid "pattern.seek"
-msgstr "追蹤"
-
-#. 攻擊型態
-msgid "pattern.snipe"
-msgstr "狙擊"
-
-#. 攻擊型態
-msgid "pattern.split"
-msgstr "折射"
-
-#. 攻擊型態
-msgid "pattern.spread"
-msgstr "拡散"
-
-#. 攻擊型態
-msgid "pattern.tornado"
-msgstr "龍捲風"
-
-#. 攻擊型態
-msgid "pattern.wave"
-msgstr "刀光"
-
 #. 寵物名稱
 msgid "pet.bolt_cat.name"
 msgstr "霹靂貓"
@@ -2894,10 +2547,6 @@ msgstr "{have}/{need} 隻"
 msgid "pets.hatch"
 msgstr "孵化"
 
-#. 孵蛋
-msgid "pets.hatch_short"
-msgstr "孵化"
-
 #. 孵到重複的
 msgid "pets.hatched_dup"
 msgstr "{pet} 可以升星"
@@ -2909,10 +2558,6 @@ msgstr "孵出新寵物：{pet}！"
 #. 出戰中
 msgid "pets.in_slot"
 msgstr "出戰中 {n}"
-
-#. {level} 等級、{star} 是星星
-msgid "pets.level_star"
-msgstr "Lv.{level}　{star}"
 
 #. 升級按鈕，{cost} 是金幣
 msgid "pets.level_up"
@@ -2957,10 +2602,6 @@ msgstr "出戰位 {n}"
 msgid "picker.held"
 msgstr "所持スキル"
 
-#. {from} → {to} 等級
-msgid "picker.level_up"
-msgstr "Lv {from} → {to}"
-
 #. 新卡
 msgid "picker.new"
 msgstr "新"
@@ -2972,13 +2613,6 @@ msgstr "選一張"
 #. 結算標題
 msgid "raid.attempt_over"
 msgstr "出擊結束"
-
-msgid "raid.attempts"
-msgstr "今天還能免費出擊 {n} 次"
-
-#. 結算
-msgid "raid.attempts_left"
-msgstr "剩餘 {n} 次"
 
 #. 討伐巨獸名稱（水）
 msgid "raid.boss.cloud_whale.name"
@@ -3044,14 +2678,6 @@ msgstr "刀羽風暴"
 msgid "raid.boss_level"
 msgstr "{boss}・Lv{n}"
 
-#. {group} 是隊伍或公會，{n} 是等級
-msgid "raid.card_title"
-msgstr "{group}討伐・Lv{n}"
-
-#. {boss} 是巨獸名，{title} 是原本的卡片標題
-msgid "raid.card_title_boss"
-msgstr "{boss}・{title}"
-
 #. 按鈕
 msgid "raid.claim"
 msgstr "領取獎勵"
@@ -3070,9 +2696,6 @@ msgstr "傷害 {damage}"
 #. 結算：這場傷害
 msgid "raid.dealt"
 msgstr "這場傷害"
-
-msgid "raid.desc"
-msgstr "隊伍或公會一起打同一隻巨獸：每個人各自出擊，傷害都加在同一條血條上，3 天內打倒就全隊拿獎勵。所有計算都在伺服器。"
 
 #. 時間到
 msgid "raid.expired"
@@ -3100,12 +2723,6 @@ msgstr "隊伍"
 msgid "raid.hours"
 msgstr "{n} 小時"
 
-msgid "raid.hp_and_time"
-msgstr "巨獸血量 {pct}%・還有 {hours} 小時"
-
-msgid "raid.hp_left"
-msgstr "巨獸還剩 {pct}% 血量"
-
 #. 結算：巨獸剩多少血
 msgid "raid.hp_left_short"
 msgstr "巨獸剩 {pct}%"
@@ -3129,9 +2746,6 @@ msgstr "巨獸打倒了！"
 #. 我的傷害
 msgid "raid.mine"
 msgstr "我 {damage}"
-
-msgid "raid.my_damage"
-msgstr "我的傷害 {damage}（第 {rank} 名）"
 
 #. 還沒出擊
 msgid "raid.my_damage_none"
@@ -3221,9 +2835,6 @@ msgstr "打倒 {n} 次"
 msgid "ranking.my_rank"
 msgstr "第 {rank} 名"
 
-msgid "ranking.needs_server"
-msgstr "排行榜要連上伺服器才能使用。"
-
 #. 還沒上榜
 msgid "ranking.not_ranked"
 msgstr "過一關就上榜"
@@ -3308,10 +2919,6 @@ msgstr "挑戰券 {n}"
 msgid "reward.title"
 msgstr "獲得獎勵"
 
-#. 設定頁標題
-msgid "settings.account"
-msgstr "帳號"
-
 #. 設定頁按鈕
 msgid "settings.delete_account"
 msgstr "刪除帳號"
@@ -3347,10 +2954,6 @@ msgstr "訪客帳號"
 #. 訪客帳號第二行
 msgid "settings.guest_risk"
 msgstr "換手機進度會不見"
-
-#. 設定頁按鈕，{name} 是目前語言的名稱
-msgid "settings.language"
-msgstr "語言：{name}"
 
 #. 設定項目
 msgid "settings.language_short"
@@ -3394,18 +2997,6 @@ msgstr "買到：{name}"
 msgid "shop.discount"
 msgstr "-{n}%"
 
-#. {n} 是體力
-msgid "shop.energy_pack"
-msgstr "體力 ×{n}"
-
-#. {n} 是目前挑戰券
-msgid "shop.exchange_note"
-msgstr "挑戰券：{n}（打挑戰大廳拿）"
-
-#. {pct} 是附帶裝備的機率
-msgid "shop.gacha_desc"
-msgstr "每抽一次開一個稀有寶箱（武器碎片＋金幣），另有 {pct}% 機會多一件裝備。寶箱等級越高，碎片越多、裝備越好。"
-
 #. 抽卡會拿到
 msgid "shop.gacha_get"
 msgstr "會拿到"
@@ -3422,17 +3013,9 @@ msgstr "{pct}% 多一件裝備"
 msgid "shop.gacha_info3"
 msgstr "抽越多，寶箱等級越高"
 
-#. {n} 是寶箱等級
-msgid "shop.gacha_level"
-msgstr "寶箱等級 {n}"
-
 #. 寶箱等級滿了
 msgid "shop.gacha_max"
 msgstr "寶箱等級已滿"
-
-#. {n} 是再抽幾次升級
-msgid "shop.gacha_next"
-msgstr "再抽 {n} 次升級"
 
 #. 抽 10 次打折
 msgid "shop.gacha_off"
@@ -3454,10 +3037,6 @@ msgstr "碎片"
 msgid "shop.gacha_ten"
 msgstr "抽 10 次　{n} 寶石"
 
-#. 十連抽比較划算
-msgid "shop.gacha_ten_note"
-msgstr "10 次只要 9 次的價錢"
-
 #. 抽卡
 msgid "shop.gacha_ten_short"
 msgstr "抽 10 次"
@@ -3473,19 +3052,6 @@ msgstr "裝備"
 #. 寶石哪裡來
 msgid "shop.gems_from"
 msgstr "打關主關拿寶石"
-
-msgid "shop.gems_note"
-msgstr "ジェムは現在ボスステージとハード・ヘルでのみ入手。課金は未実装"
-
-msgid "shop.gold_pack"
-msgstr "ゴールド {gold}"
-
-msgid "shop.limit"
-msgstr "本日残り {left}/{limit} 回"
-
-#. 每週每種禮包可以買一次
-msgid "shop.limited_note"
-msgstr "每週每種禮包限買 1 次，週一換新"
 
 #. 每週一次
 msgid "shop.limited_once"
@@ -3521,16 +3087,9 @@ msgstr "刷新　{n} 寶石"
 msgid "shop.refresh_none"
 msgstr "明天再刷"
 
-msgid "shop.refresh_note"
-msgstr "毎日 UTC 0 時（日本時間 9 時）に入れ替え"
-
 #. 刷新按鈕
 msgid "shop.refresh_short"
 msgstr "刷新"
-
-#. {time} 是到換日的倒數
-msgid "shop.resets_in"
-msgstr "{time} 後換新商品"
 
 msgid "shop.shards"
 msgstr "かけら ×{n}"
@@ -3570,10 +3129,6 @@ msgstr "打挑戰大廳拿"
 #. 挑戰券
 msgid "shop.tickets_have"
 msgstr "我有 {n}"
-
-#. 真錢購買寶石的按鈕（未開放）
-msgid "shop.topup"
-msgstr "ジェム購入（準備中）"
 
 #. 還沒擁有的武器
 msgid "shop.upcoming"
@@ -4304,13 +3859,6 @@ msgstr "讀取中…"
 msgid "social.members"
 msgstr "{n}/{max} 人"
 
-#. {code} 是 8 碼好友碼
-msgid "social.my_code"
-msgstr "我的好友碼：{code}"
-
-msgid "social.needs_server"
-msgstr "好友、公會、隊伍和團隊討伐要連上伺服器才能用。"
-
 #. 隊伍碼
 msgid "social.party_code"
 msgstr "隊伍碼 {code}"
@@ -4374,10 +3922,6 @@ msgstr "想加你好友"
 #. 選關列表的關主關
 msgid "stage.boss"
 msgstr "關主"
-
-#. 關卡卡片上的章節名稱，{n} 是第幾章、{boss} 是章節關主
-msgid "stage.chapter"
-msgstr "第 {n} 章：{boss}來襲"
 
 #. 首頁橫幅：第幾章
 msgid "stage.chapter_short"
@@ -5597,10 +5141,6 @@ msgstr "覺醒"
 msgid "weapons.battle_title"
 msgstr "上陣武器"
 
-#. {have}/{total} 是武器收集數
-msgid "weapons.collection"
-msgstr "已收集 {have}/{total}"
-
 #. 按鈕
 msgid "weapons.details"
 msgstr "詳情"
@@ -5637,17 +5177,9 @@ msgstr "副武器跟著指揮官一起攻擊（傷害 ×60%），寶箱的卡會
 msgid "weapons.loadout_title"
 msgstr "上陣武器"
 
-#. 還沒拿到
-msgid "weapons.locked_at"
-msgstr "第 {n} 關解鎖"
-
 #. 說明
 msgid "weapons.magic_info"
 msgstr "法杖大多是範圍傷害"
-
-#. 武器頁：法杖的說明
-msgid "weapons.magic_note"
-msgstr "法杖：施放魔法，多半是範圍傷害"
 
 #. 滿級
 msgid "weapons.max_short"
@@ -5656,10 +5188,6 @@ msgstr "滿級"
 #. 說明
 msgid "weapons.melee_info"
 msgstr "只打得到前方，傷害較高"
-
-#. 武器頁：近戰武器的說明
-msgid "weapons.melee_note"
-msgstr "近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻"
 
 #. 近戰
 msgid "weapons.melee_short"
@@ -5689,10 +5217,6 @@ msgstr "設為主武器"
 msgid "weapons.set_sub"
 msgstr "放副武器 {n}"
 
-#. 碎片進度條，{have}/{need}
-msgid "weapons.shard_bar"
-msgstr "碎片 {have}/{need}"
-
 #. 幾級開專屬卡
 msgid "weapons.sig_at"
 msgstr "Lv {n} 解鎖"
@@ -5701,25 +5225,13 @@ msgstr "Lv {n} 解鎖"
 msgid "weapons.sig_card"
 msgstr "專屬卡"
 
-#. {n} 是招牌技能解鎖等級
-msgid "weapons.sig_hint"
-msgstr "武器升到 Lv.{n} 會開放招牌技能卡"
-
 #. 專屬卡開了
 msgid "weapons.sig_open"
 msgstr "已解鎖"
 
-#. 招牌技能已開放
-msgid "weapons.sig_ready"
-msgstr "招牌技能卡已開放，寶箱怪會給它"
-
 #. 空的副武器格
 msgid "weapons.slot_empty"
 msgstr "放武器"
-
-#. 副武器格還沒開
-msgid "weapons.slot_locked"
-msgstr "第 {n} 關解鎖"
 
 #. 武器頁：上陣欄位第一格
 msgid "weapons.slot_main"
@@ -5732,10 +5244,6 @@ msgstr "主"
 #. 武器頁：上陣欄位副武器格，{n} 是 1 或 2
 msgid "weapons.slot_sub"
 msgstr "副武器 {n}"
-
-#. {level}/{max} 等級、{damage} 傷害、{rate} 每秒發數
-msgid "weapons.stats"
-msgstr "Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發"
 
 #. 副武器標籤
 msgid "weapons.sub_tag"

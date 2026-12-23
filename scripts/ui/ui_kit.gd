@@ -136,6 +136,11 @@ static func label(parent: Node, text: String, rect: Rect2, font_size: int,
 	l.minimum_font_size = maxi(12, int(font_size * 0.55))
 	l.text = text
 	parent.add_child(l)
+	if not wrap and font_size >= 30:
+		# 框比一行字還矮時，字會被自動縮小。上下各放寬一點（字的中心不動），畫出來才是指定的大小
+		var need := l.get_theme_font("font").get_height(font_size) + 4.0
+		if rect.size.y < need:
+			rect = Rect2(rect.position.x, rect.position.y - (need - rect.size.y) * 0.5, rect.size.x, need)
 	place(l, parent, rect)
 	return l
 

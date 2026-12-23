@@ -8,8 +8,6 @@ login.name_label,,指揮官名稱,Commander name,指挥官名称,司令官名,�
 login.name_placeholder,輸入框提示,最多 12 個字,Up to 12 characters,最多 12 个字,12文字まで,최대 12자,Tối đa 12 ký tự
 login.start,,開始遊戲,Start,开始游戏,スタート,시작,Bắt đầu
 login.signing_in,,登入中…,Signing in…,登录中…,ログイン中…,로그인 중…,Đang đăng nhập…
-login.server_none,,未設定伺服器：進度會存在這台裝置,No server set: progress is saved on this device,未设置服务器：进度会保存在这台设备,サーバー未設定：進行状況はこの端末に保存されます,서버 미설정: 진행 상황은 이 기기에 저장됩니다,Chưa đặt máy chủ: tiến trình được lưu trên thiết bị này
-login.server_url,{url} 是伺服器網址,伺服器：{url},Server: {url},服务器：{url},サーバー：{url},서버: {url},Máy chủ: {url}
 account.not_logged_in,,尚未登入,Not signed in,尚未登录,未ログイン,로그인하지 않음,Chưa đăng nhập
 account.connecting,,連線中…,Connecting…,连接中…,接続中…,연결 중…,Đang kết nối…
 account.online,,已連線,Online,已连接,オンライン,온라인,Trực tuyến
@@ -49,7 +47,6 @@ battle.defeat,失敗標題,防線失守,Defense line breached,防线失守,防�
 battle.gold_gained,{gold} 是金幣,獲得金幣 {gold},Gold earned: {gold},获得金币 {gold},獲得ゴールド {gold},획득 골드 {gold},Nhận được {gold} vàng
 battle.first_clear,首通標籤,首通,,,,,
 battle.replay_note,重打舊關,重打獎勵 40%,,,,,
-battle.defeat_tip,失敗提示,到「角色」升級攻擊、帶上寵物，或換把武器再試試,,,,,
 battle.rejected,這場不算,這場沒有算進去,,,,,
 battle.next,,下一關,Next stage,下一关,次のステージ,다음 스테이지,Màn tiếp
 battle.lobby,,回大廳,Back to lobby,回大厅,ロビーへ,로비로,Về sảnh
@@ -57,14 +54,9 @@ battle.retry,,再試一次,Try again,再试一次,もう一度,다시 도전,Th�
 picker.title,三選一,選一張,,,,,
 picker.held,,已持有技能,Skills held,已持有技能,所持スキル,보유 스킬,Kỹ năng đang có
 picker.new,新卡,新,,,,,
-picker.level_up,{from} → {to} 等級,Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to},Lv {from} → {to}
 damage.kinetic,傷害類型,物理,,,,,
 damage.energy,傷害類型,法術,,,,,
 damage.explosive,傷害屬性,爆炸,Explosive,爆炸,爆発,폭발,Nổ
-pattern.direct,攻擊型態,直射,Direct,直射,直射,직사,Bắn thẳng
-pattern.spread,攻擊型態,散射,Spread,散射,拡散,확산,Tỏa
-pattern.pierce,攻擊型態,貫穿,Piercing,贯穿,貫通,관통,Xuyên thấu
-pattern.area,攻擊型態,範圍,Area,范围,範囲,범위,Diện rộng
 weapon.cannon.name,,疾風獵弓,,,,,
 weapon.cannon.desc,,連續射出疾風箭，射得快、很穩定,,,,,
 weapon.scatter.name,,十字飛鏢,,,,,
@@ -111,7 +103,6 @@ rarity.purple,稀有度（紫）,史詩,Epic,史诗,エピック,에픽,Sử thi
 rarity.red,稀有度（紅）,英雄,Heroic,英雄,ヒーロー,영웅,Anh hùng
 rarity.gold,稀有度（金）,傳說,Legendary,传说,レジェンド,전설,Huyền thoại
 account.dev_mode,狀態,單機模式,,,,,
-lobby.gems,{gems} 是寶石數量,寶石 {gems},Gems {gems},宝石 {gems},ジェム {gems},보석 {gems},Đá quý {gems}
 lobby.settings,,設定,Settings,设置,設定,설정,Cài đặt
 lobby.shop,,商店,Shop,商店,ショップ,상점,Cửa hàng
 lobby.weapons_hint2,,碎片集滿得到武器，再用碎片升級,"Collect shards to get a weapon, then use shards to upgrade it",碎片集满得到武器，再用碎片升级,かけらを集めると武器を入手、さらにかけらで強化,"조각을 모으면 무기 획득, 조각으로 강화","Gom đủ mảnh để nhận vũ khí, rồi dùng mảnh để nâng cấp"
@@ -120,30 +111,19 @@ lobby.offline_practice_only,離線提示,離線只能重打舊關,,,,,
 stage.boss,選關列表的關主關,關主,,,,,
 lobby.stage_chains[one],怪物鏈條數,{n} 條長龍,{n} chain,{n} 条长龙,{n} 列,{n}줄,{n} chuỗi
 lobby.stage_chains[other],怪物鏈條數,{n} 條長龍,{n} chains,{n} 条长龙,{n} 列,{n}줄,{n} chuỗi
-lobby.stage_rocks,有擋子彈的岩石,岩石地形,Rocks,岩石地形,岩場,암석 지형,Địa hình đá
-lobby.stage_mechanics,{list} 是機制名稱清單,特殊機制：{list},Special rules: {list},特殊机制：{list},特殊ルール：{list},특수 규칙: {list},Luật đặc biệt: {list}
 lobby.reward_gold,,{gold} 金幣,{gold} gold,{gold} 金币,{gold} ゴールド,{gold} 골드,{gold} vàng
 lobby.reward_shards,{weapon} 武器名,{weapon}碎片 ×{n},{weapon} shards ×{n},{weapon}碎片 ×{n},{weapon}のかけら ×{n},{weapon} 조각 ×{n},Mảnh {weapon} ×{n}
 lobby.reward_gems,,寶石 ×{n},Gems ×{n},宝石 ×{n},ジェム ×{n},보석 ×{n},Đá quý ×{n}
-lobby.reward_first,第一次過關的獎勵,首通獎勵：{list},First clear: {list},首通奖励：{list},初回クリア：{list},첫 클리어: {list},Lần đầu: {list}
-lobby.reward_replay,重打的獎勵,重打獎勵：{list},Replay: {list},重打奖励：{list},再挑戦：{list},재도전: {list},Chơi lại: {list}
-lobby.power,戰力 = 砲台等級加上武器等級換算,建議戰力 {need}（目前 {mine}）,Suggested power {need} (yours: {mine}),建议战力 {need}（目前 {mine}）,推奨戦力 {need}（現在 {mine}）,권장 전투력 {need} (현재 {mine}),Sức mạnh đề nghị {need} (bạn: {mine})
 lobby.weapon_level,,Lv {level},Lv {level},Lv {level},Lv {level},Lv {level},Lv {level}
 lobby.weapon_max,,已滿級,Max level,已满级,最大レベル,최대 레벨,Cấp tối đa
 lobby.weapon_shards,,碎片 {have}/{need},Shards {have}/{need},碎片 {have}/{need},かけら {have}/{need},조각 {have}/{need},Mảnh {have}/{need}
 lobby.weapon_locked_short,,未擁有,Locked,未拥有,未所持,미보유,Chưa có
 lobby.weapon_collect,,集滿碎片 {have}/{need} 可得到,Collect shards {have}/{need} to get it,集满碎片 {have}/{need} 可得到,かけら {have}/{need} で入手,조각 {have}/{need} 모으면 획득,Gom mảnh {have}/{need} để nhận
 lobby.weapon_title,武器名・稀有度・屬性・型態,{weapon}（{rarity}・{type}・{pattern}）,{weapon} ({rarity} · {type} · {pattern}),{weapon}（{rarity}・{type}・{pattern}）,{weapon}（{rarity}・{type}・{pattern}）,{weapon} ({rarity} · {type} · {pattern}),{weapon} ({rarity} · {type} · {pattern})
-lobby.weapon_special,,專長：{special},Specialty: {special},专长：{special},特技：{special},특기: {special},Sở trường: {special}
-lobby.weapon_get_at,,約第 {n} 關集滿碎片,Shards complete around Stage {n},约第 {n} 关集满碎片,ステージ {n} 前後で入手,약 {n}스테이지에 획득,Đủ mảnh khoảng Màn {n}
 lobby.weapon_upgrade,,升級（碎片 {need}）,Upgrade ({need} shards),升级（碎片 {need}）,強化（かけら {need}）,강화 (조각 {need}),Nâng cấp ({need} mảnh)
 lobby.weapon_upgrade_gold,碎片不夠時用金幣補,用 {gold} 金幣補 {n} 個碎片升級,"Upgrade, paying {gold} gold for {n} missing shards",用 {gold} 金币补 {n} 个碎片升级,{gold} ゴールドで不足分 {n} 個を補って強化,{gold} 골드로 부족한 조각 {n}개 보충,"Nâng cấp, trả {gold} vàng cho {n} mảnh thiếu"
 battle.boss_incoming,,關主來襲！,Boss incoming!,关主来袭！,ボス接近！,보스 출현!,Trùm xuất hiện!
 battle.weapon_line2,戰鬥左上：武器等級、攻擊（原砲台）等級,{weapon} Lv {wlevel}　攻擊 Lv {level},,,,,
-battle.mechanics,,機制：{list},Rules: {list},机制：{list},ルール：{list},규칙: {list},Luật: {list}
-battle.shards_gained,,{weapon}碎片 +{n},{weapon} shards +{n},{weapon}碎片 +{n},{weapon}のかけら +{n},{weapon} 조각 +{n},Mảnh {weapon} +{n}
-battle.gems_gained,,寶石 +{n},Gems +{n},宝石 +{n},ジェム +{n},보석 +{n},Đá quý +{n}
-battle.weapon_obtained,,得到新武器：{weapon}！,New weapon: {weapon}!,得到新武器：{weapon}！,新しい武器：{weapon}！,새 무기: {weapon}!,Vũ khí mới: {weapon}!
 battle.practice_note,離線,離線練習沒有獎勵,,,,,
 battle.connection_lost,斷線,斷線了，這場不算,,,,,
 mechanic.enrage.name,關卡機制,狂暴,Enrage,狂暴,激昂,광폭,Cuồng nộ
@@ -157,12 +137,6 @@ mechanic.surge.banner,戰鬥中的橫幅,突進！,,,,,
 mechanic.evolve.name,關卡機制,進化,Evolution,进化,進化,진화,Tiến hóa
 mechanic.evolve.banner,戰鬥中的橫幅,血量提高！,,,,,
 mechanic.enrage.desc,,打掉一半的怪之後，剩下的加速,"After half the enemies fall, the rest speed up",打掉一半的怪之后，剩下的加速,半分倒すと残りが加速,절반을 처치하면 나머지가 가속,Hạ một nửa thì số còn lại tăng tốc
-pattern.chain,攻擊型態,連鎖,Chain,连锁,連鎖,연쇄,Dây chuyền
-pattern.frost,攻擊型態,冰凍,Frost,冰冻,氷結,냉동,Băng giá
-pattern.rail,攻擊型態,磁軌,Rail,磁轨,レール,레일,Ray từ
-pattern.lob,攻擊型態,拋射,Lob,抛射,曲射,곡사,Bắn cầu vồng
-pattern.gravity,攻擊型態,重力,Gravity,重力,重力,중력,Trọng lực
-pattern.orbital,攻擊型態,軌道,Orbital,轨道,軌道,궤도,Quỹ đạo
 weapon.cannon.special,武器專長,集火：連續射同一隻，每箭傷害累加（最多 +50%）；覺醒後對關主與寶箱怪 +50%,,,,,
 weapon.scatter.special,武器專長,衝擊：飛鏢把打中的那條長龍往後推；覺醒後射倒怪會炸出碎鏢,,,,,
 weapon.beam.special,武器專長,破甲：每穿過一隻，後面的傷害 +15%；覺醒後無限貫穿,,,,,
@@ -227,11 +201,8 @@ error.implausible,錯誤,這場沒有算進去,,,,,
 error.server,錯誤,伺服器忙，等一下再試,,,,,
 shop.shards,,碎片 ×{n},{n} shards,碎片 ×{n},かけら ×{n},조각 ×{n},{n} mảnh
 shop.upcoming,還沒擁有的武器,（下一把新武器）,(next new weapon),（下一把新武器）,（次の新武器）,(다음 새 무기),(vũ khí mới tiếp theo)
-shop.limit,,今天還能買 {left}/{limit} 次,{left}/{limit} left today,今天还能买 {left}/{limit} 次,本日残り {left}/{limit} 回,오늘 {left}/{limit}회 남음,Hôm nay còn {left}/{limit} lần
 shop.price_gold,,{price} 金幣,{price} gold,{price} 金币,{price} ゴールド,{price} 골드,{price} vàng
 shop.price_gems,,{price} 寶石,{price} gems,{price} 宝石,{price} ジェム,{price} 보석,{price} đá quý
-shop.refresh_note,,每天台灣時間早上 8 點（UTC 0 點）換新品項,Items change daily at 00:00 UTC,每天北京时间早上 8 点（UTC 0 点）换新品项,毎日 UTC 0 時（日本時間 9 時）に入れ替え,매일 UTC 0시(한국 시간 9시)에 교체,Đổi mặt hàng lúc 0 giờ UTC mỗi ngày
-shop.gems_note,,寶石目前只能從關主關和困難、地獄難度拿到；儲值還沒開放,Gems currently come only from boss stages and Hard/Hell; purchases aren't open yet,宝石目前只能从关主关和困难、地狱难度拿到；充值还没开放,ジェムは現在ボスステージとハード・ヘルでのみ入手。課金は未実装,"보석은 현재 보스 스테이지와 하드·헬에서만 획득, 결제는 미개방",Đá quý hiện chỉ có từ màn trùm và độ khó Khó/Địa ngục; chưa mở nạp tiền
 settings.sfx,設定項目,音效,,,,,
 settings.shake,設定項目,畫面震動,Screen shake,画面震动,画面の揺れ,화면 흔들림,Rung màn hình
 settings.numbers,設定項目,傷害數字,Damage numbers,伤害数字,ダメージ表示,피해 숫자,Số sát thương
@@ -250,24 +221,17 @@ item.chest_rare.name,,稀有寶箱,Rare Chest,稀有宝箱,レア宝箱,희귀 �
 item.chest_rare.desc,內容,更多碎片,,,,,
 item.chest_epic.name,,史詩寶箱,Epic Chest,史诗宝箱,エピック宝箱,에픽 상자,Rương sử thi
 item.chest_epic.desc,內容,大量碎片,,,,,
-shop.gold_pack,,金幣 {gold},{gold} gold,金币 {gold},ゴールド {gold},골드 {gold},{gold} vàng
-shop.topup,真錢購買寶石的按鈕（未開放）,儲值寶石（尚未開放）,Buy gems (not available yet),充值宝石（尚未开放）,ジェム購入（準備中）,보석 충전 (준비 중),Nạp đá quý (chưa mở)
 error.no_item,錯誤,沒有這個道具,,,,,
 error.bad_item,錯誤訊息,這個道具不能開,That item can't be opened,这个道具不能开,このアイテムは開けません,열 수 없는 아이템입니다,Không mở được vật phẩm này
 lobby.events,大廳的活動按鈕,活動,Events,活动,イベント,이벤트,Sự kiện
 challenge.title,每日挑戰（單人）,每日挑戰,Daily Challenge,每日挑战,デイリーチャレンジ,일일 도전,Thử thách ngày
 challenge.title_stage,戰鬥畫面標題，{n} 是關卡,每日挑戰・第 {n} 關,Daily Challenge · Stage {n},每日挑战・第 {n} 关,デイリーチャレンジ・ステージ {n},일일 도전 · {n}스테이지,Thử thách ngày · Màn {n}
-challenge.desc,,每天換一次路線和 2 種特殊機制，關卡跟著你的普通難度進度。過關每天可以領一次獎勵。,"A new route and 2 special rules every day, at your Normal progress. Clear it once a day for rewards.",每天换一次路线和 2 种特殊机制，关卡跟着你的普通难度进度。过关每天可以领一次奖励。,毎日ルートと特殊ルール 2 つが変わります。ステージはノーマルの進行度に合わせます。1 日 1 回クリア報酬がもらえます。,매일 경로와 특수 규칙 2개가 바뀝니다. 스테이지는 노멀 진행도를 따릅니다. 하루 한 번 클리어 보상을 받습니다.,"Mỗi ngày đổi đường đi và 2 luật đặc biệt, theo tiến độ độ khó Thường. Qua màn mỗi ngày nhận thưởng một lần."
-challenge.locked,{n} 是關卡,普通難度通過第 {n} 關後開放,Unlocks after clearing Stage {n} on Normal,普通难度通过第 {n} 关后开放,ノーマルでステージ {n} をクリアすると開放,노멀 {n}스테이지 클리어 후 개방,Mở sau khi qua Màn {n} độ khó Thường
-challenge.rewards,{list} 是獎勵清單,過關獎勵：{list},Clear reward: {list},过关奖励：{list},クリア報酬：{list},클리어 보상: {list},Thưởng khi qua: {list}
 challenge.done_today,今天打完了,今天已完成,,,,,
-challenge.reset_note,,每天台灣時間早上 8 點（UTC 0 點）換新，輸了可以一直重打,Changes daily at 00:00 UTC; retry as often as you like,每天北京时间早上 8 点（UTC 0 点）换新，输了可以一直重打,毎日 UTC 0 時に更新。何度でも再挑戦できます,매일 UTC 0시에 바뀝니다. 몇 번이든 재도전 가능,Đổi mỗi ngày lúc 00:00 UTC; thua thì chơi lại thoải mái
 challenge.start,按鈕,開始挑戰,Start challenge,开始挑战,挑戦する,도전 시작,Bắt đầu
 challenge.clear,結算標題,挑戰成功！,Challenge cleared!,挑战成功！,チャレンジ成功！,도전 성공!,Thử thách hoàn thành!
 challenge.reward_claimed,每日挑戰第一次過關,今天的獎勵到手,,,,,
 challenge.already_claimed,每日挑戰再打一次,今天領過了,,,,,
 raid.title,活動頁標題,團隊討伐,Team Raid,团队讨伐,チームレイド,팀 레이드,Đột kích nhóm
-raid.desc,,隊伍或公會一起打同一隻巨獸：每個人各自出擊，傷害都加在同一條血條上，3 天內打倒就全隊拿獎勵。所有計算都在伺服器。,,,,,
 error.offline_challenge,錯誤,要連線才能挑戰,,,,,
 error.challenge_locked,錯誤,每日挑戰還沒解鎖,,,,,
 error.challenge_done,錯誤,今天已經完成了,,,,,
@@ -275,7 +239,6 @@ error.challenge_changed,錯誤,關卡換新了，再打一次,,,,,
 lobby.social,大廳按鈕（寬約 110px）,社交,,,,,
 login.google,登入畫面按鈕,使用 Google 登入,,,,,
 account.online_google,帳號狀態,已連線（Google 帳號）,,,,,
-settings.account,設定頁標題,帳號,,,,,
 settings.guest_account,訪客帳號第一行,訪客帳號,,,,,
 settings.google_linked,已綁定,已綁定 Google,,,,,
 settings.link_google,按鈕,綁定 Google,,,,,
@@ -284,8 +247,6 @@ social.tab_friends,分頁,好友,,,,,
 social.tab_guild,分頁,公會,,,,,
 social.tab_party,分頁,隊伍,,,,,
 social.loading,,讀取中…,,,,,
-social.needs_server,,好友、公會、隊伍和團隊討伐要連上伺服器才能用。,,,,,
-social.my_code,{code} 是 8 碼好友碼,我的好友碼：{code},,,,,
 social.code_placeholder,輸入框,輸入代碼,,,,,
 social.add_friend,按鈕,加好友,,,,,
 social.friends_count,,好友 {n}/{max},,,,,
@@ -316,16 +277,12 @@ social.party_code,隊伍碼,隊伍碼 {code},,,,,
 social.party_hint,隊伍頁的做法,到「好友」邀請組隊,,,,,
 raid.group_party,,隊伍,,,,,
 raid.group_guild,,公會,,,,,
-raid.card_title,{group} 是隊伍或公會，{n} 是等級,{group}討伐・Lv{n},,,,,
 raid.title_level,戰鬥畫面標題,團隊討伐・Lv{n},,,,,
 raid.phase2,巨獸血量剩一半以下,第二階段,,,,,
 raid.timer,戰鬥中右上角,剩 {sec} 秒,,,,,
 raid.damage_now,戰鬥中：這場傷害,傷害 {damage},,,,,
-raid.hp_and_time,,巨獸血量 {pct}%・還有 {hours} 小時,,,,,
 raid.killed,打倒了,巨獸打倒了！,,,,,
 raid.expired,時間到,時間到,,,,,
-raid.my_damage,,我的傷害 {damage}（第 {rank} 名）,,,,,
-raid.attempts,,今天還能免費出擊 {n} 次,,,,,
 raid.fight,按鈕,出擊,,,,,
 raid.fight_gems,按鈕,{n} 寶石再打一次,,,,,
 raid.claim,按鈕,領取獎勵,,,,,
@@ -336,8 +293,6 @@ raid.need_members,人數不夠,至少 {n} 人,,,,,
 raid.attempt_over,結算標題,出擊結束,,,,,
 raid.damage_done,,這場打出 {damage} 傷害,,,,,
 raid.damage_capped,傷害被扣,超過上限的不算,,,,,
-raid.hp_left,,巨獸還剩 {pct}% 血量,,,,,
-raid.attempts_left,結算,剩餘 {n} 次,,,,,
 error.needs_server,錯誤,要連線才能用,,,,,
 error.connection_lost,錯誤,斷線了，這場不算,,,,,
 error.google_unavailable,錯誤,這個版本不能用 Google,,,,,
@@ -380,20 +335,7 @@ lobby.ranking,大廳下方小按鈕,排行榜,,,,,
 missions.title,任務頁標題,任務,,,,,
 missions.tab_daily,分頁,每日,,,,,
 missions.tab_achievements,分頁,成就,,,,,
-missions.reward_item,{item} 道具名稱，{n} 數量,{item} ×{n},,,,,
-missions.login_title,七日登入,七日登入,,,,,
-missions.login_day,一格的標題，{n} 是 1～7,第 {n} 天,,,,,
-missions.login_note,,每天登入領一次，不用連續，七天一輪。,,,,,
 missions.claim,按鈕,領取,,,,,
-missions.claimed,按鈕（已經領過）,已領取,,,,,
-missions.not_done,按鈕（還沒完成）,未完成,,,,,
-missions.bonus,{done}/{need} 已完成的任務數,全勤獎：完成 {done}/{need} 個任務,,,,,
-missions.reset_note,,每日任務在台灣時間早上 8 點（UTC 0 點）重新開始，和商店同時換。,,,,,
-missions.tier,成就的第幾階,第 {n}/{max} 階,,,,,
-missions.all_done,成就全部完成,全部完成,,,,,
-missions.short_gems,七日登入格子裡（很窄）,寶石 {n},,,,,
-missions.short_gold,七日登入格子裡（很窄）,金幣 {n},,,,,
-missions.got,{list} 是獎勵清單,領到：{list},,,,,
 item.chest_common.short,七日登入格子裡（很窄）,普通寶箱,,,,,
 item.chest_rare.short,七日登入格子裡（很窄）,稀有寶箱,,,,,
 item.chest_epic.short,七日登入格子裡（很窄）,史詩寶箱,,,,,
@@ -414,11 +356,9 @@ achievement.a_chests,成就,開 {n} 個寶箱,,,,,
 achievement.a_challenge,成就,每日挑戰 {n} 次,,,,,
 achievement.a_raid,成就,打倒巨獸 {n} 次,,,,,
 mail.title,信箱頁標題,信箱,,,,,
-mail.needs_server,,信箱要連上伺服器才能使用。,,,,,
 mail.empty,沒有信,沒有信,,,,,
 mail.claim_all,按鈕,全部領取,,,,,
 mail.expires,信的期限,剩 {n} 天,,,,,
-mail.claimed,,已領取,,,,,
 mail.open,按鈕,打開,,,,,
 mail.close,按鈕,收起,,,,,
 mail.delete,按鈕,刪除,,,,,
@@ -433,13 +373,11 @@ ranking.board_guild,分頁,公會,,,,,
 ranking.scope_global,分頁,全服,,,,,
 ranking.scope_friends,分頁,好友,,,,,
 ranking.scope_guild,分頁,公會成員,,,,,
-ranking.needs_server,,排行榜要連上伺服器才能使用。,,,,,
 ranking.empty,沒有人上榜,還沒有人上榜,,,,,
 ranking.my_rank,自己的名次,第 {rank} 名,,,,,
 ranking.guild_value,公會榜數值,打倒 {n} 次,,,,,
 ranking.not_ranked,還沒上榜,過一關就上榜,,,,,
 ranking.not_ranked_guild,還沒加入公會,還沒加入公會,,,,,
-settings.language,設定頁按鈕，{name} 是目前語言的名稱,語言：{name},,,,,
 settings.music,設定項目,音樂,,,,,
 settings.vibration,設定項目,手機震動,,,,,
 settings.delete_account,設定頁按鈕,刪除帳號,,,,,
@@ -481,15 +419,6 @@ account.reconnected,重新連上,連上了,,,,,
 battle.sfx,音效開關,音效,,,,,
 battle.music,音樂開關,音樂,,,,,
 battle.sound_toggle,暫停畫面按鈕，{name} 是音效或音樂，{state} 是開或關,{name}：{state},,,,,
-pattern.seek,攻擊型態,追蹤,,,,,
-pattern.snipe,攻擊型態,狙擊,,,,,
-pattern.split,攻擊型態,折射,,,,,
-pattern.wave,攻擊型態,刀光,,,,,
-pattern.instant,攻擊型態,瞬斬,,,,,
-pattern.boomerang,攻擊型態,迴旋,,,,,
-pattern.rain,攻擊型態,天降,,,,,
-pattern.quake,攻擊型態,震波,,,,,
-pattern.flare,攻擊型態,爆發,,,,,
 weapon.hunter.name,,尋寶鷹弓,,,,,
 weapon.hunter.desc,,箭會自動飛向寶箱怪，抽卡更快,,,,,
 weapon.hunter.special,武器專長,尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主,,,,,
@@ -563,7 +492,6 @@ home.monsters,首頁：這一關會出現的怪物,本關怪物,,,,,
 home.progress_chests,首頁：打到 25%、50%、100% 各領一次,進度寶箱,,,,,
 home.chest_got,{list} 是獎勵清單,領到：{list},,,,,
 home.start_cost,開始戰鬥按鈕，{n} 是體力,開始戰鬥　體力 {n},,,,,
-home.no_mechanics,首頁：這一關沒有特殊機制,沒有特殊機制,,,,,
 home.stage_list,選關按鈕與選關視窗標題,選關,,,,,
 home.best,{n} 是最佳進度百分比,最佳 {n}%,,,,,
 home.newer,選關換頁,後 10 關,,,,,
@@ -582,13 +510,8 @@ biome.waterfall,地球景色,瀑布,,,,,
 biome.snow,地球景色,雪地,,,,,
 biome.volcano,地球景色,火山,,,,,
 biome.city,地球景色,城市,,,,,
-weapons.collection,{have}/{total} 是武器收集數,已收集 {have}/{total},,,,,
 weapons.equip,按鈕,設主武器,,,,,
 weapons.equipped,目前出戰的武器,出戰中,,,,,
-weapons.locked_at,還沒拿到,第 {n} 關解鎖,,,,,
-weapons.stats,{level}/{max} 等級、{damage} 傷害、{rate} 每秒發數,Lv.{level}/{max}　傷害 {damage}　每秒 {rate} 發,,,,,
-weapons.sig_hint,{n} 是招牌技能解鎖等級,武器升到 Lv.{n} 會開放招牌技能卡,,,,,
-weapons.sig_ready,招牌技能已開放,招牌技能卡已開放，寶箱怪會給它,,,,,
 character.stats,角色能力標題,角色能力,,,,,
 character.attack,能力名稱,攻擊 Lv {n},,,,,
 character.crit,能力名稱,暴擊 Lv {n},,,,,
@@ -646,7 +569,6 @@ gear.merge,合成按鈕,3 件合成 1 件更高稀有度,,,,,
 pets.battle_slots,出戰寵物,出戰寵物,,,,,
 pets.slot_empty,空的出戰位,點寵物放進來,,,,,
 pets.slot_locked,還沒開的寵物位,第 {n} 關解鎖,,,,,
-pets.level_star,{level} 等級、{star} 是星星,Lv.{level}　{star},,,,,
 pets.hatch,孵蛋按鈕,孵化,,,,,
 pets.hatched_new,{pet} 是寵物名,孵出新寵物：{pet}！,,,,,
 pets.hatched_dup,孵到重複的,{pet} 可以升星,,,,,
@@ -657,14 +579,6 @@ pets.level_up,升級按鈕，{cost} 是金幣,升級　{cost} 金幣,,,,,
 pets.star_up,升星按鈕，{have}/{need} 是重複數,升星　{have}/{need} 隻,,,,,
 pets.in_slot,出戰中,出戰中 {n},,,,,
 pets.to_slot,放到出戰位置,出戰位 {n},,,,,
-family.pig,動物家族,豬,,,,,
-family.ox,動物家族,牛,,,,,
-family.sheep,動物家族,羊,,,,,
-family.dog,動物家族,狗,,,,,
-family.mouse,動物家族,鼠,,,,,
-family.cat,動物家族,貓,,,,,
-family.rabbit,動物家族,兔,,,,,
-family.chicken,動物家族,雞,,,,,
 element.fire,屬性,火,,,,,
 element.thunder,屬性,雷,,,,,
 element.ice,屬性,冰,,,,,
@@ -718,28 +632,20 @@ shop.tab_gacha,商城子分頁,寶箱,,,,,
 shop.tab_limited,商城子分頁,限時,,,,,
 shop.tab_exchange,商城子分頁,兌換,,,,,
 shop.tab_topup,商城子分頁,儲值,,,,,
-shop.resets_in,{time} 是到換日的倒數,{time} 後換新商品,,,,,
 shop.refresh,刷新按鈕，{n} 是寶石,刷新　{n} 寶石,,,,,
 shop.refresh_none,刷新用完,明天再刷,,,,,
 shop.discount,打折標籤,-{n}%,,,,,
 shop.sold_out,已售完,已售完,,,,,
-shop.energy_pack,{n} 是體力,體力 ×{n},,,,,
 shop.gear_pack,隨機裝備,裝備,,,,,
 shop.price_tickets,{price} 是挑戰券,{price} 挑戰券,,,,,
 shop.gacha_title,寶箱抽獎標題,寶箱抽獎,,,,,
-shop.gacha_level,{n} 是寶箱等級,寶箱等級 {n},,,,,
-shop.gacha_next,{n} 是再抽幾次升級,再抽 {n} 次升級,,,,,
 shop.gacha_max,寶箱等級滿了,寶箱等級已滿,,,,,
-shop.gacha_desc,{pct} 是附帶裝備的機率,每抽一次開一個稀有寶箱（武器碎片＋金幣），另有 {pct}% 機會多一件裝備。寶箱等級越高，碎片越多、裝備越好。,,,,,
 shop.gacha_one,{n} 是寶石,抽 1 次　{n} 寶石,,,,,
 shop.gacha_ten,{n} 是寶石,抽 10 次　{n} 寶石,,,,,
-shop.gacha_ten_note,十連抽比較划算,10 次只要 9 次的價錢,,,,,
-shop.limited_note,每週每種禮包可以買一次,每週每種禮包限買 1 次，週一換新,,,,,
 shop.pack_l1,限時禮包名稱,體力補給包,,,,,
 shop.pack_l2,限時禮包名稱,寵物夥伴包,,,,,
 shop.pack_l3,限時禮包名稱,指揮官豪華包,,,,,
 shop.bought,{name} 是商品名,買到：{name},,,,,
-shop.exchange_note,{n} 是目前挑戰券,挑戰券：{n}（打挑戰大廳拿）,,,,,
 events.tab_dungeons,活動子分頁,副本,,,,,
 events.tab_hall,活動子分頁,挑戰大廳,,,,,
 events.tab_daily,活動子分頁,每日挑戰,,,,,
@@ -761,16 +667,12 @@ dungeon.left,{n}/{max} 是剩餘次數,今天還有 {n}/{max} 次,,,,,
 dungeon.locked,{n} 是開放關卡,普通第 {n} 關開放,,,,,
 dungeon.start,進入副本,挑戰,,,,,
 hall.title,挑戰大廳,挑戰大廳,,,,,
-hall.locked,{n} 是開放關卡,過普通第 {n} 關開放挑戰大廳,,,,,
-hall.note,{days} 天 {hours} 小時後換規則,每週換路線和機制，{days} 天 {hours} 小時後換新。打到 20%、40%、60%、80%、100% 各領一次獎勵。,,,,,
 hall.tier_t1,挑戰大廳難度,入門,,,,,
 hall.tier_t2,挑戰大廳難度,進階,,,,,
 hall.tier_t3,挑戰大廳難度,精英,,,,,
 hall.tier_t4,挑戰大廳難度,傳說,,,,,
-hall.rule,{x} 是血量倍率，{list} 是機制,怪物血量 {x}　機制：{list},,,,,
 hall.best,本週最佳,最佳 {n}%,,,,,
 hall.start,開始挑戰,挑戰,,,,,
-hall.ms_reward,{n} 是挑戰券,券 {n},,,,,
 hall.claimed,已領取,已領,,,,,
 error.not_enough_energy,錯誤,體力不夠,,,,,
 error.not_enough_tickets,錯誤,挑戰券不夠,,,,,
@@ -785,26 +687,12 @@ error.not_found,錯誤,找不到,,,,,
 error.not_owned,錯誤,還沒擁有,,,,,
 error.slot_locked,錯誤,這格還沒解鎖,,,,,
 energy.title,補充體力視窗標題,體力,,,,,
-energy.rules,{min} 分鐘回 1 點、上限 {max}、每場 {cost}、普通前 {free} 關免費、失敗退 {refund},"每 {min} 分鐘回復 1 點，自然回復最多到 {max}。
-普通第 {free} 關以後、困難和地獄每場花 {cost} 點；沒過關退還 {refund} 點。副本、挑戰大廳、每日挑戰不花體力。",,,,,
 energy.refill,{gems} 寶石換 {n} 體力,{gems} 寶石補 {n} 體力,,,,,
-energy.refill_left,今天還能買幾次,今天還能買 {n}/{max} 次（用買的可以超過上限）,,,,,
 energy.to_shop,按鈕,商城,,,,,
 skill.width.name,卡名,寬刃之術,,,,,
 skill.width.desc,卡片效果,箭、刀光、光束變寬 +{value}%，更容易一次打到好幾隻,,,,,
 skill.range.name,卡名,遠射之術,,,,,
 skill.range.desc,卡片效果,射程 +{value}%：遠程打越遠的怪越痛；近戰打得更遠；跳躍、觸及距離變長,,,,,
-pattern.ricochet,攻擊型態,反彈,,,,,
-pattern.cloud,攻擊型態,雷雲,,,,,
-pattern.laser,攻擊型態,雷射,,,,,
-pattern.scythe,攻擊型態,迴旋斬,,,,,
-pattern.mine,攻擊型態,地雷,,,,,
-pattern.icewall,攻擊型態,冰牆,,,,,
-pattern.grid,攻擊型態,十字光,,,,,
-pattern.bomber,攻擊型態,轟炸,,,,,
-pattern.tornado,攻擊型態,龍捲風,,,,,
-pattern.meteor,攻擊型態,隕石,,,,,
-pattern.glacier,攻擊型態,冰河,,,,,
 weapon.twin.name,,比翼雙弩,,,,,
 weapon.twin.desc,,左右兩把手弩一起發射，兩條平行箭道,,,,,
 weapon.twin.special,武器專長,比翼：兩條平行箭道，每級暴擊率提高；覺醒後中間再多一箭,,,,,
@@ -905,8 +793,6 @@ weapon.glacier.name,,永凍神槍,,,,,
 weapon.glacier.desc,,近戰：神槍插地讓整個畫面結冰，射程內的怪受重傷,,,,,
 weapon.glacier.special,武器專長,永凍：所有長龍停住，射程內的怪受傷，結冰時受到的傷害提高，每級凍更久,,,,,
 skill.sig_glacier.name,武器專屬卡,永凍槍尖,,,,,
-common.prev_page,換頁按鈕,上一頁,,,,,
-common.next_page,換頁按鈕,下一頁,,,,,
 skin.ninja.name,皮膚名稱,女忍者,,,,,
 skin.ninja.desc,皮膚說明,來無影去無蹤的女忍者，手裡劍一出就是一串。,,,,,
 skin.spartan.name,皮膚名稱,斯巴達重裝兵,,,,,
@@ -934,7 +820,6 @@ monster.trait.shielded,怪物特色,法術 -50%,,,,,
 monster.trait.chest,怪物特色,打倒抽卡,,,,,
 monster.trait.splitter,怪物特色,變 2 隻,,,,,
 monster.trait.boss,怪物特色,血很厚,,,,,
-stage.chapter,關卡卡片上的章節名稱，{n} 是第幾章、{boss} 是章節關主,第 {n} 章：{boss}來襲,,,,,
 monster.tanuki.name,草原的一般怪（取材狸貓妖怪）,圓滾狸,,,,,
 monster.kodama.name,森林的一般怪（取材樹靈）,苔苔木靈,,,,,
 monster.kappa.name,海邊的一般怪（取材河童）,頂碗水童,,,,,
@@ -968,8 +853,6 @@ weaponcat.thrown,武器類別（第十階段）,暗器,,,,,
 weaponcat.sword,武器類別（第十階段）,刀劍,,,,,
 weaponcat.polearm,武器類別（第十階段）,長兵,,,,,
 weaponcat.staff,武器類別（第十階段）,法杖,,,,,
-weapons.melee_note,武器頁：近戰武器的說明,近戰：只打得到指揮官前方一段距離內的怪，但傷害較高、多穿透 1 隻,,,,,
-weapons.magic_note,武器頁：法杖的說明,法杖：施放魔法，多半是範圍傷害,,,,,
 monster.tanuki.desc,首頁大圖的怪物介紹（取材與辨識特徵）,原型：東亞的狸貓妖怪　特徵：頭上一片葉子＋大肚子,,,,,
 monster.kodama.desc,首頁大圖的怪物介紹（取材與辨識特徵）,原型：樹靈、森林小精靈　特徵：頭頂蘑菇＋木紋身體,,,,,
 monster.kappa.desc,首頁大圖的怪物介紹（取材與辨識特徵）,原型：河童　特徵：頭頂水碗,,,,,
@@ -1005,15 +888,11 @@ home.details_hide,首頁：收合關卡詳情的按鈕,收合 ▲,,,,,
 weapons.battle_title,上陣武器,上陣武器,,,,,
 weapons.details,按鈕,詳情,,,,,
 weapons.owned_count,收集,{have}/{total},,,,,
-weapons.shard_bar,碎片進度條，{have}/{need},碎片 {have}/{need},,,,,
 weapons.max_short,滿級,滿級,,,,,
 pets.battle_tag,寵物圖鑑卡片角落：這隻在出戰位置,出戰,,,,,
 pets.not_owned_short,寵物圖鑑卡片：還沒擁有,未擁有,,,,,
 home.banner,首頁關卡橫幅：{n} 是第幾關、{boss} 是章節關主,第 {n} 關．{boss}來襲,,,,,
 home.details,首頁：打開本關詳情（怪物、長鏈、機制、獎勵）,詳情,,,,,
-home.best_progress,首頁：這一關最高打到幾 %,最高生存進度：{n}%,,,,,
-home.cost_energy,開始戰鬥按鈕下方：要花的體力,體力 ×{n},,,,,
-home.cost_free,開始戰鬥按鈕下方：這一關不花體力,不花體力,,,,,
 home.slot_empty,空的寵物位,放寵物,,,,,
 stage.chapter_short,首頁橫幅：第幾章,第 {n} 章,,,,,
 battle.end_mark,戰鬥畫面：怪物路線終點的標記（怪物走到這裡就輸）,怪物終點,,,,,
@@ -1050,7 +929,6 @@ card.range.desc,卡片效果,射程 +{value}%：遠程打越遠越痛、近戰�
 weapons.slot_main_short,戰鬥下方、選卡畫面：主武器的小標,主,,,,,
 weapons.slot_main,武器頁：上陣欄位第一格,主武器,,,,,
 weapons.slot_sub,武器頁：上陣欄位副武器格，{n} 是 1 或 2,副武器 {n},,,,,
-weapons.slot_locked,副武器格還沒開,第 {n} 關解鎖,,,,,
 weapons.slot_empty,空的副武器格,放武器,,,,,
 weapons.loadout_title,武器頁：上陣欄位標題,上陣武器,,,,,
 weapons.loadout_note,武器頁：上陣欄位說明,副武器跟著指揮官一起攻擊（傷害 ×60%），寶箱的卡會隨機強化其中一把,,,,,
@@ -1109,10 +987,8 @@ raid.boss.drum_ape.p2,血量一半後的變化,雷鼓全開：打掉一半後整
 raid.boss.moss_tortoise.p2,血量一半後的變化,琥珀晶石發光：鏈身會慢慢變硬,,,,,
 raid.boss_level,戰鬥畫面標題：巨獸名稱和等級,{boss}・Lv{n},,,,,
 raid.skill_cast,巨獸放招式時的橫幅,{boss}：{skill}！,,,,,
-raid.card_title_boss,{boss} 是巨獸名，{title} 是原本的卡片標題,{boss}・{title},,,,,
 element.water,屬性,水,,,,,
 character.tab_skills,角色子分頁,技能,,,,,
-lobby.stage_elements,關卡詳情：{list} 長龍的屬性、{counter} 剋它們的屬性,長龍屬性：{list}（用{counter}屬性武器打傷害較高）,,,,,
 cskill.fire.name,指揮官主動技能（火）,烈焰彈,,,,,
 cskill.water.name,指揮官主動技能（水）,寒潮,,,,,
 cskill.wind.name,指揮官主動技能（風）,天風斬,,,,,
@@ -1215,7 +1091,6 @@ common.time_dh,剩下的時間（天、時）,{d} 天 {h} 時,,,,,
 common.renews_in,沙漏旁邊：多久後換新,{time} 後換新,,,,,
 common.need_online,沒連線的共用畫面,要連線才能用,,,,,
 common.reconnect,重新連線按鈕,重新連線,,,,,
-common.now,現在的數值,現在,,,,,
 mechanic.enrage.short,機制短說明,剩一半會加速,,,,,
 mechanic.regen.short,機制短說明,停手就回血,,,,,
 mechanic.splitter.short,機制短說明,打倒變兩隻,,,,,
@@ -1260,7 +1135,6 @@ dungeon.info1,說明,每種每天 {n} 次,,,,,
 dungeon.info2,說明,不花體力,,,,,
 dungeon.info3,說明,普通每過 10 關升 1 級,,,,,
 dungeon.info4,說明,沒打完也有獎勵,,,,,
-hall.title_tab,挑戰大廳,挑戰大廳,,,,,
 hall.hp,怪物血量倍數,血量 {x},,,,,
 hall.info1,說明,每週換關卡和機制,,,,,
 hall.info2,說明,不花體力，次數不限,,,,,
@@ -1319,9 +1193,7 @@ battle.tip_upgrade,失敗建議,升級,,,,,
 battle.tip_pets,失敗建議,帶寵物,,,,,
 battle.tip_weapon,失敗建議,換武器,,,,,
 battle.new_weapon,新武器標籤,新武器,,,,,
-battle.reward_done,挑戰獎勵領過了,今天領過了,,,,,
 battle.no_reward,沒有獎勵,沒打到獎勵,,,,,
-battle.progress_short,進度,進度 {n}%,,,,,
 weapon.cannon.p1,武器特色（短）,射得又快又穩,,,,,
 weapon.cannon.p2,武器特色（短）,越射越痛,,,,,
 weapon.cannon.top,覺醒（短）,打王更痛,,,,,
@@ -1477,10 +1349,8 @@ shop.refresh_short,刷新按鈕,刷新,,,,,
 shop.gacha_shard,抽卡會拿到,碎片,,,,,
 character.skin_bonus,造型加成,加成,,,,,
 character.buy,買造型,購買,,,,,
-pets.hatch_short,孵蛋,孵化,,,,,
 character.info_owned,說明,收集到就有加成,,,,,
 stage.counter_mine,武器詳情：這把武器的屬性,這把,,,,,
-battle.checkpoint_short,檢定關,檢定關,,,,,
 card.chest.short,三選一上面的字,選一張,,,,,
 hall.tier_title,挑戰大廳結算標題,挑戰大廳 {tier},,,,,
 skilltree.cooldown,冷卻秒數,冷卻 {n} 秒,,,,,
