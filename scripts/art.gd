@@ -92,6 +92,24 @@ static func draw_sheet(ci: CanvasItem, id: String, frames: int, frame: int, c: V
 	return true
 
 
+## 畫一塊圖，下緣從 from（0～1）開始漸漸變透明。浪、光柱這種圖的底是直直切斷的，直接貼會看到一條硬邊。
+static func draw_faded_bottom(ci: CanvasItem, tex: Texture2D, r: Rect2, src: Rect2, alpha: float, from := 0.62) -> void:
+	var ts := tex.get_size()
+	var cuts := [0.0, from, from + (1.0 - from) * 0.55, 1.0]
+	var fades := [1.0, 1.0, 0.45, 0.0]
+	for i in cuts.size() - 1:
+		var y0 := r.position.y + r.size.y * float(cuts[i])
+		var y1 := r.position.y + r.size.y * float(cuts[i + 1])
+		var v0 := (src.position.y + src.size.y * float(cuts[i])) / ts.y
+		var v1 := (src.position.y + src.size.y * float(cuts[i + 1])) / ts.y
+		var u0 := src.position.x / ts.x
+		var u1 := src.end.x / ts.x
+		var a0 := Color(1, 1, 1, alpha * float(fades[i]))
+		var a1 := Color(1, 1, 1, alpha * float(fades[i + 1]))
+		ci.draw_polygon(PackedVector2Array([Vector2(r.position.x, y0), Vector2(r.end.x, y0), Vector2(r.end.x, y1), Vector2(r.position.x, y1)]),
+			PackedColorArray([a0, a0, a1, a1]), PackedVector2Array([Vector2(u0, v0), Vector2(u1, v0), Vector2(u1, v1), Vector2(u0, v1)]), tex)
+
+
 ## 播放進度 t（0～1）對應到第幾格；loop 時 t 可以超過 1。
 static func sheet_frame(frames: int, t: float, loop := false) -> int:
 	if loop:

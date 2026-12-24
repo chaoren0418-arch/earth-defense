@@ -54,7 +54,7 @@ func _draw_hero() -> void:
 	var rarity := WeaponDB.rarity(w)
 	var col := WeaponDB.rarity_color(w)
 	var box := UiKit.panel(_hero, Rect2(24, 0, 1032, HERO_H))
-	UiKit.label(box, I18n.t("weapons.battle_title"), Rect2(28, 8, 420, 60), 46, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	UiKit.label(box, I18n.t("weapons.battle_title"), Rect2(28, 18, 420, 60), 46, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
 	var glow := ShowcaseGlow.new()
 	glow.color = col
 	glow.strength = _glow_strength(rarity)
@@ -265,7 +265,7 @@ func _open_detail(w: String) -> void:
 	UiKit.label(sheet, I18n.t("rarity." + WeaponDB.rarity(w)), Rect2(700, 630, 320, 60), 46, HORIZONTAL_ALIGNMENT_CENTER, col)
 	if melee:
 		InfoKit.tag(sheet, I18n.t("weapons.melee_short"), Rect2(770, 700, 180, 64), 40, Color(0.75, 0.35, 0.1))
-	var more: Array = (I18n.t(WeaponDB.special_key(w)) as String).replace("；", "\n").replace("：", "\n").split("\n")
+	var more: Array = (I18n.t(WeaponDB.special_key(w)) as String).replace("；", "\n").replace("：", "\n").replace("，", "\n").replace("（", "\n").replace("）", "").split("\n")
 	if melee:
 		more.append(I18n.t("weapons.melee_info"))
 	elif wcat == "staff":
@@ -341,18 +341,29 @@ func _on_view(id: String) -> void:
 
 
 func _on_equip(w: String) -> void:
-	await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_click")
+	var err: String = await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_click")
 	if lobby.has_sheet():
 		_open_detail(w)
+		if err == "":
+			_detail_fx(w)
 
 
 func _on_set_sub(slot: int, weapon: String, view_id: String) -> void:
-	await lobby.act(func() -> String: return await AccountService.meta("weapon_slot", {"slot": slot, "weapon": weapon}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("weapon_slot", {"slot": slot, "weapon": weapon}), "ui_click")
 	if lobby.has_sheet():
 		_open_detail(view_id)
+		if err == "" and weapon != "":
+			_detail_fx(view_id)
 
 
 func _on_upgrade(w: String, use_gold: bool) -> void:
-	await lobby.act(func() -> String: return await AccountService.upgrade_weapon(w, use_gold))
+	var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_weapon(w, use_gold))
 	if lobby.has_sheet():
 		_open_detail(w)
+		if err == "":
+			_detail_fx(w, "Lv +1")
+
+
+## 詳情頁大圖上的成功特效（上陣、升級）。
+func _detail_fx(w: String, text := "") -> void:
+	lobby.celebrate(Rect2(150, 300, 480, 480), text, WeaponDB.rarity_color(w).lightened(0.2))

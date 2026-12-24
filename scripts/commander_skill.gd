@@ -189,6 +189,14 @@ func _thunder() -> void:
 			if fx:
 				fx.anchor_y = -200.0
 				fx.z_index = 4
+				# 圖的上緣是平的，雷像從半空中長出來：再補一道從天上接下來的閃電
+				var sky := LightningFx.new()
+				sky.points = PackedVector2Array([Vector2(c.position.x + randf_range(-90.0, 90.0), -40.0), Vector2(c.position.x, c.position.y * 0.45), Vector2(c.position.x, c.position.y - 60.0)])
+				sky.color = Color(1.0, 0.85, 0.3)
+				sky.duration = 0.4
+				sky.width = 34.0
+				sky.z_index = 3
+				_fx_parent().add_child(sky)
 			ch.freeze(c.track, stun)
 			c.take_damage(dmg, "energy", s)
 			battle.shake(3.0))

@@ -672,6 +672,8 @@ func _fire_mortar() -> void:
 		shell.start = position + Vector2(0, -80)
 		shell.target = targets[i].position
 		shell.flight = 0.55 / velocity_x
+		shell.art_id = String(weapon.get("bullet_art", shell.art_id))  # 火球，不是舊的砲彈圖
+		shell.art_px = 84.0
 		shell.landed.connect(_on_mortar_landed)
 		effects_parent.add_child(shell)
 
@@ -688,7 +690,7 @@ func _on_mortar_landed(shell: MortarShell) -> void:
 	var near := chain.cells_near(shell.position, r)
 	for c in near:
 		c.take_damage(dmg if c == near[0] else dmg * float(weapon["splash_ratio"]), "explosive", src)
-	_spawn_explosion(shell.position, r, Color(1.0, 0.45, 0.9), 4)
+	_spawn_explosion(shell.position, r, Color(1.0, 0.5, 0.15), 4)
 	var pool := PlasmaPool.new()
 	pool.chain = chain
 	pool.position = shell.position
@@ -1226,11 +1228,14 @@ func _draw() -> void:
 		if ltex:
 			var fw := ltex.get_width() / 4.0
 			var f := int(Time.get_ticks_msec() / 60) % 4
-			draw_texture_rect_region(ltex, Rect2(-w * 0.9, top, w * 1.8, -90.0 - top), Rect2(f * fw, 0, fw, ltex.get_height()))
+			# 以前上面又蓋一條白色長方形，圖的光紋全被蓋住；現在只畫圖，起點放一團金光
+			draw_texture_rect_region(ltex, Rect2(-w * 1.5, top, w * 3.0, -92.0 - top), Rect2(f * fw, ltex.get_height() * 0.08, fw, ltex.get_height() * 0.74))
+			for k in 3:
+				draw_circle(Vector2(0, -92), w * (0.9 - 0.25 * k), Color(1.0, 0.86, 0.5, 0.28))
 		else:
 			draw_rect(Rect2(-w * 0.5, top, w, -90.0 - top), Color(c.r, c.g, c.b, 0.45))
-		draw_rect(Rect2(-w * 0.18, top, w * 0.36, -90.0 - top), Color(1, 1, 1, 0.85))
-		draw_circle(Vector2(0, -92), w * 0.7, Color(c.r, c.g, c.b, 0.7))
+			draw_rect(Rect2(-w * 0.18, top, w * 0.36, -90.0 - top), Color(1, 1, 1, 0.85))
+			draw_circle(Vector2(0, -92), w * 0.7, Color(c.r, c.g, c.b, 0.7))
 	# 指揮官站在防線上：拿著目前的武器；冷兵器揮刀時上方出現刀光。
 	# 第十階段（REN）：指揮官不揮武器，攻擊時只出現武器的特效。
 	if not support:
@@ -1686,7 +1691,8 @@ func _fire_whip() -> void:
 		var fx := SlashFx.new()
 		fx.position = center
 		fx.angle = randf_range(-0.3, 0.3)
-		fx.size = r * 1.6
+		# 圖寬＝2.4 × size。以前畫成範圍的將近兩倍，看起來打得到其實打不到，圖也糊掉
+		fx.size = r * 1.05
 		fx.color = weapon["color"]
 		fx.sheet_id = "wfx_lash"
 		fx.sheet_duration = 0.36

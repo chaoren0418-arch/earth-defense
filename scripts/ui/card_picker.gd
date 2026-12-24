@@ -94,10 +94,11 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 	var badge := WeaponBadge.new()
 	badge.position = Vector2((CARD_SIZE.x - 168) * 0.5, 48)
 	badge.size = Vector2(168, 168)
-	card.add_child(badge)
 	badge.set_weapon(weapon)
-	# 右下角的小圖：強化什麼（專屬卡是「專長」字樣）
+	# 專屬卡：中間是武器，右下角「專屬」。一般卡：中間是強化什麼，武器縮到右下角
+	# （以前三張卡中間都是同一把武器，只能讀小字分辨）
 	if SkillDB.is_signature(id):
+		card.add_child(badge)
 		var pill := UiKit.label(card, I18n.t("card.sig_tag"), Rect2(CARD_SIZE.x * 0.5 + 14, 164, 112, 50), 34, HORIZONTAL_ALIGNMENT_CENTER, Color(0.25, 0.12, 0.0))
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1.0, 0.82, 0.3)
@@ -105,13 +106,18 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 		sb.set_border_width_all(3)
 		sb.set_corner_radius_all(20)
 		pill.add_theme_stylebox_override("normal", sb)
+		# 深色字不能再加深色描邊，會糊成一團
+		pill.add_theme_constant_override("outline_size", 0)
 	else:
 		var icon := SkillIcon.new()
 		icon.show_level = false
-		icon.position = Vector2(CARD_SIZE.x * 0.5 + 34, 146)
-		icon.size = Vector2(76, 76)
+		icon.position = Vector2((CARD_SIZE.x - 150) * 0.5, 58)
+		icon.size = Vector2(150, 150)
 		icon.set_skill(id, current_level)
 		card.add_child(icon)
+		badge.position = Vector2(CARD_SIZE.x * 0.5 + 28, 132)
+		badge.size = Vector2(88, 88)
+		card.add_child(badge)
 	var wname := UiKit.label(card, I18n.t(WeaponDB.name_key(weapon)), Rect2(10, 218, w, 44), 34, HORIZONTAL_ALIGNMENT_CENTER, SkillDB.rarity_color(WeaponDB.rarity(weapon)).lightened(0.25))
 	wname.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.06))
 	wname.add_theme_constant_override("outline_size", 8)

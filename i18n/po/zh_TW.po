@@ -120,9 +120,9 @@ msgstr "關主來襲！"
 msgid "battle.cleared"
 msgstr "過關！"
 
-#. 斷線
+#. 斷線：標題是「這場不算」
 msgid "battle.connection_lost"
-msgstr "斷線了，這場不算"
+msgstr "斷線了"
 
 msgid "battle.danger"
 msgstr "防線危險度"
@@ -163,6 +163,10 @@ msgstr "下一關"
 #. 沒有獎勵
 msgid "battle.no_reward"
 msgstr "沒打到獎勵"
+
+#. 斷線或伺服器沒收的結算標題
+msgid "battle.not_counted"
+msgstr "這場不算"
 
 msgid "battle.paused"
 msgstr "暫停"
@@ -279,11 +283,11 @@ msgstr "暴擊 +{v}%"
 
 #. 造型加成
 msgid "bonus.elite_x"
-msgstr "打王 +{v}%"
+msgstr "打關主 +{v}%"
 
 #. {v} 是百分比
 msgid "bonus.rate_x"
-msgstr "射速 +{v}%"
+msgstr "攻速 +{v}%"
 
 #. 卡片效果
 msgid "card.area.desc"
@@ -323,7 +327,7 @@ msgstr "對關主和寶箱怪傷害 +{value}%"
 
 #. 卡名
 msgid "card.elite.name"
-msgstr "打王"
+msgstr "打關主"
 
 #. 選卡畫面：上方標題
 msgid "card.held"
@@ -515,11 +519,11 @@ msgstr "免費"
 
 #. 能力名稱
 msgid "character.haste"
-msgstr "射速 Lv {n}"
+msgstr "攻速 Lv {n}"
 
 #. {v} 是總射速加成，{per} 是每級
 msgid "character.haste_desc"
-msgstr "射速 +{v}%（每級 +{per}%）"
+msgstr "攻速 +{v}%（每級 +{per}%）"
 
 #. 射速
 msgid "character.haste_val"
@@ -758,7 +762,7 @@ msgstr "跑得快"
 
 #. 副本打到一半的獎勵
 msgid "dungeon.half"
-msgstr "一半"
+msgstr "打一半"
 
 #. 說明
 msgid "dungeon.info1"
@@ -1298,15 +1302,19 @@ msgstr "主屬性　{stat}"
 
 #. 合成按鈕
 msgid "gear.merge"
-msgstr "3 件合成 1 件更高稀有度"
+msgstr "3 件合成 1 件"
 
 #. 裝備名稱：{prefix} 屬性字首、{noun} 部位
 msgid "gear.name"
 msgstr "{prefix}{noun}"
 
-#. 這個部位沒穿裝備
+#. 裝備分頁：一件裝備都沒有
 msgid "gear.none"
-msgstr "（沒有）"
+msgstr "還沒有裝備"
+
+#. 裝備分頁空白時的提示
+msgid "gear.none_hint"
+msgstr "裝備副本可以拿"
 
 #. 鎧甲（藍）
 msgid "gear.noun.armor.blue"
@@ -1442,7 +1450,7 @@ msgstr "{elem}屬性武器 +{v}%"
 
 #. 裝備增益
 msgid "gearbonus.elite_x"
-msgstr "打首領、寶箱怪 +{v}%"
+msgstr "打關主、寶箱怪 +{v}%"
 
 #. 裝備增益
 msgid "gearbonus.pet_x"
@@ -1450,7 +1458,7 @@ msgstr "寵物傷害 +{v}%"
 
 #. 裝備增益
 msgid "gearbonus.rate_x"
-msgstr "射速 +{v}%"
+msgstr "攻速 +{v}%"
 
 #. 裝備增益
 msgid "gearbonus.skill_x"
@@ -1476,9 +1484,9 @@ msgstr "暴擊"
 msgid "gearshort.elem_x"
 msgstr "{elem}武器"
 
-#. 裝備標籤的短字（打首領和寶箱怪）
+#. 裝備標籤的短字（打關主和寶箱怪）
 msgid "gearshort.elite_x"
-msgstr "打王"
+msgstr "打關主"
 
 #. 裝備標籤的短字
 msgid "gearshort.pet_x"
@@ -1486,7 +1494,7 @@ msgstr "寵物"
 
 #. 裝備標籤的短字
 msgid "gearshort.rate_x"
-msgstr "射速"
+msgstr "攻速"
 
 #. 裝備標籤的短字（主動技能傷害）
 msgid "gearshort.skill_x"
@@ -2771,9 +2779,9 @@ msgstr "第二階段"
 msgid "raid.rank"
 msgstr "第 {rank} 名"
 
-#. 巨獸放招式時的橫幅
+#. 巨獸放招式時的橫幅（只喊招式名）
 msgid "raid.skill_cast"
-msgstr "{boss}：{skill}！"
+msgstr "{skill}！"
 
 #. 按鈕
 msgid "raid.start_guild"
@@ -3560,7 +3568,7 @@ msgstr "每 {n} 關 +1 點"
 
 #. 還沒解鎖主動技能
 msgid "skilltree.no_active"
-msgstr "技能樹點亮任一系第 2 格\n解鎖主動技能"
+msgstr "先去技能樹\n點亮一招"
 
 #. {skill} 技能名
 msgid "skilltree.node.active"
@@ -3612,7 +3620,7 @@ msgstr "技能樹"
 
 #. 皮膚說明
 msgid "skin.archer.desc"
-msgstr "英格蘭森林的長弓手，箭又快又準。"
+msgstr "草原來的弓手，騎著馬也射得準。"
 
 #. 皮膚名稱
 msgid "skin.archer.name"
@@ -3628,7 +3636,7 @@ msgstr "雄鷹戰士"
 
 #. 皮膚說明
 msgid "skin.cadet.desc"
-msgstr "圓滾滾的小見習兵，頭盔有點太大。"
+msgstr "穿著黃雨衣的小見習兵，下雨也不怕。"
 
 #. 皮膚名稱
 msgid "skin.cadet.name"
@@ -3829,6 +3837,10 @@ msgstr "建立公會"
 msgid "social.guild_join_label"
 msgstr "加入朋友的公會"
 
+#. 公會成員列表：會長（隊伍才叫隊長）
+msgid "social.guild_leader"
+msgstr "會長"
+
 #. 輸入框
 msgid "social.guild_name_placeholder"
 msgstr "取個名字（2 到 16 字）"
@@ -3989,7 +4001,7 @@ msgstr "打寶箱怪抽卡"
 
 #. 戰鬥提示
 msgid "tutorial.defense_line"
-msgstr "別讓龍頭到底線"
+msgstr "別讓怪物到底線"
 
 #. 大廳提示
 msgid "tutorial.lobby_events"
@@ -4123,7 +4135,7 @@ msgstr "集火：連續射同一隻，每箭傷害累加（最多 +50%）；覺�
 
 #. 覺醒（短）
 msgid "weapon.cannon.top"
-msgstr "打王更痛"
+msgstr "打關主更痛"
 
 msgid "weapon.chakram.desc"
 msgstr "取材風火輪神話：飛出去再飛回來，去回都會砍到"
@@ -4295,7 +4307,7 @@ msgstr "站著不動最快"
 
 #. 武器專長
 msgid "weapon.gatling.special"
-msgstr "連珠：站定 2.5 秒射速最高 ×1.8；覺醒後最快時箭貫穿 1 隻"
+msgstr "連珠：站定 2.5 秒攻速最高 ×1.8；覺醒後最快時箭貫穿 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.gatling.top"

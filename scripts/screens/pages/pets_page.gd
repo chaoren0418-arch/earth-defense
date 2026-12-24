@@ -23,7 +23,7 @@ var _detail: Control
 
 func build() -> void:
 	UiKit.panel(self, Rect2(24, 0, 1032, STAGE_H))
-	UiKit.label(self, I18n.t("pets.battle_slots"), Rect2(52, 10, 600, 56), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	UiKit.label(self, I18n.t("pets.battle_slots"), Rect2(52, 18, 600, 56), 44, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
 	_slots_box = Control.new()
 	_slots_box.position = Vector2(24, 56)
 	_slots_box.size = Vector2(1032, STAGE_H - 60)
@@ -85,8 +85,8 @@ func refresh() -> void:
 		var n := int(items.get(egg, 0))
 		var row := UiKit.panel(_hatch_box, Rect2(24 + i * 520, 0, 512, 100))
 		UiKit.icon(row, "item_" + egg, Rect2(10, 8, 84, 84), Color(0.55, 0.85, 0.5) if i == 0 else Color(0.5, 0.7, 1.0))
-		UiKit.label(row, I18n.t("item.%s.short" % egg), Rect2(100, 4, 200, 50), 38)
-		UiKit.label(row, "×%d" % n, Rect2(100, 50, 200, 46), 38, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+		UiKit.label(row, I18n.t("item.%s.short" % egg), Rect2(100, 7, 200, 46), 36)
+		UiKit.label(row, "×%d" % n, Rect2(100, 48, 200, 44), 36, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
 		var b := UiKit.button(row, I18n.t("pets.hatch"), Rect2(306, 8, 194, 84), 42, "confirm")
 		b.disabled = n <= 0 or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(_on_hatch.bind(egg))
@@ -201,17 +201,26 @@ func _open_detail(id: String) -> void:
 		InfoKit.face(up, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", Art.format_price(cost)]]], I18n.t("pets.level_up", {"cost": Art.format_price(cost)}), 48, 64.0)
 		up.disabled = lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void:
-			await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}))
-			_open_detail(id))
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}))
+			_open_detail(id)
+			if err == "":
+				_detail_fx(id, "Lv +1"))
+	else:
+		# 滿級：以前這裡整塊空著，看不出是滿了還是壞了
+		InfoKit.tag(sheet, I18n.t("weapons.max_short"), Rect2(145, 1110, 300, 90), 48, Color(0.55, 0.4, 0.05))
 	# 升星
-	if star < int(pc["star_max"]):
+	if star >= int(pc["star_max"]):
+		InfoKit.tag(sheet, "★ " + I18n.t("weapons.max_short"), Rect2(610, 1110, 350, 90), 48, Color(0.55, 0.4, 0.05))
+	else:
 		var need := int(pc["star_copies"][star - 1])
 		var st := UiKit.button(sheet, "", Rect2(550, 1070, 470, 170), 30, "yellow")
 		InfoKit.face(st, [[["", I18n.t("pets.star_short") + " ★"]], [["p:" + id, I18n.t("pets.copies", {"have": int(p.get("copies", 0)), "need": need})]]], I18n.t("pets.star_up", {"have": int(p.get("copies", 0)), "need": need}), 48, 64.0)
 		st.disabled = lobby.busy or int(p.get("copies", 0)) < need or not AccountService.can_progress()
 		st.pressed.connect(func() -> void:
-			await lobby.act(func() -> String: return await AccountService.meta("star_pet", {"pet": id}), "weapon_get")
-			_open_detail(id))
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("star_pet", {"pet": id}), "weapon_get")
+			_open_detail(id)
+			if err == "":
+				_detail_fx(id, "★ +1"))
 	# 出戰位置
 	var open := Meta.pet_slots_open(PlayerData.profile)
 	for i in 2:
@@ -223,5 +232,12 @@ func _open_detail(id: String) -> void:
 			InfoKit.face(b, [["ui_lock", InfoKit.unlock_text(need_stage), Color(1.0, 0.86, 0.5)]], InfoKit.unlock_text(need_stage), 42, 64.0)
 		b.disabled = in_slot or i >= open or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
-			await lobby.act(func() -> String: return await AccountService.meta("pet_slot", {"slot": i, "pet": id}), "ui_click")
-			_open_detail(id))
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("pet_slot", {"slot": i, "pet": id}), "ui_click")
+			_open_detail(id)
+			if err == "":
+				_detail_fx(id))
+
+
+## 詳情頁大圖上的成功特效（升級、升星、出戰）。
+func _detail_fx(id: String, text := "") -> void:
+	lobby.celebrate(Rect2(290, 270, 500, 500), text, CharacterArt.element_color(id).lightened(0.2))

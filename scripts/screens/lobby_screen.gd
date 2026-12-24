@@ -16,6 +16,9 @@ var _gem_label: Label
 var _energy_label: Label
 var _energy_timer: Label
 var _message: Label
+## 訊息列會自己收起來；還有幾秒（0 = 一直留著，只有大廳首頁的新手提示和離線提醒這樣用）。
+const MESSAGE_SECONDS := 3.5
+var _message_left := 0.0
 var _tab_buttons: Dictionary = {}
 var _page: LobbyPage
 var _sheet: Control
@@ -141,6 +144,9 @@ func show_tutorial_tip() -> void:
 	if _finger and is_instance_valid(_finger):
 		_finger.queue_free()
 	_finger = null
+	# 只在首頁提示：訊息列在別的分頁會蓋住價錢、寵物名字和購買按鈕
+	if current_tab != "battle":
+		return
 	var highest := PlayerData.highest_cleared()
 	if highest >= 10 or _message.text != "":
 		return
@@ -152,7 +158,7 @@ func show_tutorial_tip() -> void:
 			continue
 		if id == "lobby_weapons" and PlayerData.owned_weapons().size() < 2:
 			continue
-		show_note(I18n.t("tutorial." + id))
+		show_note(I18n.t("tutorial." + id), UiKit.COLOR_GEM, true)
 		var target := _tip_target(id)
 		if target:
 			_finger = FingerHint.new()
@@ -262,12 +268,32 @@ func show_error(code: String) -> void:
 	_message.text = "" if code == "" else I18n.t("error." + code)
 	_message.visible = code != ""
 	_message.add_theme_color_override("font_color", Color(1.0, 0.7, 0.5))
+	_message_left = MESSAGE_SECONDS
+	_message.z_index = 12  # 蓋得過整頁視窗（體力頁、武器詳情），不然錯誤訊息會被擋在後面
 
 
-func show_note(text: String, color := UiKit.COLOR_GEM) -> void:
+## keep = true：一直留著（首頁的新手提示、離線提醒），而且不會蓋到整頁視窗上。
+func show_note(text: String, color := UiKit.COLOR_GEM, keep := false) -> void:
 	_message.text = text
 	_message.visible = text != ""
 	_message.add_theme_color_override("font_color", color)
+	_message_left = 0.0 if keep else MESSAGE_SECONDS
+	_message.z_index = 5 if keep else 12
+
+
+func _process(delta: float) -> void:
+	if _message_left <= 0.0:
+		return
+	_message_left -= delta
+	if _message_left <= 0.0 and _message.text != "":
+		show_error("")
+		_message_left = 0.0
+		show_tutorial_tip()
+
+
+## 養成成功的特效：at 是畫面上的位置（全域），text 是往上飄的短字。
+func celebrate(at: Rect2, text := "", color := UiKit.COLOR_GOLD) -> void:
+	UpgradeFx.burst(self, at, text, color)
 
 
 func message_text() -> String:
@@ -499,7 +525,7 @@ func open_energy() -> void:
 	var now := AccountService.now_unix()
 	var cur := Meta.energy_now(PlayerData.profile, now)
 	UiKit.icon(sheet, "icon_energy", Rect2(415, 270, 250, 250), UiKit.COLOR_ENERGY)
-	InfoKit.big(sheet, "%d / %d" % [cur, int(c["max"])], Rect2(40, 520, 1000, 120), 96, UiKit.COLOR_ENERGY)
+	InfoKit.big(sheet, "%d / %d" % [cur, int(c["max"])], Rect2(40, 520, 1000, 120), 96, UiKit.COLOR_ENERGY if cur >= int(c["stage_cost"]) else InfoKit.RED)
 	InfoKit.info_button(sheet, Rect2(930, 168, 80, 80), I18n.t("energy.title"), [I18n.t("energy.info1", {"n": int(c["max"])}), I18n.t("energy.info2"), I18n.t("energy.info3")])
 	# 三行：多久回一點、每場花多少、沒過關退多少
 	var lines := [["ui_time", I18n.t("energy.every_min", {"n": int(c["regen_seconds"]) / 60}), "+1", InfoKit.GREEN],

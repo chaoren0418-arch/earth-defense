@@ -279,6 +279,8 @@ static func shake_current(amount: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if player:
+		hud.dim_mechanics(player.position.x)
 	if state == State.PLAYING:
 		elapsed += delta
 		if not raid.is_empty() and elapsed >= raid_seconds:
@@ -312,7 +314,8 @@ func _raid_skill() -> void:
 	var bid := String(params.get("raid_boss", ""))
 	if bid == "" or GameFlow.simulation:
 		return
-	hud.show_banner(I18n.t("raid.skill_cast", {"boss": I18n.t("raid.boss.%s.name" % bid), "skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.92, 0.35))
+	# 只喊招式名：巨獸的名字上面已經有，整句寫出來字會頂到畫面兩邊
+	hud.show_banner(I18n.t("raid.skill_cast", {"skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.92, 0.35))
 	Sfx.play("raid_skill", -4.0)
 	shake(8.0)
 	var fx := SheetFx.spawn(effects, "raid_skill_" + bid, Vector2(540, 760), 1000.0, 0.9)
@@ -471,7 +474,8 @@ func _on_chest_opened(_cell: ChainCell) -> void:
 
 
 func _open_next_pick() -> void:
-	if state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
+	# 開寶箱的同一刻離開戰鬥：下一格才跑到這裡，畫面已經不在了
+	if not is_inside_tree() or state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
 		return
 	var options := SkillDB.offer(skill_levels, 3, weapon_ids(), stage, bool(params["boss"]))
 	if options.is_empty():
@@ -511,6 +515,11 @@ func _on_card_chosen(skill_id: String, rarity: String, weapon: String) -> void:
 		get_tree().paused = false
 
 
+## 打倒最後一隻到跳出結算之間的停頓（秒）。
+const CLEAR_BEAT := 0.6
+var _clearing := false
+
+
 func _on_cleared() -> void:
 	state = State.CLEARED
 	_show_clear_if_ready.call_deferred()
@@ -518,8 +527,15 @@ func _on_cleared() -> void:
 
 ## 最後一隻剛好是寶箱怪時，先讓玩家選完卡再結算。
 func _show_clear_if_ready() -> void:
-	if state != State.CLEARED or picker.visible or _pending_picks > 0:
+	if state != State.CLEARED or picker.visible or _pending_picks > 0 or _clearing:
 		return
+	_clearing = true
+	if not GameFlow.simulation:
+		# 最後一隻爆開的特效先播完，再跳出結算（以前打倒的瞬間畫面就停住，看不到爆炸）
+		get_tree().paused = false
+		await get_tree().create_timer(CLEAR_BEAT, false, false, true).timeout
+		if not is_inside_tree():
+			return
 	_finish(true)
 
 

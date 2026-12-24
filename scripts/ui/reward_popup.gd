@@ -33,6 +33,8 @@ var _hint: Label
 var _title: Label
 var _note_label: Label
 var _done := false
+## 第一排格子的中心高度：東西超過一排時整塊往上移，格子從緞帶下面開始排（以前第一排會疊在「獲得獎勵」上）。
+var _py := PANEL_Y
 var _shells: Array = []
 var _played: Dictionary = {}
 ## 只有一樣東西（例如孵出的寵物）時格子放大。
@@ -136,6 +138,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size = Vector2(W, H)
 	_best = best_rarity(entries)
+	_py = PANEL_Y - clampf((_rows() - 1) * 110.0, 0.0, 360.0)
 	_k = 1.5 if entries.size() == 1 else 1.0
 	match intro:
 		"chest_common", "chest_rare", "chest_epic", "chest_progress":
@@ -144,7 +147,7 @@ func _ready() -> void:
 			_intro_len = 1.6
 		"gacha":
 			_intro_len = 0.9
-	_title = UiKit.label(self, UiKit.i18n().t("reward.title"), Rect2(240, PANEL_Y - 300 - 2, 600, 96), 46, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+	_title = UiKit.label(self, UiKit.i18n().t("reward.title"), Rect2(240, _py - 300 - 2, 600, 96), 46, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 	UiKit.style_title(_title, 46, "soft")
 	for i in entries.size():
 		var c := _slot_center(i)
@@ -154,14 +157,11 @@ func _ready() -> void:
 		var cl := UiKit.label(self, String(e["text"]), Rect2(c.x - sl * 0.5, c.y + sl * 0.5 - 58, sl - 6, 56), 42 if _k == 1.0 else 56, HORIZONTAL_ALIGNMENT_RIGHT, Color.WHITE)
 		cl.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.12))
 		cl.add_theme_constant_override("outline_size", 12)
-		var tag: Label = null
+		var tag: Control = null
 		if bool(e.get("new", false)):
-			tag = UiKit.label(self, UiKit.i18n().t("reward.new"), Rect2(c.x - sl * 0.5 - 6, c.y - sl * 0.5 - 18, 110, 50), 36, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.4))
-			tag.add_theme_color_override("font_outline_color", Color(0.7, 0.1, 0.1))
-			tag.add_theme_constant_override("outline_size", 10)
+			tag = InfoKit.tag(self, UiKit.i18n().t("reward.new"), Rect2(c.x - sl * 0.5 - 16, c.y - sl * 0.5 - 22, 104, 54), 36)
 		_labels.append([nl, cl, tag])
-	var rows := ceili(entries.size() / float(PER_ROW))
-	var bottom := PANEL_Y + (rows - 1) * (SLOT_GAP + 40) * 0.5 + SLOT * _k * 0.5 + 60
+	var bottom := _py + (_rows() - 1) * (SLOT_GAP + 40) + SLOT * _k * 0.5 + 60
 	_note_label = UiKit.label(self, note, Rect2(80, bottom, 920, 66), 44, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_GOLD, true)
 	_hint = UiKit.label(self, UiKit.i18n().t("reward.tap_close"), Rect2(240, minf(bottom + 90, 1700), 600, 56), 36, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 	_apply_visibility()
@@ -172,14 +172,17 @@ func _ready() -> void:
 			_shells.append({"k": k, "v": Vector2(rng.randf_range(-520, 520), rng.randf_range(-900, -420)), "spin": rng.randf_range(-8, 8)})
 
 
+func _rows() -> int:
+	return maxi(1, ceili(entries.size() / float(PER_ROW)))
+
+
 func _slot_center(i: int) -> Vector2:
 	var n := entries.size()
-	var rows := ceili(n / float(PER_ROW))
 	var row := i / PER_ROW
 	var in_row := mini(PER_ROW, n - row * PER_ROW)
 	var col := i % PER_ROW
 	var x := W * 0.5 + (col - (in_row - 1) * 0.5) * SLOT_GAP
-	var y := PANEL_Y + (row - (rows - 1) * 0.5) * (SLOT_GAP + 40)
+	var y := _py + row * (SLOT_GAP + 40)
 	return Vector2(x, y)
 
 
@@ -238,7 +241,7 @@ func _apply_visibility() -> void:
 		var on := _t >= _pop_time(i) + 0.08
 		for l in _labels[i]:
 			if l:
-				(l as Label).visible = on
+				(l as CanvasItem).visible = on
 	_note_label.visible = _t >= _end_time() - 0.2 and note != ""
 	_hint.visible = _t >= _end_time()
 	_hint.modulate.a = 0.6 + 0.4 * sin(_t * 4.0)
@@ -268,7 +271,7 @@ func _draw() -> void:
 	var col := rarity_color(_best)
 	# 放射光：慢慢轉、染成最高稀有度
 	var rays := Art.texture("reward_rays")
-	var rc := Vector2(W * 0.5, PANEL_Y)
+	var rc := Vector2(W * 0.5, _py + (_rows() - 1) * (SLOT_GAP + 40) * 0.5)
 	var rs := 980.0 if entries.size() > PER_ROW else 860.0
 	draw_set_transform(rc, _t * 0.35, Vector2.ONE)
 	if rays:
@@ -280,7 +283,7 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([Vector2.ZERO, Vector2.from_angle(ang - w) * rs * 0.5, Vector2.from_angle(ang + w) * rs * 0.5]), Color(col.r, col.g, col.b, 0.22 * a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# 緞帶
-	var rib := Vector2(W * 0.5, PANEL_Y - 255)
+	var rib := Vector2(W * 0.5, _py - 255)
 	if not Art.draw_centered(self, "reward_ribbon", Vector2(800, 180) * (0.92 + 0.08 * a), Color(1, 1, 1, a), rib):
 		draw_rect(Rect2(rib - Vector2(330, 50), Vector2(660, 100)), Color(0.85, 0.15, 0.2, a))
 	# 物品格
@@ -291,9 +294,9 @@ func _draw() -> void:
 	if burst_t >= 0.0 and burst_t <= 1.0:
 		var f := Art.sheet_frame(4, burst_t)
 		if _has_currency("icon_gold"):
-			Art.draw_sheet(self, "fx_coin_burst", 4, f, Vector2(W * 0.5 - 150, PANEL_Y - 120), 360)
+			Art.draw_sheet(self, "fx_coin_burst", 4, f, Vector2(W * 0.5 - 150, _py - 120), 360)
 		if _has_currency("icon_gem"):
-			Art.draw_sheet(self, "fx_gem_burst", 4, f, Vector2(W * 0.5 + 150, PANEL_Y - 120), 360)
+			Art.draw_sheet(self, "fx_gem_burst", 4, f, Vector2(W * 0.5 + 150, _py - 120), 360)
 
 
 func _draw_slot(i: int) -> void:
@@ -326,7 +329,7 @@ func _draw_slot(i: int) -> void:
 func _draw_intro() -> void:
 	if intro == "" or _t > _intro_len + 0.6:
 		return
-	var c := Vector2(W * 0.5, PANEL_Y + 40)
+	var c := Vector2(W * 0.5, _py + 40)
 	var fade := 1.0 - clampf((_t - _intro_len) / 0.5, 0.0, 1.0)
 	var white := Color(1, 1, 1, fade)
 	if intro.begins_with("chest"):
@@ -348,7 +351,8 @@ func _draw_intro() -> void:
 			var pillar := "fx_chest_pillar_" + _best
 			var ph := 900.0 * pt
 			if Art.texture(pillar):
-				draw_texture_rect(Art.texture(pillar), Rect2(c.x - 170, c.y + 120 - ph, 340, ph), false, Color(1, 1, 1, fade))
+				var ptex := Art.texture(pillar)
+				Art.draw_faded_bottom(self, ptex, Rect2(c.x - 170, c.y + 70 - ph, 340, ph), Rect2(Vector2.ZERO, ptex.get_size()), fade)
 			else:
 				var pc := rarity_color(_best)
 				draw_rect(Rect2(c.x - 90, c.y + 120 - ph, 180, ph), Color(pc.r, pc.g, pc.b, 0.5 * fade))
@@ -386,3 +390,4 @@ func _draw_intro() -> void:
 		var f := Art.sheet_frame(4, _t / 0.5, true)
 		if not Art.draw_sheet(self, "gacha_portal", 4, f, c, 640 * grow, white):
 			draw_circle(c, 220 * grow, Color(0.5, 0.4, 1.0, 0.5 * fade))
+

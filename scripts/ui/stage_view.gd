@@ -39,11 +39,10 @@ func _draw() -> void:
 			draw_circle(c, 50, Color(0.05, 0.07, 0.15, 0.6))
 			draw_arc(c, 50, 0.0, TAU, 32, Color(1, 1, 1, 0.45), 4.0)
 			if i >= open:
-				draw_arc(c + Vector2(0, -8), 15, PI, TAU, 16, Color(1, 0.85, 0.4), 6.0)
-				draw_rect(Rect2(c + Vector2(-20, -8), Vector2(40, 32)), Color(1, 0.85, 0.4))
-				draw_circle(c + Vector2(0, 6), 5, Color(0.3, 0.2, 0.05))
+				# 後面墊寵物的圖，看得出鎖的是寵物位（只有鎖頭時不知道鎖的是什麼）
+				Art.draw_centered(self, "tab_pets", Vector2(96, 96), Color(0.62, 0.66, 0.8, 0.85), c)
+				Art.draw_centered(self, "ui_lock", Vector2(54, 54), Color.WHITE, c + Vector2(32, 30))
 			else:
-				draw_rect(Rect2(c + Vector2(-22, -4), Vector2(44, 8)), Color(0.6, 1.0, 0.6))
-				draw_rect(Rect2(c + Vector2(-4, -22), Vector2(8, 44)), Color(0.6, 1.0, 0.6))
+				Art.draw_centered(self, "ui_plus", Vector2(60, 60), Color.WHITE, c)
 	var skin := String(PlayerData.character().get("skin", "commander"))
-	CharacterArt.draw_commander(self, skin, Vector2(cx, feet_y - absf(sin(_t * 2.0)) * 6.0), 230.0 if compact else 430.0)
+	CharacterArt.draw_commander(self, skin, Vector2(cx, feet_y - absf(sin(_t * 2.0)) * 6.0), 208.0 if compact else 430.0)

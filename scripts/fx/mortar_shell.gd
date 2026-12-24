@@ -8,7 +8,7 @@ var start := Vector2.ZERO
 var target := Vector2.ZERO
 var flight := 0.55
 var art_id := "bullet_mortar"
-var color := Color(1.0, 0.45, 0.9)
+var color := Color(1.0, 0.5, 0.2)
 var art_px := 60.0
 var arc_height := 260.0
 ## 任意附帶資料（手榴彈彈跳次數、子母彈的深度…）。

@@ -329,7 +329,11 @@ func _act(action: Callable, sound := "coin") -> String:
 func _on_learn() -> void:
 	var e := sel_element
 	var i := sel_node
-	await _act(func() -> String: return await AccountService.meta("learn_skill", {"element": e, "node": i}), "kill_chest")
+	if await _act(func() -> String: return await AccountService.meta("learn_skill", {"element": e, "node": i}), "kill_chest") == "" and is_inside_tree():
+		# 點亮的那一格放光
+		var ns := node_size(i) * _tree.scale.x
+		var at := _tree.global_position + node_pos(e, i) * _tree.scale.x
+		UpgradeFx.burst(self, Rect2(at - Vector2(ns, ns), Vector2(ns, ns) * 2.0), "Lv +1", CommanderSkill.color_of(e))
 
 
 func _on_respec() -> void:

@@ -44,7 +44,7 @@ const BIG_Y := 340.0
 const ROW_Y := 948.0
 const ROW_H := 236.0
 const BAR_Y := 1180.0
-const TRACK_X := 210.0
+const TRACK_X := 172.0  # 連同右端寶箱一起算置中（寶箱會超出橫條 56 px）
 const TRACK_W := 680.0
 const TRACK_Y := 1292.0
 const START_Y := 1350.0
@@ -106,7 +106,7 @@ func build() -> void:
 	var bob := create_tween().set_loops()
 	bob.tween_property(_big, "position:y", BIG_Y - 14.0, 1.1).set_trans(Tween.TRANS_SINE)
 	bob.tween_property(_big, "position:y", BIG_Y, 1.1).set_trans(Tween.TRANS_SINE)
-	_big_name = UiKit.label(self, "", Rect2(190, BIG_Y + BIG_SIZE - 14, 700, 48), 36, HORIZONTAL_ALIGNMENT_CENTER)
+	_big_name = UiKit.label(self, "", Rect2(190, BIG_Y + BIG_SIZE - 34, 700, 48), 36, HORIZONTAL_ALIGNMENT_CENTER)
 	UiKit.style_title(_big_name, 40)
 	# 指揮官（中）和兩隻寵物（左右）同一排；兩側箭頭換關
 	_stage_view = StageView.new()
@@ -134,7 +134,7 @@ func build() -> void:
 		b.pressed.connect(_on_chest.bind(m))
 		_chest_buttons[m] = b
 	# 開始戰鬥（下面標體力），兩側挑戰大廳、副本
-	_start = UiKit.button(self, I18n.t("lobby.start"), Rect2(290, START_Y, 500, 124), 56, "confirm")
+	_start = UiKit.button(self, I18n.t("lobby.start"), Rect2(250, START_Y, 580, 124), 56, "confirm")
 	_start.pressed.connect(_on_start)
 	var hall := _icon_button("hall", I18n.t("events.tab_hall"), Rect2(40, START_Y - 4, SIDE_W, SIDE_H))
 	hall.pressed.connect(_open_events.bind("hall"))
@@ -179,10 +179,10 @@ func build() -> void:
 	_diff_menu.add_theme_stylebox_override("panel", ms)
 	add_child(_diff_menu)
 	var diffs: Array = Balance.difficulties()
-	UiKit.place(_diff_menu, self, Rect2(330, 66, 420, 24 + diffs.size() * 108))
+	UiKit.place(_diff_menu, self, Rect2(330, 66, 420, 24 + diffs.size() * 126))
 	for k in diffs.size():
 		var d := String(diffs[k])
-		var b := UiKit.button(_diff_menu, I18n.t("difficulty." + d), Rect2(16, 12 + k * 108, 388, 98), 40, "secondary")
+		var b := UiKit.button(_diff_menu, I18n.t("difficulty." + d), Rect2(16, 14 + k * 126, 388, 114), 40, "secondary")
 		b.pressed.connect(_pick_difficulty.bind(d))
 		_diff_buttons[d] = b
 	_diff_menu.visible = false
@@ -281,7 +281,7 @@ func refresh() -> void:
 		UiKit.set_button_style(b, "yellow" if ready else ("selected" if done else "secondary"))
 		b.disabled = not ready or lobby.busy or not AccountService.can_progress()
 		b.modulate = Color(1, 1, 1, 0.55) if done else Color.WHITE
-		UiKit.set_claimable(b, ready and b.visible)
+		UiKit.set_claimable(b, ready and b.visible and AccountService.can_progress())
 	_bar_bg.visible = difficulty == "normal"
 	_best_label.visible = difficulty == "normal"
 	_bar_fill.visible = best > 0 and difficulty == "normal"
@@ -314,7 +314,7 @@ func refresh() -> void:
 	(_side_badges["open_missions"] as BadgeDot).count = AccountService.missions_badge()
 	(_side_badges["open_mail"] as BadgeDot).count = AccountService.mail_unread
 	if offline_locked:
-		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
+		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5), true)
 
 
 ## 這一關的主角：關主關是章節關主，其他是這一區的小妖怪（橫幅和中間大圖用同一個）。

@@ -164,7 +164,8 @@ static func chips(parent: Node, list: Array, rect: Rect2, fs := NUM, align := "l
 			ph = h * 1.42
 		if spec != "":
 			made.append(["pic", spec, x, ph])
-			x += ph + (8.0 if String(c[1]) != "" else 0.0)
+			# 怪物圖會比格子大一圈（見 pic），旁邊的字要多讓一點
+			x += ph + ((8.0 + (ph * 0.16 if spec.begins_with("m:") else 0.0)) if String(c[1]) != "" else 0.0)
 		var s := String(c[1])
 		if s != "":
 			var l := UiKit.label(box, s, Rect2(0, 0, 10, h), fs, HORIZONTAL_ALIGNMENT_LEFT, c[2] if c.size() > 2 else Color.WHITE)
@@ -211,11 +212,19 @@ static func face(b: Button, list: Array, say := "", fs := BUTTON, h := 56.0) -> 
 	b.add_child(f)
 	var two: bool = not list.is_empty() and (list[0] as Array).size() > 0 and list[0][0] is Array
 	var rows: Array = list if two else [list]
-	var total := rows.size() * h + (rows.size() - 1) * 6.0
-	var y := (b.size.y - total) * 0.5 - 4.0
+	# 只有字的那一排照字高排，圖示那一排才用 h；不然圖示會被擠到按鈕最上緣
+	var hs: Array = []
+	var total := (rows.size() - 1) * 6.0
 	for r in rows:
-		chips(f, r, Rect2(12, y, b.size.x - 24, h), fs, "center", 18.0)
-		y += h + 6.0
+		var has_pic := false
+		for c in r:
+			has_pic = has_pic or String(c[0]) != ""
+		hs.append(h if has_pic or not two else minf(h, fs * 1.36))
+		total += float(hs[-1])
+	var y := (b.size.y - total) * 0.5 - 4.0
+	for i in rows.size():
+		chips(f, rows[i], Rect2(12, y, b.size.x - 24, float(hs[i])), fs, "center", 18.0)
+		y += float(hs[i]) + 6.0
 
 
 ## 拿掉 face()，按鈕回到只有文字。

@@ -30,7 +30,7 @@ func _fill(title: String, lines: Array) -> void:
 	for i in lines.size():
 		var line := UiKit.label(box, String(lines[i]), Rect2(50, 160 + i * row, 820, row - 8), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(0.96, 0.98, 1.0), true)
 		line.material = null
-	UiKit.label(self, I18n.t("reward.tap_close"), Rect2(240, box.position.y + h + 24, 600, 60), 34, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+	UiKit.label(self, UiKit.i18n().t("reward.tap_close"), Rect2(240, box.position.y + h + 24, 600, 60), 34, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 
 
 func _gui_input(event: InputEvent) -> void:

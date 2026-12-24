@@ -4,6 +4,8 @@ extends Node2D
 
 var points := PackedVector2Array()
 var duration := 0.25
+## 外圈光的粗細（亮心是它的 0.3 倍）。
+var width := 14.0
 var color := Color(0.5, 0.8, 1.0)
 var _t := 0.0
 
@@ -36,5 +38,5 @@ func _draw() -> void:
 	if points.size() < 2:
 		return
 	var a := 1.0 - _t / duration
-	draw_polyline(points, Color(color.r, color.g, color.b, 0.5 * a), 14.0)
-	draw_polyline(points, Color(0.9, 0.97, 1.0, a), 4.0)
+	draw_polyline(points, Color(color.r, color.g, color.b, 0.5 * a), width)
+	draw_polyline(points, Color(0.9, 0.97, 1.0, a), width * 0.29)
