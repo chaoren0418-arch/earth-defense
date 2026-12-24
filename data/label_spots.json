@@ -1,111 +1,111 @@
 {
- "_note": "血量數字在頭像／關主圖上的位置（圖中心為 0、寬高為 1；x 向右、y 向下），放在圖上為數字留的深色橢圓（沒有橢圓的放在身體上較平順、不是臉的地方）。tools/art/label_spots_sheet.py 可畫出檢查圖。",
+ "_note": "血量數字在頭像／關主圖上的位置（圖中心為 0、寬高為 1；x 向右、y 向下）。放在身體上較平順、不是臉的地方（第十六批起怪物肚子不再留深色橢圓）。tools/art/label_spots_sheet.py 可畫出檢查圖。",
  "monster_tanuki": [
-  0.05,
-  0.17
+  -0.05,
+  0.12
  ],
  "monster_kodama": [
-  0.02,
-  0.17
+  0.0,
+  0.2
  ],
  "monster_kappa": [
-  0.07,
-  0.12
- ],
- "monster_ghoul": [
-  0.05,
-  0.12
- ],
- "monster_water_monkey": [
-  0.03,
-  0.13
- ],
- "monster_snowball": [
-  0.0,
+  0.02,
   0.16
  ],
- "monster_salamander": [
-  0.1,
-  0.1
+ "monster_ghoul": [
+  -0.03,
+  0.15
  ],
- "monster_poltergeist": [
+ "monster_water_monkey": [
+  0.0,
+  0.2
+ ],
+ "monster_snowball": [
+  -0.02,
+  0.12
+ ],
+ "monster_salamander": [
   -0.03,
   0.14
  ],
+ "monster_poltergeist": [
+  0.02,
+  0.2
+ ],
  "monster_fox_lantern": [
-  -0.03,
-  0.23
+  0.0,
+  0.18
  ],
  "monster_nian_lion": [
   0.0,
   0.22
  ],
  "monster_crow_tengu": [
-  -0.03,
+  -0.05,
   0.12
  ],
  "monster_hen_hut_hag": [
-  0.0,
-  0.15
+  0.02,
+  0.16
  ],
  "monster_antler_king": [
-  0.0,
-  0.23
+  0.02,
+  0.2
  ],
  "monster_sea_monk": [
   0.0,
   0.17
  ],
  "monster_tentacle_lord": [
-  -0.03,
-  0.13
- ],
- "monster_riddle_sphinx": [
   0.0,
-  0.15
- ],
- "monster_smoke_genie": [
-  -0.03,
-  0.15
- ],
- "monster_jackal_envoy": [
-  0.02,
   0.17
  ],
- "monster_falls_jiao": [
-  -0.06,
+ "monster_riddle_sphinx": [
+  -0.02,
+  0.22
+ ],
+ "monster_smoke_genie": [
+  -0.02,
+  0.1
+ ],
+ "monster_jackal_envoy": [
+  0.0,
   0.2
  ],
+ "monster_falls_jiao": [
+  -0.03,
+  0.22
+ ],
  "monster_mist_kelpie": [
-  -0.08,
+  -0.01,
   0.19
  ],
  "monster_icicle_princess": [
-  -0.07,
-  0.21
+  0.0,
+  0.25
  ],
  "monster_ridge_ape": [
-  -0.04,
-  0.18
+  0.03,
+  0.15
  ],
  "monster_frost_wolf": [
-  -0.05,
-  0.17
+  -0.02,
+  0.18
  ],
  "monster_flame_djinn": [
-  -0.05,
-  0.2
+  0.0,
+  0.1
  ],
  "monster_eight_head_serpent": [
-  -0.12,
+  0.01,
   0.23
  ],
  "monster_headless_rider": [
-  0.02,
-  0.1
+  0.0,
+  0.12
  ],
  "monster_night_count": [
-  -0.02,
+  0.04,
   0.18
  ],
  "monster_chaos_king": [
@@ -129,12 +129,12 @@
   0.15
  ],
  "raid_boss_cloud_whale": [
-  -0.05,
+  0.0,
   0.18
  ],
  "raid_boss_cloud_whale_p2": [
   -0.05,
-  0.17
+  0.2
  ],
  "raid_boss_drum_ape": [
   0.0,

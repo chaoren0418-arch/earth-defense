@@ -3,10 +3,9 @@ extends Control
 ## 遊戲 logo（登入畫面和啟動圖共用，0.13.4）。設計尺寸 960×540（Muse 第十六批 A 組的 logo 是 1600×900，同比例），放多大就等比縮放。
 ## 依序找：
 ##   1. `logo_<語言>`（例如 logo_zh_tw，第十六批 A 組的完整 logo，字和龍都在圖裡）
-##   2. `logo_draft_<語言>`（第十六批規格附的文字草稿 docs/art_ref/logo_text_draft.png，新 logo 到之前先用）
-##   3. 舊的標題牌 LogoEmblem，遊戲名稱由程式寫上去（其他語言還沒有 logo 圖時用）
-## 啟動圖是一張固定的圖（Godot 開機和網頁版載入時都用它），由 tools/art/bake_boot_splash.sh 把這個元件拍下來疊上去，
-## 所以新的 logo 到了：放進 assets/art，再跑一次那支工具。
+##   2. 舊的標題牌 LogoEmblem，遊戲名稱由程式寫上去（其他語言還沒有 logo 圖時用）
+## 啟動圖是一張固定的圖（Godot 開機和網頁版載入時都用它）。啟動圖本身有紅龍，所以用只有字的
+## `logo_layer_text_<語言>`，由 tools/art/bake_boot_splash.sh 疊上去；logo 換了要再跑一次那支工具。
 
 const DESIGN := Vector2(960, 540)
 
@@ -18,7 +17,7 @@ func _ready() -> void:
 
 static func logo_texture() -> Texture2D:
 	var code := String(I18n.current).to_lower().replace("-", "_")
-	for id in ["logo_" + code, "logo_draft_" + code]:
+	for id in ["logo_" + code]:
 		var tex := Art.texture(id)
 		if tex:
 			return tex
