@@ -2,23 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlk1hmn67v54e"
-path="res://.godot/imported/wfx_corona.png-006e80e871f0e9d8f2874d05260d7fb6.ctex"
+uid="uid://dm1b855xffovg"
+path="res://.godot/imported/equip_gloves_gold.webp-3f47cf6123e9e7a20f40c8d51166748d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/wfx_corona.png"
-dest_files=["res://.godot/imported/wfx_corona.png-006e80e871f0e9d8f2874d05260d7fb6.ctex"]
+source_file="res://assets/art/equip_gloves_gold.webp"
+dest_files=["res://.godot/imported/equip_gloves_gold.webp-3f47cf6123e9e7a20f40c8d51166748d.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.85
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btjal37dl5keq"
-path="res://.godot/imported/equip_gloves_gold.png-143ddcf7195ed513108e35fc59697c1a.ctex"
+uid="uid://bs56swasywmwd"
+path="res://.godot/imported/rock.webp-d670bd1c189adc38d025709caf634042.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/equip_gloves_gold.png"
-dest_files=["res://.godot/imported/equip_gloves_gold.png-143ddcf7195ed513108e35fc59697c1a.ctex"]
+source_file="res://assets/art/rock.webp"
+dest_files=["res://.godot/imported/rock.webp-d670bd1c189adc38d025709caf634042.ctex"]
 
 [params]
 
