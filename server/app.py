@@ -12,7 +12,9 @@ API（JSON）：
     PUT  /api/v1/profile                 改暱稱／選用武器 {profile:{nickname, selected_weapon}} → {profile}
                                          （第二階段起不再合併離線進度：離線只能練習，新進度一定要經過伺服器）
     POST /api/v1/battles/start           開戰 {stage, difficulty, weapon} → {battle_id, min_seconds}
-    POST /api/v1/battles/result          回報戰鬥 {battle_id, cleared, duration_sec} → {result, profile}
+    POST /api/v1/battles/result          回報戰鬥 {battle_id, cleared, duration_sec, kills, revives} → {result, profile}
+    POST /api/v1/battles/revive          付第 n 次復活的錢 {battle_id, n, price} → {revive, profile}（重送同一次不會再扣）；
+                                         {battle_id, done: k} 前 k 次已經用掉，之後不退 → {profile}
     POST /api/v1/turret/upgrade          用金幣升級砲台 → {profile}
     POST /api/v1/weapons/upgrade         升級武器 {weapon, use_gold} → {profile}（碎片不夠時 use_gold 用金幣補）
     POST /api/v1/weapon/select           選主武器 {weapon} → {profile}
@@ -351,6 +353,14 @@ class Store:
                 return None
             self._db.commit()
             return {"stage": row[0], "difficulty": row[1], "weapon": row[2], "started_at": row[3]}
+
+    def peek_battle(self, player_id: str, battle_id: str) -> dict | None:
+        """還沒回報結果的開戰憑證（只看，不標記）。"""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT stage, difficulty, weapon, started_at FROM battle_sessions WHERE id = ? AND player_id = ? AND used = 0",
+                (battle_id, player_id)).fetchone()
+            return None if row is None else {"stage": row[0], "difficulty": row[1], "weapon": row[2], "started_at": row[3]}
 
     def log_battle(self, player_id: str, stage: int, cleared: bool, duration: float, reward: int) -> None:
         with self._lock:
@@ -846,7 +856,8 @@ def r_guest(h: Handler, body):
     if not (8 <= len(device_id) <= 128):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_device", "裝置 ID 不正確")
     token, profile = h.store.login_guest(device_id, body.get("nickname", ""))
-    return HTTPStatus.OK, {"token": token, "profile": profile, "region": regions.info()}
+    refund, profile = refund_revives(h, profile)
+    return HTTPStatus.OK, {"token": token, "profile": profile, "region": regions.info(), "revive_refund": refund}
 
 
 def r_get_profile(h: Handler, _body):
@@ -929,6 +940,7 @@ def r_battle(h: Handler, body):
         cleared = bool(body.get("cleared"))
         duration = float(body.get("duration_sec", 0))
         kills = int(body.get("kills", 0))
+        revives = int(body.get("revives", 0))
     except (TypeError, ValueError):
         raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
     pid = h.player_id()
@@ -945,6 +957,7 @@ def r_battle(h: Handler, body):
         rng = random.Random()
 
         def change_mode(p):
+            meta.revive_settle(p, battle_id, revives)
             mode, key, pct = _mode_percent(p, session, kills, cleared, elapsed, duration)
             if mode == "dungeon":
                 holder.update(meta.apply_dungeon(p, key, pct, session_day(session), RandInt(rng)))
@@ -961,6 +974,7 @@ def r_battle(h: Handler, body):
 
     def change(p):
         check_battle_result(p, session, cleared, duration, elapsed)
+        meta.revive_settle(p, battle_id, revives)
         now_day = day_of(_now(h))
         if str(session["difficulty"]) == CHALLENGE:
             holder.update(apply_challenge(p, session_day(session), cleared, kills, now_day))
@@ -970,6 +984,50 @@ def r_battle(h: Handler, body):
     profile = h.store.update_profile(pid, change)
     h.store.log_battle(pid, int(session["stage"]), cleared, duration, holder["gold"])
     return HTTPStatus.OK, {"result": holder, "profile": profile}
+
+
+def r_battle_revive(h: Handler, body):
+    """戰鬥中復活：價格由伺服器依開戰憑證上的關卡和難度算。討伐和挑戰大廳不能復活（data/balance.json revive.modes）。"""
+    pid = h.player_id()
+    battle_id = str(body.get("battle_id", ""))
+    try:
+        n = int(body.get("n", 0))
+        done = int(body.get("done", 0))
+        price = int(body.get("price", -1))
+    except (TypeError, ValueError):
+        raise ApiError(HTTPStatus.BAD_REQUEST, "bad_request", "參數不正確")
+    session = h.store.peek_battle(pid, battle_id)
+    if session is None:
+        raise ApiError(HTTPStatus.CONFLICT, "bad_battle", "沒有這場戰鬥，或已經回報過")
+    if "done" in body:
+        return HTTPStatus.OK, {"profile": h.store.update_profile(pid, lambda p: meta.revive_done(p, battle_id, done))}
+    mode = meta.revive_mode(str(session["difficulty"]))
+    if mode not in meta.cfg("revive")["modes"]:
+        raise ApiError(HTTPStatus.CONFLICT, "revive_limit", "這個模式不能復活")
+    difficulty = str(session["difficulty"]) if mode == "stage" else "normal"
+    cost = meta.revive_price(int(session["stage"]), difficulty, n)
+    if price >= 0 and cost and int(cost["price"]) != price:
+        # 畫面上的價格和伺服器不同（遊戲版本舊）：不照沒看過的價格扣
+        raise ApiError(HTTPStatus.CONFLICT, "price_changed", "價格不一樣，請更新遊戲")
+    holder = {}
+
+    def pay(p):
+        holder.update(meta.revive_pay(p, battle_id, int(session["stage"]), difficulty, n))
+        if holder["error"]:
+            raise ApiError(HTTPStatus.CONFLICT, holder["error"], "不能復活")
+
+    profile = h.store.update_profile(pid, pay)
+    return HTTPStatus.OK, {"revive": holder, "profile": profile}
+
+
+def refund_revives(h: Handler, profile: dict) -> tuple:
+    """登入時：上一場付了復活費卻沒打完（斷線、重新整理）就退還。回傳 (退還內容, 存檔)。"""
+    r = profile.get("revive")
+    if not isinstance(r, dict) or r.get("back"):
+        return {}, profile
+    holder = {}
+    profile = h.store.update_profile(profile["player_id"], lambda p: holder.update(meta.revive_refund(p)))
+    return {k: v for k, v in holder.items() if v}, profile
 
 
 def r_upgrade(h: Handler, _body):
@@ -1064,17 +1122,21 @@ def r_google(h: Handler, body):
     if h.store.is_banned(pid):
         raise ApiError(HTTPStatus.FORBIDDEN, "banned", "這個帳號已被停權")
     token = h.store.issue_token(pid)
-    return HTTPStatus.OK, {"token": token, "profile": h.store.get_profile(pid), "created": created, "region": regions.info()}
+    refund, profile = refund_revives(h, h.store.get_profile(pid))
+    return HTTPStatus.OK, {"token": token, "profile": profile, "created": created, "region": regions.info(), "revive_refund": refund}
 
 
 def r_test_progress(h: Handler, body):
-    """只給自動測試用（--test-hooks）：直接設定自己的普通難度進度和砲台等級。正式環境不會有這個 API。"""
+    """只給自動測試用（--test-hooks）：直接設定自己的普通難度進度和砲台等級（也可以設金幣、寶石）。正式環境不會有這個 API。"""
     if not getattr(h.server, "test_hooks", False):
         raise ApiError(HTTPStatus.NOT_FOUND, "not_found", "沒有這個 API")
     n = max(0, min(int(body.get("normal", 0)), balance.max_stage()))
     def change(p):
         p["progress"]["normal"] = n
         p["turret_level"] = balance.expected_turret_level(n)
+        for w in ("gold", "gems"):
+            if w in body:
+                p[w] = max(0, int(body[w]))
 
     profile = h.store.update_profile(h.player_id(), change)
     return HTTPStatus.OK, {"profile": profile}
@@ -1241,6 +1303,7 @@ ROUTES = {
     ("PUT", "/api/v1/profile"): r_put_profile,
     ("POST", "/api/v1/battles/start"): r_battle_start,
     ("POST", "/api/v1/battles/result"): r_battle,
+    ("POST", "/api/v1/battles/revive"): r_battle_revive,
     ("POST", "/api/v1/meta"): r_meta,
     ("POST", "/api/v1/turret/upgrade"): r_upgrade,
     ("POST", "/api/v1/weapons/upgrade"): r_weapon_upgrade,

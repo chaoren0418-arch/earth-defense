@@ -128,6 +128,28 @@ def scenario() -> list:
           {"op": "battle", "stage": 50, "difficulty": "normal", "cleared": True, "weapon": "cannon", "kills": 60, "now": T0 + 9000},
           {"op": "battle", "stage": 50, "difficulty": "normal", "cleared": True, "weapon": "cannon", "kills": 60, "now": T0 + 9100},
           {"op": "battle", "stage": 50, "difficulty": "normal", "cleared": True, "weapon": "cannon", "kills": 60, "now": T0 + 9200}]
+    # 復活：價格表、付費、重送不重扣、次數上限、錢不夠、用掉、結清、退費、退費後又打完要補扣
+    s += [{"op": "revive_price"},
+          {"op": "revive_pay", "battle": "a", "stage": 37, "difficulty": "normal", "n": 2},
+          {"op": "revive_pay", "battle": "a", "stage": 37, "difficulty": "normal", "n": 1},
+          {"op": "revive_pay", "battle": "a", "stage": 37, "difficulty": "normal", "n": 1},
+          {"op": "revive_pay", "battle": "a", "stage": 37, "difficulty": "normal", "n": 2},
+          {"op": "revive_pay", "battle": "a", "stage": 37, "difficulty": "normal", "n": 3},
+          {"op": "revive_settle", "battle": "a", "used": 1},
+          {"op": "revive_settle", "battle": "a", "used": 1},
+          {"op": "revive_pay", "battle": "b", "stage": 120, "difficulty": "hell", "n": 1},
+          {"op": "revive_done", "battle": "b", "k": 1},
+          {"op": "revive_pay", "battle": "b", "stage": 120, "difficulty": "hell", "n": 2},
+          {"op": "revive_refund"},
+          {"op": "revive_refund"},
+          {"op": "revive_pay", "battle": "b", "stage": 120, "difficulty": "hell", "n": 2},
+          {"op": "revive_settle", "battle": "b", "used": 2},
+          {"op": "revive_pay", "battle": "c", "stage": 60, "difficulty": "hard", "n": 1},
+          {"op": "revive_pay", "battle": "d", "stage": 3, "difficulty": "normal", "n": 1},
+          {"op": "wallet", "gold": 5, "gems": 9},
+          {"op": "revive_pay", "battle": "d", "stage": 3, "difficulty": "normal", "n": 2},
+          {"op": "revive_pay", "battle": "e", "stage": 60, "difficulty": "normal", "n": 1},
+          {"op": "revive_refund"}]
     return s
 
 
@@ -160,6 +182,19 @@ def run_python(steps: list) -> list:
             r = meta.apply_dungeon(p, st["id"], st["percent"], day, rng)
         elif op == "hall":
             r = meta.apply_hall(p, st["tier"], st["percent"], meta.week_of(day))
+        elif op == "revive_price":
+            r = {"list": [[[meta.revive_price(s, d, k) for k in range(4)] for d in ("normal", "hard", "hell")]
+                          for s in (1, 5, 6, 10, 37, 50, 51, 100, 101, 150, 151, 200)]}
+        elif op == "revive_pay":
+            r = meta.revive_pay(p, st["battle"], st["stage"], st["difficulty"], st["n"])
+        elif op == "revive_done":
+            meta.revive_done(p, st["battle"], st["k"])
+        elif op == "revive_settle":
+            r = meta.revive_settle(p, st["battle"], st["used"])
+        elif op == "revive_refund":
+            r = meta.revive_refund(p)
+        elif op == "wallet":
+            p["gold"], p["gems"] = st["gold"], st["gems"]
         elif op == "bonus":
             r = {"bonus": meta.battle_bonus(p), "pets": meta.battle_pets(p), "subs": meta.battle_subs(p)}
         elif op == "offers":

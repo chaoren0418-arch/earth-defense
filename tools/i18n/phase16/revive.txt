@@ -1,0 +1,15 @@
+revive.do|復活畫面的按鈕，後面接價格|復活
+revive.free|復活不用錢|免費
+revive.give_up|復活畫面：不復活|放棄
+revive.see_result|復活畫面：錢不夠時看這場結果|看結果
+revive.back_half|復活畫面：復活後怪物會退回去|妖怪退回一半
+revive.banner|戰鬥中：復活的那一刻|復活！
+revive.confirm_title|花寶石前再問一次|花寶石復活？
+revive.confirm|確定花寶石復活|確定復活
+revive.cancel|退回上一步|先不要
+revive.paying|復活扣款中|復活中…
+revive.offline|復活畫面：扣款時連不上|沒連上 再按一次
+revive.refund|大廳彈窗：上一場付了復活費卻沒打完|上一場的復活費退還
+error.revive_limit|復活次數用完或這個模式不能復活|不能再復活
+error.bad_revive|這場的復活費已經退還|不能再復活
+error.price_changed|遊戲版本舊，價格和伺服器不一樣|請更新遊戲

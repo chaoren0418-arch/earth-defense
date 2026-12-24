@@ -21,8 +21,10 @@ var status_key := "account.not_logged_in"
 var status_args: Dictionary = {}
 var logged_in := false
 var api: ApiClient
-## 伺服器發的開戰憑證（線上模式）。
+## 伺服器發的開戰憑證（線上模式）；開發模式是本機產生的編號，復活費用它認是哪一場。
 var _battle_id := ""
+## 登入時退還的復活費 {gold, gems}（上一場付了錢卻沒打完），大廳顯示過就清掉。
+var revive_refund: Dictionary = {}
 
 
 func _ready() -> void:
@@ -64,6 +66,9 @@ func login(nickname: String) -> void:
 			PlayerData.create_local(nickname)
 		logged_in = true
 		Rules.day_offset_hours = 0.0
+		if PlayerData.profile.has("revive"):
+			_take_refund(Meta.revive_refund(PlayerData.profile))
+			PlayerData.save_local()
 		_set_status("dev", "account.dev_mode", {})
 		return
 	_set_status("online", "account.connecting", {})
@@ -84,6 +89,7 @@ func login(nickname: String) -> void:
 	var data: Dictionary = res["data"]
 	api.token = String(data.get("token", ""))
 	PlayerData.replace(data.get("profile", {}))
+	_take_refund(data.get("revive_refund", {}))
 	_apply_region(data)
 	logged_in = true
 	_set_status("online", "account.online", {})
@@ -110,6 +116,7 @@ func login_google(nickname: String) -> String:
 	var data: Dictionary = res["data"]
 	api.token = String(data.get("token", ""))
 	PlayerData.replace(data.get("profile", {}))
+	_take_refund(data.get("revive_refund", {}))
 	_apply_region(data)
 	logged_in = true
 	_set_status("online", "account.online_google", {})
@@ -128,6 +135,7 @@ func reconnect() -> bool:
 		return false
 	api.token = String(res["data"].get("token", ""))
 	PlayerData.replace(res["data"].get("profile", {}))
+	_take_refund(res["data"].get("revive_refund", {}))
 	_apply_region(res["data"])
 	_set_status("online", "account.online", {})
 	return true
@@ -148,7 +156,7 @@ func logout() -> void:
 
 ## 開戰前呼叫。回傳 {"ok": bool, "error": 錯誤代碼, "practice": 是否為離線練習}。
 func begin_battle(stage: int, difficulty: String, weapon_id: String) -> Dictionary:
-	_battle_id = ""
+	_battle_id = _local_battle_id()
 	battle_mode = "stage"
 	if mode == "offline":
 		if PlayerData.is_cleared(stage, difficulty):
@@ -188,7 +196,7 @@ var battle_key := ""
 
 
 func begin_mode(kind: String, key: String, weapon_id: String) -> Dictionary:
-	_battle_id = ""
+	_battle_id = _local_battle_id()
 	battle_mode = kind
 	battle_key = key
 	if mode == "offline":
@@ -252,7 +260,7 @@ var challenge: Dictionary = {}
 
 ## 每日挑戰開戰前呼叫。回傳 {"ok", "error", "challenge": 內容}。離線不能打（獎勵要伺服器發）。
 func begin_challenge(weapon_id: String) -> Dictionary:
-	_battle_id = ""
+	_battle_id = _local_battle_id()
 	battle_mode = "challenge"
 	challenge = {}
 	if mode == "offline":
@@ -276,14 +284,70 @@ func begin_challenge(weapon_id: String) -> Dictionary:
 	return {"ok": true, "challenge": info}
 
 
+# --- 復活（規則在 Meta.revive_*、server/meta.py）---------------------
+
+static func _new_battle_id() -> String:
+	return "local-" + Crypto.new().generate_random_bytes(8).hex_encode()
+
+
+func _local_battle_id() -> String:
+	return _new_battle_id() if mode == "dev" else ""
+
+
+func _take_refund(r: Dictionary) -> void:
+	if int(r.get("gold", 0)) > 0 or int(r.get("gems", 0)) > 0:
+		revive_refund = {"gold": int(r.get("gold", 0)), "gems": int(r.get("gems", 0))}
+
+
+## 這場能不能復活（模式允許、不是離線練習）。
+func can_revive() -> bool:
+	return can_progress() and _battle_id != "" and (Balance.config()["revive"]["modes"] as Array).has(battle_mode)
+
+
+## 付第 n 次復活的錢。回傳錯誤代碼，成功是空字串。
+## 連不上時不會把這場判成離線：回傳 "offline"，玩家可以再按一次；同一次重送，伺服器不會再扣。
+func pay_revive(stage: int, difficulty: String, n: int, price: int) -> String:
+	if mode == "online":
+		var body := {"battle_id": _battle_id, "n": n, "price": price}
+		var res := await api.post_json("/api/v1/battles/revive", body)
+		if res["network_error"]:
+			res = await api.post_json("/api/v1/battles/revive", body)
+		if res["ok"]:
+			PlayerData.replace(res["data"].get("profile", {}))
+			return ""
+		if res["network_error"]:
+			return "offline"
+		return String(res["data"].get("error", "server"))
+	if mode != "dev":
+		return "offline"
+	var err := String(Meta.revive_pay(PlayerData.profile, _battle_id, stage, difficulty, n)["error"])
+	if err == "":
+		PlayerData.save_local()
+		PlayerData.changed.emit()
+	return err
+
+
+## 前 k 次復活用掉了（又走到終點、或中途放棄），之後不退費。不用等結果，失敗也不影響遊戲。
+func use_revives(k: int) -> void:
+	if k <= 0 or _battle_id == "":
+		return
+	if mode == "online":
+		await api.post_json("/api/v1/battles/revive", {"battle_id": _battle_id, "done": k})
+	elif mode == "dev":
+		Meta.revive_done(PlayerData.profile, _battle_id, k)
+		PlayerData.save_local()
+
+
 ## 回報戰鬥結果。回傳 {"gold", "gems", "shards": {武器: 數量}, "first_clear", "new_weapons", "practice"}。
-func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: float, weapon_id: String, kills := 0) -> Dictionary:
+## revives：這場真的復活了幾次（付了卻沒復活成的會退還）。
+func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: float, weapon_id: String, kills := 0, revives := 0) -> Dictionary:
 	if mode == "online" and _battle_id != "":
 		var res := await api.post_json("/api/v1/battles/result", {
 			"battle_id": _battle_id,
 			"cleared": cleared,
 			"duration_sec": duration_sec,
 			"kills": kills,
+			"revives": revives,
 		})
 		_battle_id = ""
 		if res["ok"]:
@@ -298,6 +362,8 @@ func report_battle(stage: int, difficulty: String, cleared: bool, duration_sec: 
 		push_warning("Server rejected battle result: %s" % str(res["data"]))
 		return {"gold": 0, "gems": 0, "shards": {}, "first_clear": false, "new_weapons": [], "rejected": true}
 	if mode == "dev":
+		Meta.revive_settle(PlayerData.profile, _battle_id, revives)
+		_battle_id = ""
 		if battle_mode == "challenge":
 			return PlayerData.apply_challenge_local(String(challenge.get("day", Rules.today())), cleared, kills)
 		if battle_mode == "dungeon" or battle_mode == "hall":

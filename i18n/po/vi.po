@@ -956,6 +956,10 @@ msgstr "沒有這個任務"
 msgid "error.bad_request"
 msgstr "出了點問題，再試一次"
 
+#. 這場的復活費已經退還
+msgid "error.bad_revive"
+msgstr "不能再復活"
+
 #. 錯誤訊息
 msgid "error.bad_scope"
 msgstr "沒有這種範圍"
@@ -1204,6 +1208,10 @@ msgstr "離線只能重打舊關"
 msgid "error.party_full"
 msgstr "隊伍滿了"
 
+#. 遊戲版本舊，價格和伺服器不一樣
+msgid "error.price_changed"
+msgstr "請更新遊戲"
+
 #. 錯誤
 msgid "error.raid_active"
 msgstr "已經有一場討伐"
@@ -1223,6 +1231,10 @@ msgstr "討伐還沒結束"
 #. 錯誤
 msgid "error.rate_limited"
 msgstr "太快了，等一下再試"
+
+#. 復活次數用完或這個模式不能復活
+msgid "error.revive_limit"
+msgstr "不能再復活"
 
 #. 錯誤
 msgid "error.self_friend"
@@ -2894,6 +2906,54 @@ msgstr "Sử thi"
 #. 稀有度（紅）
 msgid "rarity.red"
 msgstr "Anh hùng"
+
+#. 復活畫面：復活後怪物會退回去
+msgid "revive.back_half"
+msgstr "妖怪退回一半"
+
+#. 戰鬥中：復活的那一刻
+msgid "revive.banner"
+msgstr "復活！"
+
+#. 退回上一步
+msgid "revive.cancel"
+msgstr "先不要"
+
+#. 確定花寶石復活
+msgid "revive.confirm"
+msgstr "確定復活"
+
+#. 花寶石前再問一次
+msgid "revive.confirm_title"
+msgstr "花寶石復活？"
+
+#. 復活畫面的按鈕，後面接價格
+msgid "revive.do"
+msgstr "復活"
+
+#. 復活不用錢
+msgid "revive.free"
+msgstr "免費"
+
+#. 復活畫面：不復活
+msgid "revive.give_up"
+msgstr "放棄"
+
+#. 復活畫面：扣款時連不上
+msgid "revive.offline"
+msgstr "沒連上 再按一次"
+
+#. 復活扣款中
+msgid "revive.paying"
+msgstr "復活中…"
+
+#. 大廳彈窗：上一場付了復活費卻沒打完
+msgid "revive.refund"
+msgstr "上一場的復活費退還"
+
+#. 復活畫面：錢不夠時看這場結果
+msgid "revive.see_result"
+msgstr "看結果"
 
 #. {n} 是體力
 msgid "reward.energy"

@@ -47,6 +47,16 @@ func _ready() -> void:
 	_load_badges()
 	_keep_reconnecting()
 	_tick_energy()
+	_show_revive_refund.call_deferred()
+
+
+## 上一場付了復活費卻沒打完（斷線、重新整理）：登入時已經退還，這裡告訴玩家。
+func _show_revive_refund() -> void:
+	if AccountService.revive_refund.is_empty() or not is_inside_tree():
+		return
+	var r: Dictionary = AccountService.revive_refund
+	AccountService.revive_refund = {}
+	RewardPopup.open(self, r, "", I18n.t("revive.refund"))
 
 
 ## 0.12.2（REN：上面那一排不要指揮官和大頭貼，只顯示體力、金幣、鑽石，像參考素材）：
