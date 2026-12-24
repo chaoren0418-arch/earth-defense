@@ -1,0 +1,824 @@
+{
+ "files": [
+  {
+   "path": "sfx/ui_tap_1.wav",
+   "sha256": "e6465b3be3e8bb0fdc7029b1fb5b4938fa6eaf2b152fc8836abcb8f9b88b5e28",
+   "bytes": 7540,
+   "seconds": 0.085,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_tap_2.wav",
+   "sha256": "44c94945caa7ff9e300a60416d3a6c7f981e35a1a9790821ed5f083c4b6d7fbf",
+   "bytes": 7540,
+   "seconds": 0.085,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_tap_3.wav",
+   "sha256": "0c5848f03686e882222fadd614c45550d0f8cb5115f71068f64dccc521f08584",
+   "bytes": 7540,
+   "seconds": 0.085,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_tab_1.wav",
+   "sha256": "f0e64add2bcc5c75ca1d1097179c2ce8d2e992e0deda27f813b034980c4976c1",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_tab_2.wav",
+   "sha256": "24469a52953affc1f6ea53bd89578d89be5b66fa0d9e5d5e9931b7334df39c90",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_close_1.wav",
+   "sha256": "941c2be8267a2346fc7846e9a1ce7033dfa1a6880556a7d8e5358be3a82ab0a9",
+   "bytes": 14596,
+   "seconds": 0.165,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_deny_1.wav",
+   "sha256": "2346f5d074d1dd32914752490988616bf3ee51f09328f086bbef2d982caa30d2",
+   "bytes": 19888,
+   "seconds": 0.225,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/ui_start_1.wav",
+   "sha256": "e3e56468436cc783328bc6b5a43d4185b461e444b616c85c946a2c450acf6698",
+   "bytes": 54728,
+   "seconds": 0.62,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/buy_1.wav",
+   "sha256": "e6b2283b0a2a3aa0987faeee25ba51cc7662bde73bad98e163f3208c14cda781",
+   "bytes": 44144,
+   "seconds": 0.5,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/buy_2.wav",
+   "sha256": "64982fbef281110ac2e81b8a3ee35127dc44c9eefceca064d866f42bf8500fae",
+   "bytes": 44144,
+   "seconds": 0.5,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/coin_1.wav",
+   "sha256": "6670a3f14614b6d5225083899289a582505cd1a280164fb48afc47745b7082f2",
+   "bytes": 28268,
+   "seconds": 0.32,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/coin_2.wav",
+   "sha256": "70f1af8d1d52aedf4b313cd3b71852d6c67c049d2f79684a1b2712ca4cc33ff1",
+   "bytes": 28268,
+   "seconds": 0.32,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/coin_3.wav",
+   "sha256": "1e053ca50a4db7fa612f67c2e5acf62b96c4bdb0f76244ccf3d6789c44f754bb",
+   "bytes": 28268,
+   "seconds": 0.32,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/upgrade_ok_1.wav",
+   "sha256": "ddb41fa9b62c84305a11a49b27cb6570c8994b5360328f04d68dc9774ed55c3d",
+   "bytes": 52964,
+   "seconds": 0.6,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/upgrade_ok_2.wav",
+   "sha256": "ca9f3b66df4674ed394be63a873dd3a0ec9a7aeaea85fe90f9b45f100ee6be34",
+   "bytes": 52964,
+   "seconds": 0.6,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/chest_shake_1.wav",
+   "sha256": "a07045a8d6ed313a67b8a7167608571ea75f71315e1ab95e49dd0928dfe3edbe",
+   "bytes": 19448,
+   "seconds": 0.22,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/chest_shake_2.wav",
+   "sha256": "5043d0ed7206ca1030db732b0af3da4028b41f04b71e0588f13be8e1673d5f82",
+   "bytes": 19448,
+   "seconds": 0.22,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/chest_shake_3.wav",
+   "sha256": "f63463e6acadee54ed268390215f40e04bceef6d0f6c342dcb95008b1c6fb7ac",
+   "bytes": 19448,
+   "seconds": 0.22,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/chest_open_1.wav",
+   "sha256": "768013988d5d27b9842824ca9f6ceecaa8889098d74750c2e88f19d223c5ac72",
+   "bytes": 112940,
+   "seconds": 1.28,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/chest_open_epic_1.wav",
+   "sha256": "91c325d5d28e6c502efe60b9fe515e9c1ff797fbc710dcdbc338eefcdabb781b",
+   "bytes": 189674,
+   "seconds": 2.15,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/reward_pop_1.wav",
+   "sha256": "6427d9a87d4586a40a571672243c4f6bb7cf5af2462694a6edafb5076f5db50e",
+   "bytes": 14596,
+   "seconds": 0.165,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/reward_pop_2.wav",
+   "sha256": "842f98c92f5f05037eb71146d7875c0302c79dd8cb2d2a560dfdc405993baa37",
+   "bytes": 14596,
+   "seconds": 0.165,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/reward_pop_3.wav",
+   "sha256": "db29881681c63967946d6297dd7ff6ffa5b0516cb05801434ca8acbd3ed3b7cf",
+   "bytes": 14596,
+   "seconds": 0.165,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/reward_pop_4.wav",
+   "sha256": "fb94dd464c33e7c04492775a56a85a9efc28e044d4d0acbd3ac5894d98078344",
+   "bytes": 14596,
+   "seconds": 0.165,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_bow_light_1.wav",
+   "sha256": "704d560303fc3b545618e2f5d1f8472405de03a15f6799f78dd4911c47981209",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_bow_light_2.wav",
+   "sha256": "8ae3d1d43d4a949e48261d01f8f41773bba986d0de99d0671c019fb771435972",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_bow_light_3.wav",
+   "sha256": "a005b5a7a430b8e48727dae9f624878bb5fa989550e07c9193e9320742e948c4",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_bow_light_4.wav",
+   "sha256": "25ffa9c22d0e8d370afe39ea77f652a8147c0f659aa3c3285b1570196ae33efd",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_throw_star_1.wav",
+   "sha256": "efeb5643c1845162494417d6f27ea52f7043d5bd2966bfa6f7f9766f6c0845ad",
+   "bytes": 12832,
+   "seconds": 0.145,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_throw_star_2.wav",
+   "sha256": "a97b66a6ec00453bc2640b252e0316db61947c84210ff11608d06f532fc5cace",
+   "bytes": 12832,
+   "seconds": 0.145,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_throw_star_3.wav",
+   "sha256": "fec47db2acbc06c5f8dcbb47aeabebe17927a3456b1e49e9c78caf112b73382f",
+   "bytes": 12832,
+   "seconds": 0.145,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_throw_star_4.wav",
+   "sha256": "ddeca4a4e4267d50548e12eea193efe5256a54c6c180cc7bea50a2eb0c67a786",
+   "bytes": 12832,
+   "seconds": 0.145,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_light_1.wav",
+   "sha256": "e11e2d543963962bf93042d024ed7080839b11d427690196ce7db1d67e2e6877",
+   "bytes": 13714,
+   "seconds": 0.155,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_light_2.wav",
+   "sha256": "215e8ce97558a1de8e25b0658ebe16cca57bc6b3437e29a7b31bcdafc3f5c2b5",
+   "bytes": 13714,
+   "seconds": 0.155,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_light_3.wav",
+   "sha256": "9426dbdaf29b80087a99ce76ef835fa4f7183fc105e909520d0cb2fbde5db9ad",
+   "bytes": 13714,
+   "seconds": 0.155,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_light_4.wav",
+   "sha256": "deda308ffba79b028fec2073a622a1cb2fe2eff0c145312a36fee44e1904033a",
+   "bytes": 13714,
+   "seconds": 0.155,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_draw_1.wav",
+   "sha256": "9226ae2d37aad0c3d1bf3cdfa8767f963db532ed5bee5472e0761cd153badc09",
+   "bytes": 41498,
+   "seconds": 0.47,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_blade_draw_2.wav",
+   "sha256": "f489c4e1a90cf54733f350b50cc1dae80acd561b90d2a9801c7116a53d641e65",
+   "bytes": 41498,
+   "seconds": 0.47,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_quake_1.wav",
+   "sha256": "7e8f88c5eff183a75ae5ab3bfcbe5fd1c80c164d1fdd24e4b47190d77e19b780",
+   "bytes": 77660,
+   "seconds": 0.88,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_quake_2.wav",
+   "sha256": "526dc83b27eabfcaad84ff4173c025813c54156aaae4b8206208a98e535a8de6",
+   "bytes": 77660,
+   "seconds": 0.88,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_staff_fire_1.wav",
+   "sha256": "97ecc699dcf67f4e63dfb27fa18453dd8f1c2f7384923a355fd559497d11ec36",
+   "bytes": 41498,
+   "seconds": 0.47,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_staff_fire_2.wav",
+   "sha256": "d8e8e2467f0bbec1366b19cf9dfca55c8350d1656e8c24599d0a5b820daffce1",
+   "bytes": 41498,
+   "seconds": 0.47,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/w_staff_fire_3.wav",
+   "sha256": "dc2979789e7fc7d04231c13796eb219879e233e0b3b92b2600977ebfea5aa362",
+   "bytes": 41498,
+   "seconds": 0.47,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_fire_1.wav",
+   "sha256": "d99edb8ead259c5dd5f64649c0e468c7c25dc7ba09c4da695205f22482825505",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_fire_2.wav",
+   "sha256": "d8d92d41de4075dced73ede6f0afb24de9fb4a5ce9ed0c44b300b1ec4af885f9",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_fire_3.wav",
+   "sha256": "caa2936b077a89aa7a60a5f3fe351fbfaf037a6783d7d3714cfcf9ae493e6599",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_water_1.wav",
+   "sha256": "868c77d7527120a37cec783a08e718d24a0d1fa86b6091d3b2df8c996ee04658",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_water_2.wav",
+   "sha256": "0c93b009fb3a6fb4eac5e475c4072c15620176acc8b319305f26c29adc4e573f",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_water_3.wav",
+   "sha256": "6a41e2fd104514b43058bb73fb9dcb6108d62c30a1be656fdb7537605d03928d",
+   "bytes": 23858,
+   "seconds": 0.27,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_thunder_1.wav",
+   "sha256": "88d50874f6940fe245b3d143edd59873f8dce76aea840789399a14d330a748b2",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_thunder_2.wav",
+   "sha256": "83643c3d05a499fa2472c4fc0e9f0b1d1b3f9bdf70434932b319f9c8b071b32d",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/pet_thunder_3.wav",
+   "sha256": "d11583db6336a1a73522b2d0fed083f15a8a5cc03ae25b8f02c5f2f6bf449967",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_pierce_1.wav",
+   "sha256": "da40afccf767b3310388b2a543764679aafb3636fffb82cded3e0dece1c7ce13",
+   "bytes": 9304,
+   "seconds": 0.105,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_pierce_2.wav",
+   "sha256": "c83e437ff80a059aee261a07631a5b190977dab92d12ab0a925d50a5a5e6d830",
+   "bytes": 9304,
+   "seconds": 0.105,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_pierce_3.wav",
+   "sha256": "e7626205b5febb94e53bd9d016926807dc8f702e870fcb601cf22f392f86cab4",
+   "bytes": 9304,
+   "seconds": 0.105,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_pierce_4.wav",
+   "sha256": "6bc39b877b9befe06ef6476eb390f41753bcdeacc4e4e3351c41c870609737e9",
+   "bytes": 9304,
+   "seconds": 0.105,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_slash_1.wav",
+   "sha256": "3cfebe3c94b6641dc454fa6a1cce40f8302850f4879503b48c1293c0c4386953",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_slash_2.wav",
+   "sha256": "6d01c25b46c36effb77f40c191697d2a6865cefaab1e8fa3523dd995a64b0963",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_slash_3.wav",
+   "sha256": "7f3569c1e999e2987b2720be4569aa4482b0f8a6dd5e6e4d9b365a9ab7e92c1e",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_slash_4.wav",
+   "sha256": "5a065a71759ea96a6611bb10e53950d8be0a538beb7088be9215d6edb4be92ff",
+   "bytes": 11068,
+   "seconds": 0.125,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_magic_1.wav",
+   "sha256": "d1445b5c01d8288a267e520d6a0ac35a6d9462fca21feda5c6a004b1321cfcac",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_magic_2.wav",
+   "sha256": "9d803d2e3cb1d4d14661b8ed9cb167b458236e34da2f47f27a9b4f04c9712948",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_magic_3.wav",
+   "sha256": "247ece69a5021493454aa983e63db41933035fe805ff64923cded352629c8efa",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_magic_4.wav",
+   "sha256": "4bffa2b042d47b001abba89ffa042d977d8bf147ed9aca4a0925100adf60a0bc",
+   "bytes": 11950,
+   "seconds": 0.135,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_crit_1.wav",
+   "sha256": "4d39f812a9cc56f299ae0342086193e8b249734666335e7bf8516ee1248ef719",
+   "bytes": 20330,
+   "seconds": 0.23,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_crit_2.wav",
+   "sha256": "ae83684058a9a8837009ed5680c35e440c293d742c059825065e0c711c87b9a7",
+   "bytes": 20330,
+   "seconds": 0.23,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/hit_crit_3.wav",
+   "sha256": "a4ab9442bba2d6d188231acfe6b84ca3594e268bad05808ce9f4183c41545eff",
+   "bytes": 20330,
+   "seconds": 0.23,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/explode_1.wav",
+   "sha256": "a258f30a7b1e04420360ae290a1f197df4d1c2868878c345110cac69ba042189",
+   "bytes": 52964,
+   "seconds": 0.6,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/explode_2.wav",
+   "sha256": "3b4563805a96c267f0309e5503723d7b1c700878f95c6ee398c462f5d58d3301",
+   "bytes": 52964,
+   "seconds": 0.6,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/explode_3.wav",
+   "sha256": "262a9538a918b94db4ee2a45acba15cf129271512a0d7b410b28aeffeaf32790",
+   "bytes": 52964,
+   "seconds": 0.6,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/kill_1.wav",
+   "sha256": "0b1fb3866f079aff4d40bc11f71c7df47bf89b59d514ee9d54ade4fc492f2365",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/kill_2.wav",
+   "sha256": "32115f53e4f6c91a3af2ae13a3ee7d8d91968f30c374ccf1af287bb69990124d",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/kill_3.wav",
+   "sha256": "fe79b2899305374704ca7a8f69808b0a16c382f63bdd68c4fd9ebe61f16b056f",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/kill_4.wav",
+   "sha256": "a0b6333319713221bab9a611fb74dd8c2b6a8e87d553721fce1b0fd4876d4601",
+   "bytes": 22094,
+   "seconds": 0.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/kill_chest_1.wav",
+   "sha256": "33f20fd3737b4c33ef72f48f14ac5ab1616555e8af8c877ad88e2acf075580fe",
+   "bytes": 81188,
+   "seconds": 0.92,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/boss_kill_1.wav",
+   "sha256": "ac80f5ffa7ec4412c4679665103dff621354b7fc5b4bc883fac3f9fb60d42a95",
+   "bytes": 163214,
+   "seconds": 1.85,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/battle_start_1.wav",
+   "sha256": "cb7220d80fe2653304af55aab3aded88f6d69bb4ed4885442b219790cd9463f2",
+   "bytes": 110294,
+   "seconds": 1.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/boss_warn_1.wav",
+   "sha256": "7d49a72266b64f41f0647b16ebe20398ffe58bb44a23eeb909ec66bc4f182f53",
+   "bytes": 198494,
+   "seconds": 2.25,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/card_open_1.wav",
+   "sha256": "1b0be914bbd155353ae3145131cfbb5a3c80a99ac880e1c16d7603fc999ae788",
+   "bytes": 63548,
+   "seconds": 0.72,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/card_pick_1.wav",
+   "sha256": "97d42099cec808cdf2af6714f6d43c959bf5ce9c15558b9635a0723f8aa99289",
+   "bytes": 44144,
+   "seconds": 0.5,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "sfx/cskill_fire_1.wav",
+   "sha256": "97d86d9d63d04407711da410e78a9a523dc0673fa4c54c2a1f4b2953e4127443",
+   "bytes": 127934,
+   "seconds": 1.45,
+   "sample_rate": 44100,
+   "channels": 1
+  },
+  {
+   "path": "music/battle_forest.ogg",
+   "sha256": "8ce5548b703f51be47287617d95f743122fce019aa4ba2912e583b9422beee32",
+   "bytes": 821464,
+   "seconds": 48.814,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/battle_snow.ogg",
+   "sha256": "f684bee4b590d0a540e03b1681bf8fec71bae0da6f1406daf6788cb223c91029",
+   "bytes": 981811,
+   "seconds": 68.571,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/battle_volcano.ogg",
+   "sha256": "507a5bbd1d746150c0c0308f5c6ea6fcde270002015965dca3e1b8eac2b7e20f",
+   "bytes": 863876,
+   "seconds": 48.0,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/amb_forest.ogg",
+   "sha256": "ba10cd319363b9e268015a6bfc4b80a7d69265f8a4844cfb11c554f677e437a4",
+   "bytes": 450455,
+   "seconds": 40.0,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/amb_snow.ogg",
+   "sha256": "6fac58f650c4374ea10717bc246fc4e1bd1a3d839e367f17862a1b6cad50bc86",
+   "bytes": 491825,
+   "seconds": 40.0,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/amb_volcano.ogg",
+   "sha256": "d04575e3538df446d9b428f1eba837cf8a01bd6b0cac32ecf0320af05cf22eb5",
+   "bytes": 490774,
+   "seconds": 40.0,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/jingle_win.ogg",
+   "sha256": "8e79f69e8a9b7426d61ffa0f0a5569f37ca24f377a7092029e66445f927a48af",
+   "bytes": 192932,
+   "seconds": 8.0,
+   "sample_rate": 44100,
+   "channels": 2
+  },
+  {
+   "path": "music/jingle_lose.ogg",
+   "sha256": "0fd65670880d1edf98412a0027860de5097fe123781dea0ad7516cff66861725",
+   "bytes": 134973,
+   "seconds": 6.0,
+   "sample_rate": 44100,
+   "channels": 2
+  }
+ ],
+ "preview": [
+  {
+   "path": "preview/00_模擬戰鬥.m4a",
+   "sha256": "bfc87a68d838ea4936a1d1c488bc4250c5f3e4a092e087d177d61560b708b05c",
+   "bytes": 726946,
+   "b64_parts": [
+    "preview/00_模擬戰鬥.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/01_開寶箱.m4a",
+   "sha256": "5a1819b0fc6322f86dd7f02f1204a38bb81293da39af1c3ad809ecbe00bc690f",
+   "bytes": 116861,
+   "b64_parts": [
+    "preview/01_開寶箱.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/02_介面.m4a",
+   "sha256": "3eac1620a84c81d0d771af6d8af11c1012fff86e25077b754e16eec7985df738",
+   "bytes": 41607,
+   "b64_parts": [
+    "preview/02_介面.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/03_購買和升級.m4a",
+   "sha256": "90235528d49470e45e46fd8b6bf99028e9ca5c9e165c4c3e0ab53112b925cf3b",
+   "bytes": 76885,
+   "b64_parts": [
+    "preview/03_購買和升級.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/04_武器.m4a",
+   "sha256": "19d1cac384b69ce393478a18ff7630e526639c3c002f6b1da7432c867446b048",
+   "bytes": 186488,
+   "b64_parts": [
+    "preview/04_武器.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/05_寵物.m4a",
+   "sha256": "9992460dbc6956662c30b25832174a917dc2e4b245f8c2b45371371656ba031c",
+   "bytes": 54097,
+   "b64_parts": [
+    "preview/05_寵物.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/06_命中和打倒.m4a",
+   "sha256": "578769fffd51715aca09db392fdf34097f102220edd152269f84b06a10b9ce3d",
+   "bytes": 201146,
+   "b64_parts": [
+    "preview/06_命中和打倒.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/07_戰鬥事件.m4a",
+   "sha256": "42c644cdd5898efdd41a6a1062245af5432854c9346871143c1ad91a9f2729f7",
+   "bytes": 144445,
+   "b64_parts": [
+    "preview/07_戰鬥事件.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/08_森林.m4a",
+   "sha256": "e9ae3c93dac4ea7cb23d4701d542a12b2c5b24279c572dfa46389bdfb5e9792a",
+   "bytes": 1771554,
+   "b64_parts": [
+    "preview/08_森林.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/09_雪地.m4a",
+   "sha256": "3415234ab020e75cb7f45fa536ca4facc4e18ed697d54869bb00264086e3eae3",
+   "bytes": 2488434,
+   "b64_parts": [
+    "preview/09_雪地.m4a.b64.part1",
+    "preview/09_雪地.m4a.b64.part2"
+   ]
+  },
+  {
+   "path": "preview/10_火山.m4a",
+   "sha256": "3729f9acb5fbe2a8f0f2d2a4e91bdc9cbfadb8994ff1973ded234734a6728673",
+   "bytes": 1742113,
+   "b64_parts": [
+    "preview/10_火山.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/11_通關.m4a",
+   "sha256": "e7f77d67b7bf576d6ace36c4eb54c38b4f791cc55ddb345f304343e885259103",
+   "bytes": 290429,
+   "b64_parts": [
+    "preview/11_通關.m4a.b64"
+   ]
+  },
+  {
+   "path": "preview/12_失守.m4a",
+   "sha256": "f9dffc4f703bf32824c616b8fcb33229de8bb477c79c484613ca81e6631133cb",
+   "bytes": 241090,
+   "b64_parts": [
+    "preview/12_失守.m4a.b64"
+   ]
+  }
+ ],
+ "decode": "Each <path>.b64 is base64 of the file at <path> (strip .b64, base64-decode, verify sha256/bytes in this manifest). If b64_parts has multiple .partN files, concatenate them in order first, then decode."
+}
