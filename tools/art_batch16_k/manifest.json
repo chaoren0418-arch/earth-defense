@@ -1,0 +1,367 @@
+{
+  "batch": "art_batch16_K",
+  "branch": "art/skeleton-v1",
+  "path": "tools/art_batch16_k",
+  "count_assets": 32,
+  "groups": {
+    "K1": 13,
+    "K2": 13,
+    "K3": 6
+  },
+  "decode": "base64 -d each .b64 to file name without .b64; verify sha256/bytes in manifest",
+  "files": [
+    {
+      "file": "pet_cloud_sheep.webp",
+      "b64_file": "pet_cloud_sheep.webp.b64",
+      "bytes": 81852,
+      "sha256": "a7ce6d1606b58e82aa9d3957cf417a48e94906eeaf0ffd0a456192173e06a4cc",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_frost_sheep.webp",
+      "b64_file": "pet_frost_sheep.webp.b64",
+      "bytes": 88978,
+      "sha256": "3247ed68f1b72a67227ffa4452f0af62aeffb0b7ef2e56bdd2934c04f9a21914",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_moon_rabbit.webp",
+      "b64_file": "pet_moon_rabbit.webp.b64",
+      "bytes": 58972,
+      "sha256": "34b3b8ec5e5029730e249f0ae8dda1fb7408a5d2b1fd39fbb24afebf5267575e",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_spark_mouse.webp",
+      "b64_file": "pet_spark_mouse.webp.b64",
+      "bytes": 76924,
+      "sha256": "1ce13386cf89235d148494281b522115792c6c63800b8cf8c5417aad8494d7cd",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_bolt_cat.webp",
+      "b64_file": "pet_bolt_cat.webp.b64",
+      "bytes": 54370,
+      "sha256": "ae322940068ac9c8f40740201def6fc241ea2e0a3babffdd55875acee957716a",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_gem_mouse.webp",
+      "b64_file": "pet_gem_mouse.webp.b64",
+      "bytes": 77588,
+      "sha256": "8df206f3f78e03185689729b9e4cd5ae50f174144f5b72d386d731bbbc55c563",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_rush_ox.webp",
+      "b64_file": "pet_rush_ox.webp.b64",
+      "bytes": 83444,
+      "sha256": "e94cf034020d2e23e9865f01dc9d7a61c270c518fda4156770dc50627871dbcf",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_explosion.webp",
+      "b64_file": "fx_explosion.webp.b64",
+      "bytes": 143662,
+      "sha256": "25f8181f2a497d563c39a091cf9efae34afcffa019da97bb652b12ead058213b",
+      "group": "K1",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_wheel.webp",
+      "b64_file": "proj_wheel.webp.b64",
+      "bytes": 60958,
+      "sha256": "0ad63af735ce7f45b7fdcca2adefb46c22f05ed10507f52f691813e328dc1351",
+      "group": "K1",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_axe.webp",
+      "b64_file": "proj_axe.webp.b64",
+      "bytes": 25244,
+      "sha256": "50c66ce64a44a59b459468befbe40e3ddad218423b20f1d7da2fe0ad68e7c323",
+      "group": "K1",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_lightarrow.webp",
+      "b64_file": "proj_lightarrow.webp.b64",
+      "bytes": 20622,
+      "sha256": "1e8c88f4650e9940eb9087bec91136c61e7b8eb732a17d8ef11f081172f9e894",
+      "group": "K1",
+      "width": 128,
+      "height": 400,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_meteor.webp",
+      "b64_file": "proj_meteor.webp.b64",
+      "bytes": 46330,
+      "sha256": "92b92c7a3c3d7ae291b85a8754867939efe039d1c6de9dd5bfb5bd9deb7cae74",
+      "group": "K1",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_crescent.webp",
+      "b64_file": "proj_crescent.webp.b64",
+      "bytes": 26808,
+      "sha256": "30aa6886e2f991febe035712bb8b9fe82aa9577e9e7b20254bd37f18e6e15c57",
+      "group": "K1",
+      "width": 640,
+      "height": 280,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_pillar_blue.webp",
+      "b64_file": "fx_chest_pillar_blue.webp.b64",
+      "bytes": 39484,
+      "sha256": "a77856cfc6bf0febc43d669b539eed9addc9a7b73f1f64f504e62b056edd72d1",
+      "group": "K2",
+      "width": 320,
+      "height": 960,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_pillar_gold.webp",
+      "b64_file": "fx_chest_pillar_gold.webp.b64",
+      "bytes": 38374,
+      "sha256": "d64a72319a5b4010eb0b38601b2e9d75245e2bc3422aeb83c811d05593f1f6fb",
+      "group": "K2",
+      "width": 320,
+      "height": 960,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_pillar_green.webp",
+      "b64_file": "fx_chest_pillar_green.webp.b64",
+      "bytes": 33156,
+      "sha256": "50605517d7a3ffb61384a2a6a2c557be59d4e4ef5c25129d945a510e0f0a7b82",
+      "group": "K2",
+      "width": 320,
+      "height": 960,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_pillar_purple.webp",
+      "b64_file": "fx_chest_pillar_purple.webp.b64",
+      "bytes": 37738,
+      "sha256": "8700e9b74e615784192055a2c5f3ea29c215f4632b9b85e61ad5b90ef772c997",
+      "group": "K2",
+      "width": 320,
+      "height": 960,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_pillar_red.webp",
+      "b64_file": "fx_chest_pillar_red.webp.b64",
+      "bytes": 35102,
+      "sha256": "bf52058cc7714a7b0f34aecdd1804d1fbfcf7dc571f4d33e651478caed95fc46",
+      "group": "K2",
+      "width": 320,
+      "height": 960,
+      "format": "WEBP"
+    },
+    {
+      "file": "weapon_hunter.webp",
+      "b64_file": "weapon_hunter.webp.b64",
+      "bytes": 92498,
+      "sha256": "140cc4116397f14795a802600bb8e98537a01e1111320acac5c233064695594e",
+      "group": "K2",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_ember_pig.webp",
+      "b64_file": "pet_ember_pig.webp.b64",
+      "bytes": 82950,
+      "sha256": "f2eb583f60499d284239bc6ae69aa4045fed9d52f67e3d610bbb64245c0c708d",
+      "group": "K2",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_flame_dog.webp",
+      "b64_file": "pet_flame_dog.webp.b64",
+      "bytes": 113586,
+      "sha256": "4ed39e983aacf790cd4d6a9849b89aa478024c8d3b71d79ff66dad3232a6f551",
+      "group": "K2",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_scout_dog.webp",
+      "b64_file": "pet_scout_dog.webp.b64",
+      "bytes": 119560,
+      "sha256": "63cb3be32d0d5baabd6bd058b2a3f18c3ee98fe5881e9c5322078e408a8c3e2f",
+      "group": "K2",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_mud_pig.webp",
+      "b64_file": "pet_mud_pig.webp.b64",
+      "bytes": 118632,
+      "sha256": "552e36daa2d9e5601f1b4933372a501eafc3ed1375db7176d98a02278cc5b5b3",
+      "group": "K2",
+      "width": 384,
+      "height": 384,
+      "format": "WEBP"
+    },
+    {
+      "file": "egg_hatch_rare.webp",
+      "b64_file": "egg_hatch_rare.webp.b64",
+      "bytes": 592778,
+      "sha256": "216d0a5a8b68c6c072f5dd6742cb4e247409850d72acfcf2333099d06c4090a4",
+      "group": "K2",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "raid_skill_cloud_whale.webp",
+      "b64_file": "raid_skill_cloud_whale.webp.b64",
+      "bytes": 603134,
+      "sha256": "c9dec62890ff0acde8f97dbfb5d96499009ef7f4e771345ac062b0a36be132ad",
+      "group": "K2",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "raid_skill_moss_tortoise.webp",
+      "b64_file": "raid_skill_moss_tortoise.webp.b64",
+      "bytes": 813522,
+      "sha256": "f78c482b9dfd6cfa0d8cc4c12951c486319be8e1982b85f03c740baf801d5ac7",
+      "group": "K2",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "equip_armor_gold.webp",
+      "b64_file": "equip_armor_gold.webp.b64",
+      "bytes": 66022,
+      "sha256": "dbca7b4b4da42484479b228a87270ad0004b7b3491dc5d3787f2dc4087f47808",
+      "group": "K3",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "equip_boots_gold.webp",
+      "b64_file": "equip_boots_gold.webp.b64",
+      "bytes": 63978,
+      "sha256": "dd68203dd2e2d25b504f6e315cdb093269ffdfe569031e4d2e50e5e822d88783",
+      "group": "K3",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "equip_gloves_gold.webp",
+      "b64_file": "equip_gloves_gold.webp.b64",
+      "bytes": 70064,
+      "sha256": "38e128486d005eaa2e2b140c04ad34528f720c9defbb76a335a01f914c522710",
+      "group": "K3",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "equip_helmet_gold.webp",
+      "b64_file": "equip_helmet_gold.webp.b64",
+      "bytes": 60738,
+      "sha256": "59a2689c5ebeead7017099fda943ca5f24b8dd9c0f28a856dc6b71e955ae692e",
+      "group": "K3",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "proj_sunarrow.webp",
+      "b64_file": "proj_sunarrow.webp.b64",
+      "bytes": 34330,
+      "sha256": "d5eecc5ff8b4814d02af5fa4bf916c1a3d605245df9181e509082cf1b2c833c5",
+      "group": "K3",
+      "width": 128,
+      "height": 400,
+      "format": "WEBP"
+    },
+    {
+      "file": "fx_chest_monster_burst.webp",
+      "b64_file": "fx_chest_monster_burst.webp.b64",
+      "bytes": 593760,
+      "sha256": "63cabfbd5b90d885f3294c46e7ec56401dfff1912f74beb58ce7e1df1373ae61",
+      "group": "K3",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_K1.webp",
+      "b64_file": "preview_K1.webp.b64",
+      "bytes": 446744,
+      "sha256": "6cc900076251acfa61a484ed1897238e0eff55ab9178f72a7dd8de46c8fa2378",
+      "group": "preview",
+      "source_file": "preview_K1.png",
+      "width": 1380,
+      "height": 4298,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_K2.webp",
+      "b64_file": "preview_K2.webp.b64",
+      "bytes": 523416,
+      "sha256": "a37d6823798f90e6f828bf6ed8c792835e14f4dddcd2952bb0d938a4b8123292",
+      "group": "preview",
+      "source_file": "preview_K2.png",
+      "width": 1500,
+      "height": 4290,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_K3.webp",
+      "b64_file": "preview_K3.webp.b64",
+      "bytes": 468470,
+      "sha256": "2ea3706e6a269f4d016e8eaf682ae38067e58879a0adb504ba6963bce93aa85a",
+      "group": "preview",
+      "source_file": "preview_K3.png",
+      "width": 1900,
+      "height": 2900,
+      "format": "WEBP"
+    }
+  ]
+}
