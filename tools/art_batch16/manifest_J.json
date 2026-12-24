@@ -1,0 +1,38 @@
+{
+  "batch": "art_batch16_J",
+  "note": "base64 .b64 decode to file; seg_overlay_shielded replaces first-segment version; monster_chaos_king new",
+  "files": [
+    {
+      "path": "tools/art_batch16/seg_overlay_shielded.webp.b64",
+      "file": "seg_overlay_shielded.webp",
+      "sha256": "8e74b144bf3f3a75efa2cf42f9157c5d329acd543d2a477e7ecfb3b8e2c29ae3",
+      "bytes": 73860,
+      "size": [
+        688,
+        320
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "tools/art_batch16/monster_chaos_king.webp.b64",
+      "file": "monster_chaos_king.webp",
+      "sha256": "a97c95430ec791fac5a6b46c1508c803d66d243316188ea24b1a69a0e70a6a91",
+      "bytes": 192890,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "tools/art_batch16/preview_J.webp.b64",
+      "file": "preview_J.webp",
+      "sha256": "0c1330732a025f57552497b2f49d70178b046cadc9e555892aea9b819f4bf300",
+      "bytes": 167024,
+      "size": [
+        1680,
+        1340
+      ]
+    }
+  ]
+}
