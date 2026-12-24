@@ -1,0 +1,42 @@
+{
+  "batch": "art_batch16_K4",
+  "branch": "art/skeleton-v1",
+  "path": "tools/art_batch16_k4",
+  "count_assets": 2,
+  "decode": "base64 -d each .b64 to file name without .b64; verify sha256/bytes in manifest",
+  "files": [
+    {
+      "file": "egg_hatch_rare.webp",
+      "b64_file": "egg_hatch_rare.webp.b64",
+      "bytes": 641366,
+      "sha256": "0739405ed0a7f71a87b4018b8f5ed008887edc36d3c485bbed5b7856e28d387e",
+      "group": "K4",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "weapon_hunter.webp",
+      "b64_file": "weapon_hunter.webp.b64",
+      "bytes": 98168,
+      "sha256": "0bdd94cc76265bf5ae06498fe255ee8ea826220bb0b0a8b6a328ce74661e3ebe",
+      "group": "K4",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "preview_K4.webp",
+      "b64_file": "preview_K4.webp.b64",
+      "bytes": 292328,
+      "sha256": "4072cf7bedef36766e1a151036eb2514618ec47e84e91116ef4304a807f07f6c",
+      "group": "K4",
+      "width": 1600,
+      "height": 3108,
+      "format": "WEBP",
+      "preview": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "batch": "art_batch16_L",
+  "branch": "art/skeleton-v1",
+  "path": "tools/art_batch16_l",
+  "count_assets": 2,
+  "decode": "base64 -d each .b64 to file name without .b64; verify sha256/bytes in manifest",
+  "files": [
+    {
+      "file": "fx_revive_wave.webp",
+      "b64_file": "fx_revive_wave.webp.b64",
+      "bytes": 262910,
+      "sha256": "98629a89515de8f123f3bfd6e9ac5bb3b533043555c2e0c93fc256adbd1ec478",
+      "group": "L",
+      "width": 1024,
+      "height": 1024,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "ui_revive.webp",
+      "b64_file": "ui_revive.webp.b64",
+      "bytes": 33800,
+      "sha256": "722e4bf7e45ae4080a149e2e7fa27e1dddbd69530bd1116a3223c90e0c5ecf77",
+      "group": "L",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "preview_L.webp",
+      "b64_file": "preview_L.webp.b64",
+      "bytes": 136704,
+      "sha256": "2057bb3a343e378f33700e075165b7b04acf0df2a78b6ecf19df2a9a008e3a06",
+      "group": "L",
+      "width": 1640,
+      "height": 1420,
+      "format": "WEBP",
+      "preview": true
+    }
+  ]
+}
