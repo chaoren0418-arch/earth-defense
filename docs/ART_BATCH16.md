@@ -20,8 +20,9 @@ REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太
 | J | 接進遊戲後要再畫的 | 2（燈籠盾重交、無面混沌王新增） | [10_fix2](screenshots/art_batch16/10_fix2.jpg) |
 | **K** | **第二段驗收後要再畫的** | 32（都是重交，不加總數） | [11_redo32](screenshots/art_batch16/11_redo32.jpg) |
 | L | 復活用的光環和圖示 | 2（新檔，不急） | [12_revive](screenshots/art_batch16/12_revive.jpg) |
+| **M** | **再畫的** | 5（重交，不加總數） | [14_fix3](screenshots/art_batch16/14_fix3.jpg) |
 
-**現在只剩 4 張，都不急：K4 的 2 張（稀有蛋孵化、尋寶鷹弓）和 L 組的 2 張。** K 組其他 30 張已經通過。（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
+**現在只剩 M 組的 5 張，不急：長弓手、宮廷劍士、見習兵、稀有蛋孵化、疾風獵弓。** 其他都通過了。（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
 
 **A（logo）和 H、F（怪物）最急：REN 要等這兩樣到了才把下一版上線。** 請先做完這三組、先交，不要等整批做完。A 做好就單獨交，怪物做好幾隻就可以先交幾隻。
 
@@ -952,6 +953,102 @@ a single plump phoenix tail feather icon, upright and tilted slightly to the rig
   - 縮到 **48px** 放在綠色 `#2FAE4A` 和深藍色 `#1E2A66` 上，還看得出是一根羽毛，不像火焰、不像葉子。
   - 和 `ui_plus`、`ui_hp`、金幣、寶石排在一起，描邊粗細和亮度像同一套。
 - 交到 `art/skeleton-v1` 分支的 `tools/art_batch16_l/`，附 `manifest.json` 和三種底色的預覽圖 `preview_L_dark.png`、`preview_L_light.png`、`preview_L_magenta.png`，在 Issue #10 留言。
+
+---
+
+## M. 再畫 5 張（檔名不變，不急）
+
+![](screenshots/art_batch16/14_fix3.jpg)
+
+K4 的 `weapon_hunter`、L 組的 `fx_revive_wave` 和 `ui_revive` 都通過了，不用再動。下面 5 張請再畫一次，遊戲先用舊圖。
+
+**這次共同的原因是「切掉」**：先切成小塊，主體就少了一邊。請記得：**生圖時主體四邊都要看得到背景色，再整張縮小放進畫布，任何一邊都不要裁切。** 交件前看主體最左、最右、最上、最下的那一排像素：如果是一條直線，就是被切到了。
+
+### M1. `skin_archer` 長弓手（512×512）
+
+| 現在的問題 | 位置 |
+|---|---|
+| 弓的上半段和握弓的手被直線切掉 | X 403，從 Y 80 到 Y 350 |
+| 左上多出一塊綠色碎塊，是別張圖的帽子 | X 107～122，Y 72～118 |
+
+**要畫成**
+
+| 項目 | 規定 |
+|---|---|
+| 人物 | 維持這次的造型：綠色連帽斗篷、米色毛邊、咖啡色頭髮、綠眼睛、背後箭筒、毛邊靴子，笑臉。頭身比不變 |
+| 範圍 | 整個人加弓都在 **X 40～472、Y 20～489** 裡，外面完全透明 |
+| 腳底 | 最低點 Y 489，兩腳的中間大約在 X 235 |
+| 大小 | 弓要放得下，所以人物比現在縮小約 10%，高約 440px |
+| 弓 | **一把完整的木長弓**，直立握在畫面右邊的手裡，高約 320px。上下兩個弓尖都看得到，一條弓弦從上弓尖直直接到下弓尖，不斷線 |
+| 手 | 五根手指完整握住弓的握把，手的右邊也要有描邊 |
+| 碎塊 | 左上的綠色碎塊拿掉。畫布裡只能有一個人，旁邊什麼都沒有 |
+
+去背背景用純洋紅 `#FF00FF`，因為人物是綠色的。描邊旁邊不要留紫紅色。
+
+英文提示詞：
+
+```
+a single cute chibi forest archer boy, full body, green hooded cloak with cream fur trim, brown hair, green eyes, confident smile, quiver of arrows on his back, fur-trimmed boots, holding one complete tall wooden longbow upright in his hand on the right side of the picture, both bow tips and the whole bowstring fully visible, whole hand visible, nothing cropped, wide empty margin on every side, hand-painted mobile game character, chunky rounded forms, thick dark outline, three-tone cel shading, isolated on a plain solid magenta background, no ground shadow
+```
+
+負面提示詞：`cropped, cut off, out of frame, bow cut at edge, second character, extra hat, fragments, two bows, broken string, text`
+
+### M2. `skin_musketeer` 宮廷劍士、`skin_cadet` 見習兵（512×512）
+
+造型都維持這次的樣子，只修被切掉的地方，一樣整張重畫，不要補貼。
+
+| 檔名 | 現在的問題 | 要畫成 |
+|---|---|---|
+| `skin_musketeer` | 帽簷右邊在 X 393 被直線切掉 | **帽簷右邊收成完整的圓弧**，自然往上翹，描邊連續。羽毛、斗篷、細劍也都在 X 40～472 裡 |
+| `skin_cadet` | 握劍的手在 X 146 被直線切掉，手指少一截 | **握劍的手完整**，手背和手指都有描邊，手腕到劍柄自然連接 |
+
+腳底最低點 Y 489，人物左右置中，四邊至少留 20px 透明。
+
+### M3. `egg_hatch_rare` 稀有蛋孵化（3072×512，6 格）
+
+這次第 1～4 格都直立、位置一致了，第 5、6 格也很好。**只剩蛋底還是平的。**
+
+原因是**來源那顆蛋本來就少了最下面一塊**，所以不管怎麼縮放、移動，底都是平的。這次請**重新生一顆完整的蛋**，不要再用現在這顆去改。
+
+最簡單的對照：**第 6 格的下半殼是對的**，和整顆蛋一樣寬，底是完整的圓弧。第 1～4 格蛋的下半部，外形要和第 6 格疊在一起完全重合。
+
+| 高度 Y | 第 6 格（對的，照這個） | 第 1～4 格現在 |
+|---|---|---|
+| 430 | 191px | 203px |
+| 440 | 161px | 179px |
+| 450 | 124px | 148px |
+| 455 | 96px | 128px |
+| 458 | 78px | 109px |
+| 460 | 58px | 99px |
+| 462 | 26px | 53px |
+
+- 誤差 10px 以內。從 Y 450 往下，**每往下一點就要明顯變窄**。
+- 深紫色描邊在蛋底和旁邊一樣粗，9～10px，不能變薄。
+- 花紋、星星、裂痕、第 5 和第 6 格都照現在的，不要變。
+
+**交件前自己檢查**：把第 1 格和第 6 格疊在一起，看下緣。第 1 格如果在兩邊多出三角形的角，就是底還是平的，請不要交。
+
+提示詞和 K4 一樣，生圖時蛋底下面至少留畫布 15% 的背景。
+
+### M4. `weapon_cannon` 疾風獵弓（512×512）
+
+**現在**：弓弦上端接在藍色綁繩上，**下端停在 (84, 342)，懸在空中**，沒有接到弓。
+
+**要畫成**：弓弦是一條直線，從上面的藍色綁繩 (381, 84) 直直拉到下面的藍色綁繩 (98, 424)，兩端都碰到綁繩。
+
+- 弓弦從箭尾羽毛的後面經過，箭尾末端剛好靠在弦上。
+- 粗細和現在一樣，約 5px，米白色加深色細邊。
+- 弓、綠色皮繩、箭、箭頭、位置和大小**都不變**。
+- 這張只有一條線要改，可以直接在原圖上把舊弦擦乾淨、重新畫一條，不用整張重生。舊弦要擦到完全透明，不能留殘線。
+
+### M 驗收
+- 5 張都放在淺色、深色、洋紅三種底上，放大 3 倍：沒有直線切邊、碎塊、殘線、紫紅色髒邊。
+- 三個造型：兩隻手、兩隻腳、帽子、武器都完整。
+- 交到 `tools/art_batch16_m/`，附 `manifest.json` 和三種底色的預覽圖。
+
+### 這次不採用的（不用重畫）
+
+`tools/art_batch17/` 的 5 個元素圖示 `elem_fire`、`elem_water`、`elem_thunder`、`elem_wind`、`elem_earth` 和 `icon_gold` 畫得很好，但遊戲裡最小只有 28px，縮小後不如原本的圓形徽章好認，所以遊戲繼續用原本的。
 
 ---
 
