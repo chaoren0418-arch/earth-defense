@@ -36,6 +36,19 @@ func _initialize() -> void:
 				r = Meta.apply_dungeon(p, String(st["id"]), int(st["percent"]), day, rng)
 			"hall":
 				r = Meta.apply_hall(p, String(st["tier"]), int(st["percent"]), Meta.week_of(day))
+			"revive_price":
+				r = {"list": [1, 5, 6, 10, 37, 50, 51, 100, 101, 150, 151, 200].map(func(s): return ["normal", "hard", "hell"].map(func(d): return [0, 1, 2, 3].map(func(k): return Meta.revive_price(s, d, k))))}
+			"revive_pay":
+				r = Meta.revive_pay(p, String(st["battle"]), int(st["stage"]), String(st["difficulty"]), int(st["n"]))
+			"revive_done":
+				Meta.revive_done(p, String(st["battle"]), int(st["k"]))
+			"revive_settle":
+				r = Meta.revive_settle(p, String(st["battle"]), int(st["used"]))
+			"revive_refund":
+				r = Meta.revive_refund(p)
+			"wallet":
+				p["gold"] = int(st["gold"])
+				p["gems"] = int(st["gems"])
 			"bonus":
 				r = {"bonus": Meta.battle_bonus(p), "pets": Meta.battle_pets(p), "subs": Meta.battle_subs(p)}
 			"offers":

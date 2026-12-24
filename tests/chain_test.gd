@@ -27,6 +27,94 @@ func _gaps(chain: Chain, ti: int) -> Array:
 	return gaps
 
 
+## 復活：三條鏈的關卡，走過一半的都退到一半，沒走到的不動；血量、隻數、已打掉的都不變；不會馬上又輸。
+func _revive() -> void:
+	var params := Balance.stage_params(100, "normal")
+	params["mechanics"] = ["surge"]
+	params["layout"] = "coil_triple"
+	var chain := Chain.new()
+	root.add_child(chain)
+	chain.start(params)
+	var ends := [0]
+	chain.reached_end.connect(func(): ends[0] += 1)
+	for i in 700:
+		await physics_frame
+	var front: ChainCell = chain.front_cell()
+	front.take_damage(front.hp * 20, "explosive")
+	await physics_frame
+	# 第 1 條快到終點、第 2 條走了八成、第 3 條才兩成
+	chain.tracks[0].head = chain.tracks[0].length - 5.0
+	chain.tracks[1].head = chain.tracks[1].length * 0.8
+	chain.tracks[2].head = chain.tracks[2].length * 0.2
+	for t in chain.tracks:
+		t.rushed = true
+	for i in 60:
+		if ends[0] > 0:
+			break
+		await physics_frame
+	check(ends[0] == 1 and not chain.is_running(), "走到終點停下來")
+	var killed := chain.killed
+	var left := chain.remaining()
+	var hp := 0
+	for c in chain.all_cells():
+		hp += c.hp
+	var third := chain.tracks[2].head
+	chain.revive(0.5, 1.1, 0.6)
+	check(chain.is_running() and chain.is_retreating(), "復活：鏈繼續動、正在往後退")
+	var mono := true
+	var last: float = chain.tracks[0].head
+	for i in 66:
+		await physics_frame
+		mono = mono and chain.tracks[0].head <= last + 0.01
+		last = chain.tracks[0].head
+	check(mono, "退回途中只往後、不往前")
+	var hp2 := 0
+	for c in chain.all_cells():
+		hp2 += c.hp
+	check(absf(chain.tracks[0].head / chain.tracks[0].length - 0.5) < 0.01 and absf(chain.tracks[1].head / chain.tracks[1].length - 0.5) < 0.01, "走過一半的鏈都退到一半（%.2f、%.2f）" % [chain.tracks[0].head / chain.tracks[0].length, chain.tracks[1].head / chain.tracks[1].length])
+	check(absf(chain.tracks[2].head - third) < 1.0, "還沒走到一半的鏈不動")
+	check(chain.killed == killed and chain.remaining() == left and hp2 == hp, "打掉的數量、剩下的隻數和血量不變")
+	check(absf(chain.tracks[0].cells[-1].vis_d - (chain.tracks[0].head - chain.tracks[0].cells[-1].offset)) < 1.0, "畫面位置跟著一起退")
+	# 退回途中打掉鏈頭，也不會把鏈往前推
+	chain.tracks[0].head = chain.tracks[0].length * 0.9
+	chain.revive(0.5, 1.0, 0.5)
+	for i in 20:
+		await physics_frame
+	var h0: float = chain.tracks[0].head
+	var hc: ChainCell = null
+	for c in chain.tracks[0].cells:
+		if hc == null or c.offset < hc.offset:
+			hc = c
+	hc.take_damage(hc.hp * 20, "explosive")
+	await physics_frame
+	check(chain.tracks[0].head < h0, "退回途中打掉鏈頭，鏈不會往前跳")
+	for i in 200:
+		await physics_frame
+	check(ends[0] == 1, "復活後 3 秒內不會又走到終點")
+	chain.queue_free()
+	# 走到終點的同一刻全部打光：復活後直接算過關，不會卡住
+	var p2 := Balance.stage_params(1, "normal")
+	p2["hps"] = [5, 5]
+	p2["kinds"] = ["normal", "normal"]
+	chain = Chain.new()
+	root.add_child(chain)
+	chain.start(p2)
+	var cleared := [0]
+	chain.cleared.connect(func(): cleared[0] += 1)
+	for i in 300:
+		await physics_frame
+	chain.tracks[0].head = chain.tracks[0].length + 1.0
+	await physics_frame
+	for i in 5:
+		for c in chain.all_cells():
+			c.take_damage(500, "explosive")
+		await physics_frame
+	check(chain.remaining() == 0 and cleared[0] == 0, "停住時打光不會自己結束")
+	chain.revive(0.5, 1.0, 0.5)
+	check(cleared[0] == 1, "復活時已經沒有怪：直接過關")
+	chain.queue_free()
+
+
 func _go() -> void:
 	var params := Balance.stage_params(20, "normal")
 	params["mechanics"] = []
@@ -85,5 +173,7 @@ func _go() -> void:
 	var pc := icon.get_child(0) as ChainCell
 	check(pc != null and pc.portrait, "怪物預覽畫整隻妖怪，不畫鏈身節點")
 	icon.queue_free()
+	chain.queue_free()
+	await _revive()
 	print("chain_test fails=", _fails)
 	quit(1 if _fails > 0 else 0)

@@ -8,7 +8,7 @@ extends SceneTree
 ##       --script res://tools/testing/visual_review.gd -- part=new out=/tmp/review [only=開頭,開頭]
 ##
 ## part：boot（啟動、登入、讀取）、new（新帳號）、mid（中期）、late（後期全滿）、broke（沒錢沒體力）、grow（養成動作連拍）、
-##       shop（購買、抽獎、領獎連拍）、battle（戰鬥動作）、weapons（50 把武器命中）、skills（主動技能）、pets（寵物技能）、
+##       revive（失敗復活）、shop（購買、抽獎、領獎連拍）、battle（戰鬥動作）、weapons（50 把武器命中）、skills（主動技能）、pets（寵物技能）、
 ##       kinds（怪物、關主、副本、巨獸）、cards（每種卡）、online（要先開 server/app.py 並設 EARTH_DEFENSE_SERVER）、popups（獲得彈窗）。
 
 var out := "/tmp/review"
@@ -65,6 +65,7 @@ func _run() -> void:
 		"pets": await _pets()
 		"kinds": await _kinds()
 		"cards": await _cards()
+		"revive": await _revive()
 		"online": await _online()
 	var f := FileAccess.open("%s/manifest_%s%s.json" % [out, part, "" if from_i == 0 else "_%d" % from_i], FileAccess.WRITE)
 	f.store_string(JSON.stringify(log_list, " "))
@@ -946,6 +947,11 @@ func open_battle(cfg: Dictionary) -> Node:
 	st.battle_speed = 1
 	st.skill_auto = false
 	paused = false
+	# 復活要有開戰編號才能付錢（和真的開戰一樣）
+	if acc.mode == "dev":
+		acc._battle_id = acc._new_battle_id()
+	acc.battle_key = flow.battle_key
+	acc.battle_mode = "challenge" if not flow.battle_challenge.is_empty() else ("raid" if not flow.battle_raid.is_empty() else flow.battle_mode)
 	change_scene_to_file("res://scenes/battle.tscn")
 	await fr(12)
 	return current_scene
@@ -984,6 +990,86 @@ func _clear() -> void:
 			await burst("battle_07_last_kill", "打倒最後一隻到結算", [1, 6, 14, 26, 60])
 			return
 	print("[miss] last_kill")
+
+
+func real_ms(ms: int) -> void:
+	var t := Time.get_ticks_msec() + ms
+	while Time.get_ticks_msec() < t:
+		await process_frame
+
+
+## 打到怪物走到終點、跳出復活畫面。power：主武器傷害倍率（0 = 不開火）。
+func _until_down(b, power := 0.0) -> void:
+	for g in b.gunners:
+		g.firing_enabled = power > 0.0
+	await run_sim(b, 60 * 300, func():
+		if b.picker.visible: b.picker.choose(0)
+		return b.hud.is_overlay_visible(), power > 0.0)
+	await real_ms(700)
+
+
+## 失敗復活：付費前、復活中、復活後、寶石確認、第二次復活、錢不夠、再次失敗、各種關卡的價格。
+func _revive() -> void:
+	if acc.mode != "dev":
+		await acc.login("測試員")
+	save_mid()
+	var b = await open_battle({"stage": 64, "tlv": 20, "wlv": 3, "subs": [{"id": "arc", "level": 2}]})
+	await _until_down(b, 1.0)
+	await burst("rv_01_prompt", "怪物走到終點：第 1 次復活（金幣）", [20, 75])
+	await tap(b.hud._btn_primary, "復活")
+	await burst("rv_02_retreat", "復活中：衝擊波、妖怪往後退", [2, 10, 24, 48, 80])
+	await run_sim(b, 60 * 3)
+	await shot("rv_03_after", "復活後 3 秒：接著打", "state", 2)
+	await _until_down(b)
+	await shot("rv_04_gems", "又走到終點：第 2 次復活（寶石）", "page", 70)
+	await tap(b.hud._btn_primary, "復活（寶石）")
+	await shot("rv_05_confirm", "花寶石要再確認一次")
+	await tap(b.hud._btn_primary, "先不要")
+	await tap(b.hud._btn_primary, "復活（寶石）")
+	await tap(b.hud._btn_secondary, "確定復活")
+	await burst("rv_06_second", "第 2 次復活", [10, 60])
+	await _until_down(b)
+	await shot("rv_07_lose", "第 3 次走到終點：次數用完直接結算", "page", 60)
+	# 錢不夠
+	pd.profile["gold"] = 120
+	b = await open_battle({"stage": 64, "tlv": 1})
+	await _until_down(b)
+	await shot("rv_08_poor", "金幣不夠：只能看結果", "page", 70)
+	await tap(b.hud._btn_secondary, "看結果")
+	await shot("rv_09_poor_result", "看結果 → 結算", "page", 60)
+	pd.profile["gold"] = 128500
+	pd.profile["gems"] = 5
+	b = await open_battle({"stage": 64, "tlv": 1})
+	await _until_down(b)
+	await tap(b.hud._btn_primary, "復活")
+	await _until_down(b)
+	await shot("rv_10_poor_gems", "寶石不夠", "page", 70)
+	b._show_revive("offline")
+	pd.profile["gems"] = 5000
+	b._show_revive("offline")
+	await shot("rv_11_offline", "扣款時連不上：可以再按一次", "page", 20)
+	b.hud.show_revive_busy()
+	await shot("rv_12_busy", "扣款中", "state", 20)
+	# 免費、大數字、關主、多條鏈、副本、每日挑戰
+	pd.profile["gold"] = 45000000
+	for c in [["free", {"stage": 3, "tlv": 1}, "第 3 關：免費"], ["late", {"stage": 199, "tlv": 1, "difficulty": "hell"}, "地獄第 199 關：大數字"], ["boss", {"stage": 100, "tlv": 1, "difficulty": "hard"}, "困難第 100 關：關主、多條鏈"],
+			["dungeon", {"stage": 63, "tlv": 1, "mode": "dungeon", "key": "gold"}, "金幣副本"], ["daily", {"stage": 64, "tlv": 1, "challenge": pd.challenge_today()}, "每日挑戰"]]:
+		if not want("rv_20_" + String(c[0])):
+			continue
+		b = await open_battle(c[1])
+		await _until_down(b)
+		await shot("rv_20_" + String(c[0]), String(c[2]), "page", 70)
+		await tap(b.hud._btn_primary, "復活")
+		await shot("rv_21_" + String(c[0]), String(c[2]) + "：退回後", "state", 80)
+	# 挑戰大廳：不能復活，直接結算
+	b = await open_battle({"stage": 63, "tlv": 1, "mode": "hall", "key": "t1"})
+	await _until_down(b)
+	await shot("rv_30_hall", "挑戰大廳不復活：直接結算", "page", 60)
+	# 退費通知
+	acc.revive_refund = {"gold": 250, "gems": 15}
+	flow.goto_lobby()
+	await fr(200)
+	await shot("rv_40_refund", "上一場沒打完：大廳通知退費", "page", 60)
 
 
 func _battle() -> void:
@@ -1053,7 +1139,9 @@ func _battle() -> void:
 	b = await open_battle({"stage": 64, "tlv": 1})
 	for g in b.gunners:
 		g.firing_enabled = false
-	await run_sim(b, 60 * 200, func(): return b.is_game_over(), false)
+	await run_sim(b, 60 * 200, func(): return b.hud.is_reviving(), false)
+	await real_ms(700)
+	b.hud.give_up_requested.emit()
 	await burst("battle_13_defeat", "失敗：怪物碰到主角 → 結算", [1, 10, 40, 80])
 	await tap(find_btn(T("battle.tip_pets")), "失敗結算：帶寵物")
 	await fr(150)

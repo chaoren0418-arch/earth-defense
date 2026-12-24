@@ -1,5 +1,18 @@
 {
   "version": 2,
+  "revive": {
+    "_note": "戰鬥失敗後復活：第 1 次花金幣、第 2 次花寶石，一場最多 2 次。金幣 = 那一關的基本首通金幣（不含關主關 2 倍）× gold_x × 難度的 gold_x。寶石照關卡分級 × 難度。規則在 server/meta.py 和 scripts/core/meta.gd，評估在 docs/PHASE_REVIEW_REVIVE.md。",
+    "currency": ["gold", "gems"],
+    "modes": ["stage", "challenge", "dungeon"],
+    "free_until_stage": 5,
+    "gold_x": 0.5,
+    "gold_min": 10,
+    "gems": [[1, 10], [51, 15], [101, 20], [151, 25]],
+    "gems_difficulty_x": {"normal": 1.0, "hard": 1.5, "hell": 2.0},
+    "retreat_to": 0.5,
+    "retreat_seconds": 1.1,
+    "hold_seconds": 0.6
+  },
   "stage": {
     "max_stage": 200,
     "hp_base": 111.0,

@@ -8,6 +8,9 @@ signal next_requested
 signal retry_requested
 signal pause_requested
 signal resume_requested
+## 復活畫面：付錢復活、放棄看結果。
+signal revive_requested
+signal give_up_requested
 ## 0.12：加速按鈕（1 → 2 → 3 倍），參數是新的倍數。
 signal speed_changed(speed: int)
 
@@ -449,6 +452,84 @@ func show_mode_result(kind: String, key: String, result: Dictionary) -> void:
 		InfoKit.slots(_result_box, list, Rect2(40, top + 130.0, 820, 240), 40.0, "center", 50)
 
 
+# --- 復活-----------------------------------------------------------
+
+## 剛跳出來的這段時間按鈕按了沒用：玩家正在拖主角、點技能，手指常常剛好在按鈕上。
+const REVIVE_LOCK_MS := 600
+var _revive_info: Dictionary = {}
+var _locked_until := 0
+
+
+## info：cost {wallet, price}、left 剩幾次、percent 進度、monster 圖、back_to、error 上一次按失敗的原因。
+func show_revive(info: Dictionary) -> void:
+	if not is_reviving():
+		_locked_until = Time.get_ticks_msec() + REVIVE_LOCK_MS
+	_revive_info = info
+	var wallet := String(info["cost"]["wallet"])
+	var price := int(info["cost"]["price"])
+	var icon := "icon_gem" if wallet == "gems" else "icon_gold"
+	var have := PlayerData.gems() if wallet == "gems" else PlayerData.gold()
+	var enough := have >= price
+	var err := String(info.get("error", ""))
+	_show_overlay(I18n.t("battle.defeat"), "", I18n.t("revive.do"), "revive" if enough else "", I18n.t("revive.give_up") if enough else I18n.t("revive.see_result"), "give_up")
+	_overlay_title.modulate = Color(1.0, 0.66, 0.6)
+	_result_fx.mode = "lose"
+	InfoKit.bar(_result_box, Rect2(90, 178, 720, 64), int(info["percent"]) / 100.0, UiKit.COLOR_CONFIRM, I18n.t("battle.progress", {"pct": int(info["percent"])}), 44)
+	var path := RevivePath.new()
+	path.monster = String(info["monster"])
+	path.skin = GameFlow.battle_skin
+	path.back_to = float(info["back_to"])
+	path.position = Vector2(90, 268)
+	path.size = Vector2(720, 216)
+	_result_box.add_child(path)
+	# 上一次按失敗：這一行改成寫原因
+	var bad := err != "" and enough
+	InfoKit.big(_result_box, I18n.t("revive.offline" if err == "offline" else "error." + err) if bad else I18n.t("revive.back_half"), Rect2(40, 488, 820, 64), 46, InfoKit.RED if bad else UiKit.COLOR_YELLOW)
+	# 手上有多少、還能復活幾次
+	var color := UiKit.COLOR_GEM if wallet == "gems" else UiKit.COLOR_GOLD
+	InfoKit.chips(_result_box, [[icon, Art.format_number(have), color if enough else InfoKit.RED], ["", InfoKit.uses_left(int(info["left"]))]], Rect2(40, 566, 820, 60), 44, "center", 60.0)
+	var price_text := Art.format_price(price) if price > 0 else I18n.t("revive.free")
+	if not enough:
+		# 錢不夠：價格照樣給看，按鈕變灰，下面那顆變成主要的
+		UiKit.set_button_style(_btn_primary, "secondary")
+		_btn_primary.disabled = true
+		InfoKit.face(_btn_primary, [["", I18n.t("error.not_enough_" + wallet), InfoKit.RED], [icon, price_text, InfoKit.RED]], I18n.t("error.not_enough_" + wallet), 46, 64.0)
+		UiKit.set_button_style(_btn_secondary, "primary")
+	else:
+		UiKit.set_button_style(_btn_primary, "confirm")
+		InfoKit.face(_btn_primary, [["", I18n.t("revive.do")], [icon if price > 0 else "", price_text]], I18n.t("revive.do") + " " + price_text, 60, 80.0)
+
+
+## 花寶石要再按一次確認；兩顆按鈕上下對調，連點同一個位置只會退回去，不會扣寶石。
+func _confirm_gems() -> void:
+	var price := int(_revive_info["cost"]["price"])
+	_show_overlay(I18n.t("revive.confirm_title"), "", I18n.t("revive.cancel"), "revive_back", I18n.t("revive.confirm"), "revive_pay")
+	UiKit.set_button_style(_btn_primary, "secondary")
+	UiKit.set_button_style(_btn_secondary, "confirm")
+	InfoKit.slots(_result_box, [["icon_gem", "-" + str(price), "purple"]], Rect2(40, 220, 820, 240), 40.0, "center", 56)
+	InfoKit.chips(_result_box, [["icon_gem", Art.format_number(PlayerData.gems()), UiKit.COLOR_GEM], ["to", ""], ["icon_gem", Art.format_number(PlayerData.gems() - price), UiKit.COLOR_GEM]], Rect2(40, 510, 820, 70), 50, "center", 26.0)
+
+
+## 正在扣款：畫面不變，按鈕不能再按。
+func show_revive_busy() -> void:
+	_primary_action = ""
+	_secondary_action = ""
+	UiKit.set_button_style(_btn_primary, "secondary")
+	InfoKit.plain(_btn_primary, I18n.t("revive.paying"))
+	_btn_primary.disabled = true
+	_btn_secondary.visible = false
+
+
+func is_reviving() -> bool:
+	return _overlay.visible and ["revive", "revive_back", "give_up"].has(_secondary_action if _primary_action == "" else _primary_action)
+
+
+## 返回鍵：在確認那一步就退回上一步。
+func revive_back() -> void:
+	if _primary_action == "revive_back":
+		_emit_action("revive_back")
+
+
 func hide_overlay() -> void:
 	_overlay.visible = false
 
@@ -477,6 +558,12 @@ func _show_overlay(title: String, lines: String, primary_text: String, primary_a
 	_overlay_lines.text = lines
 	_primary_action = primary_action
 	_secondary_action = secondary_action
+	# 復活畫面會換按鈕的顏色和內容，其他畫面都用回原本的
+	for b in [_btn_primary, _btn_secondary]:
+		(b as Button).disabled = false
+		InfoKit.plain(b, "")
+	UiKit.set_button_style(_btn_primary, "confirm")
+	UiKit.set_button_style(_btn_secondary, "secondary")
 	UiKit.set_text(_btn_primary, primary_text)
 	_btn_primary.visible = primary_text != ""
 	UiKit.set_text(_btn_secondary, secondary_text)
@@ -511,3 +598,18 @@ func _emit_action(action: String) -> void:
 			next_requested.emit()
 		"retry":
 			retry_requested.emit()
+		"revive":
+			if Time.get_ticks_msec() < _locked_until:
+				return
+			if String(_revive_info["cost"]["wallet"]) == "gems" and int(_revive_info["cost"]["price"]) > 0:
+				_confirm_gems()
+			else:
+				revive_requested.emit()
+		"revive_pay":
+			revive_requested.emit()
+		"revive_back":
+			show_revive(_revive_info)
+		"give_up":
+			if Time.get_ticks_msec() < _locked_until:
+				return
+			give_up_requested.emit()

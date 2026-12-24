@@ -14,6 +14,7 @@ extends SceneTree
 ##   difficulties  normal／hard／hell，可多個；困難、地獄的砲台等級會再加上建議戰力差
 ##   bot      chase = 追著最前面的怪打；still = 站在中間不動
 ##   max_sec  單場最長模擬秒數（預設 400）
+##   revives  復活次數上限（預設 0 = 輸了就結束）；revive_to 退回到路線的幾成（預設用 balance.json revive.retreat_to）
 ##   subs     0.12 副武器（逗號分隔，傷害照 balance.json weapon_slots.sub_damage_x）
 ##   meta     1 = 套用「照進度正常養成的玩家」的角色能力、裝備、皮膚、寵物（expected_profile）；0 = 全部不算
 ## 結果行以 "SIM " 開頭，方便 tools/run_balance.py 收集。
@@ -109,6 +110,9 @@ func _next_job() -> void:
 		flow.battle_bonus = {}
 		flow.battle_pets = []
 	_battle = (load("res://scenes/battle.tscn") as PackedScene).instantiate()
+	_battle.sim_revives = int(_cfg.get("revives", "0"))
+	if _cfg.has("revive_to"):
+		_battle.sim_retreat_to = float(_cfg["revive_to"])
 	_battle.auto_pick = func(options: Array) -> int: return TestBot.pick(options, _battle.skill_levels)
 	root.add_child(_battle)
 	_frames = 0
@@ -137,6 +141,7 @@ func _report() -> void:
 		"offset": _job["offset"], "level": _job["level"], "seed": _job["seed"], "bot": _cfg["bot"],
 		"layout": _battle.params["layout"], "mechanics": _battle.params["mechanics"], "boss": _battle.params["boss"],
 		"cleared": _battle.is_cleared(), "time": snappedf(_battle.elapsed, 0.1),
+		"revives": _battle.revives_used, "breaches": _battle.breaches,
 		"cards": _battle.cards_drawn, "remaining": _battle.chain.remaining(),
 		"total": _battle.chain.total_cells, "max_danger": snappedf(_max_danger, 0.001),
 		"skills": _battle.skill_levels,

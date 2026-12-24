@@ -17,6 +17,7 @@ extends RefCounted
 ##   dungeons     {"day": 日期, "used": {副本: 今天用了幾次}}
 ##   hall         {"week": 第幾週, "best": {難度: 最佳進度 %}, "claimed": {難度: [已領的進度 %]}}
 ##   stage_best   {關卡: 普通難度最佳進度 %}；stage_claims {關卡: [已領的進度 %]}
+##   revive       {"battle", "paid": [{"w", "p", "done"}], "back"} 這場的復活費，打完就結清
 ##   shop2        {"day", "refreshes", "refills", "pulls", "week", "limited": [本週已買的禮包]}
 
 const RARITY_ORDER := ["green", "blue", "red", "purple", "gold"]
@@ -901,6 +902,116 @@ static func after_battle(profile: Dictionary, stage: int, difficulty: String, cl
 		if refund > 0:
 			energy_add(profile, now, refund)
 			out["energy_refund"] = refund
+	return out
+
+
+# --- 復活（說明見 server/meta.py）-----------------------------------
+
+## 第 n 次復活（1 起算）的價格 {"wallet", "price"}；超過次數上限回傳空字典。difficulty 是 normal／hard／hell。
+static func revive_price(stage: int, difficulty: String, n: int) -> Dictionary:
+	var c: Dictionary = cfg("revive")
+	if n < 1 or n > (c["currency"] as Array).size():
+		return {}
+	var wallet := String(c["currency"][n - 1])
+	if n == 1 and difficulty == "normal" and stage <= int(c["free_until_stage"]):
+		return {"wallet": wallet, "price": 0}
+	if wallet == "gems":
+		var base := 0
+		for row in c["gems"]:
+			if stage >= int(row[0]):
+				base = int(row[1])
+		return {"wallet": wallet, "price": (rnd(base * float(c["gems_difficulty_x"][difficulty]) * 10.0) + 49) / 50 * 5}
+	var e: Dictionary = cfg("economy")
+	var gold := float(e["first_clear_gold_base"]) * pow(float(e["gold_growth"]), stage - 1)
+	var p := maxi(int(c["gold_min"]), rnd(gold * float(c["gold_x"]) * float(Balance.difficulty_info(difficulty)["gold_x"])))
+	var k := 1
+	while p / k >= 100:
+		k *= 10
+	return {"wallet": wallet, "price": (p + k / 2) / k * k}
+
+
+static func revive_max() -> int:
+	return (cfg("revive")["currency"] as Array).size()
+
+
+static func _revive_state(profile: Dictionary, battle: String) -> Dictionary:
+	var r = profile.get("revive")
+	return r if typeof(r) == TYPE_DICTIONARY and String(r.get("battle", "")) == battle else {}
+
+
+## 付第 n 次復活的錢。同一場同一次重送（連點、網路重試）不會再扣。
+static func revive_pay(profile: Dictionary, battle: String, stage: int, difficulty: String, n: int) -> Dictionary:
+	var r := _revive_state(profile, battle)
+	if r.is_empty():
+		revive_refund(profile)
+		r = {"battle": battle, "paid": [], "back": false}
+	if bool(r.get("back", false)):
+		return {"error": "bad_revive"}
+	var paid: Array = r["paid"]
+	if n >= 1 and n <= paid.size():
+		return {"error": "", "wallet": String(paid[n - 1]["w"]), "price": int(paid[n - 1]["p"])}
+	var cost := revive_price(stage, difficulty, n)
+	if cost.is_empty() or n != paid.size() + 1:
+		return {"error": "revive_limit"}
+	var w := String(cost["wallet"])
+	if int(profile.get(w, 0)) < int(cost["price"]):
+		return {"error": "not_enough_" + w}
+	profile[w] = int(profile.get(w, 0)) - int(cost["price"])
+	paid.append({"w": w, "p": int(cost["price"]), "done": false})
+	profile["revive"] = r
+	return {"error": "", "wallet": w, "price": int(cost["price"])}
+
+
+## 前 k 次復活已經用掉（又走到終點、或自己放棄離開），之後不退。
+static func revive_done(profile: Dictionary, battle: String, k: int) -> void:
+	var r := _revive_state(profile, battle)
+	if r.is_empty() or bool(r.get("back", false)):
+		return
+	var paid: Array = r["paid"]
+	for i in mini(k, paid.size()):
+		paid[i]["done"] = true
+
+
+## 這場回報結果：真的復活了 used 次。付了卻沒復活成的退還；登入時退過、這場卻打完了的補扣（最多扣到 0）。
+static func revive_settle(profile: Dictionary, battle: String, used: int) -> Dictionary:
+	var out := {"gold": 0, "gems": 0}
+	var r := _revive_state(profile, battle)
+	if r.is_empty():
+		return out
+	var paid: Array = r["paid"]
+	used = clampi(used, 0, paid.size())
+	for i in paid.size():
+		var e: Dictionary = paid[i]
+		if bool(e.get("done", false)):
+			continue
+		var w := String(e["w"])
+		var p := int(e["p"])
+		if bool(r.get("back", false)):
+			if i < used:
+				profile[w] = maxi(0, int(profile.get(w, 0)) - p)
+		elif i >= used:
+			profile[w] = int(profile.get(w, 0)) + p
+			out[w] += p
+	if typeof(profile.get("stats")) != TYPE_DICTIONARY:
+		profile["stats"] = {}
+	if used > 0:
+		profile["stats"]["revives"] = int(profile["stats"].get("revives", 0)) + used
+	profile.erase("revive")
+	return out
+
+
+## 沒有打完的那一場：退還還沒用掉的復活費。登入時呼叫，退過就不會再退。
+static func revive_refund(profile: Dictionary) -> Dictionary:
+	var out := {"gold": 0, "gems": 0}
+	var r = profile.get("revive")
+	if typeof(r) != TYPE_DICTIONARY or bool(r.get("back", false)):
+		return out
+	for e in r.get("paid", []):
+		if not bool(e.get("done", false)):
+			out[String(e["w"])] += int(e["p"])
+	for w in ["gold", "gems"]:
+		profile[w] = int(profile.get(w, 0)) + int(out[w])
+	r["back"] = true
 	return out
 
 

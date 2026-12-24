@@ -150,7 +150,7 @@ func _run() -> void:
 	battle = current_scene
 	battle.player.firing_enabled = false
 	gold_now = pd.gold()
-	await _play(battle, false)
+	await _revive_flow(acc, pd, battle, expect_mode)
 	_check(battle.is_game_over(), "不開火會輸")
 	_check(battle.hud.primary_action() == "retry", "失敗畫面有「再試一次」")
 	_check(pd.gold() - gold_now == int(Balance.stage_rewards(1, "normal", false, false, "cannon")["gold"]), "失敗安慰獎正確")
@@ -166,8 +166,7 @@ func _run() -> void:
 	battle = current_scene
 	_check(battle != old_battle and battle.name == "Battle", "「再試一次」重新開戰")
 	_check(acc.battle_mode == "stage" and (acc.mode == "dev" or acc._battle_id != ""), "再試一次有開戰憑證")
-	battle.hud.lobby_requested.emit()
-	await _wait_scene("Lobby")
+	await _revive_refund_flow(acc, pd, flow, battle)
 
 	# 6b. 連線模式：社交、團隊討伐、Google 綁定（伺服器要用 --test-hooks 啟動）、信箱、排行榜
 	if expect_mode == "online":
@@ -241,6 +240,94 @@ func _play(battle, expect_win := true) -> void:
 	var deadline := Time.get_ticks_msec() + 15000
 	while battle.hud.primary_action() == "" and Time.get_ticks_msec() < deadline:
 		await process_frame
+
+
+## 復活：第 1 次（第 1 關免費）、寶石不夠、第 2 次花寶石要確認、第 3 次直接結算。
+func _revive_flow(acc, pd, battle, expect_mode: String) -> void:
+	await _until_prompt(battle)
+	_check(battle.hud.is_reviving() and paused and not battle.is_game_over(), "怪物走到終點：先問要不要復活，還沒結算")
+	battle.hud.press_primary()
+	_check(battle.revives_used == 0 and battle.hud.is_reviving(), "剛跳出來的 0.6 秒按了沒用")
+	await _real_ms(700)
+	flow_back()
+	_check(battle.hud.is_reviving() and not battle.is_game_over(), "返回鍵不會誤當成放棄")
+	battle.handle_app_paused()
+	_check(battle.hud.is_reviving(), "切到背景再回來，還在復活畫面")
+	var killed: int = battle.chain.killed
+	battle.hud.press_primary()
+	battle.hud.press_primary()
+	battle.hud.press_primary()
+	await _until(func() -> bool: return battle.revives_used > 0)
+	_check(battle.revives_used == 1 and not paused and not battle.hud.is_overlay_visible(), "按復活（連按 3 下）只復活一次，繼續打")
+	for i in 100:
+		await physics_frame
+	_check(battle.chain.danger_ratio() < 0.52 and battle.chain.killed >= killed, "妖怪退回一半（%.2f）" % battle.chain.danger_ratio())
+	# 第 2 次：沒有寶石
+	await _until_prompt(battle)
+	_check(battle.hud.primary_action() == "" and pd.gems() == 0, "寶石不夠：復活不能按")
+	_check(await acc.pay_revive(1, "normal", 2, 10) == "not_enough_gems", "寶石不夠：扣款會被擋")
+	if expect_mode == "online":
+		var hook: Dictionary = await acc.api.post_json("/api/v1/test/progress", {"normal": 1, "gems": 25})
+		pd.replace(hook["data"].get("profile", {}))
+	else:
+		pd.profile["gems"] = 25
+	battle._show_revive("")
+	await _real_ms(700)
+	battle.hud.press_primary()
+	_check(battle.hud.primary_action() == "revive_back" and pd.gems() == 25, "花寶石要再確認一次，還沒扣")
+	battle.hud.press_primary()
+	_check(battle.hud.primary_action() == "revive" and pd.gems() == 25, "連點同一個位置只會退回去")
+	battle.hud.press_primary()
+	flow_back()
+	_check(battle.hud.primary_action() == "revive", "返回鍵：從確認退回上一步")
+	battle.hud.press_primary()
+	battle.hud.revive_requested.emit()
+	battle.hud.revive_requested.emit()
+	await _until(func() -> bool: return battle.revives_used > 1)
+	_check(battle.revives_used == 2 and pd.gems() == 15, "第 2 次復活扣 10 寶石，連按只扣一次（剩 %d）" % pd.gems())
+	# 第 3 次：次數用完，直接結算
+	await _play(battle, false)
+	_check(not pd.profile.has("revive") and int(pd.profile["stats"].get("revives", 0)) == 2, "結算後復活費結清、記錄復活 2 次")
+
+
+## 付了復活費卻沒打完（重新整理網頁＝重新登入）：退還，回大廳有通知。
+func _revive_refund_flow(acc, pd, flow, battle) -> void:
+	_check(await acc.pay_revive(1, "normal", 1, 0) == "" and await acc.pay_revive(1, "normal", 2, 10) == "" and pd.gems() == 5, "付第 2 次復活費")
+	await acc.login("測試指揮官")
+	_check(pd.gems() == 15 and int(acc.revive_refund.get("gems", 0)) == 10, "沒打完重新登入：寶石退還")
+	flow.goto_lobby()
+	await _wait_scene("Lobby")
+	await _wait_frames(3)
+	var pop: Node = null
+	for c in root.find_children("*", "", true, false):
+		if c is RewardPopup:
+			pop = c
+	_check(pop != null and acc.revive_refund.is_empty(), "大廳跳出退費通知")
+	if pop:
+		pop.get_parent().queue_free()
+
+
+func flow_back() -> void:
+	root.get_node("GameFlow").back()
+
+
+func _until(cond: Callable, ms := 15000) -> void:
+	var deadline := Time.get_ticks_msec() + ms
+	while not cond.call() and Time.get_ticks_msec() < deadline:
+		await process_frame
+
+
+func _real_ms(ms: int) -> void:
+	var t := Time.get_ticks_msec() + ms
+	while Time.get_ticks_msec() < t:
+		await process_frame
+
+
+func _until_prompt(battle) -> void:
+	var frames := 0
+	while frames < 60 * 300 and not battle.hud.is_overlay_visible():
+		await physics_frame
+		frames += 1
 
 
 ## 另一個玩家（隊友）直接打伺服器 API。

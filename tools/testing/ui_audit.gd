@@ -223,6 +223,19 @@ func check(cond: bool, action: String, detail := "", shot := "") -> bool:
 	return cond
 
 
+func _real_ms(ms: int) -> void:
+	var t := Time.get_ticks_msec() + ms
+	while Time.get_ticks_msec() < t:
+		await process_frame
+
+
+## 等結算畫面出來（線上要等伺服器回應，用真實時間計時）。
+func _until_result(battle) -> void:
+	var end := Time.get_ticks_msec() + 15000
+	while (battle.hud.is_reviving() or battle.hud.primary_action() == "") and Time.get_ticks_msec() < end:
+		await process_frame
+
+
 func screen(name: String, action: String, detail := "") -> void:
 	var f: String = await _shot(name)
 	_log(action, true, detail, f)
@@ -483,7 +496,20 @@ func _new_player() -> void:
 	b3.player.firing_enabled = false
 	var g1: int = pd.gold()
 	await play(b3, false)
-	check(b3.is_game_over(), "不開火，怪物走到底 → 失敗")
+	# 復活：前 5 關第 1 次免費；第 2 次要寶石，新手沒有寶石就只能看結果
+	check(b3.hud.is_reviving() and not b3.is_game_over(), "不開火，怪物走到底 → 問要不要復活")
+	await _real_ms(700)
+	await screen("revive", "復活畫面")
+	await tap(T("revive.do"), "點「復活」（免費）", true)
+	check(b3.revives_used == 1 and not b3.hud.is_overlay_visible(), "復活後接著打")
+	await play(b3, false)
+	await _real_ms(700)
+	if b3.hud.primary_action() == "revive":
+		await tap(T("revive.give_up"), "點「放棄」")
+	else:
+		await tap(T("revive.see_result"), "寶石不夠：點「看結果」")
+	await _until_result(b3)
+	check(b3.is_game_over(), "不再復活 → 失敗")
 	await screen("defeat", "失敗結算", overlay_text(b3).replace("\n", "／"))
 	var expf := Balance.stage_rewards(st0, "normal", false, false, "cannon")
 	check(pd.gold() - g1 == int(expf["gold"]), "失敗安慰獎和公式一致", "金幣 +%d（公式 %d）" % [pd.gold() - g1, int(expf["gold"])])
@@ -532,6 +558,10 @@ func _rewards_matrix() -> void:
 		if not win:
 			battle.player.firing_enabled = false
 		await play(battle, win)
+		if not win:
+			await _real_ms(700)
+			await tap(T("revive.give_up"), "不復活：點「放棄」")
+			await _until_result(battle)
 		var exp := Balance.stage_rewards(stage, diff, win, first, "cannon")
 		var got_gold: int = pd.gold() - int(before["gold"])
 		var got_gems: int = pd.gems() - int(before["gems"])

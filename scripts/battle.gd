@@ -10,7 +10,8 @@ extends Node2D
 
 signal finished(cleared: bool)
 
-enum State { PLAYING, CLEARED, GAME_OVER }
+## DOWN：怪物走到終點，停下來問玩家要不要復活。
+enum State { PLAYING, CLEARED, GAME_OVER, DOWN }
 
 ## 目前正在進行的戰鬥（給特效呼叫畫面震動用）。
 static var current: Battle = null
@@ -49,6 +50,12 @@ var commander_skill: CommanderSkill
 ## 0.13：主動技能打出的傷害（平衡模擬用）。
 var skill_damage_total := 0
 var _elem_fx_budget := 6.0
+## 復活：這場用了幾次、走到終點幾次。
+var revives_used := 0
+var breaches := 0
+## 平衡模擬用：輸了自動復活幾次（不花錢）、退回到路線的幾成。
+var sim_revives := 0
+var sim_retreat_to := -1.0
 
 var numbers: DamageNumbers
 var _camera: Camera2D
@@ -135,7 +142,9 @@ func _ready() -> void:
 	chain.cleared.connect(_on_cleared)
 	chain.mechanic_triggered.connect(_on_mechanic)
 	picker.card_chosen.connect(_on_card_chosen)
-	hud.lobby_requested.connect(GameFlow.goto_lobby)
+	hud.lobby_requested.connect(_on_lobby)
+	hud.revive_requested.connect(_on_revive_requested)
+	hud.give_up_requested.connect(_on_give_up)
 	hud.next_requested.connect(_on_next)
 	hud.retry_requested.connect(_on_retry)
 	hud.pause_requested.connect(_on_pause)
@@ -361,6 +370,10 @@ func _on_pause() -> void:
 func handle_back() -> void:
 	if picker.visible:
 		return
+	if state == State.DOWN:
+		# 復活畫面：確認花寶石那一步可以退回去；其他時候不理會，免得誤按就輸掉
+		hud.revive_back()
+		return
 	if state == State.PLAYING and not _user_paused:
 		_on_pause()
 	elif _user_paused:
@@ -475,7 +488,7 @@ func _on_chest_opened(_cell: ChainCell) -> void:
 
 func _open_next_pick() -> void:
 	# 開寶箱的同一刻離開戰鬥：下一格才跑到這裡，畫面已經不在了
-	if not is_inside_tree() or state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
+	if not is_inside_tree() or state == State.GAME_OVER or state == State.DOWN or picker.visible or _pending_picks <= 0:
 		return
 	var options := SkillDB.offer(skill_levels, 3, weapon_ids(), stage, bool(params["boss"]))
 	if options.is_empty():
@@ -542,12 +555,120 @@ func _show_clear_if_ready() -> void:
 func _on_reached_end() -> void:
 	if state != State.PLAYING:
 		return
+	breaches += 1
+	shake(14.0)
+	Settings.vibrate(350)
+	if GameFlow.simulation:
+		if revives_used < sim_revives:
+			state = State.DOWN
+			_revive.call_deferred()
+		else:
+			_lose()
+		return
+	if _can_revive():
+		_ask_revive()
+	else:
+		_lose()
+
+
+## 這場還能不能復活：模式允許、有連線（或開發模式）、次數沒用完。
+func _can_revive() -> bool:
+	return raid.is_empty() and revives_used < Meta.revive_max() and AccountService.can_revive()
+
+
+## 復活的價格看關卡和難度；副本、每日挑戰用它們對應的關卡、普通難度（和伺服器一樣）。
+func _revive_difficulty() -> String:
+	return difficulty if GameFlow.battle_mode == "stage" and challenge.is_empty() else "normal"
+
+
+## 怪物走到終點：先停下來問要不要復活。沒有倒數，接電話回來還在這個畫面。
+func _ask_revive() -> void:
+	state = State.DOWN
+	get_tree().paused = true
+	Engine.time_scale = 1.0
+	Sfx.play("revive_offer")
+	hud.show_tip("")
+	# 又走到終點了：上一次復活算用掉，之後關掉遊戲也不會退費
+	AccountService.use_revives(revives_used)
+	_show_revive("")
+
+
+func _show_revive(error: String) -> void:
+	var total := maxi(1, chain.total_cells)
+	hud.show_revive({
+		"cost": Meta.revive_price(stage, _revive_difficulty(), revives_used + 1),
+		"left": Meta.revive_max() - revives_used,
+		"percent": clampi(floori(100.0 * float(total - chain.remaining()) / float(total)), 0, 99),
+		# 和場上的鏈頭同一隻：副本是副本關主，每日挑戰沒有主題
+		"monster": chain.boss_art if chain.boss_art != "" else "m:%d:%s" % [chain.theme_stage, "boss" if bool(params["boss"]) else "normal"],
+		"back_to": float(Balance.config()["revive"]["retreat_to"]),
+		"error": error,
+	})
+
+
+var _paying := false
+
+
+func _on_revive_requested() -> void:
+	if state != State.DOWN or _paying:
+		return
+	_paying = true
+	hud.show_revive_busy()
+	var cost := Meta.revive_price(stage, _revive_difficulty(), revives_used + 1)
+	var err: String = await AccountService.pay_revive(stage, _revive_difficulty(), revives_used + 1, int(cost["price"]))
+	if not is_inside_tree():
+		return
+	_paying = false
+	if err != "":
+		_show_revive(err)
+		return
+	hud.hide_overlay()
+	_set_speed(Settings.battle_speed)
+	_revive()
+	_revive_fx()
+
+
+func _on_give_up() -> void:
+	if state == State.DOWN and not _paying:
+		_lose()
+
+
+## 復活的演出：從主角身邊推出一圈衝擊波，怪物往後滑。圖用現有的，正式的圖等 Muse。
+func _revive_fx() -> void:
+	Sfx.play("revive_ok")
+	Settings.vibrate(80)
+	shake(12.0)
+	hud.show_banner(I18n.t("revive.banner"), Color(1.0, 0.92, 0.35))
+	var ring := ReviveWave.new()
+	ring.position = player.position
+	effects.add_child(ring)
+
+
+## 回大廳。復活過又自己放棄的，那幾次復活算用掉。
+func _on_lobby() -> void:
+	if state == State.PLAYING:
+		AccountService.use_revives(revives_used)
+	GameFlow.goto_lobby()
+
+
+## 不復活（或不能復活）：這場結束，回報結果。
+func _lose() -> void:
 	state = State.GAME_OVER
 	_pending_picks = 0
 	picker.visible = false
-	shake(14.0)
-	Settings.vibrate(350)
 	_finish(false)
+
+
+## 復活：怪物退回路線一半，原本的進度、卡、血量都不變，接著打。
+func _revive() -> void:
+	revives_used += 1
+	state = State.PLAYING
+	get_tree().paused = false
+	var c: Dictionary = Balance.config()["revive"]
+	chain.revive(sim_retreat_to if sim_retreat_to >= 0.0 else float(c["retreat_to"]), float(c["retreat_seconds"]), float(c["hold_seconds"]))
+	# 走到終點的同一刻打開的寶箱：卡還是要給他選
+	if _pending_picks > 0 and state == State.PLAYING:
+		_open_next_pick.call_deferred()
 
 
 ## 下一關、再打一次都要先跟伺服器拿開戰憑證；拿不到（例如離線打新關）就回大廳。
@@ -585,7 +706,7 @@ func _finish(cleared: bool) -> void:
 		result = await AccountService.report_raid(damage_total, elapsed)
 		hud.show_raid_result(damage_total, result)
 		return
-	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id, chain.killed)
+	result = await AccountService.report_battle(stage, difficulty, cleared, elapsed, player.weapon_id, chain.killed, revives_used)
 	if is_mode():
 		hud.show_mode_result(GameFlow.battle_mode, GameFlow.battle_key, result)
 		_reward_popup(result)

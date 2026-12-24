@@ -834,6 +834,120 @@ def after_battle(profile: dict, stage: int, difficulty: str, cleared: bool, kill
     return out
 
 
+# --- 復活-------------------------------------------------------------
+#
+# profile["revive"] = {"battle": 開戰憑證, "paid": [{"w": 錢包, "p": 價格, "done": 用掉了沒}], "back": 退過費沒}
+# 付錢 → 打 → 這場回報結果時結清。沒有等到結果（斷線、重新整理、關掉遊戲）就在下次登入時退還，
+# 只退「復活後還沒再輸一次」的那幾筆：再走到終點一次、或自己放棄，那次復活就算用掉了。
+
+def revive_price(stage: int, difficulty: str, n: int) -> dict:
+    """第 n 次復活（1 起算）的價格 {"wallet", "price"}；超過次數上限回傳空字典。difficulty 是 normal／hard／hell。"""
+    c = cfg("revive")
+    if n < 1 or n > len(c["currency"]):
+        return {}
+    wallet = str(c["currency"][n - 1])
+    if n == 1 and difficulty == "normal" and stage <= int(c["free_until_stage"]):
+        return {"wallet": wallet, "price": 0}
+    if wallet == "gems":
+        base = 0
+        for row in c["gems"]:
+            if stage >= int(row[0]):
+                base = int(row[1])
+        # 進位到 5 的倍數
+        return {"wallet": wallet, "price": (rnd(base * float(c["gems_difficulty_x"][difficulty]) * 10.0) + 49) // 50 * 5}
+    e = cfg("economy")
+    gold = float(e["first_clear_gold_base"]) * float(e["gold_growth"]) ** (stage - 1)
+    p = max(int(c["gold_min"]), rnd(gold * float(c["gold_x"]) * float(balance.difficulty_info(difficulty)["gold_x"])))
+    # 只留兩位有效數字，價格好讀（174 → 170）
+    k = 1
+    while p // k >= 100:
+        k *= 10
+    return {"wallet": wallet, "price": (p + k // 2) // k * k}
+
+
+def revive_mode(session_difficulty: str) -> str:
+    """開戰憑證上的「難度」→ 模式：stage、challenge、dungeon、hall。"""
+    if ":" in session_difficulty:
+        return session_difficulty.split(":", 1)[0]
+    return "challenge" if session_difficulty == "challenge" else "stage"
+
+
+def _revive_state(profile: dict, battle: str) -> dict:
+    r = profile.get("revive")
+    return r if isinstance(r, dict) and str(r.get("battle", "")) == battle else {}
+
+
+def revive_pay(profile: dict, battle: str, stage: int, difficulty: str, n: int) -> dict:
+    """付第 n 次復活的錢。同一場同一次重送（連點、網路重試）不會再扣。"""
+    r = _revive_state(profile, battle)
+    if not r:
+        revive_refund(profile)  # 上一場沒打完的先退
+        r = {"battle": battle, "paid": [], "back": False}
+    if bool(r.get("back", False)):
+        return {"error": "bad_revive"}
+    paid = r["paid"]
+    if 1 <= n <= len(paid):
+        return {"error": "", "wallet": str(paid[n - 1]["w"]), "price": int(paid[n - 1]["p"])}
+    cost = revive_price(stage, difficulty, n)
+    if not cost or n != len(paid) + 1:
+        return {"error": "revive_limit"}
+    w = str(cost["wallet"])
+    if int(profile.get(w, 0)) < int(cost["price"]):
+        return {"error": "not_enough_" + w}
+    profile[w] = int(profile.get(w, 0)) - int(cost["price"])
+    paid.append({"w": w, "p": int(cost["price"]), "done": False})
+    profile["revive"] = r
+    return {"error": "", "wallet": w, "price": int(cost["price"])}
+
+
+def revive_done(profile: dict, battle: str, k: int) -> None:
+    """前 k 次復活已經用掉（又走到終點、或自己放棄離開），之後不退。"""
+    r = _revive_state(profile, battle)
+    if r and not bool(r.get("back", False)):
+        for e in r["paid"][:max(0, k)]:
+            e["done"] = True
+
+
+def revive_settle(profile: dict, battle: str, used: int) -> dict:
+    """這場回報結果：真的復活了 used 次。付了卻沒復活成的退還；登入時退過、這場卻打完了的補扣（最多扣到 0）。"""
+    out = {"gold": 0, "gems": 0}
+    r = _revive_state(profile, battle)
+    if not r:
+        return out
+    paid = r["paid"]
+    used = min(max(0, used), len(paid))
+    for i, e in enumerate(paid):
+        if bool(e.get("done", False)):
+            continue
+        w, p = str(e["w"]), int(e["p"])
+        if bool(r.get("back", False)):
+            if i < used:
+                profile[w] = max(0, int(profile.get(w, 0)) - p)
+        elif i >= used:
+            profile[w] = int(profile.get(w, 0)) + p
+            out[w] += p
+    st = profile.setdefault("stats", {})
+    if used > 0:
+        st["revives"] = int(st.get("revives", 0)) + used
+    del profile["revive"]
+    return out
+
+
+def revive_refund(profile: dict) -> dict:
+    """沒有打完的那一場：退還還沒用掉的復活費。登入時呼叫，退過就不會再退。"""
+    out = {"gold": 0, "gems": 0}
+    r = profile.get("revive")
+    if not isinstance(r, dict) or bool(r.get("back", False)):
+        return out
+    for e in r.get("paid", []):
+        if not bool(e.get("done", False)):
+            out[str(e["w"])] += int(e["p"])
+    for w in ("gold", "gems"):
+        profile[w] = int(profile.get(w, 0)) + out[w]
+    r["back"] = True
+    return out
+
+
 # --- 副本 -------------------------------------------------------------------
 
 def dungeon_ids() -> list:

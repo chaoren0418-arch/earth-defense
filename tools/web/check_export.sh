@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 檢查匯出後的網頁版本體（build/web/earth-defense-<版本>.pck）：拿掉所有系統字型（網頁版就是這樣），拍登入、大廳、戰鬥三張圖。
+# 檢查匯出後的網頁版本體（build/web/earth-defense-<版本>.pck）：拿掉所有系統字型（網頁版就是這樣），拍登入、大廳、戰鬥、失敗復活五張圖。
 # 中文變成方塊時一眼就看得出來。截圖在 /tmp/pck_shots/。
 #   GODOT=/path/to/godot tools/web/check_export.sh
 set -euo pipefail

@@ -40,6 +40,9 @@ class Track:
 	## 身體節點的圖（跟這條龍的鏈頭同一隻妖怪；空的＝用那一區一般怪的身體）。
 	var body_art := ""
 	var end_point := Vector2.ZERO
+	## 復活後退回時，鏈頭要退到的位置（t.head 的值）；NAN = 沒有在退。
+	var retreat_to := NAN
+	var retreat_v := 0.0
 
 
 ## 相鄰兩隻怪物沿路線的間距。
@@ -77,6 +80,10 @@ var time := 0.0
 var _initial_cells := 0
 var _pending_spawns := 0
 var _running := false
+## 有一條鏈走到終點、停下來等玩家決定要不要復活。
+var _breached := false
+## 復活後怪物退回時，還要停多久才再往前走（秒）。
+var _hold_until := -1.0
 var _surge_until := -1.0
 var _next_surge := 0.0
 var _next_evolve := 0.0
@@ -118,6 +125,8 @@ func start(params: Dictionary) -> void:
 	killed = 0
 	_pending_spawns = 0
 	time = 0.0
+	_breached = false
+	_hold_until = -1.0
 	_surge_until = -1.0
 	_next_surge = float(Balance.mechanic("surge").get("every", 12.0))
 	_next_evolve = float(Balance.mechanic("evolve").get("every", 20.0))
@@ -184,6 +193,36 @@ func boss_body_id(params: Dictionary) -> String:
 
 func stop() -> void:
 	_running = false
+
+
+## 復活：走過 ratio（0.5 = 路線一半）的每一條鏈都沿著路線退回那裡，沒走到的不動。
+## 退回用 seconds 秒滑過去，退完再停 hold 秒才往前走。血量、打掉的節數、狂暴都不變。
+## 只看走到終點的那條不夠：一關最多 3 條鏈，另一條如果也快到了，復活完馬上又輸。
+func revive(ratio: float, seconds: float, hold: float) -> void:
+	for t in tracks:
+		if t.cells.is_empty():
+			continue
+		var first := INF
+		for cell in t.cells:
+			first = minf(first, cell.offset)
+		var target := t.length * ratio + first
+		if t.head > target:
+			t.retreat_to = target
+			t.retreat_v = (t.head - target) / maxf(0.01, seconds)
+	_hold_until = time + seconds + hold
+	# 突進中復活：這次突進算結束，不會一退完就又衝過來
+	_surge_until = -1.0
+	_next_surge = maxf(_next_surge, _hold_until + 3.0)
+	_breached = false
+	_running = true
+	if remaining() == 0:
+		# 走到終點的同一刻，最後一隻也被打掉了
+		_running = false
+		cleared.emit()
+
+
+func is_retreating() -> bool:
+	return time < _hold_until
 
 
 func is_running() -> bool:
@@ -425,7 +464,13 @@ func _physics_process(delta: float) -> void:
 			v = speed * gx * (1.0 - t.chill)
 			if time < t.frozen_until:
 				v = 0.0
-		t.head += v * delta
+		var retreating := not is_nan(t.retreat_to)
+		if retreating:
+			t.head = minf(t.head, maxf(t.retreat_to, t.head - t.retreat_v * delta))
+			if t.head <= t.retreat_to:
+				t.retreat_to = NAN
+		elif time >= _hold_until:
+			t.head += v * delta
 		var head_cell: ChainCell = null
 		for cell in t.cells:
 			if head_cell == null or cell.offset < head_cell.offset:
@@ -439,7 +484,7 @@ func _physics_process(delta: float) -> void:
 			cell.progress = d
 			cell.danger = d / t.length
 			# 畫面位置：往前走直接跟上；中間被打掉、前段要退回補位時，用 retreat_speed 滑回去
-			if cell.vis_d > d:
+			if cell.vis_d > d and not retreating:
 				cell.vis_d = maxf(d, cell.vis_d - retreat_speed * delta)
 			else:
 				cell.vis_d = d
@@ -457,6 +502,7 @@ func _physics_process(delta: float) -> void:
 					cell.queue_redraw()
 			if d >= t.length and _running:
 				_running = false
+				_breached = true
 				reached_end.emit()
 				return
 
@@ -487,6 +533,7 @@ func _close_gap(cell: ChainCell, inserted: int) -> void:
 	var shift := spacing * float(inserted - 1)  # inserted = 0 時 = -spacing
 	if inserted == 0:
 		t.head -= spacing
+		t.retreat_to -= spacing  # 退回途中打掉鏈頭：目的地跟著少一格（沒在退時是 NAN，減了還是 NAN）
 	for c in t.cells:
 		if c != cell and c.offset > o + 0.5:
 			c.offset += shift
@@ -524,7 +571,7 @@ func _split(cell: ChainCell) -> void:
 
 func _spawn_pending(track_index: int, hp: int, offset: float, resist: float) -> void:
 	_pending_spawns -= 1
-	if _running:
+	if _running or _breached:
 		_spawn_cell(track_index, hp, "mini", offset, resist)
 
 
