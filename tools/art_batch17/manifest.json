@@ -1,0 +1,251 @@
+{
+  "batch": "art_batch17 (out-of-spec playtest candidates, user approved 2026-12-24)",
+  "count_assets": 24,
+  "count_previews": 3,
+  "decode": "base64-decode each .b64 to the file named in 'file'; verify sha256/bytes",
+  "files": [
+    {
+      "file": "elem_earth.png",
+      "bytes": 24888,
+      "sha256": "8f2f0cb1556b68f57141aadd9daecc29e60b849bcc9f3ee15b531bf6bb905c31",
+      "dimensions": "128x128",
+      "mode": "RGBA",
+      "b64_file": "elem_earth.png.b64",
+      "b64_bytes": 33621
+    },
+    {
+      "file": "elem_fire.png",
+      "bytes": 21679,
+      "sha256": "c39ac75ef24990e1047f92403abf124c37a61ea66221f51dd0f05bd88940c74b",
+      "dimensions": "128x128",
+      "mode": "RGBA",
+      "b64_file": "elem_fire.png.b64",
+      "b64_bytes": 29289
+    },
+    {
+      "file": "elem_thunder.png",
+      "bytes": 29052,
+      "sha256": "a0fbcd7104421f3977405a6a59222ecdf6f365b83c03b1ffe549b0801efa0001",
+      "dimensions": "128x128",
+      "mode": "RGBA",
+      "b64_file": "elem_thunder.png.b64",
+      "b64_bytes": 39246
+    },
+    {
+      "file": "elem_water.png",
+      "bytes": 21259,
+      "sha256": "a6efe8bf6c09892a7d5df1e7d15325c9d02aeedf7c8b2266772d989f8eca40b1",
+      "dimensions": "128x128",
+      "mode": "RGBA",
+      "b64_file": "elem_water.png.b64",
+      "b64_bytes": 28721
+    },
+    {
+      "file": "elem_wind.png",
+      "bytes": 21264,
+      "sha256": "724b04981977037db45013de33745150267e25bb016edc05630dbad72c01b62e",
+      "dimensions": "128x128",
+      "mode": "RGBA",
+      "b64_file": "elem_wind.png.b64",
+      "b64_bytes": 28726
+    },
+    {
+      "file": "home_mail.webp",
+      "bytes": 40526,
+      "sha256": "3bbace92e9c4bfc251815a3eb39690058e90a750d3b19b58341bbbbde90ac7b7",
+      "dimensions": "256x256",
+      "mode": "RGBA",
+      "b64_file": "home_mail.webp.b64",
+      "b64_bytes": 54747
+    },
+    {
+      "file": "icon_gold.webp",
+      "bytes": 57658,
+      "sha256": "219e1d7aacae1d3627470b977ddf8249a00772f5ab123074ce801bbade4c7feb",
+      "dimensions": "256x256",
+      "mode": "RGBA",
+      "b64_file": "icon_gold.webp.b64",
+      "b64_bytes": 77892
+    },
+    {
+      "file": "item_gear_box.webp",
+      "bytes": 215416,
+      "sha256": "cc4f32525dbe317d925b4c4f4552e156fabadc19698ab4377bccab7bcd1b42bb",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "item_gear_box.webp.b64",
+      "b64_bytes": 291004
+    },
+    {
+      "file": "item_gear_box_epic.webp",
+      "bytes": 223912,
+      "sha256": "596353de414c94ab9be1342bece4325865ecd3188ca561ba04553dddaece062b",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "item_gear_box_epic.webp.b64",
+      "b64_bytes": 302481
+    },
+    {
+      "file": "proj_arrow.webp",
+      "bytes": 5826,
+      "sha256": "3e1c469bfb6a6577783ed7820e3b631a68de8e33225517a243c599951ce8ef3c",
+      "dimensions": "48x160",
+      "mode": "RGBA",
+      "b64_file": "proj_arrow.webp.b64",
+      "b64_bytes": 7871
+    },
+    {
+      "file": "skill_node_center.png",
+      "bytes": 79485,
+      "sha256": "c684fe838207fcad2dca3206da87517101fc73a7fb2f7254a38942c6c361f1e5",
+      "dimensions": "240x240",
+      "mode": "RGBA",
+      "b64_file": "skill_node_center.png.b64",
+      "b64_bytes": 107375
+    },
+    {
+      "file": "skill_node_lit.png",
+      "bytes": 41229,
+      "sha256": "5c582044c3b89be2b2ae9ea58b9727d31bc9ef1cac0aa98dd26696bc944e4b13",
+      "dimensions": "160x160",
+      "mode": "RGBA",
+      "b64_file": "skill_node_lit.png.b64",
+      "b64_bytes": 55696
+    },
+    {
+      "file": "skill_node_locked.png",
+      "bytes": 44289,
+      "sha256": "c9f83993c0981f706f72899cafd8f2f4f5367d5e9926527f9e0838033063f155",
+      "dimensions": "160x160",
+      "mode": "RGBA",
+      "b64_file": "skill_node_locked.png.b64",
+      "b64_bytes": 59829
+    },
+    {
+      "file": "skill_node_ready.png",
+      "bytes": 42118,
+      "sha256": "410726bd8fe96bcc8dc19972065a1dd575b2bc3220bfe25052237683e0abdace",
+      "dimensions": "160x160",
+      "mode": "RGBA",
+      "b64_file": "skill_node_ready.png.b64",
+      "b64_bytes": 56899
+    },
+    {
+      "file": "skilltree_bg.webp",
+      "bytes": 318698,
+      "sha256": "f78fa7d542d30522f8a7f044223712edc6f0d4ca820a7be675604474ba7fa838",
+      "dimensions": "1080x1920",
+      "mode": "RGB",
+      "b64_file": "skilltree_bg.webp.b64",
+      "b64_bytes": 430524
+    },
+    {
+      "file": "skin_archer.webp",
+      "bytes": 179072,
+      "sha256": "65a07d34b12b4de6ba0c75fca12b7fa6173759e29fa541d02328247e7e7a07b1",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_archer.webp.b64",
+      "b64_bytes": 241906
+    },
+    {
+      "file": "skin_cadet.webp",
+      "bytes": 128244,
+      "sha256": "ace0dba33140902903e35b124a2cf148ea5424a9cb5adcdd5e7b7d84baff6c5f",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_cadet.webp.b64",
+      "b64_bytes": 173242
+    },
+    {
+      "file": "skin_centurion.webp",
+      "bytes": 162218,
+      "sha256": "808eb024ef68e2823d3362ef551e8266c777ec8a8e6b5a6ada7ae86db6db72b1",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_centurion.webp.b64",
+      "b64_bytes": 219138
+    },
+    {
+      "file": "skin_highlander.webp",
+      "bytes": 149480,
+      "sha256": "3e993008a777e9b8ffa7ea5c40f81aabcdba5d7fe0ff056ee27cea345fd38026",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_highlander.webp.b64",
+      "b64_bytes": 201931
+    },
+    {
+      "file": "skin_musketeer.webp",
+      "bytes": 145708,
+      "sha256": "590fcf790068061a7fc9df91d2343e4e227f447e9a8663b738aebb711417346e",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_musketeer.webp.b64",
+      "b64_bytes": 196837
+    },
+    {
+      "file": "skin_pirate.webp",
+      "bytes": 143404,
+      "sha256": "74f8c635c2710405737e36478795c8f54fc4d867f086e99569c53e3688fc7ef9",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_pirate.webp.b64",
+      "b64_bytes": 193724
+    },
+    {
+      "file": "skin_spartan.webp",
+      "bytes": 163808,
+      "sha256": "930d7f41904e38678a04f62d5d1d2c1020f7dcbc5cfc381fa66b5f3fcf1b6863",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_spartan.webp.b64",
+      "b64_bytes": 221286
+    },
+    {
+      "file": "skin_valkyrie.webp",
+      "bytes": 164604,
+      "sha256": "442d34207d3c607b1ce13cd91682b9acd71268619489247ca1985f5c695020e9",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_valkyrie.webp.b64",
+      "b64_bytes": 222360
+    },
+    {
+      "file": "skin_viking.webp",
+      "bytes": 190422,
+      "sha256": "77788d08322e53ca576c387016516c7dacee7b7091a390802e881b1b1e84b51c",
+      "dimensions": "512x512",
+      "mode": "RGBA",
+      "b64_file": "skin_viking.webp.b64",
+      "b64_bytes": 257237
+    },
+    {
+      "file": "preview_A_skilltree.webp",
+      "bytes": 510374,
+      "sha256": "f1dc4916a9878697a45845669f6408fc752de9c0cd4397d424d8617a3d8b938d",
+      "dimensions": "1840x2680",
+      "mode": "RGB",
+      "b64_file": "preview_A_skilltree.webp.b64",
+      "b64_bytes": 689454
+    },
+    {
+      "file": "preview_B_items.webp",
+      "bytes": 225768,
+      "sha256": "20f65977e4da4ea34c6089eeff16651e27f830317dc6a3855d8889c6f53b810a",
+      "dimensions": "1720x1620",
+      "mode": "RGB",
+      "b64_file": "preview_B_items.webp.b64",
+      "b64_bytes": 304985
+    },
+    {
+      "file": "preview_C_skins.webp",
+      "bytes": 216570,
+      "sha256": "d5e86564d64a5b82dcba6a809130dc6b67f0887bde4c3a4ef5a987e81a82d6a5",
+      "dimensions": "2700x930",
+      "mode": "RGB",
+      "b64_file": "preview_C_skins.webp.b64",
+      "b64_bytes": 292560
+    }
+  ]
+}
