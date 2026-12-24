@@ -1,0 +1,551 @@
+{
+ "count": 78,
+ "files": [
+  {
+   "file": "card_frame_blue.webp",
+   "sha256": "46fa909104b740cd8bbcb349e7a645d3f5004dff106d5f64389b59feb2b864ca",
+   "bytes": 96358,
+   "width": 620,
+   "height": 1120
+  },
+  {
+   "file": "card_frame_gold.webp",
+   "sha256": "7d3b7335eac6c326f67bb33f1abccf69c1c5bfaa36bf97f37acdeca53627ae45",
+   "bytes": 205804,
+   "width": 620,
+   "height": 1120
+  },
+  {
+   "file": "card_frame_green.webp",
+   "sha256": "36c17eeb42f292f667919cc17ed2f71cb75093d09f5f4ab78e2675625994b39e",
+   "bytes": 113840,
+   "width": 620,
+   "height": 1120
+  },
+  {
+   "file": "card_frame_purple.webp",
+   "sha256": "080ef8e72813b81869a71c52727a6e66a8c71bbc8d6ee2bac83306b2cc10c1ec",
+   "bytes": 153836,
+   "width": 620,
+   "height": 1120
+  },
+  {
+   "file": "card_frame_red.webp",
+   "sha256": "ee96e17549c00d29fb378f840d97c5e6b896f4380ff7eddc52dd4e7a0a7e4400",
+   "bytes": 134122,
+   "width": 620,
+   "height": 1120
+  },
+  {
+   "file": "egg_hatch_common.webp",
+   "sha256": "5e3e901ab8a0fae1361f94340134e1790d3bd1c0ea15b0854c29a1ddc40637f6",
+   "bytes": 445812,
+   "width": 3072,
+   "height": 512
+  },
+  {
+   "file": "egg_hatch_rare.webp",
+   "sha256": "9695bffe0f7f95f4f0ed81cb0d478c387f3b370f407d4df873a02f137959715f",
+   "bytes": 552540,
+   "width": 3072,
+   "height": 512
+  },
+  {
+   "file": "elem_earth.png",
+   "sha256": "816bf97941b390e517d16a39a8a2777ed1783efe072f24ece70250ccd196408a",
+   "bytes": 24783,
+   "width": 128,
+   "height": 128
+  },
+  {
+   "file": "elem_wind.png",
+   "sha256": "76a15d1c0b384b10129e1a933cd73ba7f882b7bf2d9d4381d9e676db62db3701",
+   "bytes": 21287,
+   "width": 128,
+   "height": 128
+  },
+  {
+   "file": "fx_chest_pillar_red.webp",
+   "sha256": "8e50df8277c6cd12081259af381c8cac419f7453d3da8f86d60d00a46a575bde",
+   "bytes": 82396,
+   "width": 320,
+   "height": 960
+  },
+  {
+   "file": "item_gear_box.webp",
+   "sha256": "3a0816adf5a43730a0f85e3501a5af32e3629af4014329d90ec325d8899fde0d",
+   "bytes": 215460,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "logo_layer_back.webp",
+   "sha256": "f590b8c054d3b5d237b7effc4534949eb21f946080e472ffba1a45501d75a473",
+   "bytes": 220170,
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "file": "logo_layer_front.webp",
+   "sha256": "181f75137db79cd220be9163c3763986ac7eb8f3bcac0522a8f58ed75558b4db",
+   "bytes": 291884,
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "file": "logo_zh_tw.webp",
+   "sha256": "46565fc3c95bfc82b9378b6ae2cf3b2ef495762b34d42237e365591e5770448a",
+   "bytes": 667248,
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "file": "monster_chaos_king.webp",
+   "sha256": "c64acd626ad3193140a2b9c6792b4348291c4baa5e9bd85335f2bde8488e997b",
+   "bytes": 183718,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "monster_ghoul.webp",
+   "sha256": "1ef5276f85e7f56fed40c4950d7393d9895ce8bb0f8f01fd6c880fde2ddbbf54",
+   "bytes": 138938,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "pet_fx_thunder_ox.webp",
+   "sha256": "706a65683f070c1431466fdfcf6d3752660cc97b5009389d447327ee88f71096",
+   "bytes": 744604,
+   "width": 2048,
+   "height": 1024
+  },
+  {
+   "file": "pet_rocket_rabbit.webp",
+   "sha256": "e6236c334a213be927c22a9ca20b2e88e47231eaa47d30beb74ec8732dff8532",
+   "bytes": 91188,
+   "width": 384,
+   "height": 384
+  },
+  {
+   "file": "raid_skill_drum_ape.webp",
+   "sha256": "5d371e5caf08729e9ed17b7f2f48a23b101b4376cbf2f17dddca74df909f2570",
+   "bytes": 740714,
+   "width": 2048,
+   "height": 512
+  },
+  {
+   "file": "seg_overlay_shielded.webp",
+   "sha256": "d8eaba98bdd4529f88617f0f8ac63f5538699c9fd3cb9ba943f92ae3dcb2d031",
+   "bytes": 72748,
+   "width": 688,
+   "height": 320
+  },
+  {
+   "file": "skillfx_thunder.webp",
+   "sha256": "8b91cafff3003993ad5cfba59e3d88d68b4909f4497216e04c82f4ad6f140625",
+   "bytes": 913810,
+   "width": 2048,
+   "height": 1024
+  },
+  {
+   "file": "skillfx_water.webp",
+   "sha256": "9799959dfcc302bb23d7591458d14d0c1a5b91b343542f96f7c5d27c7643b8e9",
+   "bytes": 887274,
+   "width": 2048,
+   "height": 512
+  },
+  {
+   "file": "skin_archer.webp",
+   "sha256": "a49c763d69d978b6232778ad907b768f861a1dfc43025d2719fbfa1bc01a98b7",
+   "bytes": 173058,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_cadet.webp",
+   "sha256": "7145ca5e10067718a5b39f5edce5b1d938207b0cb5e166290edea14b41b54e66",
+   "bytes": 124464,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_cossack.webp",
+   "sha256": "c4fcbf73b42d2725942cb1665540c825d385f16d65c96098f71637ac6695bfe6",
+   "bytes": 116028,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_general.webp",
+   "sha256": "2768c0eeeddfe07ddf45f47abca35d5a2c8713091ed47d89a1f5e4009c54d859",
+   "bytes": 163518,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_highlander.webp",
+   "sha256": "335beabd03d45ba637070c37ed10de4bd24189c705e8457a9bd91748a9138e62",
+   "bytes": 150572,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_knight.webp",
+   "sha256": "6244c31464657b2ac2fc28176b417b1b7ca251c62e1a913ca273ca3719c994c7",
+   "bytes": 145146,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_musketeer.webp",
+   "sha256": "36cc064da45a6d19116e11255ef73e2959815a99bee447c86ad43a4ecbee75f3",
+   "bytes": 141898,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_pirate.webp",
+   "sha256": "685b0333b0c25b0b4a70f75117214b2ba9c9acb930d57d50653c4a99709a3666",
+   "bytes": 143196,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_spartan.webp",
+   "sha256": "9a4a70feeee54ce7169975efabbe635ceba438fa08b29ff100228eedd3fb43ab",
+   "bytes": 163024,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_valkyrie.webp",
+   "sha256": "e3d58443c001f458fbcad179080a7cde1b16ce9ced9d725917e74fcf52848d17",
+   "bytes": 164366,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "skin_viking.webp",
+   "sha256": "bb447d8465053a9f0e834e6ed69c70f03e14fa0243943c67731b8d08cc7ecfaa",
+   "bytes": 190474,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_beam.webp",
+   "sha256": "8bf9c329f40149abf8efe493914837a0bf4d3e2a340d332ea99e12a9c981fa47",
+   "bytes": 127522,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_bomber.webp",
+   "sha256": "f715b8f12b62190a8e9aa06adec8b76c40d582841d411c0009f936b8f01cf7c0",
+   "bytes": 96208,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_cannon.webp",
+   "sha256": "6cd0f0706dd2f40e233f8d84f7a0db81d8aba91896b6b9762700f3d18ce97a34",
+   "bytes": 74356,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_chakram.webp",
+   "sha256": "3096369a8d1f30ee2fd915608503b1fc634caa3d7f79640f41993636953544c6",
+   "bytes": 160234,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_chrono.webp",
+   "sha256": "585dd70efb1e15836e97867731ff84305397e7af4b4edbb645dabc9df0bc2c2d",
+   "bytes": 115946,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_cluster.webp",
+   "sha256": "c588c8466bef5a45a3e79a16728401bfd9106a9cb48c4dacdd1f3523a0635c82",
+   "bytes": 137332,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_cryo.webp",
+   "sha256": "876216e4de6606427ef07a08ea6679e38ff145672e11861b76c32ecc19798890",
+   "bytes": 85386,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_dart.webp",
+   "sha256": "99b1865ba8f87f81653e3bc7741bc13ff0d8980795cf67d25de08bbc7c222115",
+   "bytes": 95926,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_firecracker.webp",
+   "sha256": "ef7aec480ddd126602b655b49e144a6907c594e8a469c46b87e2eaf2b2a71e95",
+   "bytes": 106110,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_gatling.webp",
+   "sha256": "b91410a31af36c5da2987cbb5c5b99fd8ee7c4c7d6a9dd155a1eecadc0785918",
+   "bytes": 136396,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_glacier.webp",
+   "sha256": "69291d7e3a077628e0cba5665c7b4fd13986a9b420d540a94aec7fc3e0999c9c",
+   "bytes": 97336,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_grenade.webp",
+   "sha256": "7a114b41dfbee6edf59a5fc287df86873ef0f9d3284c4cd2f12ce03a16efc073",
+   "bytes": 99574,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_grid.webp",
+   "sha256": "fd754514328f3cb4087993188b0f69dca30256cc856082eed292da42d15e728c",
+   "bytes": 95972,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_holy.webp",
+   "sha256": "e3aff05f71c95578639938e1b4dc4671f0cb94332a4287646588c0becdd30e86",
+   "bytes": 116110,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_hunter.webp",
+   "sha256": "4186f471904faf2ba681c5a00de824ad8ac508d0ae52f94ceea87d15d64d419d",
+   "bytes": 149008,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_icewall.webp",
+   "sha256": "c3e32af1db2450a85422743347c823455fd3b207f1124849923fefe69ce913f5",
+   "bytes": 76480,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_javelin.webp",
+   "sha256": "0e6973a4d97c038b5af344afcb725267f0a6eeb59430bdcae55f37b239b3868a",
+   "bytes": 68730,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_knives.webp",
+   "sha256": "6c18deafebb3bdd91ba5fd0b508acf80dd15980f62e733341344c59155302931",
+   "bytes": 110952,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_lance.webp",
+   "sha256": "3b3b89c4efe26ef6702b912796a4f66d45ce83a3dc2eb20b64b28d632303c87a",
+   "bytes": 116758,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_laser.webp",
+   "sha256": "a2f22e2c9db1e63982e0a5b651db007fd411121f455a01596b171d6e82f2d30a",
+   "bytes": 80566,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_meteor.webp",
+   "sha256": "a64e485fdbb8d821d08fd702c5d3d1c02dc6ecc94755cc4823a91bd869d44597",
+   "bytes": 86164,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_mine.webp",
+   "sha256": "d192a308cc927ce3af912f976aa1272b1c8ebf8d9ba4ed463b06caefc1e03eac",
+   "bytes": 96988,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_missile.webp",
+   "sha256": "57df510d106402988303f20f86d6eee7cbde9d1ae7acd6f942c28a5d4fff91ab",
+   "bytes": 90326,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_mortar.webp",
+   "sha256": "3abc8b72c98fd2a9861575ab331983692a544bcf2497da193407ff84ca66d83e",
+   "bytes": 106994,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_orbital.webp",
+   "sha256": "c810f6808ad425b816487dd5bdf3d9e8721d47c807a11eb0275360d783e70802",
+   "bytes": 127520,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_phantom.webp",
+   "sha256": "f86f2ea4cb1c35eb30b782bf30f3f5299fd4aadd407783e8ee5f590ebb09a89a",
+   "bytes": 114332,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_prism.webp",
+   "sha256": "683fad3c3b86b1a4a561a0f4db6e84ab814305ef7ef80eb47fcfe03748428c2d",
+   "bytes": 101104,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_quake.webp",
+   "sha256": "bd0d7db7fb5ecf21fc13cf214418bfa0921d2ed8ca9762ae34ad267dd300e322",
+   "bytes": 112938,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_railgun.webp",
+   "sha256": "b7e6ccd2fb9724f764b735a8d3738fe749f4c4317311c060b9f6e213b0244b7c",
+   "bytes": 124378,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_revolver.webp",
+   "sha256": "173f1e5471755c6f30ccd89b9a2fcbd6e24f656f919ff29ca46bb15767d6d17d",
+   "bytes": 142816,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_rocket.webp",
+   "sha256": "73ba9328626b995e0d35f0d2978ec8fa4c80ff82232a2017890ea339d70ac7fa",
+   "bytes": 109372,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_scatter.webp",
+   "sha256": "bcedeab016d62db51588c4547317a1bf5df500cbf344526b83d8e9ca3071e00e",
+   "bytes": 84692,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_scythe.webp",
+   "sha256": "19193649eb4b4344ab62b1bda1c2c8f7568f02087d47993e3e1b9a028d80584e",
+   "bytes": 84476,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_singularity.webp",
+   "sha256": "43c9506cffc7d3c335cb64d42d9a3b5df1fb2b84da3519e8ba4464da560b4073",
+   "bytes": 149756,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_smartgun.webp",
+   "sha256": "e81afde1a0629ed2abb4a7181cccd2a6969b18c0771ea747f936d9e4c6db9e06",
+   "bytes": 78166,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_sniper.webp",
+   "sha256": "dc9606774f09a8468e32f8299cee90b02592f8e2a1ecc409c500ce53aab685c7",
+   "bytes": 58388,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_thorn.webp",
+   "sha256": "e5cddcfdeba7e65526fb974335603096a6d7049bbd681323886b7520900ef6a9",
+   "bytes": 70400,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_tornado.webp",
+   "sha256": "2f48f5708ba35eeab458656ac2b3ddd25f930ae00849006a75fa5b85c1aef264",
+   "bytes": 107260,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_twin.webp",
+   "sha256": "7c1ffed06861e659b7b7b362fd25287d2d7a671caeee3ab70046ca3aa62964b5",
+   "bytes": 102780,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_venom.webp",
+   "sha256": "8408e150845e7cddf1abb8ab8a8c8395172f8114c167e09b2ef77374a842ad6d",
+   "bytes": 76066,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_whip.webp",
+   "sha256": "fc3b0f263d2406a4dbff08a71b6cd5b3489752fb0fcaa630b353fd2ecf87a9a4",
+   "bytes": 72408,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "weapon_zantetsu.webp",
+   "sha256": "ab52dfd0cd0a91eb0cf8da7df2ca665880d42465270883c4fd6115c9f4629ad5",
+   "bytes": 97992,
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "wfx_corona.webp",
+   "sha256": "72172dc3a931eaaaa98275b04e17b7f50e8c2750b72e5acc3e53d596417f510a",
+   "bytes": 665664,
+   "width": 2048,
+   "height": 512
+  },
+  {
+   "file": "wfx_lash.webp",
+   "sha256": "b8c808a79b89fdc828158328b41a84715c3a49c1b679f32d96c13e1ced34d8a1",
+   "bytes": 506936,
+   "width": 2048,
+   "height": 512
+  },
+  {
+   "file": "preview_fix.webp",
+   "sha256": "0e91516ba6be6c78bbf5467ebbbfaa65eaff50c9c406bcc35320b85af9c87565",
+   "bytes": 244460,
+   "width": 1040,
+   "height": 2280
+  }
+ ]
+}
