@@ -72,7 +72,7 @@ func _draw_dungeons() -> void:
 		# 0.12.6：卡片上放這個副本的關主（第十二批 E），沒有圖才用副本圖示
 		var boss := UiKit.icon(card, "dungeon_boss_" + id if Art.texture("dungeon_boss_" + id) else "dungeon_" + id, Rect2(14, 24, 268, 268), color)
 		InfoKit.big(card, I18n.t("dungeon.%s.name" % id), Rect2(300, 14, 390, 68), 52, color, HORIZONTAL_ALIGNMENT_LEFT)
-		InfoKit.chips(card, [[tricks[id], I18n.t("dungeon.%s.trick" % id), InfoKit.MECH_TEXT]], Rect2(300, 86, 390, 60), InfoKit.NUM)
+		InfoKit.chips(card, [[tricks[id], I18n.t("dungeon.%s.trick" % id, InfoKit.mech_params("regen") if id == "shard" else {}), InfoKit.MECH_TEXT]], Rect2(300, 86, 390, 60), InfoKit.NUM)
 		InfoKit.slots(card, _dungeon_rewards(id), Rect2(300, 154, 390, 146), 22.0, "left", 34)
 		if not unlocked:
 			boss.modulate = Color(0.45, 0.45, 0.55)
