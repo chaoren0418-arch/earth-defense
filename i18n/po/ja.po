@@ -3678,9 +3678,9 @@ msgstr "重置"
 msgid "skilltree.title"
 msgstr "技能樹"
 
-#. 皮膚說明（第 17 批新圖：綠斗篷、森林弓手）
+#. 皮膚說明
 msgid "skin.archer.desc"
-msgstr "披著綠斗篷的森林弓手，躲在樹叢裡也射得準。"
+msgstr "草原來的弓手，騎著馬也射得準。"
 
 #. 皮膚名稱
 msgid "skin.archer.name"
@@ -3694,9 +3694,9 @@ msgstr "披著鷹羽的美洲古戰士，眼神像老鷹一樣銳利。"
 msgid "skin.aztec.name"
 msgstr "雄鷹戰士"
 
-#. 皮膚說明（第 17 批新圖：黃布衣、木劍）
+#. 皮膚說明
 msgid "skin.cadet.desc"
-msgstr "穿著黃布衣、拿木劍的小見習兵，每天都偷偷練劍。"
+msgstr "穿著黃雨衣的小見習兵，下雨也不怕。"
 
 #. 皮膚名稱
 msgid "skin.cadet.name"
