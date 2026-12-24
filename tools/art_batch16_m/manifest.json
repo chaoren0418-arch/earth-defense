@@ -1,0 +1,75 @@
+{
+  "batch": "art_batch16_M",
+  "branch": "art/skeleton-v1",
+  "path": "tools/art_batch16_m",
+  "count_assets": 5,
+  "decode": "base64 -d each .b64 to file name without .b64; verify sha256/bytes in manifest",
+  "files": [
+    {
+      "file": "egg_hatch_rare.webp",
+      "b64_file": "egg_hatch_rare.webp.b64",
+      "bytes": 468670,
+      "sha256": "bd400b290f8b997a35c1a0834eba3059b8fb0e2f4984ed44561a10f5493156e4",
+      "group": "M",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "skin_archer.webp",
+      "b64_file": "skin_archer.webp.b64",
+      "bytes": 159150,
+      "sha256": "fdc027e34000445c9d44e03b6b1fa73b3911d4de6e8fc760600ce439332c2b5b",
+      "group": "M",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "skin_cadet.webp",
+      "b64_file": "skin_cadet.webp.b64",
+      "bytes": 121480,
+      "sha256": "00daa8903e7ce0b388e7be2a288489582be2c2ceab2fa47ba2c1148672b59514",
+      "group": "M",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "skin_musketeer.webp",
+      "b64_file": "skin_musketeer.webp.b64",
+      "bytes": 134876,
+      "sha256": "85b93d2b071c716e48d7dc277ee8ab3c1e966b23f5cd13d0e604f2a65dfedb28",
+      "group": "M",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "weapon_cannon.webp",
+      "b64_file": "weapon_cannon.webp.b64",
+      "bytes": 69044,
+      "sha256": "a7aa60ad0aeb6490dbd873d3b0dc666ce7c7db78178119f6be32b4f786b15ddd",
+      "group": "M",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP",
+      "preview": false
+    },
+    {
+      "file": "preview_M.webp",
+      "b64_file": "preview_M.webp.b64",
+      "bytes": 293994,
+      "sha256": "58b0705c814e0f1fbf52e95bd11154d9bc1b5c9ee0061980faee0590c2a62dce",
+      "group": "M",
+      "width": 1600,
+      "height": 2085,
+      "format": "WEBP",
+      "preview": true
+    }
+  ]
+}
