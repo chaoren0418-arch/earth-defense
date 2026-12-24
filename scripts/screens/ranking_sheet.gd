@@ -19,18 +19,21 @@ func _ready() -> void:
 	UiKit.label(self, I18n.t("ranking.title"), Rect2(40, 130, 1000, 100), 68, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in BOARDS.size():
 		var b := UiKit.button(self, I18n.t("ranking.board_" + BOARDS[i]), Rect2(40 + i * 252, 232, 244, 90), 42, "secondary")
+		Sfx.tag(b, "ui_tab")
 		b.name = "Board_" + BOARDS[i]
 		b.pressed.connect(func() -> void:
 			board = BOARDS[i]
 			reload())
 	for i in SCOPES.size():
 		var b := UiKit.button(self, I18n.t("ranking.scope_" + SCOPES[i]), Rect2(40 + i * 336, 330, 328, 82), 38, "secondary")
+		Sfx.tag(b, "ui_tab")
 		b.name = "Scope_" + SCOPES[i]
 		b.pressed.connect(func() -> void:
 			scope = SCOPES[i]
 			reload())
 	_message = UiKit.label(self, "", Rect2(40, 1626, 1000, 64), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(queue_free)
 	_body = Control.new()
 	_body.size = GameConfig.SCREEN_SIZE

@@ -1,0 +1,782 @@
+{
+ "_note": "由 tools/sfx/audio_spec.py 產生，不要手改。",
+ "max": {
+  "hit": 3,
+  "weapon": 5,
+  "pet": 2,
+  "kill": 3,
+  "blast": 3,
+  "ui": 3,
+  "reward": 4,
+  "big": 3
+ },
+ "sfx": {
+  "ui_tap": {
+   "db": -9,
+   "gap": 0.03,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_tab": {
+   "db": -9,
+   "gap": 0.03,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_open": {
+   "db": -11,
+   "gap": 0.1,
+   "cat": "ui",
+   "fb": ""
+  },
+  "ui_close": {
+   "db": -10,
+   "gap": 0.05,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_toggle": {
+   "db": -10,
+   "gap": 0.05,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_page": {
+   "db": -11,
+   "gap": 0.05,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_deny": {
+   "db": -9,
+   "gap": 0.15,
+   "cat": "ui",
+   "fb": ""
+  },
+  "ui_start": {
+   "db": -5,
+   "gap": 0.2,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "ui_equip": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "ui",
+   "fb": "ui_click"
+  },
+  "buy": {
+   "db": -5,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "coin"
+  },
+  "coin": {
+   "db": -7,
+   "gap": 0.08,
+   "cat": "reward",
+   "fb": "coin"
+  },
+  "claim": {
+   "db": -6,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "ui_click"
+  },
+  "upgrade_ok": {
+   "db": -5,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "coin"
+  },
+  "star_up": {
+   "db": -4,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "weapon_get"
+  },
+  "merge_ok": {
+   "db": -5,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "kill_chest"
+  },
+  "salvage": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "coin"
+  },
+  "refresh": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "coin"
+  },
+  "chest_shake": {
+   "db": -7,
+   "gap": 0.05,
+   "cat": "reward",
+   "fb": "chest_shake"
+  },
+  "chest_open": {
+   "db": -3,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "chest_open"
+  },
+  "chest_open_rare": {
+   "db": -3,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "chest_open"
+  },
+  "chest_open_epic": {
+   "db": -2,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "chest_open"
+  },
+  "gacha_portal": {
+   "db": -6,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "card_open"
+  },
+  "reward_pop": {
+   "db": -8,
+   "gap": 0.04,
+   "cat": "reward",
+   "fb": "reward_pop"
+  },
+  "reward_rare": {
+   "db": -4,
+   "gap": 0.1,
+   "cat": "reward",
+   "fb": "reward_pop"
+  },
+  "egg_crack": {
+   "db": -6,
+   "gap": 0.05,
+   "cat": "reward",
+   "fb": "egg_crack"
+  },
+  "egg_hatch": {
+   "db": -4,
+   "gap": 0.2,
+   "cat": "reward",
+   "fb": "chest_open"
+  },
+  "weapon_get": {
+   "db": -3,
+   "gap": 0.3,
+   "cat": "reward",
+   "fb": "weapon_get"
+  },
+  "w_bow_light": {
+   "db": -13,
+   "gap": 0.07,
+   "cat": "weapon",
+   "fb": "shot_cannon"
+  },
+  "w_bow_heavy": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_rail"
+  },
+  "w_xbow_light": {
+   "db": -14,
+   "gap": 0.09,
+   "cat": "weapon",
+   "fb": "shot_cannon"
+  },
+  "w_xbow_heavy": {
+   "db": -10,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_beam"
+  },
+  "w_bow_holy": {
+   "db": -8,
+   "gap": 0.15,
+   "cat": "weapon",
+   "fb": "shot_rail"
+  },
+  "w_throw_star": {
+   "db": -12,
+   "gap": 0.08,
+   "cat": "weapon",
+   "fb": "shot_scatter"
+  },
+  "w_throw_needle": {
+   "db": -12,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_scatter"
+  },
+  "w_throw_kunai": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "weapon",
+   "fb": "shot_scatter"
+  },
+  "w_throw_spear": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_beam"
+  },
+  "w_throw_bag": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_mortar"
+  },
+  "w_throw_wheel": {
+   "db": -9,
+   "gap": 0.15,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_throw_gourd": {
+   "db": -8,
+   "gap": 0.3,
+   "cat": "weapon",
+   "fb": "shot_singularity"
+  },
+  "w_blade_light": {
+   "db": -11,
+   "gap": 0.08,
+   "cat": "weapon",
+   "fb": "shot_scatter"
+  },
+  "w_blade_wave": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_blade_ice": {
+   "db": -12,
+   "gap": 0.08,
+   "cat": "weapon",
+   "fb": "shot_cryo"
+  },
+  "w_blade_thunder": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_arc"
+  },
+  "w_blade_draw": {
+   "db": -6,
+   "gap": 0.15,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_blade_rain": {
+   "db": -8,
+   "gap": 0.2,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_spear_thrust": {
+   "db": -11,
+   "gap": 0.08,
+   "cat": "weapon",
+   "fb": "shot_cryo"
+  },
+  "w_axe_swing": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_whip_crack": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_scythe_sweep": {
+   "db": -8,
+   "gap": 0.2,
+   "cat": "weapon",
+   "fb": "shot_blade"
+  },
+  "w_ice_spear": {
+   "db": -7,
+   "gap": 0.2,
+   "cat": "weapon",
+   "fb": "shot_cryo"
+  },
+  "w_quake": {
+   "db": -5,
+   "gap": 0.3,
+   "cat": "weapon",
+   "fb": "explode"
+  },
+  "w_wind_halberd": {
+   "db": -8,
+   "gap": 0.3,
+   "cat": "weapon",
+   "fb": "gravity"
+  },
+  "w_hammer_thunder": {
+   "db": -5,
+   "gap": 0.3,
+   "cat": "weapon",
+   "fb": "shot_orbital"
+  },
+  "w_staff_fire": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_mortar"
+  },
+  "w_staff_burst": {
+   "db": -8,
+   "gap": 0.1,
+   "cat": "weapon",
+   "fb": "shot_missile"
+  },
+  "w_staff_thunder": {
+   "db": -8,
+   "gap": 0.3,
+   "cat": "weapon",
+   "fb": "zap"
+  },
+  "w_staff_holy": {
+   "db": -16,
+   "gap": 0.12,
+   "cat": "weapon",
+   "fb": "shot_laser"
+  },
+  "w_staff_bird": {
+   "db": -8,
+   "gap": 0.2,
+   "cat": "weapon",
+   "fb": "shot_missile"
+  },
+  "w_staff_sun": {
+   "db": -6,
+   "gap": 0.5,
+   "cat": "weapon",
+   "fb": "shot_orbital"
+  },
+  "w_staff_meteor": {
+   "db": -6,
+   "gap": 0.4,
+   "cat": "weapon",
+   "fb": "shot_mortar"
+  },
+  "pet_fire": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "pet",
+   "fb": "pet_fire"
+  },
+  "pet_water": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "pet",
+   "fb": "pet_water"
+  },
+  "pet_wind": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "pet",
+   "fb": "pet_wind"
+  },
+  "pet_earth": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "pet",
+   "fb": "pet_earth"
+  },
+  "pet_thunder": {
+   "db": -13,
+   "gap": 0.08,
+   "cat": "pet",
+   "fb": "pet_thunder"
+  },
+  "hit_pierce": {
+   "db": -15,
+   "gap": 0.05,
+   "cat": "hit",
+   "fb": "hit"
+  },
+  "hit_slash": {
+   "db": -14,
+   "gap": 0.05,
+   "cat": "hit",
+   "fb": "hit"
+  },
+  "hit_magic": {
+   "db": -15,
+   "gap": 0.05,
+   "cat": "hit",
+   "fb": "hit"
+  },
+  "hit_crit": {
+   "db": -10,
+   "gap": 0.07,
+   "cat": "hit",
+   "fb": "hit_crit"
+  },
+  "hit_rock": {
+   "db": -13,
+   "gap": 0.07,
+   "cat": "hit",
+   "fb": "hit_rock"
+  },
+  "explode": {
+   "db": -10,
+   "gap": 0.09,
+   "cat": "blast",
+   "fb": "explode"
+  },
+  "vortex": {
+   "db": -9,
+   "gap": 0.3,
+   "cat": "blast",
+   "fb": "gravity"
+  },
+  "thunder": {
+   "db": -9,
+   "gap": 0.1,
+   "cat": "blast",
+   "fb": "zap"
+  },
+  "kill": {
+   "db": -10,
+   "gap": 0.05,
+   "cat": "kill",
+   "fb": "kill"
+  },
+  "kill_chest": {
+   "db": -4,
+   "gap": 0.1,
+   "cat": "big",
+   "fb": "kill_chest"
+  },
+  "boss_kill": {
+   "db": -1,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "boss_kill"
+  },
+  "battle_start": {
+   "db": -5,
+   "gap": 0.5,
+   "cat": "big",
+   "fb": ""
+  },
+  "boss_warn": {
+   "db": -4,
+   "gap": 0.5,
+   "cat": "big",
+   "fb": ""
+  },
+  "danger": {
+   "db": -7,
+   "gap": 0.9,
+   "cat": "big",
+   "fb": ""
+  },
+  "card_open": {
+   "db": -5,
+   "gap": 0.2,
+   "cat": "big",
+   "fb": "card_open"
+  },
+  "card_pick": {
+   "db": -4,
+   "gap": 0.1,
+   "cat": "big",
+   "fb": "card_pick"
+  },
+  "enrage": {
+   "db": -5,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "enrage"
+  },
+  "surge": {
+   "db": -6,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "surge"
+  },
+  "evolve": {
+   "db": -6,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "evolve"
+  },
+  "cskill_ready": {
+   "db": -9,
+   "gap": 0.3,
+   "cat": "ui",
+   "fb": ""
+  },
+  "cskill_fire": {
+   "db": -3,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "cskill_water": {
+   "db": -3,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "cskill_wind": {
+   "db": -3,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "cskill_earth": {
+   "db": -2,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "cskill_thunder": {
+   "db": -3,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "raid_lava_centipede": {
+   "db": -4,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "raid_cloud_whale": {
+   "db": -4,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "raid_storm_roc": {
+   "db": -4,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "raid_drum_ape": {
+   "db": -4,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "raid_moss_tortoise": {
+   "db": -4,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "raid_skill"
+  },
+  "revive_offer": {
+   "db": -5,
+   "gap": 0.5,
+   "cat": "big",
+   "fb": ""
+  },
+  "revive_ok": {
+   "db": -3,
+   "gap": 0.5,
+   "cat": "big",
+   "fb": "weapon_get"
+  },
+  "clear": {
+   "db": 0,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "clear"
+  },
+  "defeat": {
+   "db": 0,
+   "gap": 0.3,
+   "cat": "big",
+   "fb": "defeat"
+  }
+ },
+ "weapons": {
+  "cannon": "w_bow_light",
+  "hunter": "w_bow_light",
+  "smartgun": "w_bow_light",
+  "sniper": "w_bow_heavy",
+  "twin": "w_xbow_light",
+  "revolver": "w_xbow_light",
+  "gatling": "w_xbow_light",
+  "beam": "w_xbow_heavy",
+  "railgun": "w_bow_holy",
+  "holy": "w_bow_holy",
+  "scatter": "w_throw_star",
+  "dart": "w_throw_star",
+  "shotgun": "w_throw_needle",
+  "phantom": "w_throw_kunai",
+  "chrono": "w_throw_kunai",
+  "javelin": "w_throw_spear",
+  "lance": "w_throw_spear",
+  "cluster": "w_throw_bag",
+  "chakram": "w_throw_wheel",
+  "singularity": "w_throw_gourd",
+  "knives": "w_blade_light",
+  "venom": "w_blade_light",
+  "swordwave": "w_blade_wave",
+  "prism": "w_blade_wave",
+  "grid": "w_blade_wave",
+  "cryo": "w_blade_ice",
+  "arc": "w_blade_thunder",
+  "iaido": "w_blade_draw",
+  "zantetsu": "w_blade_draw",
+  "swordrain": "w_blade_rain",
+  "thorn": "w_spear_thrust",
+  "rocket": "w_spear_thrust",
+  "axe": "w_axe_swing",
+  "whip": "w_whip_crack",
+  "scythe": "w_scythe_sweep",
+  "icewall": "w_ice_spear",
+  "glacier": "w_ice_spear",
+  "quake": "w_quake",
+  "tornado": "w_wind_halberd",
+  "orbital": "w_hammer_thunder",
+  "grenade": "w_staff_fire",
+  "mortar": "w_staff_fire",
+  "mine": "w_staff_fire",
+  "firecracker": "w_staff_burst",
+  "missile": "w_staff_burst",
+  "cloud": "w_staff_thunder",
+  "laser": "w_staff_holy",
+  "bomber": "w_staff_bird",
+  "sunflare": "w_staff_sun",
+  "meteor": "w_staff_meteor"
+ },
+ "scenes": {
+  "biome": {
+   "grassland": {
+    "music": [
+     "battle_grassland",
+     "battle"
+    ],
+    "amb": [
+     "amb_grassland"
+    ]
+   },
+   "forest": {
+    "music": [
+     "battle_forest",
+     "battle"
+    ],
+    "amb": [
+     "amb_forest"
+    ]
+   },
+   "beach": {
+    "music": [
+     "battle_beach",
+     "battle"
+    ],
+    "amb": [
+     "amb_beach"
+    ]
+   },
+   "desert": {
+    "music": [
+     "battle_desert",
+     "battle"
+    ],
+    "amb": [
+     "amb_desert"
+    ]
+   },
+   "waterfall": {
+    "music": [
+     "battle_waterfall",
+     "battle"
+    ],
+    "amb": [
+     "amb_waterfall"
+    ]
+   },
+   "snow": {
+    "music": [
+     "battle_snow",
+     "battle"
+    ],
+    "amb": [
+     "amb_snow"
+    ]
+   },
+   "volcano": {
+    "music": [
+     "battle_volcano",
+     "battle"
+    ],
+    "amb": [
+     "amb_volcano"
+    ]
+   },
+   "city": {
+    "music": [
+     "battle_city",
+     "battle"
+    ],
+    "amb": [
+     "amb_city"
+    ]
+   }
+  },
+  "lobby": {
+   "music": [
+    "lobby"
+   ],
+   "amb": [
+    "amb_lobby"
+   ]
+  },
+  "boss": {
+   "music": [
+    "boss"
+   ]
+  },
+  "raid": {
+   "music": [
+    "raid",
+    "boss"
+   ]
+  },
+  "dungeon": {
+   "music": [
+    "dungeon",
+    "battle"
+   ],
+   "amb": [
+    "amb_dungeon"
+   ]
+  },
+  "raid_amb": {
+   "lava_centipede": "amb_volcano",
+   "cloud_whale": "amb_beach",
+   "storm_roc": "amb_desert",
+   "drum_ape": "amb_forest",
+   "moss_tortoise": "amb_waterfall"
+  }
+ },
+ "jingles": {
+  "win": {
+   "file": "jingle_win",
+   "fb": "clear"
+  },
+  "lose": {
+   "file": "jingle_lose",
+   "fb": "defeat"
+  }
+ }
+}

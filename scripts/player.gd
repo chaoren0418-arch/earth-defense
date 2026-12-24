@@ -264,7 +264,8 @@ func _tick(key: String, delta: float, interval: float) -> bool:
 
 func _fire_main() -> void:
 	_muzzle = 0.06
-	Sfx.play(String(weapon.get("sfx", "shot_cannon")), -10.0, 0.08)
+	# 副武器小聲一點，主武器的聲音才清楚
+	Sfx.play_weapon(weapon_id, -4.0 if support else 0.0)
 	match String(special.get("id", "")):
 		"shock":
 			_fire_arc()
@@ -582,7 +583,7 @@ func _detonate(at: Vector2, depth: int) -> void:
 	for c in chain.cells_near(at, r):
 		c.take_damage(dmg, "explosive", src)
 	_spawn_explosion(at, r, Color(1.0, 0.5, 0.2), 6)
-	Sfx.play("explode", -6.0, 0.1)
+	Sfx.play("explode", 4.0)
 	Battle.shake_current(4.0)
 
 
@@ -699,7 +700,7 @@ func _on_mortar_landed(shell: MortarShell) -> void:
 	pool.tick_damage = main_damage * (float(special["tick"]) + float(special["tick_lv"]) * sig)
 	pool.source = {"weapon": weapon_id}
 	effects_parent.add_child.call_deferred(pool)
-	Sfx.play("explode", -10.0, 0.1)
+	Sfx.play("explode", 0.0)
 
 
 func _spawn_gravity(at: Vector2, hit_damage: float) -> void:
@@ -715,7 +716,7 @@ func _spawn_gravity(at: Vector2, hit_damage: float) -> void:
 	well.pull_per_sec = float(special["pull"]) + float(special["pull_lv"]) * sig
 	well.source = {"weapon": weapon_id}
 	effects_parent.add_child.call_deferred(well)
-	Sfx.play("gravity", -8.0)
+	Sfx.play("vortex")
 
 
 ## 軌道雷射：從天上打下光柱跟著最危險的怪；覺醒後多一道跟著第二危險的怪。
@@ -865,7 +866,7 @@ func _on_lob_landed(shell: MortarShell) -> void:
 	for c in near:
 		c.take_damage(dmg if c == near[0] else dmg * float(weapon["splash_ratio"]), "explosive", src)
 	_spawn_explosion(shell.position, r, weapon["color"], 3)
-	Sfx.play("explode", -12.0, 0.1)
+	Sfx.play("explode", -2.0)
 	if special["id"] == "string":
 		_firecracker_string(shell.position, dmg)
 	elif special["id"] == "bounce" and int(shell.data["bounces"]) > 0:
@@ -967,7 +968,7 @@ func _fire_quickdraw() -> void:
 			fx.sheet_id = "wfx_quickdraw"
 			effects_parent.add_child(fx)
 	_swing = 0.18
-	Sfx.play("hit", -8.0, 0.1)
+	Sfx.play("hit_slash", 4.0, 0.08)
 
 
 ## 飛輪：飛出去再飛回來。
@@ -1116,7 +1117,7 @@ func _fire_flare() -> void:
 			c.add_dot("burn", burn, float(special["burn_time"]), "energy", {"weapon": weapon_id})
 		_spawn_explosion(at, r, Color(1.0, 0.75, 0.25), 10)
 		SheetFx.spawn(effects_parent, "wfx_corona", at, r * 2.2, 0.5)
-	Sfx.play("explode", -6.0, 0.1)
+	Sfx.play("explode", 4.0)
 	Battle.shake_current(5.0)
 
 
@@ -1197,7 +1198,7 @@ func _cast_lightning() -> void:
 		var fx := LightningFx.new()
 		fx.points = pts
 		effects_parent.add_child(fx)
-	Sfx.play("zap", -10.0, 0.1)
+	Sfx.play("thunder")
 
 
 func _process(_delta: float) -> void:
@@ -1510,7 +1511,6 @@ func _fire_icewall() -> void:
 		var roll := _roll()
 		for c in chain.cells_near(at, float(weapon["splash_radius"]) * area_x):
 			c.take_damage(float(roll[0]), "energy", _src(bool(roll[1])))
-	Sfx.play("shot_cryo", -8.0, 0.1)
 
 
 ## 地毯轟炸：沿著最前面那一排丟一整排炸彈。
@@ -1637,7 +1637,7 @@ func _on_meteor_landed(shell: MortarShell) -> void:
 		seq.source = _src(false)
 		seq.color = weapon["color"]
 		effects_parent.add_child.call_deferred(seq)
-	Sfx.play("explode", -4.0, 0.1)
+	Sfx.play("explode", 6.0)
 	Battle.shake_current(8.0)
 
 
@@ -1663,7 +1663,6 @@ func _fire_glacier() -> void:
 		return
 	_screen_flash(Color(0.7, 0.95, 1.0))
 	SheetFx.spawn(effects_parent, "wfx_glacier", Vector2(540, 760), 1080.0, 0.7)
-	Sfx.play("shot_cryo", -6.0)
 	Battle.shake_current(5.0)
 
 

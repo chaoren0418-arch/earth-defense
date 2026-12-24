@@ -18,6 +18,9 @@ var _steps: Array = []
 var _shot_n := 0
 var _section := ""
 var _parts_done := 0
+## 每次點擊播了哪些聲音；沒有任何聲音的按鈕記在 _silent（最後列為一個檢查項目）
+var _taps := 0
+var _silent: Array = []
 var pd: Node
 var acc: Node
 var flow: Node
@@ -123,6 +126,11 @@ func _tap_node(b: Button) -> Dictionary:
 	var center: Vector2 = b.get_global_rect().get_center()
 	var canvas := b.get_canvas_transform()
 	var pos: Vector2 = root.get_final_transform() * (canvas * center)
+	var sfx := root.get_node("Sfx")
+	sfx._last.clear()
+	sfx.played_count.clear()
+	var tap_name := btn_text(b) if btn_text(b) != "" else String(b.name)
+	var picking := b.has_meta(&"sfx") and String(b.get_meta(&"sfx")) == ""
 	var fired := [false]
 	var cb := func() -> void: fired[0] = true
 	b.pressed.connect(cb, CONNECT_ONE_SHOT)
@@ -146,6 +154,11 @@ func _tap_node(b: Button) -> Dictionary:
 	await process_frame
 	if not fired[0] and b.pressed.is_connected(cb):
 		b.pressed.disconnect(cb)
+	if fired[0]:
+		_taps += 1
+		if sfx.played_count.is_empty() and not picking:
+			_silent.append(tap_name)
+		print("[sfx-tap] %s -> %s" % [tap_name, ",".join(sfx.played_count.keys())])
 	var covered := hovered != null and hovered != b and not b.is_ancestor_of(hovered)
 	var why := ""
 	if not fired[0]:
@@ -345,6 +358,7 @@ func _run() -> void:
 		parts = 1
 		await _online()
 	# 腳本中途出錯時，那一段會提早結束：每段最後都會記一筆「完成」，少了就算失敗
+	check(_silent.is_empty(), "點過的 %d 顆按鈕都有聲音" % _taps, "、".join(_silent))
 	check(_parts_done == parts, "全部流程跑完", "%d／%d 段" % [_parts_done, parts])
 	_finish()
 

@@ -152,7 +152,7 @@ func _hit_rock() -> void:
 		fx.position = position
 		fx.color = Color(0.75, 0.72, 0.8)
 		effects_parent.add_child(fx)
-	Sfx.play("hit_rock", -8.0)
+	Sfx.play("hit_rock")
 	queue_free()
 
 

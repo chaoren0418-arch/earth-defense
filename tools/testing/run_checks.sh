@@ -27,6 +27,10 @@ step() {  # step <名稱> <指令...>
 step "匯入專案" "$GODOT" --headless --import
 step "伺服器測試" env GODOT="$GODOT" python3 -m unittest discover -s server/tests
 step "多語系檢查" python3 tools/i18n/build_i18n.py --check
+step "聲音清單檢查" python3 tools/sfx/audio_spec.py --check
+for part in 1 2 3 4; do
+  step "聲音審查（$part／4）" "$GODOT" --headless --path . --fixed-fps 60 --script res://tools/testing/sfx_audit.gd -- out="$LOG/sfx_$part.json" part=$part
+done
 step "路線長度檢查" "$GODOT" --headless --script res://tools/bake_layouts.gd -- check
 step "怪物鏈測試" "$GODOT" --headless --fixed-fps 60 --script res://tests/chain_test.gd
 step "流程測試（開發模式）" "$GODOT" --headless --fixed-fps 60 --script res://tests/flow_test.gd

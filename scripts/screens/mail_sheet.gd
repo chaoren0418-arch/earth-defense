@@ -16,6 +16,7 @@ func _ready() -> void:
 	UiKit.label(self, I18n.t("mail.title"), Rect2(40, 150, 1000, 100), 68, HORIZONTAL_ALIGNMENT_CENTER)
 	_message = UiKit.label(self, "", Rect2(40, 1626, 1000, 64), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(func() -> void:
 		closed.emit()
 		queue_free())
@@ -125,7 +126,7 @@ func _do(action: String, id: int) -> void:
 		_open_id = -1
 	var text := ""
 	if action == "claim" and err == "":
-		Sfx.play("coin")
+		Sfx.play("claim")
 		RewardPopup.open(self, AccountService.last_claim)
 	_show(err, text)
 	_redraw()

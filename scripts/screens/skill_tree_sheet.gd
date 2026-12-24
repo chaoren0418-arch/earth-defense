@@ -70,6 +70,7 @@ func _ready() -> void:
 	add_child(_detail)
 	_message = UiKit.label(self, "", Rect2(40, 1716, 1000, 50), 30, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1770, 400, 120), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(func() -> void:
 		closed.emit()
 		queue_free())
@@ -306,7 +307,7 @@ func _draw_detail() -> void:
 		eq.disabled = worn or not AccountService.can_progress()
 		eq.pressed.connect(func() -> void:
 			var el := sel_element
-			await _act(func() -> String: return await AccountService.meta("active_skill", {"element": el}), "ui_click"))
+			await _act(func() -> String: return await AccountService.meta("active_skill", {"element": el}), "ui_equip"))
 	elif err == "locked":
 		UiKit.lock_icon(panel, Rect2(720, 192, 56, 56))
 		UiKit.label(panel, I18n.t("skilltree.need_inner"), Rect2(784, 180, 240, 84), 30, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
@@ -329,7 +330,7 @@ func _act(action: Callable, sound := "coin") -> String:
 func _on_learn() -> void:
 	var e := sel_element
 	var i := sel_node
-	if await _act(func() -> String: return await AccountService.meta("learn_skill", {"element": e, "node": i}), "kill_chest") == "" and is_inside_tree():
+	if await _act(func() -> String: return await AccountService.meta("learn_skill", {"element": e, "node": i}), "star_up") == "" and is_inside_tree():
 		# 點亮的那一格放光
 		var ns := node_size(i) * _tree.scale.x
 		var at := _tree.global_position + node_pos(e, i) * _tree.scale.x
@@ -337,4 +338,4 @@ func _on_learn() -> void:
 
 
 func _on_respec() -> void:
-	await _act(func() -> String: return await AccountService.meta("respec_skills", {}), "ui_click")
+	await _act(func() -> String: return await AccountService.meta("respec_skills", {}), "refresh")

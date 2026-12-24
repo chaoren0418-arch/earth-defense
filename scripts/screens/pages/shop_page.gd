@@ -74,7 +74,7 @@ func _draw_deals() -> void:
 	if cost >= 0:
 		InfoKit.face(rb, [["ui_refresh", I18n.t("shop.refresh_short")], ["icon_gem", str(cost)]], I18n.t("shop.refresh", {"n": cost}), 42, 52.0)
 	rb.disabled = cost < 0 or PlayerData.gems() < cost or not _can()
-	rb.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("shop_refresh")))
+	rb.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("shop_refresh"), "refresh"))
 	var cards: Array = []
 	for o in PlayerData.shop_today():
 		cards.append({"kind": "offer", "o": o})
@@ -139,12 +139,12 @@ func _deal_card(rect: Rect2, o: Dictionary, extra: bool) -> void:
 	b.disabled = left <= 0 or wallet < int(o["price"]) or not _can()
 	if extra:
 		b.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_extra", {"slot": String(o["slot"])}))
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_extra", {"slot": String(o["slot"])}), "buy")
 			if err == "":
 				RewardPopup.open(self, AccountService.last_meta))
 	else:
 		b.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.buy(String(o["slot"])))
+			var err: String = await lobby.act(func() -> String: return await AccountService.buy(String(o["slot"])), "buy")
 			if err == "" and not AccountService.last_buy.is_empty():
 				RewardPopup.open(self, RewardPopup.from_buy(AccountService.last_buy)))
 
@@ -181,7 +181,7 @@ func _draw_gacha() -> void:
 
 
 func _pull(count: int) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("gacha", {"count": count}), "kill_chest")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("gacha", {"count": count}), "buy")
 	if err != "":
 		return
 	var got := RewardPopup.from_gacha(AccountService.last_meta.get("results", []))
@@ -217,7 +217,7 @@ func _draw_limited() -> void:
 			InfoKit.face(b, [["icon_gem", Art.format_price(int(p["gems"]))]], I18n.t("shop.price_gems", {"price": int(p["gems"])}), 54, 74.0)
 		b.disabled = done or PlayerData.gems() < int(p["gems"]) or not _can()
 		b.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_limited", {"pack": id}), "kill_chest")
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("buy_limited", {"pack": id}), "buy")
 			if err == "":
 				var got: Dictionary = (AccountService.last_meta.get("reward", {}) as Dictionary).duplicate()
 				got["energy"] = int(AccountService.last_meta.get("energy", 0))
@@ -268,7 +268,7 @@ func _draw_exchange() -> void:
 		b.disabled = owned or PlayerData.tickets() < int(o["tickets"]) or not _can()
 		var oid := String(o["id"])
 		b.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("exchange", {"offer": oid}), "weapon_get")
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("exchange", {"offer": oid}), "buy")
 			if err == "":
 				if o.has("skin"):
 					lobby.show_note(I18n.t("shop.bought", {"name": title}), UiKit.COLOR_GOLD)

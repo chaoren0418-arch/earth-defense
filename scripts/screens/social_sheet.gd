@@ -20,6 +20,7 @@ func _ready() -> void:
 	var i := 0
 	for t in ["friends", "guild", "party"]:
 		var b := UiKit.button(self, I18n.t("social.tab_" + t), Rect2(60 + i * 324, 262, 312, 94), 46, "secondary")
+		Sfx.tag(b, "ui_tab")
 		b.name = "Tab_" + t
 		b.pressed.connect(func() -> void:
 			tab = t
@@ -27,6 +28,7 @@ func _ready() -> void:
 		i += 1
 	_message = UiKit.label(self, "", Rect2(40, 1630, 1000, 62), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(func() -> void:
 		closed.emit()
 		queue_free())
@@ -132,7 +134,6 @@ func _copy_button(parent: Control, code: String, rect: Rect2) -> void:
 	var b := UiKit.button(parent, I18n.t("social.copy"), rect, 40, "primary")
 	b.pressed.connect(func() -> void:
 		DisplayServer.clipboard_set(code)
-		Sfx.play("ui_click")
 		_show_message(I18n.t("social.copied"), UiKit.COLOR_GOLD))
 
 
@@ -161,7 +162,7 @@ func _do(path: String, body: Dictionary = {}) -> void:
 		return
 	_show_message("" if err == "" else I18n.t("error." + err))
 	if err == "":
-		Sfx.play("ui_click")
+		Sfx.play("ui_equip")
 	_redraw()
 
 

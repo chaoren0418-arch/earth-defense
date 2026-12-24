@@ -43,7 +43,7 @@ func _ready() -> void:
 	AccountService.status_changed.connect(refresh)
 	show_tab(GameFlow.lobby_tab if TABS.has(GameFlow.lobby_tab) else "battle")
 	GameFlow.lobby_tab = ""
-	Music.play("lobby")
+	Music.play_scene(Music.lobby_scene())
 	_load_badges()
 	_keep_reconnecting()
 	_tick_energy()
@@ -122,6 +122,7 @@ func _build_tab_bar() -> void:
 		var id := String(TABS[i])
 		var b := UiKit.button(self, I18n.t("tab." + id), Rect2(i * w + 6, TAB_Y + 10, w - 12, 190), 38, "secondary")
 		b.z_index = 5
+		Sfx.tag(b, "ui_tab")
 		var text := b.get_node("Text") as Label
 		UiKit.place(text, b, Rect2(4, 122, w - 20, 60))
 		var ic := UiKit.icon(b, "tab_" + id, Rect2((w - 12) * 0.5 - 52, 14, 104, 104), Color(0.5, 0.7, 1.0))
@@ -267,6 +268,8 @@ func _refresh_badges() -> void:
 func show_error(code: String) -> void:
 	_message.text = "" if code == "" else I18n.t("error." + code)
 	_message.visible = code != ""
+	if code != "":
+		Sfx.play("ui_deny")
 	_message.add_theme_color_override("font_color", Color(1.0, 0.7, 0.5))
 	_message_left = MESSAGE_SECONDS
 	_message.z_index = 12  # 蓋得過整頁視窗（體力頁、武器詳情），不然錯誤訊息會被擋在後面
@@ -326,6 +329,7 @@ func open_skill_tree() -> void:
 	sheet.z_index = 10
 	add_child(sheet)
 	_sheet = sheet
+	Sfx.play("ui_open")
 
 
 func open_missions() -> void:
@@ -342,6 +346,7 @@ func open_missions() -> void:
 	sheet.z_index = 10
 	add_child(sheet)
 	_sheet = sheet
+	Sfx.play("ui_open")
 
 
 func open_mail() -> void:
@@ -351,6 +356,7 @@ func open_mail() -> void:
 	sheet.z_index = 10
 	add_child(sheet)
 	_sheet = sheet
+	Sfx.play("ui_open")
 
 
 func open_ranking() -> void:
@@ -359,6 +365,7 @@ func open_ranking() -> void:
 	sheet.z_index = 10
 	add_child(sheet)
 	_sheet = sheet
+	Sfx.play("ui_open")
 
 
 func open_social() -> void:
@@ -372,6 +379,7 @@ func open_social() -> void:
 		_page.refresh())
 	add_child(sheet)
 	_sheet = sheet
+	Sfx.play("ui_open")
 
 
 func open_settings() -> void:
@@ -417,9 +425,9 @@ func _volume_row(y: float, icon_id: String, key: String, setting: String, value:
 	for i in levels.size():
 		var b := UiKit.button(_sheet, str(int(levels[i] * 100)), Rect2(364 + i * 130, y, 122, 104), 42,
 			"selected" if is_equal_approx(value, levels[i]) else "secondary")
+		Sfx.tag(b, "ui_toggle")
 		b.pressed.connect(func() -> void:
 			Settings.set_value(setting, levels[i])
-			Sfx.play("ui_click")
 			open_settings())
 
 
@@ -428,6 +436,7 @@ func _toggle_row(y: float, icon_id: String, key: String, setting: String, value:
 	UiKit.label(_sheet, I18n.t(key), Rect2(190, y, 480, 100), 44)
 	var b := UiKit.button(_sheet, I18n.t("settings.on") if value else I18n.t("settings.off"), Rect2(740, y, 260, 100), 44,
 		"primary" if value else "secondary")
+	Sfx.tag(b, "ui_toggle")
 	b.pressed.connect(func() -> void:
 		Settings.set_value(setting, not value)
 		if setting == "vibration" and not value:
@@ -447,6 +456,7 @@ func _confirm_delete(step: int) -> void:
 		else:
 			_do_delete())
 	var no := UiKit.button(_sheet, I18n.t("settings.delete_no"), Rect2(140, 970, 800, 120), 46, "secondary")
+	Sfx.tag(no, "ui_close")
 	no.pressed.connect(open_settings)
 
 
@@ -505,6 +515,7 @@ func handle_back() -> void:
 	var quit := UiKit.button(_sheet, I18n.t("lobby.quit_yes"), Rect2(140, 780, 800, 140), 52, "secondary")
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	var stay := UiKit.button(_sheet, I18n.t("lobby.quit_no"), Rect2(140, 600, 800, 140), 52, "primary")
+	Sfx.tag(stay, "ui_close")
 	stay.pressed.connect(close_sheet)
 
 
@@ -547,7 +558,7 @@ func open_energy() -> void:
 	InfoKit.face(b, [["icon_gem", Art.format_price(int(r["gems"]))], ["to", ""], ["icon_energy", "+%d" % int(r["amount"])]], I18n.t("energy.refill", {"gems": int(r["gems"]), "n": int(r["amount"])}), 64, 96.0)
 	b.disabled = left <= 0 or PlayerData.gems() < int(r["gems"]) or busy or not AccountService.can_progress()
 	b.pressed.connect(func() -> void:
-		var err: String = await act(func() -> String: return await AccountService.meta("energy_refill"), "coin")
+		var err: String = await act(func() -> String: return await AccountService.meta("energy_refill"), "refresh")
 		open_energy()
 		show_error(err))
 	UiKit.label(sheet, InfoKit.uses_left(left), Rect2(40, 1310, 1000, 64), 44, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_ENERGY if left > 0 else UiKit.COLOR_TEXT_DIM)
@@ -560,6 +571,9 @@ func open_energy() -> void:
 
 ## 整頁視窗：深色底、標題、下方「關閉」。
 func make_sheet(title: String) -> Control:
+	# 換設定、升級後重畫同一頁時不算重新打開
+	if not has_sheet():
+		Sfx.play("ui_open")
 	close_sheet()
 	var sheet := ColorRect.new()
 	sheet.color = Color(0.03, 0.04, 0.1, 0.97)
@@ -569,6 +583,7 @@ func make_sheet(title: String) -> Control:
 	add_child(sheet)
 	UiKit.label(sheet, title, Rect2(40, 150, 1000, 110), 68, HORIZONTAL_ALIGNMENT_CENTER)
 	var close := UiKit.button(sheet, I18n.t("common.close"), Rect2(340, 1740, 400, 130), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(close_sheet)
 	_sheet = sheet
 	return sheet

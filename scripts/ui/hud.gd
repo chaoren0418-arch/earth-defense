@@ -87,10 +87,12 @@ func _ready() -> void:
 	_weapon_label.add_theme_constant_override("outline_size", 8)
 
 	var pause := UiKit.button(root, "II", Rect2(24, 24, 116, 100), 48, "secondary")
+	Sfx.tag(pause, "ui_open")
 	pause.pressed.connect(func() -> void: pause_requested.emit())
 
 	# 加速按鈕：圓形小妖怪頭（Muse 的 battle_speed 圖交了就換上），下面寫目前倍數
 	_speed_btn = Button.new()
+	Sfx.tag(_speed_btn, "ui_toggle")
 	_speed_btn.flat = true
 	_speed_btn.focus_mode = Control.FOCUS_NONE
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -328,6 +330,7 @@ func _draw_sound_row() -> void:
 		var on: bool = float(Settings.get(key)) > 0.0
 		var text := I18n.t("battle.sound_toggle", {"name": I18n.t(String(item[1])), "state": I18n.t("settings.on") if on else I18n.t("settings.off")})
 		var b := UiKit.button(_sound_row, "", Rect2(60 + i * 400, 280, 380, 240), 36, "primary" if on else "secondary")
+		Sfx.tag(b, "ui_toggle")
 		var ic := "ui_sound" if key == "sfx_volume" else "ui_music"
 		InfoKit.face(b, [[[ic, ""]], [["", I18n.t(String(item[1]))], ["", I18n.t("settings.on") if on else I18n.t("settings.off"), InfoKit.GREEN if on else UiKit.COLOR_TEXT_DIM]]], text, 50, 116.0)
 		b.pressed.connect(func() -> void:
@@ -479,6 +482,8 @@ func _show_overlay(title: String, lines: String, primary_text: String, primary_a
 	_secondary_action = secondary_action
 	UiKit.set_text(_btn_primary, primary_text)
 	_btn_primary.visible = primary_text != ""
+	for it in [[_btn_primary, primary_action], [_btn_secondary, secondary_action]]:
+		Sfx.tag(it[0], "ui_start" if String(it[1]) in ["next", "retry"] else "ui_close")
 	UiKit.set_text(_btn_secondary, secondary_text)
 	_btn_secondary.visible = secondary_text != ""
 	# 只有一顆按鈕時往下移一點，框的下半部才不會空一大塊

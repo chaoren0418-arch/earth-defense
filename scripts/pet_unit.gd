@@ -117,7 +117,7 @@ func _act() -> void:
 	if target == null:
 		return
 	# 0.12.4：寵物放技能也有聲音（依屬性，比武器小聲）
-	Sfx.play("pet_" + String(_info.get("element", "earth")), -12.0, 0.08)
+	Sfx.play("pet_" + String(_info.get("element", "earth")))
 	match role:
 		"slow":
 			chain.add_chill(target.track, float(_stats["chill"]) * (1.0 + 0.05 * (star - 1)), float(_stats["cap"]))

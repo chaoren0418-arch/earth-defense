@@ -44,7 +44,7 @@ func _pop(at: Vector2) -> void:
 	fx.debris = 3
 	fx.use_art = true
 	get_parent().add_child(fx)
-	Sfx.play("explode", -16.0, 0.2)
+	Sfx.play("explode", -6.0, 0.1)
 
 
 func _draw() -> void:

@@ -63,7 +63,10 @@ func is_ready() -> bool:
 
 
 func tick(delta: float) -> void:
+	var was := is_ready()
 	clock += delta
+	if not was and is_ready() and not auto and not GameFlow.simulation:
+		Sfx.play("cskill_ready")
 	if auto and is_ready() and _has_targets():
 		try_cast()
 
@@ -89,7 +92,7 @@ func try_cast() -> bool:
 		"wind":
 			_wind()
 	cast.emit(element)
-	Sfx.play("raid_skill", -6.0, 0.1)
+	Sfx.play("cskill_" + element)
 	return true
 
 

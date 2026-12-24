@@ -12,7 +12,7 @@ var _status: Label
 
 
 func _ready() -> void:
-	Music.play("lobby")
+	Music.play_scene(Music.lobby_scene())
 	size = GameConfig.SCREEN_SIZE
 	var bg := MenuBackground.new()
 	# 0.12.4：Muse 第九批的登入主視覺 login_keyart 到了就用它，沒有就用舊的風景圖。
@@ -41,10 +41,12 @@ func _ready() -> void:
 	UiKit.place(_name_edit, self, Rect2(170, 930, 740, 110))
 
 	_start_button = UiKit.button(self, I18n.t("login.start"), Rect2(170, 1090, 740, 140), 56, "primary")
+	Sfx.tag(_start_button, "ui_start")
 	_start_button.pressed.connect(_on_start)
 
 	# Google 登入（換手機可以拿回進度、組隊找朋友）。這個平台還不能用時按鈕會說明原因。
 	_google_button = UiKit.button(self, I18n.t("login.google"), Rect2(170, 1250, 740, 110), 40, "secondary")
+	Sfx.tag(_google_button, "ui_start")
 	_google_button.pressed.connect(_on_google)
 
 	_status = UiKit.label(self, "", Rect2(170, 1380, 740, 120), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1, 1, 1, 0.75), true)

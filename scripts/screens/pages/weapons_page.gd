@@ -100,13 +100,13 @@ func _sub_slot(parent: Control, i: int, wid: String, is_open: bool, unlock: int,
 	if not is_open:
 		UiKit.lock_icon(b, Rect2(rect.size.x * 0.5 - 38, 68, 76, 76))
 		UiKit.label(b, InfoKit.unlock_text(unlock), Rect2(14, 144, rect.size.x - 28, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.86, 0.5))
+		Sfx.tag(b, "ui_deny")
 		b.pressed.connect(func() -> void: lobby.show_note(InfoKit.unlock_text(unlock), UiKit.COLOR_YELLOW))
 		return
 	if wid == "":
 		UiKit.icon(b, "ui_plus", Rect2(rect.size.x * 0.5 - 38, 68, 76, 76))
 		UiKit.label(b, I18n.t("weapons.slot_empty"), Rect2(14, 144, rect.size.x - 28, 50), 38, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		b.pressed.connect(func() -> void:
-			Sfx.play("ui_click")
 			lobby.show_note(I18n.t("weapons.pick_hint", {"n": i + 1}), UiKit.COLOR_YELLOW))
 		return
 	var badge := WeaponBadge.new()
@@ -335,13 +335,12 @@ func _on_category(c: String) -> void:
 
 
 func _on_view(id: String) -> void:
-	Sfx.play("ui_click")
 	Settings.mark_tutorial("lobby_weapons")
 	_open_detail(id)
 
 
 func _on_equip(w: String) -> void:
-	var err: String = await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_click")
+	var err: String = await lobby.act(func() -> String: return "" if await AccountService.select_weapon(w) else "weapon_locked", "ui_equip")
 	if lobby.has_sheet():
 		_open_detail(w)
 		if err == "":
@@ -349,7 +348,7 @@ func _on_equip(w: String) -> void:
 
 
 func _on_set_sub(slot: int, weapon: String, view_id: String) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("weapon_slot", {"slot": slot, "weapon": weapon}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("weapon_slot", {"slot": slot, "weapon": weapon}), "ui_equip")
 	if lobby.has_sheet():
 		_open_detail(view_id)
 		if err == "" and weapon != "":
@@ -357,7 +356,7 @@ func _on_set_sub(slot: int, weapon: String, view_id: String) -> void:
 
 
 func _on_upgrade(w: String, use_gold: bool) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_weapon(w, use_gold))
+	var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_weapon(w, use_gold), "upgrade_ok")
 	if lobby.has_sheet():
 		_open_detail(w)
 		if err == "":
