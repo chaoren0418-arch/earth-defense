@@ -500,7 +500,8 @@ func show_revive(info: Dictionary) -> void:
 		UiKit.set_button_style(_btn_secondary, "primary")
 	else:
 		UiKit.set_button_style(_btn_primary, "confirm")
-		InfoKit.face(_btn_primary, [["", I18n.t("revive.do")], [icon if price > 0 else "", price_text]], I18n.t("revive.do") + " " + price_text, 60, 80.0)
+		# 復活按鈕前面放鳳凰羽毛（Muse 第 16 批 L 組 ui_revive）
+		InfoKit.face(_btn_primary, [["ui_revive", I18n.t("revive.do")], [icon if price > 0 else "", price_text]], I18n.t("revive.do") + " " + price_text, 60, 80.0)
 
 
 ## 花寶石要再按一次確認；兩顆按鈕上下對調，連點同一個位置只會退回去，不會扣寶石。
