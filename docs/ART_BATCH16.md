@@ -21,7 +21,7 @@ REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太
 | **K** | **第二段驗收後要再畫的** | 32（都是重交，不加總數） | [11_redo32](screenshots/art_batch16/11_redo32.jpg) |
 | L | 復活用的光環和圖示 | 2（新檔，不急） | [12_revive](screenshots/art_batch16/12_revive.jpg) |
 
-**現在只剩 L 組的 2 張，不急。K 組已經收到，等我們檢查。**（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
+**現在只剩 4 張，都不急：K4 的 2 張（稀有蛋孵化、尋寶鷹弓）和 L 組的 2 張。** K 組其他 30 張已經通過。（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
 
 **A（logo）和 H、F（怪物）最急：REN 要等這兩樣到了才把下一版上線。** 請先做完這三組、先交，不要等整批做完。A 做好就單獨交，怪物做好幾隻就可以先交幾隻。
 
@@ -736,12 +736,12 @@ K1 的放大圖：[11_k1_zoom.jpg](screenshots/art_batch16/11_k1_zoom.jpg)
 | 檔名 | 畫布 | 現在的問題 | 要畫成 |
 |---|---|---|---|
 | `fx_chest_pillar_green`、`blue`、`red`、`purple`、`gold` | 320×960 | 變成一根實心的蠟燭：上端切平、分成一條一條的色帶、外圈粉紅邊 | **柔和的光柱，不是實心的東西，不要描邊**。中間是接近白色的亮光，往左右**平順地漸漸變淡到完全透明**；下寬（約 220px）上窄（約 90px），**最上面 200px 漸漸消失**；底部是一圈橢圓形的柔光，也是漸淡收尾。光裡飄 8～10 顆小光點。五張同一個形狀，只換顏色。**用半透明漸層直接畫，不要用去背** |
-| `weapon_hunter` | 512×512 | 像兩把弓拼在一起，箭桿穿過握把 | **一把弓**：一條藍色弓臂（上下兩段都刻鷹翅羽毛），中間握把纏深藍皮繩、鑲**一顆金色鷹眼寶石**，一條弓弦，搭一支金羽箭。擺法照 `weapon_cannon`：弓臂在一邊，弓弦在另一邊 |
+| `weapon_hunter` | 512×512 | 像兩把弓拼在一起，箭桿穿過握把 | **一把弓**：一條藍色弓臂（上下兩段都刻鷹翅羽毛），中間握把纏深藍皮繩、鑲**一顆金色鷹眼寶石**，一條弓弦，搭一支金羽箭。~~擺法照 `weapon_cannon`~~ 位置改照 K4 |
 | `pet_ember_pig` | 384×384 | 腳之間有白色橫條和粉紅線，右邊有一小塊火花殘片 | 樣子不變，腳下什麼都沒有，殘片拿掉 |
 | `pet_flame_dog` | 384×384 | 肚子下面有白底、灰底，地上有小火 | 樣子不變，**腳之間透明**，地上的小火拿掉 |
 | `pet_scout_dog` | 384×384 | 腳之間有白底，鏟子尖端破掉、是空的 | 樣子不變，腳之間透明，**鏟子完整的灰色鐵片**，鏟子和手臂之間的縫隙透明 |
 | `pet_mud_pig` | 384×384 | 腿中間和腳下有灰白底 | 樣子不變，灰白底拿掉，咖啡色的泥巴可以留，泥巴有自己的描邊 |
-| `egg_hatch_rare` | 3072×512，6 格 | **第 1～4 格的蛋底還是平的**，描邊到底部就斷了 | 和這次的 `egg_hatch_common` 一樣補成圓底，下緣描邊連續。最低點 Y 460，四格都一樣。其他不變 |
+| `egg_hatch_rare` | 3072×512，6 格 | **第 1～4 格的蛋底還是平的**，描邊到底部就斷了 | 和這次的 `egg_hatch_common` 一樣補成圓底，下緣描邊連續。圓弧最低點 Y 459，四格都一樣，詳細尺寸看 K4 |
 | `raid_skill_cloud_whale` | 2048×512，4 格 | 四格的海浪左邊都是直線切掉；第 3 格右邊有一排直的虛線 | 海浪左邊用**捲曲的水花自然收尾**，每格完整。虛線拿掉。第 4 格是同樣的水花整格變淡，不要偏紫 |
 | `raid_skill_moss_tortoise` | 2048×512，4 格 | 第 2～4 格左邊直線切掉，第 4 格有粉紅色碎片 | 地面左右兩邊都收成**自然的碎石塊**，整團在格子正中間，每格離邊至少 24px。第 4 格整格變淡，不要粉紅色 |
 
@@ -757,6 +757,100 @@ K1 的放大圖：[11_k1_zoom.jpg](screenshots/art_batch16/11_k1_zoom.jpg)
 | `fx_chest_monster_burst` | 2048×512，4 格 | 第 4 格是一團髒黃色，右邊切平；第 2、3 格金光外圈偏綠 | 第 4 格只留**很淡的金色柔光和幾顆小星星**，漸淡到透明。金光是暖金色 `#FFD84A`，不要偏綠 |
 
 四件金色裝備放在一起，描邊粗細、顏色要一致。
+
+### K4. 重畫後還差 2 張（檔名不變，不急）
+
+![](screenshots/art_batch16/13_k_fix2.jpg)
+
+K 組重畫的 32 張有 30 張通過。剩下這 2 張遊戲先用舊圖，**不擋這次上線**，有空再補。其他 30 張不用動。
+
+#### `egg_hatch_rare` 稀有蛋孵化
+
+畫布 **3072×512**，6 格，每格 512×512。
+
+**現在的問題**
+- 第 1、3、4 格的蛋底是一條水平直線，像被刀切掉，底部的描邊也不見了。
+- 第 2 格的蛋自己歪了，也比較小。**搖晃是遊戲在轉**：第 2 格程式會往左轉、第 3 格往右轉，圖裡再歪一次就會轉過頭。
+
+我們以前寫「最低點 Y 460」，意思是**圓弧最下面那一點**剛好在那裡，**不是切在那裡**。整顆蛋要縮在範圍裡畫完整。
+
+**第 1～4 格的蛋要完全重疊**：同一個蛋形、同樣大小、同樣位置，花紋也在同一個地方，只有裂痕不同。
+
+| 項目 | 規定（每格左上角是 0, 0） |
+|---|---|
+| 方向 | **直立**，左右對稱軸在 X 256，不能歪 |
+| 最上面 | Y 110 |
+| 最下面 | Y 459，是圓弧的最低點，Y 460 以下完全透明 |
+| 最寬 | 300px 左右，在 Y 300 上下 |
+| 描邊 | 9～10px 深紫色 `#2A1048`，**繞完整一圈，蛋底也有** |
+
+蛋底要越往下越窄。下面是蛋在每個高度的寬度，誤差 10px 以內，和已經通過的 `egg_hatch_common` 一樣：
+
+| 高度 Y | 要畫成 | 現在 |
+|---|---|---|
+| 430 | 187px | 201px |
+| 440 | 156px | 179px |
+| 450 | 112px | 148px |
+| 455 | 78px | 128px |
+| 458 | 42px | 114px |
+
+**每一格畫什麼**
+
+| 格 | 內容 |
+|---|---|
+| 1 | 完整的蛋，沒有裂痕 |
+| 2 | 和第 1 格完全一樣，**直立** |
+| 3 | 同一顆蛋，右上方一條短裂痕，裡面透出淡黃光。裂口旁不要有蛋殼凸出輪廓外面 |
+| 4 | 同一顆蛋，中間一圈發光的裂痕 |
+| 5 | 上半殼往上飛、下半殼留在原地，**照這次交的就很好** |
+| 6 | 只剩下半殼，**照這次交的就很好** |
+
+花紋、顏色照這次交的：藍紫漸層、5 顆黃色星星、淡紫色圓點、左上一道亮面。
+
+**建議做法**：先畫好一顆完整的蛋（第 1 格），原封不動複製到第 2、3、4 格，再各自加裂痕。生圖時蛋的四周都要留空，**蛋底下面一定要看得到背景色**，再縮放到規格大小，不要裁切。
+
+英文提示詞（先生第 1 格）：
+
+```
+a single complete egg standing perfectly upright, full smooth rounded bottom clearly visible with empty space below it, symmetrical, blue to purple gradient shell, five chubby yellow stars, pale lilac dots, glossy highlight on upper left, continuous thick dark purple outline all the way around including the bottom, cute chibi mobile game art, hand-painted, three-tone cel shading, centered with generous margin, isolated on a plain solid pure green background, no glow, no ground shadow
+```
+
+負面提示詞：`flat bottom, cut off, cropped, tilted, leaning, nest, stand, ground, shadow, crack, text`
+
+#### `weapon_hunter` 尋寶鷹弓
+
+畫布 **512×512**，透明背景。
+
+**現在的問題**：箭的方向反了。箭頭穿過弓弦往外射，羽毛卻在弓臂外面。真的弓是**弓弦在射手這邊，箭頭在弓臂那邊**。K2 寫的「擺法照 `weapon_cannon`」請不要再參考，照下面的位置畫。
+
+**從左下到右上，順序一定是：弓弦和箭尾羽毛 → 握把和弓臂的弧 → 箭頭。**
+
+| 部分 | 位置（左上角是 0, 0） | 樣子 |
+|---|---|---|
+| 箭 | 從左下 (188, 324) 到右上 (454, 58)，**45 度，箭頭朝右上** | 咖啡色木箭桿，約 10px 粗，加描邊。從握把前面跨過去 |
+| 箭頭 | 尖端在 (454, 58)，整個在**弓臂外面**，離弓臂至少 60px | 灰色鐵箭頭，胖胖的三角形 |
+| 箭尾羽毛 | 在 (196, 316) 到 (250, 270) 之間，**在弓弦和握把中間** | 金黃色羽毛 `#FFC530`，箭尾的末端卡在弓弦上 |
+| 弓弦 | **一條直線**，從 (62, 170) 到 (342, 450)，和箭垂直 | 米白色，約 5px 粗，加深色細邊。**兩端都要接到弓臂的尖端**，中間不能斷 |
+| 弓臂 | 一條完整的弧，兩端是弓弦的兩個端點，**往右上（箭頭的方向）鼓起來** | 藍色 `#2F6FD0`，上下兩段都刻鷹翅羽毛，尖端包灰色鐵片。左右對稱 |
+| 握把 | 弓臂正中間，(275, 237) 附近 | 纏深藍色皮繩 |
+| 鷹眼寶石 | 握把右下方，(312, 274) 附近，直徑約 60px | 金色鷹頭框、琥珀色眼睛。**箭不能蓋到它** |
+
+四邊至少留 20px 透明。弓臂、羽毛、寶石的畫法照這次交的就很好，**只要把箭和弓的關係畫對**。弓臂和弓弦中間的空隙要完全透明，寶石旁邊那一小塊紫紅色殘留要清掉。背景用純洋紅 `#FF00FF`。
+
+不要用現在這張把箭切下來翻面再貼上，請整張重畫，接縫才會自然。
+
+英文提示詞：
+
+```
+a single recurve bow with an arrow nocked and ready to shoot toward the upper right, the bow limbs curve outward toward the upper right in the same direction the arrow points, straight bowstring on the lower left side attached to both limb tips, golden feather fletching touching the bowstring, arrow shaft crossing in front of the grip, steel arrowhead far beyond the bow on the opposite side from the string, blue limbs carved with hawk wing feathers, dark blue leather wrapped grip, round golden hawk eye gem beside the grip, cute chibi mobile game weapon icon, hand-painted, chunky rounded forms, thick dark outline, three-tone cel shading, centered with generous margin, isolated on a plain solid magenta background, no glow, no ground shadow
+```
+
+負面提示詞：`arrow pointing through the string, arrowhead on string side, two bows, crossbow, broken string, arrow parallel to string, backwards arrow, hands, person, cropped, text`
+
+#### K4 驗收
+- `egg_hatch_rare`：把第 1～4 格疊在一起，外形完全重合。每格蛋底放大 3 倍看是圓弧，描邊沒有斷。
+- `weapon_hunter`：從弓弦出發，沿著箭往前看，先經過握把，再到箭頭。弓弦兩端都接在弓臂上。
+- 放在 `tools/art_batch16_k4/`，附 `manifest.json` 和淺色、深色、洋紅三種底色的預覽圖。
 
 ### K 驗收
 - 每一張放在淺色、深色、洋紅三種底上，放大 3 倍：沒有洞、沒有方塊、沒有直線、沒有殘影。
