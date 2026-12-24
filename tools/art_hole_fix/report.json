@@ -1,0 +1,849 @@
+[
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "fx_chest_pillar_red.webp",
+  "size": [
+   320,
+   960
+  ],
+  "hidden_chroma_rgb": 1462,
+  "mist_removed": 10062,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "pet_rocket_rabbit.webp",
+  "size": [
+   384,
+   384
+  ],
+  "hidden_chroma_rgb": 374,
+  "mist_removed": 312,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "raid_skill_drum_ape.webp",
+  "size": [
+   2048,
+   512
+  ],
+  "hidden_chroma_rgb": 636,
+  "mist_removed": 492,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "skin_cossack.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 506,
+  "mist_removed": 1635,
+  "fringe_desilled": 194
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "skin_general.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 884,
+  "mist_removed": 2109,
+  "fringe_desilled": 206
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "skin_knight.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 613,
+  "mist_removed": 1655,
+  "fringe_desilled": 122
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_beam.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 31532,
+  "mist_removed": 1,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_bomber.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 118,
+  "mist_removed": 40,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_cannon.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 18227,
+  "mist_removed": 9,
+  "fringe_desilled": 12
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_chakram.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 2997,
+  "mist_removed": 124,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_chrono.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 11312,
+  "mist_removed": 41,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_cluster.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 30673,
+  "mist_removed": 37,
+  "fringe_desilled": 22
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_cryo.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 21771,
+  "mist_removed": 1,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_dart.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 55,
+  "mist_removed": 4,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_firecracker.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 888,
+  "mist_removed": 37,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_gatling.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 58,
+  "mist_removed": 10,
+  "fringe_desilled": 4
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_glacier.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 3343,
+  "mist_removed": 23,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_grenade.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 3269,
+  "mist_removed": 26,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_grid.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 394,
+  "mist_removed": 1,
+  "fringe_desilled": 8
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_holy.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 48954,
+  "mist_removed": 98,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_hunter.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 4705,
+  "mist_removed": 10,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_icewall.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 19425,
+  "mist_removed": 2,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_javelin.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 17374,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_knives.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_lance.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 1285,
+  "mist_removed": 20,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_laser.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_meteor.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 813,
+  "mist_removed": 36,
+  "fringe_desilled": 6
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_mine.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 19,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_missile.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 319,
+  "mist_removed": 10,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_mortar.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 210,
+  "mist_removed": 8,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_orbital.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 21894,
+  "mist_removed": 131,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_phantom.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_prism.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 613,
+  "mist_removed": 21,
+  "fringe_desilled": 26
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_quake.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 8885,
+  "mist_removed": 6,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_railgun.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 2474,
+  "mist_removed": 90,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_revolver.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_rocket.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 4103,
+  "mist_removed": 65,
+  "fringe_desilled": 5
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_scatter.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 476,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_scythe.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 2780,
+  "mist_removed": 10,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_singularity.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 15978,
+  "mist_removed": 15,
+  "fringe_desilled": 3
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_smartgun.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 12,
+  "mist_removed": 3,
+  "fringe_desilled": 24
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_sniper.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 426,
+  "mist_removed": 25,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_thorn.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 711,
+  "mist_removed": 26,
+  "fringe_desilled": 73
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_tornado.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 1080,
+  "mist_removed": 12,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_twin.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_venom.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 21637,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_whip.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 463,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-rest/assets",
+  "file": "weapon_zantetsu.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 3223,
+  "mist_removed": 4,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16/assets",
+  "file": "logo_layer_back.webp",
+  "size": [
+   1600,
+   900
+  ],
+  "hidden_chroma_rgb": 38970,
+  "mist_removed": 650,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16/assets",
+  "file": "logo_layer_front.webp",
+  "size": [
+   1600,
+   900
+  ],
+  "hidden_chroma_rgb": 16303,
+  "mist_removed": 513,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16/assets",
+  "file": "logo_zh_tw.webp",
+  "size": [
+   1600,
+   900
+  ],
+  "hidden_chroma_rgb": 5196,
+  "mist_removed": 773,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16/assets",
+  "file": "monster_ghoul.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 7,
+  "mist_removed": 173,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "card_frame_blue.webp",
+  "size": [
+   620,
+   1120
+  ],
+  "hidden_chroma_rgb": 15322,
+  "mist_removed": 650,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "card_frame_gold.webp",
+  "size": [
+   620,
+   1120
+  ],
+  "hidden_chroma_rgb": 47189,
+  "mist_removed": 893,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "card_frame_green.webp",
+  "size": [
+   620,
+   1120
+  ],
+  "hidden_chroma_rgb": 21741,
+  "mist_removed": 591,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "card_frame_purple.webp",
+  "size": [
+   620,
+   1120
+  ],
+  "hidden_chroma_rgb": 63803,
+  "mist_removed": 2182,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "card_frame_red.webp",
+  "size": [
+   620,
+   1120
+  ],
+  "hidden_chroma_rgb": 73612,
+  "mist_removed": 852,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "egg_hatch_common.webp",
+  "size": [
+   3072,
+   512
+  ],
+  "hidden_chroma_rgb": 195406,
+  "mist_removed": 4749,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "egg_hatch_rare.webp",
+  "size": [
+   3072,
+   512
+  ],
+  "hidden_chroma_rgb": 114152,
+  "mist_removed": 4206,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "pet_fx_thunder_ox.webp",
+  "size": [
+   2048,
+   1024
+  ],
+  "hidden_chroma_rgb": 279233,
+  "mist_removed": 613,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "skillfx_thunder.webp",
+  "size": [
+   2048,
+   1024
+  ],
+  "hidden_chroma_rgb": 15849,
+  "mist_removed": 639,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "skillfx_water.webp",
+  "size": [
+   2048,
+   512
+  ],
+  "hidden_chroma_rgb": 9749,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "wfx_corona.webp",
+  "size": [
+   2048,
+   512
+  ],
+  "hidden_chroma_rgb": 36839,
+  "mist_removed": 671,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-I/assets",
+  "file": "wfx_lash.webp",
+  "size": [
+   2048,
+   512
+  ],
+  "hidden_chroma_rgb": 5434,
+  "mist_removed": 446,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-J/assets",
+  "file": "monster_chaos_king.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 19277,
+  "mist_removed": 2514,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch16-J/assets",
+  "file": "seg_overlay_shielded.webp",
+  "size": [
+   688,
+   320
+  ],
+  "hidden_chroma_rgb": 30,
+  "mist_removed": 300,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "elem_earth.png",
+  "size": [
+   128,
+   128
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 115,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "elem_wind.png",
+  "size": [
+   128,
+   128
+  ],
+  "hidden_chroma_rgb": 0,
+  "mist_removed": 112,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "item_gear_box.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 8763,
+  "mist_removed": 0,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_archer.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 2529,
+  "mist_removed": 1644,
+  "fringe_desilled": 1
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_cadet.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 891,
+  "mist_removed": 1637,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_highlander.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 99,
+  "mist_removed": 125,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_musketeer.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 1597,
+  "mist_removed": 1276,
+  "fringe_desilled": 19
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_pirate.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 148,
+  "mist_removed": 162,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_spartan.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 114,
+  "mist_removed": 117,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_valkyrie.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 132,
+  "mist_removed": 171,
+  "fringe_desilled": 0
+ },
+ {
+  "src": "art-batch17-candidates/assets",
+  "file": "skin_viking.webp",
+  "size": [
+   512,
+   512
+  ],
+  "hidden_chroma_rgb": 80,
+  "mist_removed": 192,
+  "fringe_desilled": 0
+ }
+]
