@@ -184,9 +184,34 @@ func _ready() -> void:
 				hud.show_banner(I18n.t("dungeon.%s.rule" % GameFlow.battle_key), Color(1.0, 0.85, 0.4)))
 	_refresh_hud()
 	if not GameFlow.simulation:
-		Music.play("boss" if bool(params["boss"]) or not raid.is_empty() else "battle")
+		var is_boss := bool(params["boss"]) or not raid.is_empty()
+		Music.play_scene(Music.battle_scene(Meta.biome(int(params.get("stage", stage))), is_boss, GameFlow.battle_mode == "dungeon",
+			String(params.get("raid_boss", "")), not raid.is_empty()))
+		_warm_sounds()
+		Sfx.play("boss_warn" if is_boss else "battle_start")
 	if _wants_tutorial():
 		_run_tutorial()
+
+
+## 這一場會用到的聲音先讀進來，第一箭、第一次打倒才不會卡一下。
+func _warm_sounds() -> void:
+	var ids: Array = ["hit_crit", "kill", "kill_chest", "explode", "card_open", "card_pick"]
+	for g in gunners:
+		ids.append(Sfx.weapon_sound(g.weapon_id))
+		ids.append(_hit_sound(g.weapon_id))
+	for p in GameFlow.battle_pets:
+		ids.append("pet_" + String(Meta.pet_info(String(p["id"])).get("element", "earth")))
+	Sfx.warm(ids)
+
+
+## 命中聲看是什麼東西打中的：箭和暗器、刀劍和長兵、法術（技能和寵物也算法術）。
+static func _hit_sound(weapon: String) -> String:
+	match String(Balance.config()["weapons"].get(weapon, {}).get("category", "")):
+		"bow", "thrown":
+			return "hit_pierce"
+		"sword", "polearm":
+			return "hit_slash"
+	return "hit_magic"
 
 
 ## 出戰寵物：左邊第 1 隻、右邊第 2 隻，跟著指揮官移動。
@@ -283,6 +308,7 @@ func _physics_process(delta: float) -> void:
 		hud.dim_mechanics(player.position.x)
 	if state == State.PLAYING:
 		elapsed += delta
+		_warn_danger()
 		if not raid.is_empty() and elapsed >= raid_seconds:
 			_end_raid()
 		elif not raid.is_empty() and elapsed >= _next_skill:
@@ -292,6 +318,15 @@ func _physics_process(delta: float) -> void:
 			commander_skill.tick(delta)
 	_spark_budget = minf(40.0, _spark_budget + delta * 40.0)
 	_elem_fx_budget = minf(8.0, _elem_fx_budget + delta * 8.0)
+
+
+## 妖怪快到防線時的心跳鼓聲（重複的間隔在 data/audio.json 的 danger.gap）。
+const DANGER_AT := 0.86
+
+
+func _warn_danger() -> void:
+	if not GameFlow.simulation and chain.danger_ratio() >= DANGER_AT:
+		Sfx.play("danger", 0.0, 0.0)
 
 
 ## 0.13 指揮官主動技能：技能樹解鎖、身上裝的那一招；右下按鈕＋自動開關。
@@ -316,7 +351,7 @@ func _raid_skill() -> void:
 		return
 	# 只喊招式名：巨獸的名字上面已經有，整句寫出來字會頂到畫面兩邊
 	hud.show_banner(I18n.t("raid.skill_cast", {"skill": I18n.t("raid.boss.%s.skill" % bid)}), Color(1.0, 0.92, 0.35))
-	Sfx.play("raid_skill", -4.0)
+	Sfx.play("raid_" + bid)
 	shake(8.0)
 	var fx := SheetFx.spawn(effects, "raid_skill_" + bid, Vector2(540, 760), 1000.0, 0.9)
 	if fx:
@@ -391,7 +426,7 @@ func _on_cell_damaged(cell: ChainCell, amount: int, crit: bool) -> void:
 		fx.position = cell.position + Vector2(0, cell.radius * 0.5)
 		fx.color = Color(1.0, 0.85, 0.3) if crit else WeaponDB.info(player.weapon_id)["color"]
 		effects.add_child.call_deferred(fx)
-	Sfx.play("hit_crit" if crit else "hit", -14.0, 0.15)
+	Sfx.play("hit_crit" if crit else _hit_sound(String(cell.last_source.get("weapon", ""))), 0.0, 0.12)
 	# 0.13：剋到屬性時冒出那個屬性的命中特效（有上限，避免滿畫面）
 	if cell.last_counter and _elem_fx_budget >= 1.0:
 		_elem_fx_budget -= 1.0
@@ -419,7 +454,7 @@ func _on_cell_died(cell: ChainCell) -> void:
 			fx.max_radius = 110.0
 			fx.color = Color(1.0, 0.85, 0.3)
 			fx.debris = 14
-			Sfx.play("kill_chest", -4.0)
+			Sfx.play("kill_chest")
 			shake(6.0)
 			Settings.vibrate(40)
 		"boss":
@@ -434,9 +469,9 @@ func _on_cell_died(cell: ChainCell) -> void:
 		"mini":
 			fx.max_radius = 50.0
 			fx.debris = 4
-			Sfx.play("kill", -12.0, 0.2)
+			Sfx.play("kill", -4.0, 0.15)
 		_:
-			Sfx.play("kill", -8.0, 0.2)
+			Sfx.play("kill", 0.0, 0.12)
 			shake(1.2)
 	effects.add_child.call_deferred(fx)
 	# 0.12.6：戰鬥中寶箱怪被打開的爆光（第十二批 B）；金幣副本每節噴金幣
@@ -577,8 +612,7 @@ func _finish(cleared: bool) -> void:
 	finished.emit(cleared)
 	if GameFlow.simulation:
 		return
-	Sfx.play("clear" if cleared else "defeat")
-	Music.play("")
+	Music.jingle("win" if cleared else "lose")
 	hud.show_tip("")
 	hud.show_waiting(cleared)
 	if not raid.is_empty():

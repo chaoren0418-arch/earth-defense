@@ -75,6 +75,7 @@ func choose(index: int) -> void:
 
 func _make_card(id: String, rarity: String, weapon: String, current_level: int, index: int) -> Button:
 	var card := Button.new()
+	Sfx.tag(card, "")
 	card.focus_mode = Control.FOCUS_NONE
 	card.size = CARD_SIZE
 	var empty := StyleBoxEmpty.new()

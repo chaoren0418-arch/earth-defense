@@ -24,6 +24,7 @@ func _ready() -> void:
 	var i := 0
 	for t in ["daily", "achievements"]:
 		var b := UiKit.button(self, I18n.t("missions.tab_" + t), Rect2(60 + i * 486, 262, 474, 94), 46, "secondary")
+		Sfx.tag(b, "ui_tab")
 		b.name = "Tab_" + t
 		b.pressed.connect(func() -> void:
 			tab = t
@@ -31,6 +32,7 @@ func _ready() -> void:
 		i += 1
 	_message = UiKit.label(self, "", Rect2(40, 1634, 1000, 60), 38, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.7, 0.5), true)
 	var close := UiKit.button(self, I18n.t("common.close"), Rect2(340, 1700, 400, 130), 44, "secondary")
+	Sfx.tag(close, "ui_close")
 	close.pressed.connect(func() -> void:
 		closed.emit()
 		queue_free())
@@ -174,7 +176,7 @@ func _claim(kind: String, id: String) -> void:
 	if not is_inside_tree():
 		return
 	if err == "":
-		Sfx.play("ui_click")
+		Sfx.play("claim")
 		_show_message("")
 		RewardPopup.open(self, AccountService.last_claim)
 	else:

@@ -14,6 +14,7 @@ var _ready_pulse := 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_auto_btn = Button.new()
+	Sfx.tag(_auto_btn, "ui_toggle")
 	_auto_btn.flat = true
 	_auto_btn.focus_mode = Control.FOCUS_NONE
 	_auto_btn.position = Vector2(-92, size.y * 0.5 - 44)

@@ -118,7 +118,9 @@ func build() -> void:
 		var sl := UiKit.label(self, "", Rect2(250 + _stage_view.slot_x(k) - 90, ROW_Y + ROW_H - 64, 180, 56), 32, HORIZONTAL_ALIGNMENT_CENTER, Color(0.85, 0.9, 1.0), true)
 		_slot_labels.append(sl)
 	_prev = UiKit.button(self, "<", Rect2(150, ROW_Y + 80, 86, 100), 52, "secondary")
+	Sfx.tag(_prev, "ui_page")
 	_next = UiKit.button(self, ">", Rect2(844, ROW_Y + 80, 86, 100), 52, "secondary")
+	Sfx.tag(_next, "ui_page")
 	_prev.pressed.connect(func() -> void: _change(-1))
 	_next.pressed.connect(func() -> void: _change(1))
 	# 最高生存進度 + 橫排進度寶箱（只有普通難度）
@@ -135,6 +137,7 @@ func build() -> void:
 		_chest_buttons[m] = b
 	# 開始戰鬥（下面標體力），兩側挑戰大廳、副本
 	_start = UiKit.button(self, I18n.t("lobby.start"), Rect2(250, START_Y, 580, 124), 56, "confirm")
+	Sfx.tag(_start, "ui_start")
 	_start.pressed.connect(_on_start)
 	var hall := _icon_button("hall", I18n.t("events.tab_hall"), Rect2(40, START_Y - 4, SIDE_W, SIDE_H))
 	hall.pressed.connect(_open_events.bind("hall"))
@@ -162,6 +165,7 @@ func build() -> void:
 	# 難度選單（點上方的難度才打開，放最上層）
 	# 點選單外面任何地方就收起來
 	_diff_catch = Button.new()
+	Sfx.tag(_diff_catch, "ui_close")
 	_diff_catch.flat = true
 	_diff_catch.focus_mode = Control.FOCUS_NONE
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -487,6 +491,7 @@ static func _diff_lock_text(d: String) -> String:
 func _on_difficulty(d: String) -> void:
 	if d != "normal" and PlayerData.max_playable_stage(d) < 1:
 		lobby.show_note(_diff_lock_text(d), Color(1.0, 0.7, 0.5))
+		Sfx.play("ui_deny")
 		return
 	difficulty = d
 	stage = PlayerData.max_playable_stage(d)
@@ -501,7 +506,7 @@ func _change(delta: int) -> void:
 
 func _on_chest(m: int) -> void:
 	var s := stage
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("stage_chest", {"stage": s, "milestone": m}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("stage_chest", {"stage": s, "milestone": m}), "")
 	if err == "":
 		RewardPopup.open(self, AccountService.last_meta.get("reward", {}), "chest_progress")
 
@@ -561,7 +566,9 @@ func _fill_stage_list(sheet: Control, top: int, per: int, pages: int) -> void:
 			lobby.close_sheet())
 		y += 130.0
 	var prev := UiKit.button(sheet, I18n.t("home.newer"), Rect2(40, 1590, 320, 120), 42, "secondary")
+	Sfx.tag(prev, "ui_page")
 	var next := UiKit.button(sheet, I18n.t("home.older"), Rect2(720, 1590, 320, 120), 42, "secondary")
+	Sfx.tag(next, "ui_page")
 	UiKit.label(sheet, "%d / %d" % [pages - _list_page, pages], Rect2(360, 1590, 360, 120), 44, HORIZONTAL_ALIGNMENT_CENTER)
 	prev.disabled = _list_page >= pages - 1
 	next.disabled = _list_page <= 0

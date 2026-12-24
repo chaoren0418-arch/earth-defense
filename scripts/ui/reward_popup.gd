@@ -201,29 +201,41 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+const RARE := ["purple", "gold"]
+
+
 func _sounds() -> void:
 	if intro.begins_with("chest"):
 		for k in 3:
-			_once("shake%d" % k, 0.1 + k * 0.28, "chest_shake")
-		_once("open", 0.95, "chest_open")
+			_once("shake%d" % k, 0.1 + k * 0.28, "chest_shake", k)
+		_once("open", 0.95, _chest_sound())
 	elif intro.begins_with("egg"):
-		_once("crack1", 0.6, "egg_crack")
-		_once("crack2", 0.85, "egg_crack")
-		_once("open", 1.1, "chest_open")
+		_once("crack1", 0.6, "egg_crack", 0)
+		_once("crack2", 0.85, "egg_crack", 1)
+		_once("open", 1.1, "egg_hatch")
 	elif intro == "gacha":
-		_once("portal", 0.05, "card_open")
+		_once("portal", 0.05, "gacha_portal")
 	for i in entries.size():
-		_once("pop%d" % i, _pop_time(i), "reward_pop")
+		var rare := RARE.has(String(entries[i].get("rarity", "")))
+		_once("pop%d" % i, _pop_time(i), "reward_rare" if rare else "reward_pop", i % 4)
 	if _has_currency("icon_gold") or _has_currency("icon_gem"):
 		_once("coins", _end_time() - 0.3, "coin")
 
 
-func _once(key: String, at: float, sfx: String) -> void:
+## 寶箱愈好，打開的聲音愈盛大。
+func _chest_sound() -> String:
+	if intro.contains("epic"):
+		return "chest_open_epic"
+	return "chest_open_rare" if intro.contains("rare") or intro.contains("progress") else "chest_open"
+
+
+## step：獎勵一格一格跳出時，第幾個音（連起來是一句往上的旋律）。
+func _once(key: String, at: float, sfx: String, step := -1) -> void:
 	if _t >= at and not _played.has(key):
 		_played[key] = true
 		var sfx_node := get_node_or_null("/root/Sfx")
 		if sfx_node and at > _t - 0.25:
-			sfx_node.play(sfx, -6.0)
+			sfx_node.play(sfx, 0.0, 0.0 if step >= 0 else 0.04, step)
 
 
 func _has_currency(art: String) -> bool:

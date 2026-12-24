@@ -74,7 +74,7 @@ func _blast() -> void:
 	fx.debris = 6
 	fx.use_art = true
 	get_parent().add_child.call_deferred(fx)
-	Sfx.play("explode", -8.0, 0.1)
+	Sfx.play("explode", 2.0)
 	Battle.shake_current(4.0)
 	exploded.emit(self)
 	queue_free()

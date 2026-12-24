@@ -54,7 +54,7 @@ func _strike() -> void:
 	fx.points = pts
 	fx.color = Color(0.8, 0.9, 1.0)
 	get_parent().add_child(fx)
-	Sfx.play("zap", -14.0, 0.15)
+	Sfx.play("thunder", -4.0)
 
 
 func _draw() -> void:

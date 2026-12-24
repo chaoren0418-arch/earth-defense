@@ -94,12 +94,12 @@ func _on_tab(t: String) -> void:
 
 func _on_stat(stat: String) -> void:
 	if stat == "attack":
-		var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_turret())
+		var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_turret(), "upgrade_ok")
 		if err == "":
 			Settings.mark_tutorial("lobby_upgrade")
 			_stat_fx(stat)
 	else:
-		var err2: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat}))
+		var err2: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat}), "upgrade_ok")
 		if err2 == "":
 			_stat_fx(stat)
 
@@ -151,12 +151,14 @@ func _draw_skins() -> void:
 			refresh())
 	if pages > 1:
 		var prev := UiKit.button(_body, "<", Rect2(290, 500, 150, 76), 48, "secondary")
+		Sfx.tag(prev, "ui_page")
 		prev.disabled = _skin_page == 0
 		prev.pressed.connect(func() -> void:
 			_skin_page -= 1
 			refresh())
 		UiKit.label(_body, "%d / %d" % [_skin_page + 1, pages], Rect2(440, 500, 200, 76), 42, HORIZONTAL_ALIGNMENT_CENTER)
 		var next := UiKit.button(_body, ">", Rect2(640, 500, 150, 76), 48, "secondary")
+		Sfx.tag(next, "ui_page")
 		next.disabled = _skin_page >= pages - 1
 		next.pressed.connect(func() -> void:
 			_skin_page += 1
@@ -174,7 +176,7 @@ func _draw_skins() -> void:
 		b.disabled = lobby.busy
 		b.pressed.connect(func() -> void:
 			var sk := view_skin
-			if await lobby.act(func() -> String: return await AccountService.meta("equip_skin", {"skin": sk}), "ui_click") == "":
+			if await lobby.act(func() -> String: return await AccountService.meta("equip_skin", {"skin": sk}), "ui_equip") == "":
 				_figure_fx())
 	elif s["price"].has("tickets"):
 		# 挑戰券換的造型：帶玩家去商城「兌換」
@@ -189,7 +191,7 @@ func _draw_skins() -> void:
 		b.disabled = lobby.busy or PlayerData.gems() < gems or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
 			var sk := view_skin
-			if await lobby.act(func() -> String: return await AccountService.meta("buy_skin", {"skin": sk})) == "":
+			if await lobby.act(func() -> String: return await AccountService.meta("buy_skin", {"skin": sk}), "buy") == "":
 				_figure_fx())
 
 
@@ -270,7 +272,7 @@ func _draw_gear() -> void:
 		wear.disabled = worn or lobby.busy
 		var slot_i := slots.find(String(it["slot"]))
 		wear.pressed.connect(func() -> void:
-			if await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_click") == "" and is_inside_tree():
+			if await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_equip") == "" and is_inside_tree():
 				lobby.celebrate(Rect2(_body.global_position + Vector2(24 + slot_i * 260, 0), Vector2(248, 200))))
 		var maxed := int(it["level"]) >= Meta.gear_level_max(String(it["rarity"]))
 		var cost := Meta.gear_level_cost(String(it["rarity"]), int(it["level"]))
@@ -280,7 +282,7 @@ func _draw_gear() -> void:
 		up.disabled = maxed or lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		var icon_at := Rect2(Vector2(36, y + 40), Vector2(104, 104))
 		up.pressed.connect(func() -> void:
-			if await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid})) == "" and is_inside_tree():
+			if await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid}), "upgrade_ok") == "" and is_inside_tree():
 				lobby.celebrate(Rect2(_body.global_position + icon_at.position, icon_at.size), "Lv +1"))
 		# 0.13 分解：按一下變「確定分解」，再按一次才分解（穿著的不能分解）
 		var confirming := _confirm_uid == uid
@@ -295,7 +297,7 @@ func _draw_gear() -> void:
 				return
 			_confirm_uid = 0
 			var back := Meta.gear_salvage_gold(it)
-			if await lobby.act(func() -> String: return await AccountService.meta("salvage_gear", {"uids": [uid]})) == "":
+			if await lobby.act(func() -> String: return await AccountService.meta("salvage_gear", {"uids": [uid]}), "salvage") == "":
 				RewardPopup.open(self, {"gold": back}))
 		y += 182.0
 	# 合成：同部位同稀有度 3 件 → 高一階
@@ -313,10 +315,12 @@ func _draw_gear() -> void:
 	var merge := UiKit.button(_body, I18n.t("gear.merge"), Rect2(24, 770, 400, 90), 42, "yellow")
 	merge.disabled = merge_uids.is_empty() or lobby.busy or not AccountService.can_progress()
 	merge.pressed.connect(func() -> void:
-		if await lobby.act(func() -> String: return await AccountService.meta("merge_gear", {"uids": merge_uids}), "kill_chest") == "":
+		if await lobby.act(func() -> String: return await AccountService.meta("merge_gear", {"uids": merge_uids}), "merge_ok") == "":
 			RewardPopup.open(self, {"gear": [AccountService.last_meta.get("item", {})]}))
 	var prev := UiKit.button(_body, "<", Rect2(600, 770, 140, 90), 40, "secondary")
+	Sfx.tag(prev, "ui_page")
 	var next := UiKit.button(_body, ">", Rect2(916, 770, 140, 90), 40, "secondary")
+	Sfx.tag(next, "ui_page")
 	UiKit.label(_body, "%d / %d" % [_bag_page + 1, pages], Rect2(740, 770, 176, 90), 28, HORIZONTAL_ALIGNMENT_CENTER)
 	prev.disabled = _bag_page <= 0
 	next.disabled = _bag_page >= pages - 1
@@ -397,14 +401,14 @@ func _draw_bag() -> void:
 
 func _on_open(id: String, is_egg: bool) -> void:
 	if is_egg:
-		var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": id}), "ui_click")
+		var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": id}), "")
 		if err == "":
 			var r := AccountService.last_meta
 			var pet := String(r.get("pet", ""))
 			RewardPopup.open(self, {"pet": pet, "pet_rarity": String(r.get("rarity", ""))}, id,
 				I18n.t("pets.hatched_new" if bool(r.get("new", false)) else "pets.hatched_dup", {"pet": I18n.t("pet.%s.name" % pet)}))
 		return
-	var err2: String = await lobby.act(func() -> String: return await AccountService.open_item(id), "ui_click")
+	var err2: String = await lobby.act(func() -> String: return await AccountService.open_item(id), "")
 	if err2 == "":
 		var r := AccountService.last_open
 		RewardPopup.open(self, {"gold": r.get("gold", 0), "shards": r.get("shards", {}), "new_weapons": r.get("new_weapons", [])}, id)
@@ -412,7 +416,7 @@ func _on_open(id: String, is_egg: bool) -> void:
 
 ## 0.13：開裝備箱 → 獲得彈窗。
 func _on_open_gear(id: String) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("open_gear", {"item": id}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("open_gear", {"item": id}), "")
 	if err == "":
 		RewardPopup.open(self, {"gear": AccountService.last_meta.get("gear", [])}, "chest_epic" if id == "gear_box_epic" else "chest_rare")
 
@@ -456,7 +460,7 @@ func _draw_skills() -> void:
 			b.add_theme_stylebox_override("disabled", b.get_theme_stylebox("normal"))
 		b.disabled = not unlocked or e == act or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
-			if await lobby.act(func() -> String: return await AccountService.meta("active_skill", {"element": e}), "ui_click") == "" and is_inside_tree():
+			if await lobby.act(func() -> String: return await AccountService.meta("active_skill", {"element": e}), "ui_equip") == "" and is_inside_tree():
 				lobby.celebrate(Rect2(_body.global_position + Vector2(24, 30), Vector2(180, 180)), "", CommanderSkill.color_of(e)))
 	# 點數、開啟技能樹
 	var free := Meta.skill_points_free(p)

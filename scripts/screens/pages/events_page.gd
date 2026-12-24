@@ -81,6 +81,7 @@ func _draw_dungeons() -> void:
 		var left := Meta.dungeons_left(PlayerData.profile, id, day)
 		InfoKit.big(card, InfoKit.uses_left(left), Rect2(700, 44, 304, 62), 44, UiKit.COLOR_ENERGY if left > 0 else UiKit.COLOR_TEXT_DIM)
 		var b := UiKit.button(card, I18n.t("dungeon.start"), Rect2(700, 122, 304, 150), 56, "confirm")
+		Sfx.tag(b, "ui_start")
 		b.disabled = left <= 0 or not _can()
 		b.pressed.connect(_start.bind("dungeon", id))
 
@@ -126,6 +127,7 @@ func _draw_hall() -> void:
 		InfoKit.chips(card, line, Rect2(176, 32, 592, 60), 38, "left", 22.0)
 		var best := int(h["best"].get(tid, 0))
 		var st := UiKit.button(card, I18n.t("hall.start"), Rect2(780, 14, 228, 106), 48, "confirm")
+		Sfx.tag(st, "ui_start")
 		st.disabled = not _can()
 		st.pressed.connect(_start.bind("hall", tid))
 		InfoKit.bar(card, Rect2(24, 122, 984, 38), best / 100.0, tier_colors[i], I18n.t("hall.best", {"n": best}), 32)
@@ -148,7 +150,7 @@ func _draw_hall() -> void:
 			b.disabled = not able or not _can()
 			UiKit.set_claimable(b, able)
 			b.pressed.connect(func() -> void:
-				var err: String = await lobby.act(func() -> String: return await AccountService.meta("hall_claim", {"tier": tid, "milestone": m}), "kill_chest")
+				var err: String = await lobby.act(func() -> String: return await AccountService.meta("hall_claim", {"tier": tid, "milestone": m}), "claim")
 				if err == "":
 					RewardPopup.open(self, r))
 
@@ -184,6 +186,7 @@ func _draw_daily() -> void:
 	elif not AccountService.can_progress():
 		InfoKit.chips(box, [["ui_offline", I18n.t("error.offline_challenge"), InfoKit.RED]], Rect2(0, 790, 1032, 72), 44, "center")
 	var start := UiKit.button(box, I18n.t("challenge.start"), Rect2(166, 884, 700, 170), 64, "confirm")
+	Sfx.tag(start, "ui_start")
 	start.pressed.connect(_on_challenge)
 	start.disabled = done or not _can()
 
@@ -310,6 +313,7 @@ func _raid_card(box: Control, r: Dictionary, y: float, att: Dictionary, free_lef
 		claim.pressed.connect(_on_raid_claim.bind(rid))
 	elif state == "active" and free_left > 0:
 		var fight := UiKit.button(card, I18n.t("raid.fight"), rect, 50, "confirm")
+		Sfx.tag(fight, "ui_start")
 		fight.pressed.connect(_on_raid_fight.bind(rid, false))
 	elif state == "active":
 		var gems := int(att.get("extra_gems", 10))
@@ -355,7 +359,7 @@ func _on_raid_fight(raid_id: String, use_gems: bool) -> void:
 
 
 func _on_raid_claim(raid_id: String) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.social_action("/api/v1/raids/claim", {"raid_id": raid_id}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.social_action("/api/v1/raids/claim", {"raid_id": raid_id}), "")
 	if err == "":
 		var got: Dictionary = (AccountService.last_social.get("reward", {}) as Dictionary).duplicate()
 		got["new_weapons"] = AccountService.last_social.get("new_weapons", [])

@@ -147,7 +147,7 @@ static func _stars(n: int) -> String:
 
 
 func _on_hatch(egg: String) -> void:
-	var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": egg}), "ui_click")
+	var err: String = await lobby.act(func() -> String: return await AccountService.meta("hatch", {"item": egg}), "")
 	if err == "":
 		var r := AccountService.last_meta
 		var pet := String(r.get("pet", ""))
@@ -201,7 +201,7 @@ func _open_detail(id: String) -> void:
 		InfoKit.face(up, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", Art.format_price(cost)]]], I18n.t("pets.level_up", {"cost": Art.format_price(cost)}), 48, 64.0)
 		up.disabled = lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
 		up.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}))
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_pet", {"pet": id}), "upgrade_ok")
 			_open_detail(id)
 			if err == "":
 				_detail_fx(id, "Lv +1"))
@@ -217,7 +217,7 @@ func _open_detail(id: String) -> void:
 		InfoKit.face(st, [[["", I18n.t("pets.star_short") + " ★"]], [["p:" + id, I18n.t("pets.copies", {"have": int(p.get("copies", 0)), "need": need})]]], I18n.t("pets.star_up", {"have": int(p.get("copies", 0)), "need": need}), 48, 64.0)
 		st.disabled = lobby.busy or int(p.get("copies", 0)) < need or not AccountService.can_progress()
 		st.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("star_pet", {"pet": id}), "weapon_get")
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("star_pet", {"pet": id}), "star_up")
 			_open_detail(id)
 			if err == "":
 				_detail_fx(id, "★ +1"))
@@ -232,7 +232,7 @@ func _open_detail(id: String) -> void:
 			InfoKit.face(b, [["ui_lock", InfoKit.unlock_text(need_stage), Color(1.0, 0.86, 0.5)]], InfoKit.unlock_text(need_stage), 42, 64.0)
 		b.disabled = in_slot or i >= open or lobby.busy or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
-			var err: String = await lobby.act(func() -> String: return await AccountService.meta("pet_slot", {"slot": i, "pet": id}), "ui_click")
+			var err: String = await lobby.act(func() -> String: return await AccountService.meta("pet_slot", {"slot": i, "pet": id}), "ui_equip")
 			_open_detail(id)
 			if err == "":
 				_detail_fx(id))
