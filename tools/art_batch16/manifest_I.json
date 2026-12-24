@@ -1,0 +1,168 @@
+{
+  "count": 18,
+  "note": "Batch16 group I: card frames 5 + egg hatch 2 + effects 5 + new icons 5 = 17 assets + 1 preview (preview_I.webp converted from PNG q85)",
+  "files": [
+    {
+      "file": "card_frame_blue.webp",
+      "b64_file": "card_frame_blue.webp.b64",
+      "bytes": 97222,
+      "sha256": "8f58b6d427a4e7fe6dd3657afa94d9105303f9c2424f310f70385feefe3be0f2",
+      "width": 620,
+      "height": 1120,
+      "format": "WEBP"
+    },
+    {
+      "file": "card_frame_gold.webp",
+      "b64_file": "card_frame_gold.webp.b64",
+      "bytes": 207874,
+      "sha256": "6b65737e00b7a87806bed16c38555bad6ef4f7b86d927b392b1d8b26f8f9f4bf",
+      "width": 620,
+      "height": 1120,
+      "format": "WEBP"
+    },
+    {
+      "file": "card_frame_green.webp",
+      "b64_file": "card_frame_green.webp.b64",
+      "bytes": 114516,
+      "sha256": "ef1f4a1241b2a69ab98a794fba3759dde75eb8cfd2a3e2b81dede5d092566600",
+      "width": 620,
+      "height": 1120,
+      "format": "WEBP"
+    },
+    {
+      "file": "card_frame_purple.webp",
+      "b64_file": "card_frame_purple.webp.b64",
+      "bytes": 156984,
+      "sha256": "6f2ab9262bd673a7686c4b1c7c0a9e2dbe2e3e982f5a3e222c44079d991152c7",
+      "width": 620,
+      "height": 1120,
+      "format": "WEBP"
+    },
+    {
+      "file": "card_frame_red.webp",
+      "b64_file": "card_frame_red.webp.b64",
+      "bytes": 136056,
+      "sha256": "ffaed80623ba33ecec5c176e752ea92be7990cad54b6be560ba7bba481ee3a94",
+      "width": 620,
+      "height": 1120,
+      "format": "WEBP"
+    },
+    {
+      "file": "egg_hatch_common.webp",
+      "b64_file": "egg_hatch_common.webp.b64",
+      "bytes": 457912,
+      "sha256": "561018bc61f53410b576859c1081ec6b43596d3171fff798abb7fb6a64b36c68",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "egg_hatch_rare.webp",
+      "b64_file": "egg_hatch_rare.webp.b64",
+      "bytes": 555364,
+      "sha256": "056505deebbed2650e807d0ebefd76aa955e9c70020c6c369f9b79fdd8e08b84",
+      "width": 3072,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "pet_fx_thunder_ox.webp",
+      "b64_file": "pet_fx_thunder_ox.webp.b64",
+      "bytes": 709344,
+      "sha256": "a9309a8bbb8c6f95053ad709843f6818dfdfa99e811ed315aa73dec2d2e46198",
+      "width": 2048,
+      "height": 1024,
+      "format": "WEBP"
+    },
+    {
+      "file": "rock.webp",
+      "b64_file": "rock.webp.b64",
+      "bytes": 47592,
+      "sha256": "677abe12b0c89328499b7e0018eceb405a9d2afd6b28011661f75b41b52b399d",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "skillfx_thunder.webp",
+      "b64_file": "skillfx_thunder.webp.b64",
+      "bytes": 875678,
+      "sha256": "5cb1351a01474fee2cc2bf1ea83aac5883fc6701da50a4e5d0a70ac9a37b951f",
+      "width": 2048,
+      "height": 1024,
+      "format": "WEBP"
+    },
+    {
+      "file": "skillfx_water.webp",
+      "b64_file": "skillfx_water.webp.b64",
+      "bytes": 864720,
+      "sha256": "4a1aceec5dd9ac608f319df564933f2ccf11fd5aa2ffd4dfd9d07fe93cca7e21",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "ui_globe.webp",
+      "b64_file": "ui_globe.webp.b64",
+      "bytes": 47216,
+      "sha256": "947ba13aff19d2ee818e20d15492e1bf3faa654c2638f482cdd319a78ce56816",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "ui_info.webp",
+      "b64_file": "ui_info.webp.b64",
+      "bytes": 35796,
+      "sha256": "0a9c3f0a94e07187d37fff7ee7a472c0b5b4049c6ffe5c12de817d2ce381a370",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "ui_number.webp",
+      "b64_file": "ui_number.webp.b64",
+      "bytes": 40104,
+      "sha256": "031b57954a5b203e8e7c8bdafec4f462d229e9cdcbe596b989e25c33c2f34b61",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "ui_shake.webp",
+      "b64_file": "ui_shake.webp.b64",
+      "bytes": 41452,
+      "sha256": "706223c19e8e3f6c9ddebedb955b5caa44f1e4bd5d742f782a51d3d50a65f300",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP"
+    },
+    {
+      "file": "wfx_corona.webp",
+      "b64_file": "wfx_corona.webp.b64",
+      "bytes": 628578,
+      "sha256": "8202c38b419eef373da15dc9905b583bb0c5255d52e5c793ee46a301483ab6d0",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "wfx_lash.webp",
+      "b64_file": "wfx_lash.webp.b64",
+      "bytes": 483924,
+      "sha256": "f08b078344052dd7e5ffad243b18228cd8326a9fa936f64818d649fea622e232",
+      "width": 2048,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_I.webp",
+      "b64_file": "preview_I.webp.b64",
+      "bytes": 286744,
+      "sha256": "217972509775426d9693c9794c70c612c29e9e46516af590ca8b43fea68f047b",
+      "width": 1800,
+      "height": 3300,
+      "format": "WEBP"
+    }
+  ]
+}
