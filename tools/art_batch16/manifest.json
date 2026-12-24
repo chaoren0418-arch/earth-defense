@@ -1,0 +1,375 @@
+{
+  "count": 41,
+  "note": "Batch16 segment1: A logo 4 + H 17 + F 15 = 36 assets + 5 previews (preview_*.webp converted from PNG q85)",
+  "files": [
+    {
+      "file": "logo_layer_back.webp",
+      "b64_file": "logo_layer_back.webp.b64",
+      "bytes": 216710,
+      "sha256": "16a0daa09a926f71bbb9b5e9a18e8da9f9dc84874b872b8e3c8b5942ac9ed89d",
+      "width": 1600,
+      "height": 900,
+      "format": "WEBP"
+    },
+    {
+      "file": "logo_layer_front.webp",
+      "b64_file": "logo_layer_front.webp.b64",
+      "bytes": 282250,
+      "sha256": "72d063fb84235e2610d40de56c074611ee69a14ca969a6b72008f30a7d78d596",
+      "width": 1600,
+      "height": 900,
+      "format": "WEBP"
+    },
+    {
+      "file": "logo_layer_text_zh_tw.webp",
+      "b64_file": "logo_layer_text_zh_tw.webp.b64",
+      "bytes": 232168,
+      "sha256": "7a2e8434892f77bad3c9679ff8a4db08f1059d0cd2d4fd21c56677f782268ab7",
+      "width": 1600,
+      "height": 900,
+      "format": "WEBP"
+    },
+    {
+      "file": "logo_zh_tw.webp",
+      "b64_file": "logo_zh_tw.webp.b64",
+      "bytes": 624614,
+      "sha256": "f9a4ffecd05629ef02ef250a47b2aa40e0d4581c0613a81061bcd03937b8a46f",
+      "width": 1600,
+      "height": 900,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_antler_king.webp",
+      "b64_file": "monster_antler_king.webp.b64",
+      "bytes": 68836,
+      "sha256": "47718d0ad8ad29c40bde2439dc23e87f5017a80cda83b8aceecebf07e44591c8",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_crow_tengu.webp",
+      "b64_file": "monster_crow_tengu.webp.b64",
+      "bytes": 45504,
+      "sha256": "01ea614c8ad0d3eb6c99c2ee140796b0c23226e5059a902b7aea3d8272986a33",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_eight_head_serpent.webp",
+      "b64_file": "monster_eight_head_serpent.webp.b64",
+      "bytes": 57526,
+      "sha256": "7695af5474dbdc96309bc461dbb571a845725b8c7cdfa0151dedd114c0b849bc",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_falls_jiao.webp",
+      "b64_file": "monster_falls_jiao.webp.b64",
+      "bytes": 85972,
+      "sha256": "2f972354634c9579761ad04905d00e1552464012298e80b602ba0cf10e0b47f5",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_flame_djinn.webp",
+      "b64_file": "monster_flame_djinn.webp.b64",
+      "bytes": 60152,
+      "sha256": "a466cdb97c90376ef16115111e925879e8f74147916f77cbeea05ea8208c42dc",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_fox_lantern.webp",
+      "b64_file": "monster_fox_lantern.webp.b64",
+      "bytes": 83052,
+      "sha256": "f55a52adc453fafafbef685bc5b85a17ab626b8809fe9978c7d62aacd12971f8",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_frost_wolf.webp",
+      "b64_file": "monster_frost_wolf.webp.b64",
+      "bytes": 62546,
+      "sha256": "e98651d2b14453bc61cc3bc92f0b6d7d080e005a66af823c97f4828431a91a5a",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_ghoul.webp",
+      "b64_file": "monster_ghoul.webp.b64",
+      "bytes": 38206,
+      "sha256": "5808c9e28438c68077498172e5881e5c6ed92df96780f5a76c69e8ada6f148f8",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_headless_rider.webp",
+      "b64_file": "monster_headless_rider.webp.b64",
+      "bytes": 61458,
+      "sha256": "47bdfdca41d42d4442245d79d3cecd610c8e50a7be74fdbd5e8f8dd36046ce9d",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_hen_hut_hag.webp",
+      "b64_file": "monster_hen_hut_hag.webp.b64",
+      "bytes": 72924,
+      "sha256": "d5e41878b04bf6382ae96cce05ec80d2e2f518a6bb9b6d37371fefc42e8aec3c",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_icicle_princess.webp",
+      "b64_file": "monster_icicle_princess.webp.b64",
+      "bytes": 80720,
+      "sha256": "103fac5503d7196304b63616f9276f20bec06df74413dc46fcfc6976cdee87f1",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_jackal_envoy.webp",
+      "b64_file": "monster_jackal_envoy.webp.b64",
+      "bytes": 51286,
+      "sha256": "0b9759f38e150e7e44296db7c6e225fc070d24bcc66425800a3de55d66f41e2d",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_kappa.webp",
+      "b64_file": "monster_kappa.webp.b64",
+      "bytes": 37942,
+      "sha256": "24b01e5648a346cf8808151c48dcf254f3654ede8f0d5ed932ad4a9a40270be0",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_kodama.webp",
+      "b64_file": "monster_kodama.webp.b64",
+      "bytes": 49470,
+      "sha256": "f5b4f43c544675fbeabb44c72d41e4391bc501442a74611ffb9d23dcbaabd136",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_mist_kelpie.webp",
+      "b64_file": "monster_mist_kelpie.webp.b64",
+      "bytes": 77510,
+      "sha256": "cd2cbcd1dfac40e70c0f04c642550700785505545d9d039e5f8cbd38e9551a10",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_nian_lion.webp",
+      "b64_file": "monster_nian_lion.webp.b64",
+      "bytes": 69720,
+      "sha256": "e95c6deb7e02346775ed648388584985f230ea4450936579a3c6a02324a44507",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_night_count.webp",
+      "b64_file": "monster_night_count.webp.b64",
+      "bytes": 44206,
+      "sha256": "a2638d568562c0b21ff5399be4a18032c58298de74f12b554be9e8b40296c25f",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_poltergeist.webp",
+      "b64_file": "monster_poltergeist.webp.b64",
+      "bytes": 40226,
+      "sha256": "056f4aab404b6b88d830841df49b92153e2f1c9d934a5747b745f9abac462d2b",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_riddle_sphinx.webp",
+      "b64_file": "monster_riddle_sphinx.webp.b64",
+      "bytes": 56318,
+      "sha256": "a7dbe7ada4b90780208bec7e0d7ea6b117f51fc736124d738a2eb616a03d0c6d",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_ridge_ape.webp",
+      "b64_file": "monster_ridge_ape.webp.b64",
+      "bytes": 44694,
+      "sha256": "3b26d1ec3162ce86002179fdedd94a77acbbad8b8eab290e36a54480d08fee70",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_salamander.webp",
+      "b64_file": "monster_salamander.webp.b64",
+      "bytes": 38862,
+      "sha256": "19399e43cffc711f63a576f04f56386d5d7d932e91b6cd73c9aa1a0cc618cb5d",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_sea_monk.webp",
+      "b64_file": "monster_sea_monk.webp.b64",
+      "bytes": 69536,
+      "sha256": "93bcb0f67ee22a67cf5f47bc69f84872fd3ba175fc0f439ec714ea976daeaabc",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_smoke_genie.webp",
+      "b64_file": "monster_smoke_genie.webp.b64",
+      "bytes": 67712,
+      "sha256": "523bbe31725d9fb0ccf9db906335d2fa8acc221a04bf3c2cbd2357a661d572e0",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_snowball.webp",
+      "b64_file": "monster_snowball.webp.b64",
+      "bytes": 30546,
+      "sha256": "d163703d70c543e2cfdee2cc1a6c16acc4c0f126b6f6b9156fc306624c3ca8d2",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_tanuki.webp",
+      "b64_file": "monster_tanuki.webp.b64",
+      "bytes": 38728,
+      "sha256": "96b3935d2a5c95f7ad10248791cce8f0fddfc5e88cb64dba0729c84650589f99",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_tentacle_lord.webp",
+      "b64_file": "monster_tentacle_lord.webp.b64",
+      "bytes": 59914,
+      "sha256": "4385b0493fd56ee179cd51d91764e2f7e613319f124f21285fb350db91d41e33",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "monster_water_monkey.webp",
+      "b64_file": "monster_water_monkey.webp.b64",
+      "bytes": 63934,
+      "sha256": "177e3349f3be19c5720fce18e11390339af11e984e2f08eb4babda7cfe93c764",
+      "width": 512,
+      "height": 512,
+      "format": "WEBP"
+    },
+    {
+      "file": "raid_boss_cloud_whale.webp",
+      "b64_file": "raid_boss_cloud_whale.webp.b64",
+      "bytes": 64412,
+      "sha256": "180974fbdc2531c4624685ff56ab3f4a04d8c67aa77b8b667e629065a9e31955",
+      "width": 768,
+      "height": 768,
+      "format": "WEBP"
+    },
+    {
+      "file": "raid_boss_cloud_whale_p2.webp",
+      "b64_file": "raid_boss_cloud_whale_p2.webp.b64",
+      "bytes": 86918,
+      "sha256": "8435652beaf62a332869575f3d69588c49e32767654830cfb13670df2237f89f",
+      "width": 768,
+      "height": 768,
+      "format": "WEBP"
+    },
+    {
+      "file": "seg_overlay_armored.webp",
+      "b64_file": "seg_overlay_armored.webp.b64",
+      "bytes": 28188,
+      "sha256": "de62c12d6c25b1b22d4be5ebad27ceb78e702398dda9a3a9fa213f0f7bc546ec",
+      "width": 688,
+      "height": 320,
+      "format": "WEBP"
+    },
+    {
+      "file": "seg_overlay_shielded.webp",
+      "b64_file": "seg_overlay_shielded.webp.b64",
+      "bytes": 36922,
+      "sha256": "b4834dd085b52b0c3b5a2537e9d982715ed9d3e9a76d89ef1ea0eb36afcc0588",
+      "width": 688,
+      "height": 320,
+      "format": "WEBP"
+    },
+    {
+      "file": "seg_overlay_splitter.webp",
+      "b64_file": "seg_overlay_splitter.webp.b64",
+      "bytes": 29160,
+      "sha256": "66878e8b96e23367ef9863041007342c378132562c2cdd21ee29da1b93b7fcf8",
+      "width": 688,
+      "height": 320,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_A.webp",
+      "b64_file": "preview_A.webp.b64",
+      "bytes": 236070,
+      "sha256": "38198931bcb8bb959486a0d9a08a1160e5d9f55081c92496fecc2664fb87f064",
+      "width": 1600,
+      "height": 1260,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_H_dark.webp",
+      "b64_file": "preview_H_dark.webp.b64",
+      "bytes": 248188,
+      "sha256": "c78b4be5c647ac3751e354504e1da657ee884462fb3015944c1563c25f47d033",
+      "width": 1410,
+      "height": 2040,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_H_light.webp",
+      "b64_file": "preview_H_light.webp.b64",
+      "bytes": 267256,
+      "sha256": "2c2d0bc1918a17d28d096c341dcbdd668a3982945fae332066086ad504acd0c5",
+      "width": 1410,
+      "height": 2040,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_F_dark.webp",
+      "b64_file": "preview_F_dark.webp.b64",
+      "bytes": 444266,
+      "sha256": "82b0a4e05283416b7886c8a0420d8aaf6d4eefc6ead2043bce77709124eba311",
+      "width": 1680,
+      "height": 2020,
+      "format": "WEBP"
+    },
+    {
+      "file": "preview_F_light.webp",
+      "b64_file": "preview_F_light.webp.b64",
+      "bytes": 465732,
+      "sha256": "4fa664552516b9cb2a7d4a922b39b5a64b4747e131fd7e6bd2e1e55bb4515ebe",
+      "width": 1680,
+      "height": 2020,
+      "format": "WEBP"
+    }
+  ]
+}
