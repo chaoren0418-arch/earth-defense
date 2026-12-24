@@ -2153,11 +2153,11 @@ msgstr "關主"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.chaos_king.desc"
-msgstr "原型：混沌巨獸　特徵：沒有臉＋星空身體"
+msgstr "原型：混沌巨獸　特徵：星空身體＋金色彎角"
 
-#. 第 200 關關主（取材混沌巨獸）
+#. 第 200 關關主（取材混沌巨獸；圖上有臉，名字不能再說沒有臉）
 msgid "monster.chaos_king.name"
-msgstr "無面混沌王"
+msgstr "星空混沌王"
 
 #. 怪物種類
 msgid "monster.chest"
