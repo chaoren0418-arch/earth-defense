@@ -300,8 +300,25 @@ func _draw_trail() -> void:
 		return
 	var inv := transform.affine_inverse()
 	var w := clampf(art_size.x * 0.35, 4.0, 18.0) * (1.4 if is_crit else 1.0)
-	for i in _trail_pts.size() - 1:
-		var a: Vector2 = inv * _trail_pts[i]
-		var b: Vector2 = inv * _trail_pts[i + 1]
-		var k := 1.0 - float(i) / _trail_pts.size()
-		draw_line(a, b, Color(color.r, color.g, color.b, 0.55 * k), w * k + 1.0)
+	# 一條越後面越細越淡的帶子。以前一段一條粗線，段和段之間粗細不同，看起來像一塊一塊的方塊
+	var n := _trail_pts.size()
+	var pa: Vector2 = inv * _trail_pts[0]
+	var side := (inv * _trail_pts[1] - pa).orthogonal().normalized()
+	var la := pa + side * w * 0.5
+	var ra := pa - side * w * 0.5
+	var ca := Color(color.r, color.g, color.b, 0.6)
+	for i in range(1, n):
+		var pb: Vector2 = inv * _trail_pts[i]
+		var dir := pb - pa
+		if dir.length_squared() < 0.25:
+			continue
+		var k := 1.0 - float(i) / (n - 1)
+		side = dir.orthogonal().normalized()
+		var lb := pb + side * w * 0.5 * k
+		var rb := pb - side * w * 0.5 * k
+		var cb := Color(color.r, color.g, color.b, 0.6 * k)
+		draw_primitive(PackedVector2Array([la, lb, rb, ra]), PackedColorArray([ca, cb, cb, ca]), PackedVector2Array())
+		pa = pb
+		la = lb
+		ra = rb
+		ca = cb

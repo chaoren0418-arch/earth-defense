@@ -63,5 +63,6 @@ func _draw() -> void:
 			draw_set_transform(Vector2(x + TILE, y), 0.0, Vector2(-1, 1))
 		else:
 			draw_set_transform(Vector2(x, y), 0.0, Vector2.ONE)
-		draw_texture_rect_region(tex, Rect2(0, -h * 0.5, TILE, h), src, Color(1, 1, 1, a))
+		# 浪只畫到格子的 85% 高，下面是空的：先裁掉空白，淡出才會落在浪的底
+		Art.draw_faded_bottom(self, tex, Rect2(0, -h * 0.5, TILE, h * 0.85), Rect2(src.position, Vector2(src.size.x, fh * 0.85)), a, 0.55)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

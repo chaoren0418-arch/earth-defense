@@ -537,13 +537,30 @@ func _draw_deco() -> void:
 	if tracks.is_empty():
 		return
 	# 0.11.2：REN 不要終點的標記和說明（防線本身就是終點），終點不再畫東西
-	# 岩石（佔位圖形，現階段不請美術畫）
+	# 岩石：有 rock.png 就用圖；沒有就用程式畫一顆有明暗面、粗黑邊、地上影子的石頭
 	for r in rocks:
 		var c := Vector2(r.x, r.y)
+		_deco.draw_set_transform(c + Vector2(0, r.z * 0.78), 0.0, Vector2(1.0, 0.34))
+		_deco.draw_circle(Vector2.ZERO, r.z * 1.02, Color(0, 0, 0, 0.32))
+		_deco.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if Art.draw_centered(_deco, "rock", Vector2(r.z, r.z) * 2.2, Color.WHITE, c):
+			continue
 		var pts := PackedVector2Array()
 		for i in 9:
-			var rr := r.z * (0.88 + 0.12 * sin(i * 2.3 + r.x))
-			pts.append(c + Vector2.RIGHT.rotated(TAU * i / 9.0) * rr)
-		_deco.draw_colored_polygon(pts, Color(0.32, 0.3, 0.36))
-		_deco.draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.55, 0.52, 0.6), 3.0, true)
-		_deco.draw_circle(c + Vector2(-r.z * 0.25, -r.z * 0.3), r.z * 0.22, Color(0.45, 0.43, 0.5))
+			var rr := r.z * (0.9 + 0.1 * sin(i * 2.3 + r.x))
+			pts.append(Vector2.RIGHT.rotated(TAU * i / 9.0) * rr)
+		var ring := func(k: float, off := Vector2.ZERO) -> PackedVector2Array:
+			var out := PackedVector2Array()
+			for p in pts:
+				out.append(c + off + p * k)
+			return out
+		_deco.draw_colored_polygon(ring.call(1.07), Color(0.1, 0.08, 0.12))
+		_deco.draw_colored_polygon(ring.call(0.96), Color(0.33, 0.3, 0.36))
+		_deco.draw_colored_polygon(ring.call(0.8, Vector2(-r.z * 0.1, -r.z * 0.13)), Color(0.47, 0.44, 0.5))
+		_deco.draw_colored_polygon(ring.call(0.48, Vector2(-r.z * 0.2, -r.z * 0.28)), Color(0.62, 0.59, 0.65))
+		# 裂縫和一點青苔
+		var line := Color(0.17, 0.14, 0.2)
+		_deco.draw_polyline(PackedVector2Array([c + Vector2(0.05, -0.5) * r.z, c + Vector2(0.2, -0.12) * r.z, c + Vector2(0.06, 0.16) * r.z, c + Vector2(0.24, 0.5) * r.z]), line, 4.0, true)
+		_deco.draw_polyline(PackedVector2Array([c + Vector2(0.2, -0.12) * r.z, c + Vector2(0.52, 0.02) * r.z]), line, 3.0, true)
+		_deco.draw_circle(c + Vector2(-0.46, 0.4) * r.z, r.z * 0.15, Color(0.38, 0.5, 0.3))
+		_deco.draw_circle(c + Vector2(-0.24, 0.52) * r.z, r.z * 0.11, Color(0.45, 0.58, 0.34))

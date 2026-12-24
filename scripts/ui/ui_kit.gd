@@ -200,7 +200,8 @@ static func button_corner(size: Vector2) -> int:
 	var h := size.y if size.y > 0.0 else 96.0
 	var c := h * float(BUTTON_ART_CORNER) / float(BUTTON_ART_HEIGHT)
 	if size.x > 0.0:
-		c = minf(c, size.x * 0.45)
+		# 直的卡片（造型、技能）照高度算角會大到像一顆蛋，壓到卡片底下的價錢；直的改照寬度算
+		c = minf(c, size.x * (0.45 if size.x >= size.y else 0.24))
 	# 四捨五入到 2px，同樣大小的按鈕共用一張縮好的圖
 	return clampi(int(round(c / 2.0)) * 2, 12, BUTTON_ART_CORNER)
 
@@ -364,6 +365,19 @@ static func panel(parent: Node, rect: Rect2, art_id := "ui_panel") -> Panel:
 	parent.add_child(p)
 	place(p, parent, rect)
 	return p
+
+
+## 輸入框：圓角深色底、淡藍邊，左右留空（預設樣式的字會貼在框的最左邊）。
+static func style_edit(e: LineEdit) -> void:
+	for st in ["normal", "focus", "read_only"]:
+		var b := StyleBoxFlat.new()
+		b.bg_color = Color(0.03, 0.04, 0.1, 0.9)
+		b.border_color = COLOR_YELLOW if st == "focus" else COLOR_PANEL_BORDER
+		b.set_border_width_all(3)
+		b.set_corner_radius_all(22)
+		b.content_margin_left = 28
+		b.content_margin_right = 28
+		e.add_theme_stylebox_override(st, b)
 
 
 static func full_rect_control(parent: Node) -> Control:

@@ -95,7 +95,7 @@ const WEAPONS := {
 		"pattern": "lob", "damage_type": "explosive",
 		"damage": 22.0, "interval": 0.8, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 100.0, "splash_ratio": 0.6, "bullet_speed": 0.0,
-		"bullet_art": "proj_fireball", "shape": 7, "color": Color(1.0, 0.45, 0.9), "sfx": "shot_mortar",
+		"bullet_art": "proj_fireball", "shape": 7, "color": Color(1.0, 0.5, 0.2), "sfx": "shot_mortar",
 		# 灼燒地帶：砲彈拋過岩石落在怪物鏈最前面，留下一灘電漿持續燒經過的怪
 		"special": {"id": "pool", "duration": 2.5, "duration_lv": 1.0, "tick": 0.09, "tick_lv": 0.025, "radius": 90.0},
 	},

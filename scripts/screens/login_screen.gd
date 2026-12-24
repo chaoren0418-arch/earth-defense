@@ -36,6 +36,7 @@ func _ready() -> void:
 	_name_edit.add_theme_font_size_override("font_size", 46)
 	# 玩家輸入的名字可能是任何語言的字，所以讓文字方向自動判斷（字型最後會退回系統字型）。
 	_name_edit.text_direction = Control.TEXT_DIRECTION_AUTO
+	UiKit.style_edit(_name_edit)
 	add_child(_name_edit)
 	UiKit.place(_name_edit, self, Rect2(170, 930, 740, 110))
 

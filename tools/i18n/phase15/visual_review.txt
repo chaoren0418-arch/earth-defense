@@ -1,0 +1,11 @@
+# 0.13.5 全遊戲拍照審查：看不懂或太長的字改短
+gear.none|裝備分頁：一件裝備都沒有|還沒有裝備
+gear.none_hint|裝備分頁空白時的提示|裝備副本可以拿
+gear.merge|合成按鈕|3 件合成 1 件
+skilltree.no_active|還沒解鎖主動技能|先去技能樹\n點亮一招
+battle.connection_lost|斷線：標題是「這場不算」|斷線了
+battle.not_counted|斷線或伺服器沒收的結算標題|這場不算
+skin.archer.desc|皮膚說明|草原來的弓手，騎著馬也射得準。
+skin.cadet.desc|皮膚說明|穿著黃雨衣的小見習兵，下雨也不怕。
+raid.skill_cast|巨獸放招式時的橫幅（只喊招式名）|{skill}！
+social.guild_leader|公會成員列表：會長（隊伍才叫隊長）|會長

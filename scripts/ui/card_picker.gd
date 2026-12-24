@@ -105,6 +105,8 @@ func _make_card(id: String, rarity: String, weapon: String, current_level: int, 
 		sb.set_border_width_all(3)
 		sb.set_corner_radius_all(20)
 		pill.add_theme_stylebox_override("normal", sb)
+		# 深色字不能再加深色描邊，會糊成一團
+		pill.add_theme_constant_override("outline_size", 0)
 	else:
 		var icon := SkillIcon.new()
 		icon.show_level = false

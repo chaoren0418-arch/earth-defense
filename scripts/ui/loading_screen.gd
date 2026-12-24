@@ -19,8 +19,6 @@ var _t := 0.0
 var _boss_id := ""
 var _skin := "commander"
 var _stars: Array[Vector3] = []
-var _belly_label: Label = null
-var _belly_y := 0.0
 
 
 func setup(which: String, data: Dictionary) -> void:
@@ -40,15 +38,11 @@ func _ready() -> void:
 		_skin = String(PlayerData.character().get("skin", "commander"))
 	var stage := int(info.get("stage", 0))
 	if kind == "battle" and stage > 0:
-		_boss_id = String(Balance.chapter_boss(stage).get("id", ""))
-		var boss_name := I18n.t("monster.%s.name" % _boss_id) if _boss_id != "" else ""
-		var title := I18n.t("home.banner", {"n": stage, "boss": boss_name}) if boss_name != "" else I18n.t("stage.title", {"n": stage})
+		# 主角和大廳橫幅同一隻：關主關是關主，其他是這一區的小妖怪（以前一律畫關主，第 1 關會寫成九尾燈狐）
+		var lead := "boss" if Balance.has_boss(stage) else "normal"
+		_boss_id = String(Balance.monster_theme(stage, lead).get("id", ""))
+		var title := I18n.t("home.banner", {"n": stage, "boss": I18n.t(Balance.monster_name_key(stage, lead))}) if _boss_id != "" else I18n.t("stage.title", {"n": stage})
 		UiKit.label(self, title, Rect2(40, 1130, 1000, 120), 64, HORIZONTAL_ALIGNMENT_CENTER)
-		# 怪物圖的肚子有一塊刻意留的深色區（大廳在那裡寫隻數），讀取畫面在那裡寫關卡數字
-		var belly := _belly_offset("monster_" + _boss_id)
-		var by := 720.0 + belly.y * BOSS_SIZE
-		_belly_label = UiKit.label(self, str(stage), Rect2(540.0 + belly.x * BOSS_SIZE - 100.0, by - 38.0, 200, 76), 52, HORIZONTAL_ALIGNMENT_CENTER)
-		_belly_y = by - 38.0
 		var diff := String(info.get("difficulty", "normal"))
 		UiKit.label(self, I18n.t("difficulty." + diff), Rect2(340, 1250, 400, 70), 40, HORIZONTAL_ALIGNMENT_CENTER, UiKit.difficulty_color(diff))
 	else:
@@ -56,14 +50,11 @@ func _ready() -> void:
 		UiKit.label(self, I18n.t(key), Rect2(40, 1180, 1000, 120), 60, HORIZONTAL_ALIGNMENT_CENTER)
 	# 小提示：每次隨機一則
 	var tip := I18n.t("loading.tip.%d" % (randi() % TIP_COUNT + 1))
-	UiKit.label(self, tip, Rect2(190, 1610, 780, 140), 46, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
+	UiKit.label(self, tip, Rect2(60, 1610, 960, 140), 46, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _belly_label:
-		# 數字跟著怪物一起上下浮動
-		_belly_label.position.y = _belly_y + sin(_t * 2.2) * 10.0
 	queue_redraw()
 
 
@@ -74,55 +65,9 @@ func _draw() -> void:
 	else:
 		_draw_globe(Vector2(540, 760), 420.0, _t * 0.25)
 	_draw_bar()
-	_draw_tip_icon(Vector2(130, 1680))
-	_draw_globe(Vector2(985, 1830), 110.0, _t * 1.6)
-
-
-## 怪物圖肚子那塊深色區的中心（相對圖的中心，以圖寬為 1）。每張圖位置不同，所以從圖找：
-## 圖中間一帶最暗、不透明的像素取平均。找不到就回傳稍微偏下的位置。
-func _belly_offset(art_id: String) -> Vector2:
-	var tex := Art.texture(art_id)
-	if tex == null:
-		return Vector2(0, 0.12)
-	var img := tex.get_image()
-	if img == null:
-		return Vector2(0, 0.12)
-	if img.is_compressed():
-		img.decompress()
-	img.resize(64, 64, Image.INTERPOLATE_BILINEAR)
-	# 暗的像素標記起來，取最大的一塊（眼睛、項圈這些小暗點不算）
-	var dark := {}
-	for y in range(16, 60):
-		for x in range(14, 50):
-			var c := img.get_pixel(x, y)
-			if c.a > 0.9 and c.get_luminance() < 0.16:
-				dark[Vector2i(x, y)] = true
-	var best: Array = []
-	var seen := {}
-	for p in dark:
-		if seen.has(p):
-			continue
-		var blob: Array = []
-		var stack: Array = [p]
-		seen[p] = true
-		while not stack.is_empty():
-			var q: Vector2i = stack.pop_back()
-			blob.append(q)
-			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var r: Vector2i = q + d
-				if dark.has(r) and not seen.has(r):
-					seen[r] = true
-					stack.append(r)
-		if blob.size() > best.size():
-			best = blob
-	var n := best.size()
-	var sum := Vector2.ZERO
-	for q in best:
-		sum += Vector2(q)
-	if n < 6:
-		return Vector2(0, 0.12)
-	var mid := sum / n
-	return (mid + Vector2(0.5, 0.5)) / 64.0 - Vector2(0.5, 0.5)
+	# 角落的小地球只有進戰鬥時才畫；回大廳、回登入的畫面中間已經有一顆大的
+	if kind == "battle" and _boss_id != "":
+		_draw_globe(Vector2(985, 1830), 110.0, _t * 1.6)
 
 
 func _draw_bg() -> void:
@@ -141,7 +86,13 @@ func _draw_bg() -> void:
 	var hy := 1380.0
 	draw_polygon(PackedVector2Array([Vector2(0, hy - 120), Vector2(size.x, hy - 120), Vector2(size.x, hy + 40), Vector2(0, hy + 40)]),
 		PackedColorArray([Color(0.4, 0.5, 1.0, 0.0), Color(0.4, 0.5, 1.0, 0.0), Color(0.45, 0.55, 1.0, 0.18), Color(0.45, 0.55, 1.0, 0.18)]))
-	draw_rect(Rect2(0, hy + 40, size.x, size.y - hy - 40), Color(0.05, 0.04, 0.1, 0.85))
+	draw_polygon(PackedVector2Array([Vector2(0, hy + 40), Vector2(size.x, hy + 40), Vector2(size.x, hy + 200), Vector2(0, hy + 200)]),
+		PackedColorArray([Color(0.45, 0.55, 1.0, 0.18), Color(0.45, 0.55, 1.0, 0.18), Color(0.4, 0.5, 1.0, 0.0), Color(0.4, 0.5, 1.0, 0.0)]))
+	# 地面慢慢變暗，不是一條直線切過去
+	var ground := Color(0.05, 0.04, 0.1, 0.85)
+	var clear := Color(0.05, 0.04, 0.1, 0.0)
+	draw_polygon(PackedVector2Array([Vector2(0, hy - 60), Vector2(size.x, hy - 60), Vector2(size.x, hy + 200), Vector2(0, hy + 200)]), PackedColorArray([clear, clear, ground, ground]))
+	draw_rect(Rect2(0, hy + 200, size.x, size.y - hy - 200), ground)
 
 
 func _draw_boss(c: Vector2, s: float) -> void:
@@ -240,15 +191,6 @@ func _draw_runner(feet: Vector2) -> void:
 		draw_texture_rect(tex, Rect2(feet - Vector2(s * 0.5, s + hop), Vector2(s, s)), false)
 	else:
 		draw_circle(feet - Vector2(0, 50 + hop), 40, Color(0.4, 0.6, 1.0))
-
-
-func _draw_tip_icon(c: Vector2) -> void:
-	if Art.draw_centered(self, "loading_tip_icon", Vector2(60, 60), Color.WHITE, c):
-		return
-	# 代替圖：小燈泡
-	draw_circle(c + Vector2(0, -6), 20, Color(1.0, 0.88, 0.4))
-	draw_rect(Rect2(c + Vector2(-9, 12), Vector2(18, 12)), Color(0.75, 0.75, 0.8))
-	draw_circle(c + Vector2(-7, -12), 6, Color(1, 1, 1, 0.6))
 
 
 func _box(bg: Color, border: Color, bw: int, radius: int) -> StyleBoxFlat:

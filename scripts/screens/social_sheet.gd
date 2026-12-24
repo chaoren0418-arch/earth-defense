@@ -90,6 +90,7 @@ func _input_row(y: float, placeholder: String, button_text: String, max_len: int
 	edit.placeholder_text = placeholder
 	edit.add_theme_font_size_override("font_size", 40)
 	edit.text_direction = Control.TEXT_DIRECTION_AUTO
+	UiKit.style_edit(edit)
 	_body.add_child(edit)
 	UiKit.place(edit, _body, Rect2(60, y, 640, 104))
 	var b := UiKit.button(_body, button_text, Rect2(716, y, 304, 104), 44, "primary")
@@ -228,7 +229,7 @@ func _draw_guild(s: Dictionary) -> void:
 		var buttons: Array = []
 		if in_party and pid != me:
 			buttons.append([I18n.t("social.invite"), "primary", func() -> void: _do("/api/v1/parties/invite", {"player_id": pid})])
-		_player_row(list, i, c, I18n.t("social.leader") if pid == String(g["leader"]) else "", buttons)
+		_player_row(list, i, c, I18n.t("social.guild_leader") if pid == String(g["leader"]) else "", buttons)
 
 
 # --- 隊伍 -----------------------------------------------------------------

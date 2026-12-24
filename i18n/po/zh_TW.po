@@ -120,9 +120,9 @@ msgstr "關主來襲！"
 msgid "battle.cleared"
 msgstr "過關！"
 
-#. 斷線
+#. 斷線：標題是「這場不算」
 msgid "battle.connection_lost"
-msgstr "斷線了，這場不算"
+msgstr "斷線了"
 
 msgid "battle.danger"
 msgstr "防線危險度"
@@ -163,6 +163,10 @@ msgstr "下一關"
 #. 沒有獎勵
 msgid "battle.no_reward"
 msgstr "沒打到獎勵"
+
+#. 斷線或伺服器沒收的結算標題
+msgid "battle.not_counted"
+msgstr "這場不算"
 
 msgid "battle.paused"
 msgstr "暫停"
@@ -1298,15 +1302,19 @@ msgstr "主屬性　{stat}"
 
 #. 合成按鈕
 msgid "gear.merge"
-msgstr "3 件合成 1 件更高稀有度"
+msgstr "3 件合成 1 件"
 
 #. 裝備名稱：{prefix} 屬性字首、{noun} 部位
 msgid "gear.name"
 msgstr "{prefix}{noun}"
 
-#. 這個部位沒穿裝備
+#. 裝備分頁：一件裝備都沒有
 msgid "gear.none"
-msgstr "（沒有）"
+msgstr "還沒有裝備"
+
+#. 裝備分頁空白時的提示
+msgid "gear.none_hint"
+msgstr "裝備副本可以拿"
 
 #. 鎧甲（藍）
 msgid "gear.noun.armor.blue"
@@ -2771,9 +2779,9 @@ msgstr "第二階段"
 msgid "raid.rank"
 msgstr "第 {rank} 名"
 
-#. 巨獸放招式時的橫幅
+#. 巨獸放招式時的橫幅（只喊招式名）
 msgid "raid.skill_cast"
-msgstr "{boss}：{skill}！"
+msgstr "{skill}！"
 
 #. 按鈕
 msgid "raid.start_guild"
@@ -3560,7 +3568,7 @@ msgstr "每 {n} 關 +1 點"
 
 #. 還沒解鎖主動技能
 msgid "skilltree.no_active"
-msgstr "技能樹點亮任一系第 2 格\n解鎖主動技能"
+msgstr "先去技能樹\n點亮一招"
 
 #. {skill} 技能名
 msgid "skilltree.node.active"
@@ -3612,7 +3620,7 @@ msgstr "技能樹"
 
 #. 皮膚說明
 msgid "skin.archer.desc"
-msgstr "英格蘭森林的長弓手，箭又快又準。"
+msgstr "草原來的弓手，騎著馬也射得準。"
 
 #. 皮膚名稱
 msgid "skin.archer.name"
@@ -3628,7 +3636,7 @@ msgstr "雄鷹戰士"
 
 #. 皮膚說明
 msgid "skin.cadet.desc"
-msgstr "圓滾滾的小見習兵，頭盔有點太大。"
+msgstr "穿著黃雨衣的小見習兵，下雨也不怕。"
 
 #. 皮膚名稱
 msgid "skin.cadet.name"
@@ -3828,6 +3836,10 @@ msgstr "建立公會"
 #. 小標題
 msgid "social.guild_join_label"
 msgstr "加入朋友的公會"
+
+#. 公會成員列表：會長（隊伍才叫隊長）
+msgid "social.guild_leader"
+msgstr "會長"
 
 #. 輸入框
 msgid "social.guild_name_placeholder"

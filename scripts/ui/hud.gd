@@ -28,10 +28,14 @@ var _speed_icon: SpeedIcon
 
 var _overlay: ColorRect
 var _overlay_panel: Panel
+var _result_fx: ResultFx
+var _ribbon: Control
 var _sound_row: Control
 ## 結算內容（獎勵格、標籤、建議按鈕），每次打開結算重畫。
 var _result_box: Control
 var _summary := ""
+var _result_tween: Tween
+var _panel_tween: Tween
 var _overlay_title: Label
 var _overlay_lines: Label
 var _btn_primary: Button
@@ -130,12 +134,23 @@ func _ready() -> void:
 	_overlay.size = GameConfig.SCREEN_SIZE
 	_overlay.visible = false
 	root.add_child(_overlay)
+	_result_fx = ResultFx.new()
+	_result_fx.size = GameConfig.SCREEN_SIZE
+	_overlay.add_child(_result_fx)
 	_overlay_panel = UiKit.panel(_overlay, Rect2(90, 460, 900, 1000))
+	_overlay_panel.pivot_offset = Vector2(450, 500)
+	# 過關時標題下面的緞帶（跟「獲得獎勵」同一條）
+	_ribbon = Control.new()
+	_ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ribbon.draw.connect(func() -> void: Art.draw_centered(_ribbon, "reward_ribbon", Vector2(1040, 220), Color.WHITE, Vector2(450, 126)))
+	_ribbon.visible = false
+	_overlay_panel.add_child(_ribbon)
 	_overlay_title = UiKit.label(_overlay_panel, "", Rect2(30, 50, 840, 130), 80, HORIZONTAL_ALIGNMENT_CENTER)
 	_overlay_lines = UiKit.label(_overlay_panel, "", Rect2(40, 190, 820, 460), 50, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, true)
 	_result_box = Control.new()
 	_result_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_result_box.size = Vector2(900, 1000)
+	_result_box.pivot_offset = Vector2(450, 340)
 	_overlay_panel.add_child(_result_box)
 	_btn_primary = UiKit.button(_overlay_panel, "", Rect2(150, 676, 600, 144), 60, "confirm")
 	_btn_secondary = UiKit.button(_overlay_panel, "", Rect2(150, 838, 600, 120), 50, "secondary")
@@ -217,9 +232,10 @@ func show_raid_result(damage: int, result: Dictionary) -> void:
 	InfoKit.big(_result_box, I18n.t("raid.dealt"), Rect2(0, 190, 900, 60), 46, UiKit.COLOR_TEXT_DIM)
 	InfoKit.big(_result_box, Art.format_number(got), Rect2(0, 246, 900, 130), 110, UiKit.COLOR_YELLOW)
 	if got < damage:
-		InfoKit.big(_result_box, I18n.t("raid.damage_capped"), Rect2(0, 374, 900, 50), 36, InfoKit.RED)
+		InfoKit.big(_result_box, I18n.t("raid.damage_capped"), Rect2(0, 374, 900, 50), 42, InfoKit.RED)
 	var r: Dictionary = result.get("raid", {})
 	if bool(result.get("killed", false)):
+		_celebrate("win")
 		InfoKit.chips(_result_box, [["ui_check", I18n.t("raid.killed"), InfoKit.GREEN]], Rect2(0, 440, 900, 90), 60, "center")
 	elif not r.is_empty():
 		var pct := 100.0 * float(r.get("hp_left", 0)) / maxf(1.0, float(r.get("hp_max", 1)))
@@ -235,6 +251,17 @@ func set_mechanics(mechs: Array) -> void:
 		list.append(["x:" + String(m), I18n.t("mechanic.%s.name" % m), InfoKit.MECH_TEXT])
 	if not list.is_empty():
 		InfoKit.chips(_mech_row, list, Rect2(0, 0, 640, 72), 40, "left", 30.0)
+
+
+## 指揮官走到左邊、站在機制名稱後面時，那排字變淡，不會蓋在人身上。
+func dim_mechanics(player_x: float) -> void:
+	if _mech_row.get_child_count() == 0:
+		return
+	var right := 0.0
+	for c in _mech_row.get_children():
+		if not c.is_queued_for_deletion():
+			right = maxf(right, _mech_row.position.x + (c as Control).size.x * (c as Control).scale.x)
+	_mech_row.modulate.a = move_toward(_mech_row.modulate.a, 0.22 if player_x - 60.0 < right else 1.0, 0.08)
 
 
 func update_status(remaining: int, total: int, _danger: float = 0.0) -> void:
@@ -302,7 +329,7 @@ func _draw_sound_row() -> void:
 		var text := I18n.t("battle.sound_toggle", {"name": I18n.t(String(item[1])), "state": I18n.t("settings.on") if on else I18n.t("settings.off")})
 		var b := UiKit.button(_sound_row, "", Rect2(60 + i * 400, 280, 380, 240), 36, "primary" if on else "secondary")
 		var ic := "ui_sound" if key == "sfx_volume" else "ui_music"
-		InfoKit.face(b, [[[ic, ""]], [["", I18n.t(String(item[1]))], ["", I18n.t("settings.on") if on else I18n.t("settings.off"), InfoKit.GREEN if on else UiKit.COLOR_TEXT_DIM]]], text, 48, 92.0)
+		InfoKit.face(b, [[[ic, ""]], [["", I18n.t(String(item[1]))], ["", I18n.t("settings.on") if on else I18n.t("settings.off"), InfoKit.GREEN if on else UiKit.COLOR_TEXT_DIM]]], text, 50, 116.0)
 		b.pressed.connect(func() -> void:
 			# 關掉時記住原本的音量，再打開時恢復（沒有記錄就用預設）
 			if on:
@@ -316,6 +343,21 @@ func _draw_sound_row() -> void:
 
 func show_waiting(cleared: bool) -> void:
 	_show_overlay(I18n.t("battle.cleared") if cleared else I18n.t("battle.defeat"), I18n.t("battle.result_wait"), "", "", "", "")
+
+
+## 結算的演出：過關＝金光、彩紙、緞帶；失守＝四周暗紅。獎勵格慢半拍彈出來。
+func _celebrate(kind: String) -> void:
+	_result_fx.mode = kind
+	_ribbon.visible = kind == "win" and Art.texture("reward_ribbon") != null
+	_overlay_title.modulate = Color(1.0, 0.66, 0.6) if kind == "lose" else Color.WHITE
+	_result_box.scale = Vector2(0.7, 0.7)
+	_result_box.modulate.a = 0.0
+	if _result_tween:
+		_result_tween.kill()
+	_result_tween = create_tween()
+	_result_tween.tween_interval(0.12)
+	_result_tween.tween_property(_result_box, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_result_tween.parallel().tween_property(_result_box, "modulate:a", 1.0, 0.16)
 
 
 ## 沒有獎勵可以顯示的三種情況，寫一句話。沒有就回傳 ""。
@@ -338,6 +380,10 @@ func result_summary() -> String:
 func show_result(cleared: bool, stage: int, difficulty: String, result: Dictionary, has_next: bool) -> void:
 	var is_challenge := bool(result.get("challenge", false))
 	var note := _no_reward_text(result)
+	if note != "" and not result.get("practice", false):
+		# 斷線或伺服器沒收：標題不能寫「第 N 關 通過！」，下面又說不算
+		_show_overlay(I18n.t("battle.not_counted"), note, I18n.t("battle.lobby") if cleared else I18n.t("battle.retry"), "lobby" if cleared else "retry", "" if cleared else I18n.t("battle.lobby"), "" if cleared else "lobby")
+		return
 	if cleared and is_challenge:
 		_show_overlay(I18n.t("challenge.clear"), note, I18n.t("battle.lobby"), "lobby", "", "")
 	elif cleared:
@@ -349,14 +395,15 @@ func show_result(cleared: bool, stage: int, difficulty: String, result: Dictiona
 		_show_overlay(I18n.t("battle.defeat"), note, I18n.t("battle.retry"), "retry", I18n.t("battle.lobby"), "lobby")
 	if note != "":
 		return
+	_celebrate("win" if cleared else "lose")
 	_summary = I18n.t("battle.gold_gained", {"gold": Art.format_number(int(result.get("gold", 0)))})
 	var list := _reward_slots(result)
 	if cleared:
-		InfoKit.slots(_result_box, list, Rect2(40, 210, 820, 240), 50.0, "center", 50)
+		InfoKit.slots(_result_box, list, Rect2(40, 252, 820, 230), 50.0, "center", 50)
 		if bool(result.get("first_clear", false)):
-			InfoKit.tag(_result_box, I18n.t("challenge.reward_claimed" if is_challenge else "battle.first_clear"), Rect2(200, 530, 500, 88) if is_challenge else Rect2(320, 530, 260, 88), 54)
+			InfoKit.tag(_result_box, I18n.t("challenge.reward_claimed" if is_challenge else "battle.first_clear"), Rect2(200, 552, 500, 88) if is_challenge else Rect2(320, 552, 260, 88), 54)
 		else:
-			InfoKit.big(_result_box, I18n.t("challenge.already_claimed" if is_challenge else "battle.replay_note"), Rect2(40, 536, 820, 76), 46, UiKit.COLOR_TEXT_DIM)
+			InfoKit.big(_result_box, I18n.t("challenge.already_claimed" if is_challenge else "battle.replay_note"), Rect2(40, 556, 820, 76), 46, UiKit.COLOR_TEXT_DIM)
 		return
 	# 失敗：小一點的獎勵，下面三個可以變強的地方，按了直接去
 	InfoKit.slots(_result_box, list, Rect2(40, 184, 820, 176), 50.0, "center", 44)
@@ -364,7 +411,7 @@ func show_result(cleared: bool, stage: int, difficulty: String, result: Dictiona
 	for i in tips.size():
 		var tab := String(tips[i][0])
 		var b := UiKit.button(_result_box, "", Rect2(60 + i * 265, 392, 250, 256), 44, "secondary")
-		InfoKit.face(b, [[["tab_" + tab, ""]], [["", I18n.t(String(tips[i][1]))]]], I18n.t(String(tips[i][1])), 46, 108.0)
+		InfoKit.face(b, [[["tab_" + tab, ""]], [["", I18n.t(String(tips[i][1]))]]], I18n.t(String(tips[i][1])), 48, 132.0)
 		b.pressed.connect(func() -> void:
 			GameFlow.lobby_tab = tab
 			_emit_action("lobby"))
@@ -388,15 +435,18 @@ func show_mode_result(kind: String, key: String, result: Dictionary) -> void:
 		return
 	var pct := int(result.get("percent", 0))
 	_summary = I18n.t("mode.progress", {"n": pct})
-	InfoKit.bar(_result_box, Rect2(90, 200, 720, 72), pct / 100.0, UiKit.COLOR_CONFIRM, _summary, 50)
+	# 打滿 100% 才慶祝；有緞帶時內容往下讓一點
+	_celebrate("win" if pct >= 100 else "")
+	var top := 250.0 if pct >= 100 else 200.0
+	InfoKit.bar(_result_box, Rect2(90, top, 720, 72), pct / 100.0, UiKit.COLOR_CONFIRM, _summary, 50)
 	var list := _reward_slots(result)
 	if kind == "hall":
-		InfoKit.chips(_result_box, [["ui_best", I18n.t("hall.best", {"n": int(result.get("best", 0))}), UiKit.COLOR_YELLOW]], Rect2(0, 330, 900, 110), 66, "center")
+		InfoKit.chips(_result_box, [["ui_best", I18n.t("hall.best", {"n": int(result.get("best", 0))}), UiKit.COLOR_YELLOW]], Rect2(0, top + 130.0, 900, 110), 66, "center")
 		return
 	if list.is_empty():
 		InfoKit.big(_result_box, I18n.t("battle.no_reward"), Rect2(40, 400, 820, 90), 54, UiKit.COLOR_TEXT_DIM)
 	else:
-		InfoKit.slots(_result_box, list, Rect2(40, 336, 820, 240), 40.0, "center", 50)
+		InfoKit.slots(_result_box, list, Rect2(40, top + 130.0, 820, 240), 40.0, "center", 50)
 
 
 func hide_overlay() -> void:
@@ -431,6 +481,22 @@ func _show_overlay(title: String, lines: String, primary_text: String, primary_a
 	_btn_primary.visible = primary_text != ""
 	UiKit.set_text(_btn_secondary, secondary_text)
 	_btn_secondary.visible = secondary_text != ""
+	# 只有一顆按鈕時往下移一點，框的下半部才不會空一大塊
+	_btn_primary.position.y = 676.0 if secondary_text != "" else 752.0
+	_result_fx.mode = ""
+	_ribbon.visible = false
+	_overlay_title.modulate = Color.WHITE
+	_result_box.scale = Vector2.ONE
+	_result_box.modulate.a = 1.0
+	if not _overlay.visible:
+		# 框彈出來，不是瞬間蓋上
+		_overlay.modulate.a = 0.0
+		_overlay_panel.scale = Vector2(0.86, 0.86)
+		if _panel_tween:
+			_panel_tween.kill()
+		_panel_tween = create_tween()
+		_panel_tween.tween_property(_overlay, "modulate:a", 1.0, 0.14)
+		_panel_tween.parallel().tween_property(_overlay_panel, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_overlay.visible = true
 
 

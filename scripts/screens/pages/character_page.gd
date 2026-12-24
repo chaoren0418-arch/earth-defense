@@ -97,8 +97,23 @@ func _on_stat(stat: String) -> void:
 		var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_turret())
 		if err == "":
 			Settings.mark_tutorial("lobby_upgrade")
+			_stat_fx(stat)
 	else:
-		await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat}))
+		var err2: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat}))
+		if err2 == "":
+			_stat_fx(stat)
+
+
+## 升級成功：那一項的圖示上放光，飄「Lv +1」。
+func _stat_fx(stat: String) -> void:
+	if is_inside_tree():
+		var i := ["attack", "crit", "haste"].find(stat)
+		lobby.celebrate(Rect2(global_position + Vector2(470, 56.0 + 178.0 * i), Vector2(100, 100)), "Lv +1")
+
+
+func _figure_fx() -> void:
+	if is_inside_tree():
+		lobby.celebrate(_figure.get_global_rect())
 
 
 # --- 造型 -------------------------------------------------------------------
@@ -121,16 +136,16 @@ func _draw_skins() -> void:
 		var b := UiKit.button(_body, "", rect, 22, "selected" if id == view_skin else "secondary")
 		var fig := CommanderView.new()
 		fig.skin = id
-		fig.position = Vector2(8, 4)
+		fig.position = Vector2(8, 0)
 		b.add_child(fig)
-		fig.size = Vector2(180, 158)
-		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(2, 160, 192, 40), 32, HORIZONTAL_ALIGNMENT_CENTER)
+		fig.size = Vector2(180, 152)
+		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(4, 148, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER)
 		if String(ch["skin"]) == id:
-			UiKit.label(b, I18n.t("character.wearing"), Rect2(4, 198, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, InfoKit.GREEN)
+			UiKit.label(b, I18n.t("character.wearing"), Rect2(4, 186, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, InfoKit.GREEN)
 		elif (ch["skins"] as Array).has(id):
-			UiKit.label(b, I18n.t("character.owned"), Rect2(4, 198, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+			UiKit.label(b, I18n.t("character.owned"), Rect2(4, 186, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		else:
-			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 194, 188, 46), 34, "center")
+			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 184, 188, 44), 34, "center")
 		b.pressed.connect(func() -> void:
 			view_skin = id
 			refresh())
@@ -159,7 +174,8 @@ func _draw_skins() -> void:
 		b.disabled = lobby.busy
 		b.pressed.connect(func() -> void:
 			var sk := view_skin
-			await lobby.act(func() -> String: return await AccountService.meta("equip_skin", {"skin": sk}), "ui_click"))
+			if await lobby.act(func() -> String: return await AccountService.meta("equip_skin", {"skin": sk}), "ui_click") == "":
+				_figure_fx())
 	elif s["price"].has("tickets"):
 		# 挑戰券換的造型：帶玩家去商城「兌換」
 		var n := int(s["price"]["tickets"])
@@ -173,7 +189,8 @@ func _draw_skins() -> void:
 		b.disabled = lobby.busy or PlayerData.gems() < gems or not AccountService.can_progress()
 		b.pressed.connect(func() -> void:
 			var sk := view_skin
-			await lobby.act(func() -> String: return await AccountService.meta("buy_skin", {"skin": sk})))
+			if await lobby.act(func() -> String: return await AccountService.meta("buy_skin", {"skin": sk})) == "":
+				_figure_fx())
 
 
 func _price_chip(price: Dictionary) -> Array:
@@ -208,11 +225,11 @@ func _draw_gear() -> void:
 		var it := Meta._gear_find(PlayerData.profile, uid)
 		var rect := Rect2(24 + i * 260, 0, 248, 200)
 		var box := UiKit.rarity_box(_body, rect, String(it.get("rarity", "green")) if not it.is_empty() else "green")
-		box.modulate = Color.WHITE if not it.is_empty() else Color(1, 1, 1, 0.4)
+		box.modulate = Color.WHITE if not it.is_empty() else Color(1, 1, 1, 0.65)
 		UiKit.icon(box, _gear_icon(slot, String(it.get("rarity", "")) if not it.is_empty() else ""), Rect2(74, 10, 100, 100), Color(0.7, 0.75, 0.85))
 		if not it.is_empty():
 			UiKit.icon(box, "elem_" + Meta.gear_element(it), Rect2(176, 8, 52, 52), Color.WHITE)
-		UiKit.label(box, GearText.name_of(it) if not it.is_empty() else I18n.t("equip." + slot), Rect2(8, 108, 232, 40), 28, HORIZONTAL_ALIGNMENT_CENTER)
+		UiKit.label(box, GearText.name_of(it) if not it.is_empty() else I18n.t("equip." + slot), Rect2(8, 106, 232, 42), 32, HORIZONTAL_ALIGNMENT_CENTER)
 		if not it.is_empty():
 			var st := String(Balance.config()["equipment"]["stat"][slot])
 			var mv := Meta.gear_stat_value(slot, String(it["rarity"]), int(it["level"]))
@@ -221,7 +238,9 @@ func _draw_gear() -> void:
 	var bag: Array = (g["bag"] as Array).duplicate()
 	bag.sort_custom(func(a, b): return Balance.rarity_index(String(a["rarity"])) > Balance.rarity_index(String(b["rarity"])) or (a["rarity"] == b["rarity"] and int(a["level"]) > int(b["level"])))
 	if bag.is_empty():
-		UiKit.label(_body, I18n.t("gear.none"), Rect2(40, 260, 1000, 120), 28, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+		UiKit.icon(_body, _gear_icon("armor", "green"), Rect2(430, 250, 220, 220)).modulate = Color(1, 1, 1, 0.55)
+		InfoKit.big(_body, I18n.t("gear.none"), Rect2(40, 480, 1000, 80), 52, UiKit.COLOR_TEXT_DIM)
+		InfoKit.big(_body, I18n.t("gear.none_hint"), Rect2(40, 560, 1000, 60), 40, UiKit.COLOR_TEXT_DIM)
 		return
 	var per := 3
 	var pages := int(ceil(bag.size() / float(per)))
@@ -249,14 +268,20 @@ func _draw_gear() -> void:
 		var uid := int(it["uid"])
 		var wear := UiKit.button(row, I18n.t("character.wearing") if worn else I18n.t("gear.equip"), Rect2(480, 8, 110, 56), 28, "selected" if worn else "confirm")
 		wear.disabled = worn or lobby.busy
-		wear.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_click"))
+		var slot_i := slots.find(String(it["slot"]))
+		wear.pressed.connect(func() -> void:
+			if await lobby.act(func() -> String: return await AccountService.meta("equip_gear", {"uid": uid}), "ui_click") == "" and is_inside_tree():
+				lobby.celebrate(Rect2(_body.global_position + Vector2(24 + slot_i * 260, 0), Vector2(248, 200))))
 		var maxed := int(it["level"]) >= Meta.gear_level_max(String(it["rarity"]))
 		var cost := Meta.gear_level_cost(String(it["rarity"]), int(it["level"]))
 		var up := UiKit.button(row, I18n.t("lobby.upgrade_max") if maxed else "", Rect2(598, 8, 230, 56), 28, "primary")
 		if not maxed:
 			_cost_content(up, I18n.t("gear.level_up"), cost)
 		up.disabled = maxed or lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
-		up.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid})))
+		var icon_at := Rect2(Vector2(36, y + 40), Vector2(104, 104))
+		up.pressed.connect(func() -> void:
+			if await lobby.act(func() -> String: return await AccountService.meta("upgrade_gear", {"uid": uid})) == "" and is_inside_tree():
+				lobby.celebrate(Rect2(_body.global_position + icon_at.position, icon_at.size), "Lv +1"))
 		# 0.13 分解：按一下變「確定分解」，再按一次才分解（穿著的不能分解）
 		var confirming := _confirm_uid == uid
 		var sv := UiKit.button(row, "" if confirming else I18n.t("gear.salvage"), Rect2(836, 8, 180, 56), 28, "danger" if confirming else "secondary")
@@ -269,7 +294,9 @@ func _draw_gear() -> void:
 				refresh()
 				return
 			_confirm_uid = 0
-			await lobby.act(func() -> String: return await AccountService.meta("salvage_gear", {"uids": [uid]})))
+			var back := Meta.gear_salvage_gold(it)
+			if await lobby.act(func() -> String: return await AccountService.meta("salvage_gear", {"uids": [uid]})) == "":
+				RewardPopup.open(self, {"gold": back}))
 		y += 182.0
 	# 合成：同部位同稀有度 3 件 → 高一階
 	var groups := {}
@@ -283,9 +310,11 @@ func _draw_gear() -> void:
 		if (groups[key] as Array).size() >= 3 and not String(key).ends_with("|gold"):
 			merge_uids = (groups[key] as Array).slice(0, 3)
 			break
-	var merge := UiKit.button(_body, I18n.t("gear.merge"), Rect2(24, 770, 340, 90), 28, "yellow")
+	var merge := UiKit.button(_body, I18n.t("gear.merge"), Rect2(24, 770, 400, 90), 42, "yellow")
 	merge.disabled = merge_uids.is_empty() or lobby.busy or not AccountService.can_progress()
-	merge.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("merge_gear", {"uids": merge_uids}), "kill_chest"))
+	merge.pressed.connect(func() -> void:
+		if await lobby.act(func() -> String: return await AccountService.meta("merge_gear", {"uids": merge_uids}), "kill_chest") == "":
+			RewardPopup.open(self, {"gear": [AccountService.last_meta.get("item", {})]}))
 	var prev := UiKit.button(_body, "<", Rect2(600, 770, 140, 90), 40, "secondary")
 	var next := UiKit.button(_body, ">", Rect2(916, 770, 140, 90), 40, "secondary")
 	UiKit.label(_body, "%d / %d" % [_bag_page + 1, pages], Rect2(740, 770, 176, 90), 28, HORIZONTAL_ALIGNMENT_CENTER)
@@ -397,7 +426,7 @@ func _draw_skills() -> void:
 	var top := UiKit.panel(_body, Rect2(24, 0, 1032, 240))
 	if act == "":
 		UiKit.lock_icon(top, Rect2(40, 70, 100, 100))
-		UiKit.label(top, I18n.t("skilltree.no_active"), Rect2(170, 20, 840, 200), 34, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
+		UiKit.label(top, I18n.t("skilltree.no_active"), Rect2(170, 20, 840, 200), 46, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM, true)
 	else:
 		var col := CommanderSkill.color_of(act)
 		var bonus := Meta.battle_bonus(p)
@@ -420,15 +449,18 @@ func _draw_skills() -> void:
 		if not unlocked:
 			b.modulate = Color(0.6, 0.6, 0.65)
 			UiKit.lock_icon(b, Rect2(126, 96, 60, 60))
-		UiKit.label(b, I18n.t("cskill.%s.name" % e), Rect2(4, 152, 188, 44), 30, HORIZONTAL_ALIGNMENT_CENTER, CommanderSkill.color_of(e))
-		UiKit.label(b, I18n.t("skilltree.equipped") if e == act else (I18n.t("skilltree.equip") if unlocked else I18n.t("skilltree.locked")), Rect2(4, 198, 188, 44), 30, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM if e == act else UiKit.COLOR_TEXT_DIM)
+		UiKit.label(b, I18n.t("cskill.%s.name" % e), Rect2(4, 148, 188, 44), 32, HORIZONTAL_ALIGNMENT_CENTER, CommanderSkill.color_of(e))
+		UiKit.label(b, I18n.t("skilltree.equipped") if e == act else (I18n.t("skilltree.equip") if unlocked else I18n.t("skilltree.locked")), Rect2(4, 190, 188, 44), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_CONFIRM if e == act else UiKit.COLOR_TEXT_DIM)
+		if e == act:
+			# 使用中的那招不能按，但要維持金框，不能變成「不能用」的灰色
+			b.add_theme_stylebox_override("disabled", b.get_theme_stylebox("normal"))
 		b.disabled = not unlocked or e == act or lobby.busy or not AccountService.can_progress()
-		b.pressed.connect(func() -> void: await lobby.act(func() -> String: return await AccountService.meta("active_skill", {"element": e}), "ui_click"))
+		b.pressed.connect(func() -> void:
+			if await lobby.act(func() -> String: return await AccountService.meta("active_skill", {"element": e}), "ui_click") == "" and is_inside_tree():
+				lobby.celebrate(Rect2(_body.global_position + Vector2(24, 30), Vector2(180, 180)), "", CommanderSkill.color_of(e)))
 	# 點數、開啟技能樹
 	var free := Meta.skill_points_free(p)
-	UiKit.icon(_body, "skill_point", Rect2(60, 534, 100, 100), Color(0.8, 0.7, 1.0))
-	UiKit.label(_body, "%d" % free, Rect2(170, 534, 200, 100), 56, HORIZONTAL_ALIGNMENT_LEFT)
-	UiKit.label(_body, I18n.t("skilltree.points_hint", {"n": int(Balance.config()["skills"]["points_normal"])}), Rect2(380, 534, 640, 100), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_TEXT_DIM)
+	InfoKit.chips(_body, [["skill_point", "%d" % free, UiKit.COLOR_YELLOW], ["", I18n.t("skilltree.points_hint", {"n": int(Balance.config()["skills"]["points_normal"])}), UiKit.COLOR_TEXT_DIM]], Rect2(40, 538, 1000, 92), 46, "center", 40.0)
 	var open := UiKit.button(_body, I18n.t("skilltree.open"), Rect2(240, 670, 600, 130), 44, "yellow")
 	open.name = "OpenSkillTree"
 	UiKit.set_claimable(open, free > 0)

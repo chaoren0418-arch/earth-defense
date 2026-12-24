@@ -20,4 +20,8 @@ func _process(_delta: float) -> void:
 		queue_free()
 		return
 	visible = target.is_visible_in_tree()
-	global_position = target.global_position + target.size * Vector2(0.62, 0.5)
+	# 大按鈕指右半邊（不蓋住按鈕中間的字），小按鈕指右下角；靠畫面邊緣時往內移，手指不會被切掉
+	var at := Vector2(0.78, 0.45) if target.size.x > 300.0 else Vector2(0.58, 0.28)
+	var p := target.global_position + target.size * at
+	p.x = clampf(p.x, 8.0, GameConfig.SCREEN_SIZE.x - size.x - 22.0)
+	global_position = p
