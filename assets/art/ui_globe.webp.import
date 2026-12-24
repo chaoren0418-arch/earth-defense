@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkoa3xe2sj84j"
-path="res://.godot/imported/pet_proj_rocket_rabbit.png-71a204f0bd328914b9d7423ea190d2c4.ctex"
+uid="uid://bom0uqvhcnda4"
+path="res://.godot/imported/ui_globe.webp-d91b4574c8fd07f4dc01f335ca5584a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/pet_proj_rocket_rabbit.png"
-dest_files=["res://.godot/imported/pet_proj_rocket_rabbit.png-71a204f0bd328914b9d7423ea190d2c4.ctex"]
+source_file="res://assets/art/ui_globe.webp"
+dest_files=["res://.godot/imported/ui_globe.webp-d91b4574c8fd07f4dc01f335ca5584a9.ctex"]
 
 [params]
 

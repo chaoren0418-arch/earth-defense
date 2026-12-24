@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2wj1m7v87hse"
-path="res://.godot/imported/equip_boots_gold.png-da882b362f351c34a6bc64272dc4c5a8.ctex"
+uid="uid://b3kdc7w7enxud"
+path="res://.godot/imported/skillfx_thunder.webp-94b10184286fcc9a9220821d45e7690f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/equip_boots_gold.png"
-dest_files=["res://.godot/imported/equip_boots_gold.png-da882b362f351c34a6bc64272dc4c5a8.ctex"]
+source_file="res://assets/art/skillfx_thunder.webp"
+dest_files=["res://.godot/imported/skillfx_thunder.webp-94b10184286fcc9a9220821d45e7690f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfogqsq3vvpl0"
-path="res://.godot/imported/skillfx_thunder.png-a47bf341aa21597b4189c2b8a63d1181.ctex"
+uid="uid://bfecwjhv1qo4f"
+path="res://.godot/imported/status_mark.webp-eaf5a5a1d2de3be0d6df98fbdf46e6a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/skillfx_thunder.png"
-dest_files=["res://.godot/imported/skillfx_thunder.png-a47bf341aa21597b4189c2b8a63d1181.ctex"]
+source_file="res://assets/art/status_mark.webp"
+dest_files=["res://.godot/imported/status_mark.webp-eaf5a5a1d2de3be0d6df98fbdf46e6a8.ctex"]
 
 [params]
 
