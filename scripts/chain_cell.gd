@@ -499,7 +499,7 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 		base = 52
 	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
 	var pos := at + Vector2(-radius, size * 0.35)
-	# 鏈頭、關主：數字放在圖上為它留的深色橢圓（data/label_spots.json），跟著圖一起歪頭、翻面（REN 12/23：不要壓在臉上）
+	# 鏈頭、關主：數字放在身體上不是臉的地方（data/label_spots.json），跟著圖一起歪頭、翻面（REN 12/23：不要壓在臉上）
 	var head := is_head and kind != "chest" and not portrait
 	if head or kind == "boss":
 		var spot: Variant = Art.label_spot(_art_id(head))

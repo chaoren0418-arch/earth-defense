@@ -1,9 +1,9 @@
 """把 logo 疊到啟動圖上方（REN 12/24：放在龍和寶箱那裡，蓋住寶箱和龍身之間沒接好的缺口）。
 位置用程式找過：寶箱和缺口（X 498～735、Y 192～366）全被字蓋住，龍的兩支角（Y 410 以下）和臉都露出來。
-第十六批新的啟動圖（拿掉大紅龍和寶箱）到了，位置要重新對。
+第十六批新的啟動圖（留著大紅龍、拿掉寶箱）到了，位置要重新對。
 
 python3 compose_splash.py 底圖.png 輸出.png logo圖 [備用的 GameLogo 截圖]
-logo 圖直接用原檔（1600×900）縮小，邊緣才不會有鋸齒；沒有 logo 圖才用 Godot 拍下來的 GameLogo。
+logo 圖直接用原檔（1600×900，只有字的 logo_layer_text）縮小，邊緣才不會有鋸齒；沒有 logo 圖才用 Godot 拍下來的 GameLogo。
 """
 import os
 import sys

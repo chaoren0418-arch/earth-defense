@@ -7,7 +7,7 @@
 | REN 說的 | 原因 | 這一版 |
 |---|---|---|
 | 起始頁只有圖，沒有遊戲名稱和 logo | 啟動圖 boot_splash.png 是一張固定的圖，Godot 開機和網頁版載入時都用它，裡面沒有字 | 新的共用元件 `GameLogo`（scripts/ui/game_logo.gd），登入頁和起始頁都用它。起始頁用 tools/art/bake_boot_splash.sh 把 logo 原檔（1600×900）縮小疊上去，邊緣不鋸齒。位置照 REN 12/24 指定：放在龍和寶箱那裡，蓋住寶箱和龍身之間沒接好的缺口（寶箱、缺口 X 498～735、Y 192～366 全蓋住，龍臉和兩支角全露出來）。登入頁位置不變 |
-| 地球保衛戰的 logo 太土 | 舊 logo 是 scripts/ui/logo_emblem.gd 程式畫的牌子 | 重做的規格在第十六批 A 組（docs/ART_BATCH16.md，分支 docs/art-batch16-logo-audit）。Muse 的新圖到之前，先用規格附的文字草稿 `logo_draft_zh_tw`（docs/art_ref/logo_text_draft.png）：明亮的橘黃糖果字，不再有牌子、緞帶、翅膀 |
+| 地球保衛戰的 logo 太土 | 舊 logo 是 scripts/ui/logo_emblem.gd 程式畫的牌子 | 重做的規格在第十六批 A 組（docs/ART_BATCH16.md，分支 docs/art-batch16-logo-audit）。已換上 Muse 第十六批的新 logo：登入頁用有紅龍的 `logo_zh_tw`，起始頁用只有字的 `logo_layer_text_zh_tw`（起始頁本身有紅龍，不要兩條龍） |
 | 怪物中間有黑色陰影 | 早期給 Muse 的規格（第三、七、十二批）要怪物肚子留一塊暗區放白色血量數字。0.13.1 起數字已有粗黑框，不需要了 | 24 隻重算（見下）：10 隻乾淨，14 隻要 Muse 重畫。戰鬥中的血量數字照樣清楚（對照圖 05） |
 | 怪物名稱下方 3 個圖示要置中 | 以前在「詳情」左邊那塊範圍內置中，看起來偏左 | 改成以畫面中線置中，太長才往左讓開「詳情」 |
 | 屬性相剋看不懂 | 「敵人 ← 剋它 +25%」 | 關卡詳情：左邊是長龍的屬性和「地屬性」，右邊寫「懼怕 [風圖示] 風屬性」，下面「傷害 +25%」。武器詳情：「剋制 [水圖示] 水屬性」。拿掉箭頭和「敵人／剋它／這把」 |
@@ -20,25 +20,26 @@
 
 tools/web/404.html：舊版網址（已刪掉的 earth-defense-<舊版>.html）一律轉回根目錄，再轉到最新版。build_web.sh 會把它放進 build/web，下次發布時連同 index.html 一起放上 gh-pages（這一版沒有發布）。
 
-## 怪物黑影（第二版）
+## 怪物黑影：換上 Muse 第十六批新圖（第三版）
 
-第一版用周圍顏色把整片暗區補掉，手、嘴巴、輪廓線、花紋被補壞（REN 和協調都退回）。第二版**從 0.13.3 的原圖重算**（tools/art/clean_belly.py，需要 numpy、scipy、Pillow），原則是**圖不能破**：
+程式補色的兩版都不夠：第一版補破圖；第二版不破圖，但在遊戲裡實際大小看，原本列「乾淨」的九尾燈狐、八首火蛇、烈焰魔神等還剩柔邊的暗影（REN 12/24 看 #33 的戰鬥圖也指出圓滾狸還有黑影）。**這一版全部換成 Muse 第十六批第一段的新圖**（art/skeleton-v1 0e78b93，tools/art_batch16/，sha256 都和 manifest 對過），程式補色的工具 clean_belly.py、belly_fix_lib.py 刪掉。
 
-- **深藍橢圓**（邊緣清楚、不透明）：只補橢圓本身，外面的手、輪廓、花紋一個像素都不動（每隻都量過改動範圍，2～6%，都在橢圓裡）。
-- **柔邊的半透明暗影**：試過反算疊色還原，暗影中心幾乎全黑、底下的內容已經被蓋掉，算出來會爆色。所以只**提亮**：亮度照原圖的明暗（手、嘴巴、牙齒、線條的形狀都留著），顏色往周圍的身體顏色靠。結果剩一層淡淡的陰影。
+| 換上的 | 張數 |
+|---|---|
+| 怪物頭像（24 隻有黑影的，加鴉羽山伏、爆竹年獅、黑浪海僧），512×512 | 27 |
+| 吞雲巨鯨兩階段（肚子改成一整片白），768×768 | 2 |
+| 特殊節點疊加層：石殼 `seg_overlay_armored`、分影 `seg_overlay_splitter`（新圖兩倍解析度） | 2 |
+| logo：登入頁 `logo_zh_tw`（有龍）、起始頁 `logo_layer_text_zh_tw`（只有字） | 2 |
 
-逐隻在大廳大小、淺色 #E2D6BE 和深色 #141A36 兩種底看過（對照圖 06，左原圖、中淺底新圖、右深底新圖）：
+**不合格、沒有用的**：`seg_overlay_shielded`（燈籠盾）。兩片燈籠紙瓣下面有一塊粉紅色、邊緣很硬的地面痕跡，旁邊還有一圈方形的暗邊，規格要的是「下緣一圈很淡的金色光」。遊戲裡繼續用舊的護盾圈，等 Muse 修。
 
-| 結果 | 怪物 | 新圖到之前遊戲裡顯示 |
-|---|---|---|
-| **乾淨** | 苔苔木靈 kodama、八首火蛇 eight_head_serpent、胡狼冥使 jackal_envoy、烈焰魔神 flame_djinn、九尾燈狐 fox_lantern、夜城血伯爵 night_count、千觸海魔 tentacle_lord、霜牙巨狼 frost_wolf、冰簾雪姬 icicle_princess、無頭機車騎士 headless_rider（原圖看不出黑影，沒改） | 新圖 |
-| **要 Muse 重畫：補的地方看得出一塊平平的顏色** | 霧水靈馬 mist_kelpie、鹿角林王 antler_king、謎語獅身 riddle_sphinx、瀑底蛟王 falls_jiao、雞腳屋婆婆 hen_hut_hag | 只補了橢圓的版本（比深藍橢圓不顯眼，外面沒動） |
-| **要 Muse 重畫：還剩一層淡陰影** | 圓滾狸 tanuki、頂碗水童 kappa、沙丘小鬼 ghoul、雪球精 snowball、火蜥小鬼 salamander、霓虹幽靈 poltergeist、瀑潭水猴 water_monkey、雪嶺巨猿 ridge_ape | 提亮的版本（五官手腳都和原圖一樣，陰影變淡） |
-| **要 Muse 重畫：原圖本身就破** | 煙霧燈魔 smoke_genie（胸口是透明破洞，不是黑影） | 原圖 |
+**還有黑影、不在第十六批的**：`monster_chaos_king`（無面混沌王，第 200 關）。身體是深紫色星空，但肚子中間有一塊更深、沒有星星的橢圓，就是早期留給血量數字的暗區。要請 Muse 加進重畫名單。
 
-24 隻都已在第十六批規格裡（F 組 9 隻、H 組 15 隻，H 組照「不留暗區」重畫）。新圖到了就換掉這裡補過的版本。REN 12/24：「先等 Muse 新圖」，所以 PR #32 等新圖換上後再合併。
+其餘沒換圖的關主、副本關主（金幣、碎片、寵物蛋、裝備）、討伐巨獸（雷鼓巨猿、熔岩百足王、千年苔龜、風暴魔鷲，兩階段）逐張在淺底和深底看過，沒有暗區（熔岩百足王的深色是身體本來的岩石）。
 
-關主、副本關主、討伐巨獸、身體節點沒有暗區，不動。
+血量數字位置（data/label_spots.json）：29 張新圖都重新對過，放在肚子或身體上平順的地方，避開臉（檢查圖 tools/art/label_spots_sheet.py）。
+
+逐隻檢查：每隻怪物（一般怪 8、章節關主 20、副本關主 4、討伐巨獸 10）在戰鬥裡實際畫出來的鏈頭放大一張，大廳 28 關的大圖各一張，左舊右新（對照圖 06、06b）。圖只有一份（assets/art），沒有縮圖、圖集或快取檔另外存舊圖。
 
 ## 機制說明對照程式（REN 12/24：「怎么会有停手就回血？」）
 
@@ -67,13 +68,12 @@ docs/UI_STYLE_GUIDE.md、docs/ART_BATCH14.md、docs/ART_BATCH12.md 裡同樣的�
 | 多語系檢查 build_i18n.py --check | 0 個錯誤（新字串：stage.fears、stage.beats、stage.fears_dmg、element.attr；拿掉 stage.enemy、stage.counter、stage.counter_mine） |
 | 網頁版匯出 | 匯出檔裡的載入圖已有 logo，404.html 在 build/web；check_export 登入、大廳、戰鬥正常。網頁載入畫面是整張等比放進去（object-fit: contain），Godot 開機圖也是 keep，三種螢幕比例都不會裁掉 logo（對照圖 01b） |
 
-前後對照圖在專案檔案 earth-defense/feedback-1224/（左 0.13.3、右這一版）：起始頁（01、01b 三種比例）、登入、大廳（03 第 81 關、03_lobby_stage2 第 2 關圓滾狸）、關卡詳情、戰鬥、怪物逐隻、武器詳情、副本頁。
+前後對照圖在專案檔案 earth-defense/feedback-1224/（左舊、右這一版）：起始頁（01、01b 三種比例）、登入、大廳（03 第 81 關、03_lobby_stage2 第 2 關圓滾狸）、關卡詳情、戰鬥、怪物逐隻、武器詳情、副本頁。
 
-## Muse 新 logo 到了要做的
+## 之後還要做的
 
-1. `logo_zh_tw.webp` 放進 assets/art：GameLogo 會優先用它（登入頁直接換）。
-2. 起始頁要用**只有字的版本**（`logo_layer_text_zh_tw`，正式 logo 後面有紅龍，會和起始頁的龍重複）：compose_splash.py 改讀這張。第十六批新的 `boot_splash`（拿掉大紅龍和寶箱）到了，底圖和位置要重新對，再跑 `GODOT=... bash tools/art/bake_boot_splash.sh`。
-3. 刪掉 `logo_draft_zh_tw.webp`。
+1. 第十六批新的 `boot_splash`（留著大紅龍、拿掉寶箱）到了，底圖和位置要重新對，再跑 `GODOT=... bash tools/art/bake_boot_splash.sh`。
+2. Muse 修好 `seg_overlay_shielded`、重畫 `monster_chaos_king` 後換上，並重對 chaos_king 的血量數字位置。
 
 ## 沒有驗到的
 
