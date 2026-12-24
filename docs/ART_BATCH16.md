@@ -1,10 +1,10 @@
-# 第十六批美術規格：遊戲 logo 重做、全部美術再盤點（158 張）
+# 第十六批美術規格：遊戲 logo 重做、全部美術再盤點（160 張）
 
 REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太土了，不符合我們的風格，重做」，並要求再盤點一次「有没有muse乱做，或者是先前不小心审核通过但不符合我们特色的图案」。
 
-我們把遊戲裡約 500 張圖重新看過，**這次放到淺色底、深色底各看一次，也對照遊戲裡的實際畫面**，一共 **158 張**（12 月 24 日先列 123 張，同一天再加 H 組 17 張、I 組 17 張、J 組的無面混沌王 1 張）。之前驗收通過的也有，這是我們當時沒看出來。
+我們把遊戲裡約 500 張圖重新看過，**這次放到淺色底、深色底各看一次，也對照遊戲裡的實際畫面**，一共 **160 張**（12 月 24 日先列 123 張，同一天再加 H 組 17 張、I 組 17 張、J 組的無面混沌王 1 張、L 組 2 張）。之前驗收通過的也有，這是我們當時沒看出來。
 
-**除了 logo 和 I4 的 5 張是新檔，其他檔名全部照舊，直接取代舊圖。沒列到的不要動。**
+**除了 logo、I4 的 5 張和 L 組的 2 張是新檔，其他檔名全部照舊，直接取代舊圖。沒列到的不要動。**
 
 | 組 | 內容 | 張數 | 現況圖 |
 |---|---|---|---|
@@ -19,8 +19,9 @@ REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太
 | I | 拍照審查補找到的 | 17 | [09_photo_review](screenshots/art_batch16/09_photo_review.jpg) |
 | J | 接進遊戲後要再畫的 | 2（燈籠盾重交、無面混沌王新增） | [10_fix2](screenshots/art_batch16/10_fix2.jpg) |
 | **K** | **第二段驗收後要再畫的** | 32（都是重交，不加總數） | [11_redo32](screenshots/art_batch16/11_redo32.jpg) |
+| L | 復活用的光環和圖示 | 2（新檔，不急） | [12_revive](screenshots/art_batch16/12_revive.jpg) |
 
-**現在只剩 K 組：K1 → K2 → K3。**（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
+**現在只剩 L 組的 2 張，不急。K 組已經收到，等我們檢查。**（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
 
 **A（logo）和 H、F（怪物）最急：REN 要等這兩樣到了才把下一版上線。** 請先做完這三組、先交，不要等整批做完。A 做好就單獨交，怪物做好幾隻就可以先交幾隻。
 
@@ -671,7 +672,7 @@ same character design and pose as the reference, round chubby body fully covered
 
 K1 的放大圖：[11_k1_zoom.jpg](screenshots/art_batch16/11_k1_zoom.jpg)
 
-第二段和 I 組大部分都很好，已經接進遊戲測試版。這 32 張我們對照原檔放大看，確認有破損，請再畫一次。都是同檔名取代，**第十六批的總數不變，還是 158 張**。
+第二段和 I 組大部分都很好，已經接進遊戲測試版。這 32 張我們對照原檔放大看，確認有破損，請再畫一次。都是同檔名取代，**K 組不加總數**。
 
 **順序：K1（13 張）→ K2（13 張）→ K3（6 張）。** REN 要等新圖都到了才上線，K1 做好就先交。
 
@@ -763,6 +764,100 @@ K1 的放大圖：[11_k1_zoom.jpg](screenshots/art_batch16/11_k1_zoom.jpg)
 - `proj_wheel`、`proj_axe` 轉一圈，外形沒有缺角，重心不會晃。
 - `proj_crescent` 左右翻轉後和原圖一樣，尖端朝下。
 - 交件附 `preview_K_light.png`、`preview_K_dark.png`、`preview_K_magenta.png`。
+
+---
+
+## L. 復活用的（2 張，新檔，不急）
+
+![](screenshots/art_batch16/12_revive.jpg)
+
+遊戲新增了復活：妖怪走到終點時，玩家可以花金幣或寶石復活，主角身上推出一圈金光，妖怪退回一半的路。兩張圖還沒來的時候，程式先用畫的圓環和純文字按鈕，所以**排在 K 組後面做就好**。
+
+兩張都是新檔名，放進遊戲後不用改規格。第十六批總數變成 **160 張**。
+
+### L1. `fx_revive_wave` 復活金光環
+
+| 項目 | 規定 |
+|---|---|
+| 畫布 | **1024×1024**，透明背景，WebP 品質 95 以上或無損 |
+| 用在哪 | 從主角的位置往外擴大，0.7 秒內從一個點放大到直徑約 3000px（圖的 3 倍），同時整張變淡到消失。背後是戰場、一長串妖怪和血量數字 |
+| 感覺 | 「重新站起來」的暖金色力量，乾淨、明亮、一下就過。不是爆炸，不是火焰 |
+| 形狀 | **正圓形的環**，從正上方看，不是橢圓、不是斜的。圓心在畫布正中間（512, 512），誤差不超過 2px |
+
+**從外到裡一圈一圈畫**（半徑都是從畫布正中心量）：
+
+| 半徑 | 畫什麼 | 顏色 | 不透明度 |
+|---|---|---|---|
+| 492 以外 | 什麼都沒有。四邊至少留 20px 完全透明 | 無 | 0% |
+| 455～492 | 外圈的柔光，往外平順地變淡 | 橘金 `#FFB63C` | 靠近環 70%，到 492 是 0% |
+| **425～455** | **主環**，整張最亮的地方，一圈一樣粗（30px） | 正中間淡黃白 `#FFF8CE`，兩邊金色 `#FFD84A` | 100% |
+| 300～425 | 內側的柔光，往裡面平順地變淡，像光留下的尾巴 | 金色 `#FFD84A` | 靠近環 35%，到 300 是 0% |
+| 300 以內 | **完全空的**。妖怪和血量數字要看得清楚 | 無 | 0% |
+
+**手繪感的小細節**（讓它不只是一個圓圈）：
+- 主環的外緣有 **12 朵小小的祥雲捲**，像浪花一樣貼著環，平均分布，每 30 度一朵。每朵約 50px 寬、往外凸 25px 以內，用同樣的金色，不描黑邊。
+- 內側柔光裡有 **16～20 顆小光點**，直徑 6～14px，大小交錯，落在半徑 320～420 之間。
+- 細線至少 5px 粗，太細的放大 3 倍以後會糊掉。
+
+**不要畫**：黑色或深色描邊、實心的圓盤、中間的星星或圖案、放射狀的光芒、碎石、煙、火焰、文字、符紋、人物。
+
+**做法**
+1. **柔光直接用半透明漸層畫，不要先畫在有顏色的背景上再去背**，去背會讓柔光出現髒邊和色帶。
+2. 整個環要在畫布裡完整畫完，**不能裁切**。上、下、左、右四個方向最外面一排像素，不透明度都要是 0。
+3. **完全透明的地方，底下藏的顏色也要是金色 `#FFD84A`**，不能是洋紅、綠色或黑色，不然放大以後邊緣會透出來。
+4. 漸層要平順，不能有一圈一圈的色帶。
+
+英文提示詞（只當方向，尺寸以上面的表為準）：
+
+```
+a single perfect circular ring of warm golden light seen straight from above, thin bright pale-yellow core with soft golden glow fading outward and inward, twelve tiny stylized auspicious cloud curls evenly spaced along the outer edge, a few small round light sparkles inside the ring, completely empty hollow center, hand-painted cute mobile game effect, symmetrical, centered, transparent background
+```
+
+負面提示詞：`filled disc, center object, star, sun rays, explosion, fire, smoke, debris, black outline, ellipse, perspective, cropped, square glow edge, text, runes, neon, sci-fi`
+
+### L2. `ui_revive` 復活圖示：鳳凰羽毛
+
+**為什麼是鳳凰羽毛**：鳳凰是民間傳說裡會重生的神鳥，一看就跟復活有關，也合這個遊戲的妖怪傳說主題。**不要畫愛心**，愛心 `ui_hp` 已經代表生命值，兩個會搞混。
+
+| 項目 | 規定 |
+|---|---|
+| 畫布 | **256×256**，透明背景 |
+| 用在哪 | 復活畫面，放在**綠色按鈕**的「復活」兩個字旁邊，大約 80px；也可能放在深藍色面板上，大約 140px |
+| 主體 | **一根**胖胖的鳳凰尾羽，直立，往右傾斜 15 度，羽尖在右上、羽根在左下 |
+| 大小 | 高 212px 左右、寬 120～140px，置中，四邊至少留 16px 完全透明 |
+
+**樣子**
+- **外形**：像一片飽滿的大水滴，羽尖圓圓的，往右邊微微捲一下。左右兩邊**各只有 2 個大缺口**分出羽片，不要一絲一絲的細毛。
+- **顏色**：羽尖正紅 `#E8322B`，往下變橘 `#FF8A1E`，到根部是金黃 `#FFD23F`。三階上色，光從左上來，左上有一塊亮面。
+- **羽眼**：上半部中間一個圓潤的水滴形花紋，外圈金黃 `#FFE27A`，裡面青綠色 `#1FB8A6`，一顆小白色亮點。這是鳳凰羽毛的特徵，縮小後也認得出來。
+- **羽軸**：一條奶油色 `#FFF3C8` 的粗線，從根部到羽眼下面，約 9px 粗，微微彎。根部露出一小段圓頭。
+- **描邊**：最外圍一圈**近黑的深咖啡色 `#2A0F0A`，粗 9～10px**，連續不斷，和 `ui_hp` 的黑邊一樣明顯。裡面的線用深紅 `#8E1A14`，約 5px。
+- **小星光**：羽毛旁邊放 **2 顆**金色四角小星，右上一顆 26px、左下一顆 18px，各自有深色描邊，不碰到羽毛，也不超出留白。
+
+**不要畫**：愛心、十字、安卡、天使翅膀、光圈、整隻鳥、火焰（和火屬性圖示會搞混）、圓形或方形底板、羽毛後面的光暈、地面影子、文字、數字。
+
+**做法**
+1. 主體是紅色和金色，生圖的背景用**純藍 `#0030FF`**，主體先只佔畫布 80%，不要裁切。
+2. 只去掉和畫布邊緣連在一起的背景，描邊以內 100% 不透明，邊緣不能留藍邊。
+3. 完全透明的地方，底下藏的顏色用描邊的深咖啡色，不能留藍色。
+
+英文提示詞：
+
+```
+a single plump phoenix tail feather icon, upright and tilted slightly to the right, rounded curled tip, only two large notches on each side, gradient from red tip to orange to golden yellow base, one teardrop eye pattern in teal with gold rim, thick cream-colored shaft, very thick continuous near-black brown outline, two tiny golden four-point sparkles beside it, cute chibi mobile game UI icon, hand-painted, chunky rounded forms, three-tone cel shading, warm light from upper left, centered with generous margin, isolated on a plain solid pure blue background, no glow, no ground shadow
+```
+
+負面提示詞：`heart, cross, wings, whole bird, flame, halo, round badge, button plate, background glow, floor shadow, thin hair-like barbs, realistic feather, quill pen, cropped, text`
+
+### L 驗收
+- `fx_revive_wave`：
+  - 放在深色底 `#141A36`、淺色底 `#E2D6BE`、洋紅底 `#FF00FF` 各看一次。中間是空的，沒有色帶、髒邊、方形的光。
+  - 放大 3 倍看四個方向，環是完整的圓，沒有直線切邊。
+  - 轉 90 度和原圖比，環的位置和粗細一樣。
+- `ui_revive`：
+  - 縮到 **48px** 放在綠色 `#2FAE4A` 和深藍色 `#1E2A66` 上，還看得出是一根羽毛，不像火焰、不像葉子。
+  - 和 `ui_plus`、`ui_hp`、金幣、寶石排在一起，描邊粗細和亮度像同一套。
+- 交到 `art/skeleton-v1` 分支的 `tools/art_batch16_l/`，附 `manifest.json` 和三種底色的預覽圖 `preview_L_dark.png`、`preview_L_light.png`、`preview_L_magenta.png`，在 Issue #10 留言。
 
 ---
 
