@@ -264,8 +264,8 @@ func refresh() -> void:
 		else:
 			InfoKit.face(b, [["diff_" + d if Art.texture("diff_" + d) else "", name_text, UiKit.difficulty_color(d)]], name_text, 42, 60.0)
 	var p := Balance.stage_params(stage, difficulty)
-	var boss_name := I18n.t("monster.%s.name" % String(Balance.chapter_boss(stage)["id"]))
-	_title.text = I18n.t("home.banner", {"n": stage, "boss": boss_name})
+	# 橫幅寫這一關真的會出現的主角（0.13.4：以前一律寫章節關主，非關主關卡會對不上，例如第 2 關寫九尾燈狐、出現的是圓滾狸）
+	_title.text = I18n.t("home.banner", {"n": stage, "boss": I18n.t(Balance.monster_name_key(stage, banner_kind(p)))})
 	_draw_monsters(p)
 	# 最高生存進度、進度寶箱（只有普通難度）
 	var best := int(PlayerData.profile.get("stage_best", {}).get(str(stage), 0))
@@ -317,9 +317,14 @@ func refresh() -> void:
 		lobby.show_note(I18n.t("lobby.offline_practice_only"), Color(1.0, 0.7, 0.5))
 
 
+## 這一關的主角：關主關是章節關主，其他是這一區的小妖怪（橫幅和中間大圖用同一個）。
+static func banner_kind(p: Dictionary) -> String:
+	return "boss" if (p["kinds"] as Array).has("boss") else "normal"
+
+
 ## 中間的大怪物：關主關放章節關主，其他放這一區的小妖怪。換關時才重建。
 func _draw_big(p: Dictionary) -> void:
-	var kind := "boss" if (p["kinds"] as Array).has("boss") else "normal"
+	var kind := banner_kind(p)
 	var th := Balance.monster_theme(stage, kind)
 	var key := "%s:%s:%d" % [kind, th["id"], stage if kind == "normal" else 0]
 	# 0.11.2：REN 不要「本關主角」字樣，只寫名字（關主用金色）
@@ -382,8 +387,9 @@ func _draw_monsters(p: Dictionary) -> void:
 		icon.size = Vector2(64, 64)
 		_monsters.add_child(icon)
 		x += 82.0
-	# 置中
-	_monsters.position.x = 150.0 + maxf(0.0, (636.0 - (x - 10.0)) * 0.5)
+	# 置中在畫面中線（REN 12/24：三個圖示要置中），太長才往左讓開「詳情」按鈕
+	var w := x - 10.0
+	_monsters.position.x = clampf(540.0 - w * 0.5, 150.0, maxf(150.0, 786.0 - w))
 	clear(_mech_row)
 	var mechs: Array = []
 	for m in p["mechanics"]:
@@ -450,21 +456,22 @@ func _open_details() -> void:
 					InfoKit.pic(c, String(traits[k]), Rect2(w - 66, 148, 58, 58))
 				InfoKit.big(c, I18n.t("monster.trait." + k), Rect2(4, 276, w - 8, 56), 36, tc)
 		x += w + 14.0
-	# 屬性相剋：敵人 ← 剋它 +25%
+	# 屬性相剋（REN 12/24：「敵人 ← 剋它」看不懂，改成「懼怕 [地圖示] 地屬性」）：
+	# 左邊是這條長龍的屬性，右邊寫它懼怕什麼屬性，下面是用那個屬性打它多出的傷害。
 	var els := _stage_elements(p)
 	var pct := roundi((float(Balance.config()["elements"]["counter_x"]) - 1.0) * 100.0)
 	var pw := (984.0 - 16.0 * (els.size() - 1)) / maxi(1, els.size())
 	for i in els.size():
 		var e := String(els[i])
+		var weak := Balance.element_counter_of(e)
 		var c := InfoKit.pill(sheet, Rect2(48 + i * (pw + 16), 740, pw, 262), InfoKit.CARD_BG, InfoKit.CARD_BORDER, 24)
-		var m := pw * 0.5
-		var d := minf(140.0, (pw - 90.0) * 0.4)
-		InfoKit.big(c, I18n.t("stage.enemy"), Rect2(m - 60 - d, 12, d + 20, 48), 38, InfoKit.RED)
-		InfoKit.big(c, I18n.t("stage.counter"), Rect2(m + 40, 12, d + 20, 48), 38, InfoKit.GREEN)
-		UiKit.icon(c, "elem_" + e, Rect2(m - 50 - d, 64, d, d))
-		InfoKit.arrow(c, Vector2(m, 64 + d * 0.5), 34, Color(1, 0.85, 0.35), "left")
-		UiKit.icon(c, "elem_" + Balance.element_counter_of(e), Rect2(m + 50, 64, d, d))
-		InfoKit.big(c, "+%d%%" % pct, Rect2(m + 20, 200, d + 60, 56), 46, InfoKit.GREEN)
+		var d := minf(130.0, pw * 0.3)
+		UiKit.icon(c, "elem_" + e, Rect2(20, 26, d, d))
+		InfoKit.big(c, InfoKit.element_attr(e), Rect2(4, 30 + d, d + 32, 50), 36, Color.WHITE)
+		var rx := d + 40.0
+		InfoKit.big(c, I18n.t("stage.fears"), Rect2(rx, 22, pw - rx - 12, 56), 44, InfoKit.RED)
+		InfoKit.chips(c, [["elem_" + weak, InfoKit.element_attr(weak), InfoKit.GREEN]], Rect2(rx, 88, pw - rx - 12, 76), 44, "center", 8.0)
+		InfoKit.big(c, I18n.t("stage.fears_dmg", {"pct": pct}), Rect2(rx, 180, pw - rx - 12, 56), 38, InfoKit.GREEN)
 	InfoKit.mech_row(sheet, p["mechanics"], Rect2(48, 1026, 984, 160))
 	var first := not PlayerData.is_cleared(stage, difficulty)
 	var r := Balance.stage_rewards(stage, difficulty, true, first, PlayerData.selected_weapon())

@@ -33,6 +33,8 @@ cat >"$ROOT/build/web/index.html" <<HTML
 </body></html>
 HTML
 cp "$ROOT/tools/web/serve.py" "$ROOT/tools/web/README_WEB.txt" "$ROOT/build/web/"
+# 0.13.4：舊版網址（已刪掉的 earth-defense-<舊版>.html）轉回根目錄，發布時連同 index.html 一起放上 gh-pages
+cp "$ROOT/tools/web/404.html" "$ROOT/build/web/404.html"
 ZIP="$ROOT/build/earth-defense-web-$VERSION.zip"
 rm -f "$ZIP"
 (cd "$ROOT/build/web" && zip -qr "$ZIP" .)

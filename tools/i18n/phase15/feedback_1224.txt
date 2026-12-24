@@ -1,0 +1,5 @@
+# 0.13.4 REN 12/24：屬性相剋改寫成「懼怕 [圖示] 地屬性」（拿掉 stage.enemy、stage.counter、stage.counter_mine）
+stage.fears|屬性相剋：這條長龍懼怕的屬性（REN 12/24 指定寫法）|懼怕
+stage.beats|武器詳情：這把武器剋制的屬性|剋制
+stage.fears_dmg|屬性相剋：用剋制的屬性打多出的傷害|傷害 +{pct}%
+element.attr|屬性名加「屬性」，例如「地屬性」|{name}屬性

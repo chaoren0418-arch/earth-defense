@@ -824,6 +824,10 @@ msgstr "停手就回血"
 msgid "dungeon.start"
 msgstr "挑戰"
 
+#. 屬性名加「屬性」，例如「地屬性」
+msgid "element.attr"
+msgstr "{name}屬性"
+
 #. 屬性（REN：地水火風雷）
 msgid "element.earth"
 msgstr "地"
@@ -3919,6 +3923,10 @@ msgstr "等待回覆"
 msgid "social.wants_friend"
 msgstr "想加你好友"
 
+#. 武器詳情：這把武器剋制的屬性
+msgid "stage.beats"
+msgstr "剋制"
+
 #. 選關列表的關主關
 msgid "stage.boss"
 msgstr "關主"
@@ -3935,17 +3943,13 @@ msgstr "시험 스테이지"
 msgid "stage.clear_reward"
 msgstr "過關獎勵"
 
-#. 屬性相剋：剋它
-msgid "stage.counter"
-msgstr "剋它"
+#. 屬性相剋：這條長龍懼怕的屬性（REN 12/24 指定寫法）
+msgid "stage.fears"
+msgstr "懼怕"
 
-#. 武器詳情：這把武器的屬性
-msgid "stage.counter_mine"
-msgstr "這把"
-
-#. 屬性相剋：敵人
-msgid "stage.enemy"
-msgstr "敵人"
+#. 屬性相剋：用剋制的屬性打多出的傷害
+msgid "stage.fears_dmg"
+msgstr "傷害 +{pct}%"
 
 #. 獎勵標題
 msgid "stage.first_reward"

@@ -254,12 +254,11 @@ func _open_detail(w: String) -> void:
 	# 右邊：剋什麼屬性、類型、稀有度；「i」裡是完整說明
 	var we := Balance.weapon_element(w)
 	var beats := String(Balance.config()["elements"]["beats"][we])
-	InfoKit.big(sheet, I18n.t("stage.counter_mine"), Rect2(690, 300, 160, 50), 38, InfoKit.GREEN)
-	InfoKit.big(sheet, I18n.t("stage.enemy"), Rect2(870, 300, 160, 50), 38, InfoKit.RED)
-	UiKit.icon(sheet, "elem_" + we, Rect2(710, 352, 120, 120))
-	InfoKit.arrow(sheet, Vector2(860, 412), 26)
-	UiKit.icon(sheet, "elem_" + beats, Rect2(890, 352, 120, 120))
-	InfoKit.big(sheet, "+%d%%" % roundi((float(Balance.config()["elements"]["counter_x"]) - 1.0) * 100.0), Rect2(700, 476, 320, 70), 56, InfoKit.GREEN)
+	# 這把武器的屬性，和它剋制的屬性（REN 12/24：寫成「剋制 [地圖示] 地屬性」，不用箭頭）
+	UiKit.icon(sheet, "elem_" + we, Rect2(800, 292, 120, 120))
+	InfoKit.big(sheet, I18n.t("stage.beats"), Rect2(700, 412, 320, 54), 42, InfoKit.GREEN)
+	InfoKit.chips(sheet, [["elem_" + beats, InfoKit.element_attr(beats), InfoKit.GREEN]], Rect2(700, 466, 320, 64), 42, "center", 8.0)
+	InfoKit.big(sheet, I18n.t("stage.fears_dmg", {"pct": roundi((float(Balance.config()["elements"]["counter_x"]) - 1.0) * 100.0)}), Rect2(700, 528, 320, 46), 34, InfoKit.GREEN)
 	var wcat := String(Balance.config()["weapons"][w].get("category", ""))
 	var melee: bool = (Balance.config()["melee"]["categories"] as Array).has(wcat)
 	UiKit.label(sheet, I18n.t("weaponcat." + wcat), Rect2(700, 570, 320, 60), 46, HORIZONTAL_ALIGNMENT_CENTER)

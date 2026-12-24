@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球保衛戰</title>
+<script>
+// 舊版的網址（例如 earth-defense-0.12.0.html）已經拿掉了：一律轉到網站根目錄，那裡會再轉到最新版。
+(function () {
+  var seg = location.pathname.split("/").filter(Boolean);
+  var base = (location.hostname.endsWith("github.io") && seg.length) ? "/" + seg[0] + "/" : "/";
+  location.replace(base + location.hash);
+})();
+</script>
+</head><body style="background:#05070f;color:#e8eefc;font-family:sans-serif;text-align:center;padding-top:40vh">
+<a style="color:#3db8ff" href="./">地球保衛戰</a>
+</body></html>

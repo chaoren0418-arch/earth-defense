@@ -50,6 +50,11 @@ static func t(key: String, params := {}) -> String:
 	return UiKit.i18n().t(key, params)
 
 
+## 「地屬性」這種寫法（屬性名＋屬性），屬性相剋的提示用（REN 12/24）
+static func element_attr(e: String) -> String:
+	return t("element.attr", {"name": t("element." + e)})
+
+
 static func uses_left(n: int) -> String:
 	return t("common.uses_left", {"n": maxi(0, n)})
 
