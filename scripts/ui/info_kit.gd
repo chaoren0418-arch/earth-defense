@@ -50,6 +50,11 @@ static func t(key: String, params := {}) -> String:
 	return UiKit.i18n().t(key, params)
 
 
+## 「地屬性」這種寫法（屬性名＋屬性），屬性相剋的提示用（REN 12/24）
+static func element_attr(e: String) -> String:
+	return t("element.attr", {"name": t("element." + e)})
+
+
 static func uses_left(n: int) -> String:
 	return t("common.uses_left", {"n": maxi(0, n)})
 
@@ -301,7 +306,22 @@ static func mech_card(parent: Node, id: String, rect: Rect2) -> void:
 	var w := rect.size.x - x - 10.0
 	var mid := rect.size.y * 0.5
 	big(c, t("mechanic.%s.name" % id), Rect2(x, mid - 62, w, 62), KEY, MECH_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
-	big(c, t("mechanic.%s.short" % id), Rect2(x, mid + 4, w, 54), TEXT, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	big(c, t("mechanic.%s.short" % id, mech_params(id)), Rect2(x, mid + 4, w, 54), TEXT, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+
+
+## 機制短說明裡的數字，從 balance.json 帶入（0.13.4：例如「2 秒沒打中就回血」的 2 秒）
+static func mech_params(id: String) -> Dictionary:
+	var m: Dictionary = Balance.mechanic(id)
+	match id:
+		"regen":
+			return {"n": _num(float(m.get("delay", 2.0)))}
+		"splitter":
+			return {"n": int(m.get("minis", 2))}
+	return {}
+
+
+static func _num(v: float) -> String:
+	return str(int(v)) if is_equal_approx(v, roundf(v)) else "%.1f" % v
 
 
 ## 幾個機制排成一排（1 或 2 個）。

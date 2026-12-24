@@ -22,12 +22,10 @@ func _ready() -> void:
 	var lang := UiKit.button(self, I18n.locale_info()["native"], Rect2(740, 40, 300, 90), 34, "secondary")
 	lang.pressed.connect(func() -> void: add_child(LanguagePicker.new()))
 
-	# 標題牌（Muse 的 logo_emblem，沒有就程式畫），遊戲名稱寫在牌子中間的橫幅上。
-	var emblem := LogoEmblem.new()
-	add_child(emblem)
-	UiKit.place(emblem, self, Rect2(60, 230, 960, 420))
-	UiKit.label(self, I18n.t("app.title"), Rect2(160, 360, 760, 150), 112, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.label(self, I18n.t("app.subtitle"), Rect2(200, 495, 680, 70), 46, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.95, 0.85))
+	# 遊戲標題（和啟動圖共用 GameLogo：Muse 的新標題圖到了兩邊一起換）
+	var logo := GameLogo.new()
+	add_child(logo)
+	UiKit.place(logo, self, Rect2(60, 170, 960, 540))
 
 	UiKit.panel(self, Rect2(110, 820, 860, 700))
 	UiKit.label(self, I18n.t("login.name_label"), Rect2(170, 860, 740, 60), 38, HORIZONTAL_ALIGNMENT_LEFT, Color(1, 1, 1, 0.8))

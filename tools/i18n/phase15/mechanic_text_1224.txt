@@ -1,0 +1,7 @@
+# 0.13.4 REN 12/24：「怎么会有停手就回血？不可能发生停手的事情」（自動攻擊不會停手）。機制本身是每一節各自算，{n} 秒（balance.json mechanics.regen.delay）沒被打中就每秒回 4% 血。
+mechanic.regen.short|機制短說明（{n} = 幾秒沒被打中，從 balance.json 帶入）|{n} 秒沒打中就回血
+dungeon.shard.trick|副本玩法（{n} = 幾秒沒被打中，從 balance.json 帶入）|{n} 秒沒打中就回血
+# 分裂：裂成幾隻從 balance.json 帶入
+mechanic.splitter.short|機制短說明（{n} = 裂成幾隻，從 balance.json 帶入）|打倒變 {n} 隻
+# 裝備副本：前段的怪穿盔甲（物理傷害減半），沒有「打破盔甲」的玩法
+dungeon.gear.trick|副本玩法：前段的怪穿盔甲（物理傷害減半）|前段穿盔甲

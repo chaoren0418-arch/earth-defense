@@ -736,9 +736,9 @@ msgstr "裝備副本"
 msgid "dungeon.gear.rule"
 msgstr "先打破盔甲"
 
-#. 副本玩法
+#. 副本玩法：前段的怪穿盔甲（物理傷害減半）
 msgid "dungeon.gear.trick"
-msgstr "先打破盔甲"
+msgstr "前段穿盔甲"
 
 #. 副本說明
 msgid "dungeon.gold.desc"
@@ -816,13 +816,17 @@ msgstr "碎片副本"
 msgid "dungeon.shard.rule"
 msgstr "盯著同一條打"
 
-#. 副本玩法
+#. 副本玩法（{n} = 幾秒沒被打中，從 balance.json 帶入）
 msgid "dungeon.shard.trick"
-msgstr "停手就回血"
+msgstr "{n} 秒沒打中就回血"
 
 #. 進入副本
 msgid "dungeon.start"
 msgstr "挑戰"
+
+#. 屬性名加「屬性」，例如「地屬性」
+msgid "element.attr"
+msgstr "{name}屬性"
 
 #. 屬性（REN：地水火風雷）
 msgid "element.earth"
@@ -2027,9 +2031,9 @@ msgstr "會回血！"
 msgid "mechanic.regen.name"
 msgstr "再生"
 
-#. 機制短說明
+#. 機制短說明（{n} = 幾秒沒被打中，從 balance.json 帶入）
 msgid "mechanic.regen.short"
-msgstr "停手就回血"
+msgstr "{n} 秒沒打中就回血"
 
 #. 戰鬥中的橫幅
 msgid "mechanic.splitter.banner"
@@ -2039,9 +2043,9 @@ msgstr "會分裂！"
 msgid "mechanic.splitter.name"
 msgstr "分裂"
 
-#. 機制短說明
+#. 機制短說明（{n} = 裂成幾隻，從 balance.json 帶入）
 msgid "mechanic.splitter.short"
-msgstr "打倒變兩隻"
+msgstr "打倒變 {n} 隻"
 
 #. 戰鬥中的橫幅
 msgid "mechanic.surge.banner"
@@ -2141,11 +2145,11 @@ msgstr "關主"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.chaos_king.desc"
-msgstr "原型：混沌巨獸　特徵：沒有臉＋星空身體"
+msgstr "原型：混沌巨獸　特徵：星空身體＋金色彎角"
 
-#. 第 200 關關主（取材混沌巨獸）
+#. 第 200 關關主（取材混沌巨獸；圖上有臉，名字不能再說沒有臉）
 msgid "monster.chaos_king.name"
-msgstr "無面混沌王"
+msgstr "星空混沌王"
 
 #. 怪物種類
 msgid "monster.chest"
@@ -3919,6 +3923,10 @@ msgstr "等待回覆"
 msgid "social.wants_friend"
 msgstr "想加你好友"
 
+#. 武器詳情：這把武器剋制的屬性
+msgid "stage.beats"
+msgstr "剋制"
+
 #. 選關列表的關主關
 msgid "stage.boss"
 msgstr "關主"
@@ -3935,17 +3943,13 @@ msgstr "检定关"
 msgid "stage.clear_reward"
 msgstr "過關獎勵"
 
-#. 屬性相剋：剋它
-msgid "stage.counter"
-msgstr "剋它"
+#. 屬性相剋：這條長龍懼怕的屬性（REN 12/24 指定寫法）
+msgid "stage.fears"
+msgstr "懼怕"
 
-#. 武器詳情：這把武器的屬性
-msgid "stage.counter_mine"
-msgstr "這把"
-
-#. 屬性相剋：敵人
-msgid "stage.enemy"
-msgstr "敵人"
+#. 屬性相剋：用剋制的屬性打多出的傷害
+msgid "stage.fears_dmg"
+msgstr "傷害 +{pct}%"
 
 #. 獎勵標題
 msgid "stage.first_reward"

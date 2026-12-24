@@ -492,22 +492,28 @@ func _ring_at(k: int) -> float:
 func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	var font := Art.number_font()
 	var text := Art.format_number(hp)
-	var base := 36
-	if kind == "mini":
-		base = 26
-	elif kind == "boss":
-		base = 52
-	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
-	var pos := at + Vector2(-radius, size * 0.35)
-	# 鏈頭、關主：數字放在圖上為它留的深色橢圓（data/label_spots.json），跟著圖一起歪頭、翻面（REN 12/23：不要壓在臉上）
+	# 鏈頭、關主：數字放在身體上不是臉的地方（data/label_spots.json），跟著圖一起歪頭、翻面（REN 12/23：不要壓在臉上）
 	var head := is_head and kind != "chest" and not portrait
+	# 第十六批起怪物肚子是淺色（不再有深色底），字要大一點、框要粗，淺底上也一眼讀得到（12/24）
+	var base := 38
+	if kind == "mini":
+		base = 28
+	elif kind == "boss":
+		base = 54
+	elif head:
+		base = 46
+	var size := base if text.length() <= 3 else (base - 5 if text.length() <= 5 else base - 8)
+	# 置中的寬度至少要放得下整串字，不然字放大後最後的 K、M 會被切掉
+	# （用字數估寬度，不每幀量字：這個字型的數字和 K、M 大約 0.6～0.67 個字級寬，取 0.7）
+	var w := maxf(radius * 2.0, text.length() * size * 0.7 + 8.0)
+	var pos := at + Vector2(-w * 0.5, size * 0.35)
 	if head or kind == "boss":
 		var spot: Variant = Art.label_spot(_art_id(head))
 		if spot != null:
 			pos += _art_xform(head) * (Vector2(spot) * _art_size(head).x)
-	# 粗黑框（字的 1/3 粗），縮到手機大小也看得清楚
-	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, maxi(8, size / 3), Color(0.03, 0.02, 0.05))
-	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2, size, Color.WHITE)
+	# 粗黑框（字的 0.4 倍粗），淺色肚子上縮到手機大小也看得清楚；MSDF 的 msdf_pixel_range 要夠大才畫得出這麼粗（Art.number_font）
+	canvas.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, w, size, maxi(10, int(size * 0.4)), Color(0.03, 0.02, 0.05))
+	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, w, size, Color.WHITE)
 
 
 func _draw_placeholder() -> void:

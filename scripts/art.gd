@@ -114,8 +114,8 @@ static func number_font() -> Font:
 			if tf is FontFile:
 				var f := (tf as FontFile).duplicate() as FontFile
 				f.multichannel_signed_distance_field = true
-				f.msdf_pixel_range = 32
-				f.msdf_size = 64
+				f.msdf_pixel_range = 36  # 外框最粗約 字級 × 0.4：range ≥ 2 × 框 × msdf_size ÷ 字級 才不會被切掉。36／44 實測打完幾關字形還在一張貼圖裡（48／48、40／48 會多一張，繪圖呼叫多 50%）
+				f.msdf_size = 44
 				f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 				f.fallbacks = tf.fallbacks
 				_num_font = f
