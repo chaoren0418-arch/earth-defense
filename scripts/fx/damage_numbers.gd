@@ -7,12 +7,14 @@ extends Node2D
 const MAX := 70
 const LIFE := 0.75
 const MERGE_WINDOW := 0.12
+## 一般傷害用橘色，跟怪物身上的白色血量分開（以前都是白的，疊在一起分不出哪個是剩下的血）。
+const HIT_COLOR := Color(1.0, 0.68, 0.42)
 
 var enabled := true
 var _items: Array[Dictionary] = []
 
 
-func add(pos: Vector2, amount: int, crit: bool, key: int, color := Color.WHITE) -> void:
+func add(pos: Vector2, amount: int, crit: bool, key: int, color := HIT_COLOR) -> void:
 	if not enabled:
 		return
 	for it in _items:

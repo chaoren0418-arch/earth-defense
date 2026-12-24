@@ -77,6 +77,7 @@ func _process(delta: float) -> void:
 		return
 	_screen.progress = 1.0
 	_changed = true
+	_screen.hide_text()
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(_packed)

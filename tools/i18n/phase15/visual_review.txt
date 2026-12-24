@@ -9,3 +9,19 @@ skin.archer.desc|皮膚說明|草原來的弓手，騎著馬也射得準。
 skin.cadet.desc|皮膚說明|穿著黃雨衣的小見習兵，下雨也不怕。
 raid.skill_cast|巨獸放招式時的橫幅（只喊招式名）|{skill}！
 social.guild_leader|公會成員列表：會長（隊伍才叫隊長）|會長
+
+# 0.13.5 補：對照 Muse 的 0.13.3 試玩回報，同一件事只用一個說法（關主、攻速）、看不懂的改短
+tutorial.defense_line|戰鬥提示|別讓怪物到底線
+weapon.gatling.special|武器專長|連珠：站定 2.5 秒攻速最高 ×1.8；覺醒後最快時箭貫穿 1 隻
+character.haste|能力名稱|攻速 Lv {n}
+character.haste_desc|{v} 是總射速加成，{per} 是每級|攻速 +{v}%（每級 +{per}%）
+bonus.rate_x|{v} 是百分比|攻速 +{v}%
+bonus.elite_x|造型加成|打關主 +{v}%
+pets.slot_locked|還沒開的寵物位|第 {n} 關解鎖
+card.elite.name|卡名|打關主
+gearbonus.rate_x|裝備增益|攻速 +{v}%
+gearbonus.elite_x|裝備增益|打關主、寶箱怪 +{v}%
+dungeon.half|副本打到一半的獎勵|打一半
+weapon.cannon.top|覺醒（短）|打關主更痛
+gearshort.rate_x|裝備標籤的短字|攻速
+gearshort.elite_x|裝備標籤的短字（打關主和寶箱怪）|打關主

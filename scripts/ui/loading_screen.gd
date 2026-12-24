@@ -8,6 +8,8 @@ extends Control
 ## loading_tip_icon、loading_globe）到了就自動換上，沒有就用程式畫的代替圖。
 
 const TIP_COUNT := 14
+## 這幾則講的東西還沒開放時不出現（以前第一場還沒打，就在講專屬卡覺醒、副本次數）。
+const TIP_FROM_STAGE := {3: 5, 5: 10, 6: 10, 7: 5, 8: 5, 10: 10, 11: 3, 14: 3}
 const BAR := Rect2(100, 1470, 880, 72)
 const BOSS_SIZE := 560.0
 
@@ -17,6 +19,7 @@ var info: Dictionary = {}
 
 var _t := 0.0
 var _boss_id := ""
+var _leaving := false
 var _skin := "commander"
 var _stars: Array[Vector3] = []
 
@@ -49,8 +52,25 @@ func _ready() -> void:
 		var key := "loading.to_lobby" if kind == "lobby" else "loading.to_login"
 		UiKit.label(self, I18n.t(key), Rect2(40, 1180, 1000, 120), 60, HORIZONTAL_ALIGNMENT_CENTER)
 	# 小提示：每次隨機一則
-	var tip := I18n.t("loading.tip.%d" % (randi() % TIP_COUNT + 1))
+	var tip := I18n.t("loading.tip.%d" % _pick_tip())
 	UiKit.label(self, tip, Rect2(60, 1610, 960, 140), 46, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM, true)
+
+
+func _pick_tip() -> int:
+	var reached := PlayerData.max_playable_stage() if PlayerData.has_profile() else 1
+	var list: Array[int] = []
+	for i in range(1, TIP_COUNT + 1):
+		if reached >= int(TIP_FROM_STAGE.get(i, 1)):
+			list.append(i)
+	return list[randi() % list.size()]
+
+
+## 換好場景、開始淡出：字和進度條先收掉，不然會和下面畫面的字疊在一起。
+func hide_text() -> void:
+	_leaving = true
+	for c in get_children():
+		if c is Label:
+			(c as Label).visible = false
 
 
 func _process(delta: float) -> void:
@@ -64,6 +84,8 @@ func _draw() -> void:
 		_draw_boss(Vector2(540, 720), BOSS_SIZE)
 	else:
 		_draw_globe(Vector2(540, 760), 420.0, _t * 0.25)
+	if _leaving:
+		return
 	_draw_bar()
 	# 角落的小地球只有進戰鬥時才畫；回大廳、回登入的畫面中間已經有一顆大的
 	if kind == "battle" and _boss_id != "":

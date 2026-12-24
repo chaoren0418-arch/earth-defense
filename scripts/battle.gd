@@ -474,7 +474,8 @@ func _on_chest_opened(_cell: ChainCell) -> void:
 
 
 func _open_next_pick() -> void:
-	if state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
+	# 開寶箱的同一刻離開戰鬥：下一格才跑到這裡，畫面已經不在了
+	if not is_inside_tree() or state == State.GAME_OVER or picker.visible or _pending_picks <= 0:
 		return
 	var options := SkillDB.offer(skill_levels, 3, weapon_ids(), stage, bool(params["boss"]))
 	if options.is_empty():

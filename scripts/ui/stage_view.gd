@@ -39,7 +39,9 @@ func _draw() -> void:
 			draw_circle(c, 50, Color(0.05, 0.07, 0.15, 0.6))
 			draw_arc(c, 50, 0.0, TAU, 32, Color(1, 1, 1, 0.45), 4.0)
 			if i >= open:
-				Art.draw_centered(self, "ui_lock", Vector2(72, 72), Color.WHITE, c)
+				# 後面墊寵物的圖，看得出鎖的是寵物位（只有鎖頭時不知道鎖的是什麼）
+				Art.draw_centered(self, "tab_pets", Vector2(96, 96), Color(0.62, 0.66, 0.8, 0.85), c)
+				Art.draw_centered(self, "ui_lock", Vector2(54, 54), Color.WHITE, c + Vector2(32, 30))
 			else:
 				Art.draw_centered(self, "ui_plus", Vector2(60, 60), Color.WHITE, c)
 	var skin := String(PlayerData.character().get("skin", "commander"))

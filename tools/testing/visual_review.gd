@@ -1022,7 +1022,8 @@ func _battle() -> void:
 	await run_sim(b, 60 * 200, func():
 		if b.picker.visible:
 			b.picker.choose(0)
-		return b.hud.primary_action() != "")
+		# 不能看 primary_action：前面按過暫停，會留著舊值，還沒打完就停下來拍
+		return int(b.state) != 0 and b.chain.remaining() == 0)
 	await burst("battle_07_clear", "過關：從打倒最後一隻到結算", [2, 30, 90])
 	await close_popup()
 	await shot("battle_08_result", "過關結算（首通）")
