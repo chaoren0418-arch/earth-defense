@@ -1,0 +1,284 @@
+{
+ "files": [
+  {
+   "file": "sfx/chest_open_rare_1.wav",
+   "sha256": "988c523b665c1df4102fb52062ce14cb30130634fc0cd25634fd3a582203a87e",
+   "bytes": 136754
+  },
+  {
+   "file": "sfx/claim_1.wav",
+   "sha256": "f57dec02f986ea019c791528e40b7ce267f1bd388e419bbb0b1203c73eb13d08",
+   "bytes": 40616
+  },
+  {
+   "file": "sfx/cskill_earth_1.wav",
+   "sha256": "4ba36ff790e39df3e1be699a4b110673904c94c4af2a1268693d8b9cfa9eb2ac",
+   "bytes": 163214
+  },
+  {
+   "file": "sfx/cskill_ready_1.wav",
+   "sha256": "99e8b4d34c7a85081b3d70f2eb0aefda78817958f056e7199faa9cd8e177f325",
+   "bytes": 40616
+  },
+  {
+   "file": "sfx/cskill_thunder_1.wav",
+   "sha256": "eba2360985c6dd82b47bab3ea6573b66ec69f255ecac32200e7d6ab7f204167a",
+   "bytes": 145574
+  },
+  {
+   "file": "sfx/cskill_water_1.wav",
+   "sha256": "41cbf748ba4d9a3ac0da15dff6d904d5e629d21f07c39ff09d58b90d19663fc9",
+   "bytes": 136754
+  },
+  {
+   "file": "sfx/cskill_wind_1.wav",
+   "sha256": "1d81466529d3fd8b9bce7fb0ce4f1aba40e614895c83c1fce66a28a0b1973828",
+   "bytes": 110294
+  },
+  {
+   "file": "sfx/danger_1.wav",
+   "sha256": "4f883a09bad98c822c95af7c563a139dc1b80b2ed78efacc491390f3c45531a6",
+   "bytes": 40616
+  },
+  {
+   "file": "sfx/egg_crack_1.wav",
+   "sha256": "1bcb1a5a98849170b08db24553d7300e5eceeae3b2727b0fc8d5fc7e3a67743c",
+   "bytes": 16802
+  },
+  {
+   "file": "sfx/egg_crack_2.wav",
+   "sha256": "b43ba5a4e1b2cdafdfd5d549f5d8bca14b595c399c2fcf2d4f8436214818a917",
+   "bytes": 16802
+  },
+  {
+   "file": "sfx/egg_crack_3.wav",
+   "sha256": "b5892ed0db41a2a57806d762959944e8e303086f772aef2ff5f7dd568b62c9d5",
+   "bytes": 16802
+  },
+  {
+   "file": "sfx/egg_hatch_1.wav",
+   "sha256": "86afe203a52d2ff04e1eb7f8c865545afd5c76c2595d03a6bc25bd6ead27bfec",
+   "bytes": 119114
+  },
+  {
+   "file": "sfx/enrage_1.wav",
+   "sha256": "75b77ddaa057d9816395ea9d188c02447f45ea2c00cabc6c96d71f6a02f85fe0",
+   "bytes": 110294
+  },
+  {
+   "file": "sfx/evolve_1.wav",
+   "sha256": "04cf73ef224821e96f00c22d32deb01346eaefe0fb29ff4b93fe36b77b77fb20",
+   "bytes": 101472
+  },
+  {
+   "file": "sfx/gacha_portal_1.wav",
+   "sha256": "ee02e10bf833e572b53372ccae0667f881ea54a55d4fbd16db9128117052ccf7",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/hit_rock_1.wav",
+   "sha256": "f2dfea0e46efee243930e023cfbb9db6258fc7f9ba64ed904e5d9599c5e281e6",
+   "bytes": 10628
+  },
+  {
+   "file": "sfx/hit_rock_2.wav",
+   "sha256": "f8dc0bfc0091745625ecd3de8b9376887f8e16ca25a7b58bedb020b56d2d213d",
+   "bytes": 10628
+  },
+  {
+   "file": "sfx/hit_rock_3.wav",
+   "sha256": "9557d90574e72a7ef75c158429d0890c902ba8ba7e8fff474649bccaac841d0a",
+   "bytes": 10628
+  },
+  {
+   "file": "sfx/merge_ok_1.wav",
+   "sha256": "278502ed7499bc7f7beaea728e5d69f2c69b16e6197583a5e30ab663a49c16db",
+   "bytes": 72368
+  },
+  {
+   "file": "sfx/pet_earth_1.wav",
+   "sha256": "c8cbc66903665c64968a3894e6c11af8cc8cc8a288dbf29e051746bfd018f528",
+   "bytes": 21212
+  },
+  {
+   "file": "sfx/pet_earth_2.wav",
+   "sha256": "a5da21c4d359368e52a552a8845c8efd0cab941358d8dbe99a70fabe366b9db1",
+   "bytes": 21212
+  },
+  {
+   "file": "sfx/pet_earth_3.wav",
+   "sha256": "49eb64996e7346692f6aedc0a869d0be3d8e41af1312fdba485d5eed9c593911",
+   "bytes": 21212
+  },
+  {
+   "file": "sfx/pet_wind_1.wav",
+   "sha256": "d0b38c0d346b6803f79471145eab381ccca08840dbc0ca87e995ec9eda89a639",
+   "bytes": 22976
+  },
+  {
+   "file": "sfx/pet_wind_2.wav",
+   "sha256": "a256c94b567d337db11f27d4ae46d746b99bf7862d7d02192f81c2c5bc79e7a8",
+   "bytes": 22976
+  },
+  {
+   "file": "sfx/pet_wind_3.wav",
+   "sha256": "e543dc6708281d6f082430dee3a2241a01de9936b763760c24e878dfe8467799",
+   "bytes": 22976
+  },
+  {
+   "file": "sfx/raid_cloud_whale_1.wav",
+   "sha256": "948d9530dbcfc05ece7c6175bccd4a318e0e217a3c1dc2f4ef4d6f287bf8a22d",
+   "bytes": 163214
+  },
+  {
+   "file": "sfx/raid_drum_ape_1.wav",
+   "sha256": "ec5a9eb30e6bdeff2c1fdd735122744b1f0fa057bea4a6e1b82cbe4bcbdd1a5b",
+   "bytes": 145574
+  },
+  {
+   "file": "sfx/raid_lava_centipede_1.wav",
+   "sha256": "900f493e585c1c8a6e218f2f6c0468503d076739bcd78147d81f8f504d5f94d0",
+   "bytes": 145574
+  },
+  {
+   "file": "sfx/raid_moss_tortoise_1.wav",
+   "sha256": "0ccb2501785721154b4e4fe5a96350fc958350ff2dc0390ef557d15b0f0b6a0b",
+   "bytes": 163214
+  },
+  {
+   "file": "sfx/raid_storm_roc_1.wav",
+   "sha256": "d02647b72dca1b14970e4e5376f29362a17a3e52e50df7e8c3c56610af13db55",
+   "bytes": 145574
+  },
+  {
+   "file": "sfx/refresh_1.wav",
+   "sha256": "1e3f5093ee8d31053f46af5e8bf030d7078ff9601f61dc8f18041fd280fc7ca7",
+   "bytes": 35324
+  },
+  {
+   "file": "sfx/revive_offer_1.wav",
+   "sha256": "2af5ae51f575a6c6f53d9c34a088c2d43e82de5f148a2648c673840f696f4fa4",
+   "bytes": 110294
+  },
+  {
+   "file": "sfx/revive_ok_1.wav",
+   "sha256": "534324ef2f67dc78b342a9fdda000a996bc2ae43417e67c014f6f641ea56d735",
+   "bytes": 163214
+  },
+  {
+   "file": "sfx/reward_rare_1.wav",
+   "sha256": "9898d99827aa7a9056c222236ce0dc7c70843dfb25f17a56952f47643186a3cf",
+   "bytes": 68840
+  },
+  {
+   "file": "sfx/salvage_1.wav",
+   "sha256": "c9b37b558e4691a2b62b67b61a5e253589ff447d9f1a2002830ecd0592de2034",
+   "bytes": 35324
+  },
+  {
+   "file": "sfx/star_up_1.wav",
+   "sha256": "22d8cf01b4e95dde9afbbabf096af324622af9e8d76d20888106e7ab7ff0c0c8",
+   "bytes": 92654
+  },
+  {
+   "file": "sfx/surge_1.wav",
+   "sha256": "453d53e6b46e80c310f1a4e6322f5f8f27fc30c0912d53d1b6d517ee49baecc9",
+   "bytes": 72368
+  },
+  {
+   "file": "sfx/thunder_1.wav",
+   "sha256": "3c51422c37caf88df1c379a5b123ce45b9fbb8282e381fc39793414cb2303308",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/thunder_2.wav",
+   "sha256": "929b9a8357bdc4f615303405c89f675bd2d00b4b2e1e8db28c0167382eceee3c",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/thunder_3.wav",
+   "sha256": "e8a94f2c1f5d38ca05a170720361b07d6207c70cd499bc0c9cb70648d20b2a9c",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/ui_equip_1.wav",
+   "sha256": "ac9ccb9ee8b8b81a5a778ad049a1818777ab27984d14b877613b74db44169cc6",
+   "bytes": 21212
+  },
+  {
+   "file": "sfx/ui_equip_2.wav",
+   "sha256": "eb8c416457e9be0dd470675dd99d09e8aa08509d8a24ec0d6c76709e23b17f44",
+   "bytes": 21212
+  },
+  {
+   "file": "sfx/ui_open_1.wav",
+   "sha256": "c4684e64f3c5f969807818c264e63a2956c8244c2f3d716e7795141178cb29c7",
+   "bytes": 22976
+  },
+  {
+   "file": "sfx/ui_page_1.wav",
+   "sha256": "42eb9ce746669f5d8de724382166cf7d41b83bec3d49ce8c1f20cbc38d179209",
+   "bytes": 13274
+  },
+  {
+   "file": "sfx/ui_toggle_1.wav",
+   "sha256": "0e3197bc4341cd79dd937ed8b4ac98425e3290f0a4a64ea13f52440152c7001f",
+   "bytes": 9746
+  },
+  {
+   "file": "sfx/vortex_1.wav",
+   "sha256": "3d2668cb378051f6888caba2aa77d9b46df9b8fabb890c5a34964d9ccb5f4b72",
+   "bytes": 136754
+  },
+  {
+   "file": "sfx/weapon_get_1.wav",
+   "sha256": "fb8bd226f636ffc1bb8bd8b7cb052b11cd5ab9672a12eb29eaf9162f3eab9056",
+   "bytes": 145574
+  },
+  {
+   "file": "music/loading.ogg",
+   "sha256": "3b35785d53ee31f929c459573dd5a8f83f7acada44de927481a2ba87c60d928e",
+   "bytes": 852064
+  },
+  {
+   "file": "preview/01_介面.m4a",
+   "sha256": "c6af0f8e048cecc45b7ecfc8cab124b2d66cfe798e6833b48886395e1ef5ffb9",
+   "bytes": 11107
+  },
+  {
+   "file": "preview/02_購買養成.m4a",
+   "sha256": "5343ea78c80db4f9695d4cc49e12dd0ec5d7194aa6b8b51a552debdb76cb8945",
+   "bytes": 27536
+  },
+  {
+   "file": "preview/03_寶箱孵蛋.m4a",
+   "sha256": "06503413449f5bd3d6f72119204d7a7a32a92a8b5b5a0c8a45ef5675e39e2a31",
+   "bytes": 57850
+  },
+  {
+   "file": "preview/04_寵物.m4a",
+   "sha256": "733ba285afddb54224e034916647e6286debca27f013c9216b8b2927a51507f1",
+   "bytes": 15170
+  },
+  {
+   "file": "preview/05_命中.m4a",
+   "sha256": "41f11cad0a3d2bf2ee16b60b761ec3270f8a655d67e0e4c5b15371fbe70c6ee3",
+   "bytes": 34902
+  },
+  {
+   "file": "preview/06_戰鬥事件.m4a",
+   "sha256": "a6e925270c7c200f308cafe298d129b0da7a1d1ce8c299c5182c937e07e2fd80",
+   "bytes": 155702
+  },
+  {
+   "file": "preview/07_復活.m4a",
+   "sha256": "ec6bdea522ae2c7b6a037b7e8e68c8c6759f6e593733acdefd523576ea5fcddd",
+   "bytes": 25753
+  },
+  {
+   "file": "preview/08_loading試聽.m4a",
+   "sha256": "55287f223fbcfc4cc274af64c154b5305133ad65e06c57e9db65f30b9811da80",
+   "bytes": 328204
+  }
+ ]
+}
