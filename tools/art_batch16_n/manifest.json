@@ -1,0 +1,19 @@
+{
+  "batch": "art_batch16_n",
+  "assets": [
+    {
+      "file": "icon_counter.webp",
+      "sha256": "be679026467747366ebbccfd1dd297faf2f947c9d3401eba84712e725a834762",
+      "bytes": 16676,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "icon_collection.webp",
+      "sha256": "2b0e25e8e8cd99d7484b44263f4aca0c6800f98352891c82889996aafb7c162e",
+      "bytes": 19178,
+      "width": 128,
+      "height": 128
+    }
+  ]
+}
