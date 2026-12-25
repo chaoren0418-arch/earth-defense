@@ -1,0 +1,17 @@
+{
+ "files": [
+  {
+   "path": "music/lobby.ogg",
+   "b64": "music/lobby.ogg.b64",
+   "sha256": "650efb68721f8226eba4478382d8d712b415db2783b67254fefe8400f380ff5b",
+   "bytes": 947609
+  },
+  {
+   "path": "music/loading.ogg",
+   "b64": "music/loading.ogg.b64",
+   "sha256": "ee8d98682251239d5b86aed66e9b910e77219197ef11eb4b2a3725f5674f854d",
+   "bytes": 838179
+  }
+ ],
+ "note": "decode each .b64 to path, verify sha256"
+}
