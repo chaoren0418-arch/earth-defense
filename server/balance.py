@@ -159,7 +159,7 @@ def stage_hp_x(stage: int, difficulty: str = "normal", variant: dict | None = No
 
 
 def meta_hp_x(stage: int) -> float:
-    """第七階段起玩家有角色能力、裝備、寵物、皮膚：照「正常養成」預期多出來的戰力，在血量上補回來。
+    """第七階段起玩家有角色能力、裝備、寵物、造型：照「正常養成」預期多出來的戰力，在血量上補回來。
     stage.meta_hp_x 是 [[關卡, 倍率], ...]，中間線性內插（和 balance.gd 同一個算法）。"""
     # 關主關（每 10 關）用 meta_hp_x_boss：關主是一隻血很厚的怪，靠單體火力，補的比例比一般關少。
     key = "meta_hp_x_boss" if is_checkpoint(stage) and "meta_hp_x_boss" in config()["stage"] else "meta_hp_x"
@@ -337,7 +337,22 @@ def turret_multiplier(level: int) -> float:
 
 
 def turret_level_max() -> int:
-    return int(config()["economy"]["turret_level_max"])
+    """攻擊（砲台等級）的滿級：和暴擊、攻速共用 training 的最後一段。"""
+    return training_max()
+
+
+def training_max() -> int:
+    """角色頁三項修煉（攻擊、暴擊、攻速）共用的滿級。"""
+    return int(config()["training"]["steps"][-1]["level"])
+
+
+def training_cap(cleared: int) -> int:
+    """普通難度打過第 cleared 關時，目前開放到幾級。"""
+    cap = 0
+    for s in config()["training"]["steps"]:
+        if cleared >= int(s["stage"]):
+            cap = int(s["level"])
+    return cap
 
 
 # --- 武器 ----------------------------------------------------------------------

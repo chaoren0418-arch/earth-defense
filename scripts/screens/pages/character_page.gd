@@ -1,6 +1,6 @@
 extends LobbyPage
-## 角色分頁：指揮官（目前造型）和三項能力（攻擊＝砲台等級、暴擊、急速，花金幣升級），
-## 下面三個子分頁：造型（10 套，地球歷史戰士風）、裝備（4 個部位、升級、合成）、背包（寶箱、寵物蛋）。
+## 角色分頁：指揮官（目前造型）和三項修煉（攻擊＝砲台等級、暴擊、攻速，花金幣升級，三項同一個上限），
+## 下面四個子分頁：造型（20 套，地球歷史戰士風，有穿戴和收藏加成）、技能、裝備（4 個部位、升級、合成）、背包（寶箱、寵物蛋）。
 
 var tab := "skins"
 var view_skin := ""
@@ -12,6 +12,11 @@ var _tabs: Dictionary = {}
 var _body: Control
 var _bag_page := 0
 var _confirm_uid := 0
+var _amount_btns: Dictionary = {}
+
+## 三項修煉一次升幾級：1、10、能升多少升多少。離開角色頁再回來也記得（這次開遊戲之間）
+const AMOUNTS := [1, 10, 999]
+static var amount := 1
 
 
 func build() -> void:
@@ -22,15 +27,22 @@ func build() -> void:
 	_figure.size = Vector2(400, 480)
 	add_child(_figure)
 	UiKit.panel(self, Rect2(456, 10, 600, 560))
-	var y := 26.0
+	var y := 22.0
 	for stat in ["attack", "crit", "haste"]:
-		UiKit.icon(self, {"attack": "icon_power", "crit": "icon_crit", "haste": "icon_rapid"}[stat], Rect2(470, y + 30, 100, 100))
-		var name_l := UiKit.label(self, "", Rect2(580, y + 16, 236, 62), 42)
-		var val_l := UiKit.label(self, "", Rect2(580, y + 80, 236, 56), 38, HORIZONTAL_ALIGNMENT_LEFT, InfoKit.GREEN)
-		var b := UiKit.button(self, "", Rect2(822, y + 16, 222, 132), 40, "primary")
+		UiKit.icon(self, {"attack": "icon_power", "crit": "icon_crit", "haste": "icon_rapid"}[stat], Rect2(468, y + 18, 92, 92))
+		var name_l := UiKit.label(self, "", Rect2(568, y + 8, 258, 58), 40)
+		var val_l := UiKit.label(self, "", Rect2(568, y + 64, 258, 54), 36, HORIZONTAL_ALIGNMENT_LEFT, InfoKit.GREEN)
+		var b := UiKit.button(self, "", Rect2(828, y + 4, 218, 124), 40, "primary")
 		b.pressed.connect(_on_stat.bind(stat))
 		_stat_rows[stat] = [name_l, val_l, b]
-		y += 178.0
+		y += 148.0
+	for i in AMOUNTS.size():
+		var n: int = AMOUNTS[i]
+		var b := UiKit.button(self, I18n.t("character.amount_max") if n > 10 else I18n.t("character.amount", {"n": n}), Rect2(468 + i * 194, 474, 188, 82), 36, "secondary")
+		b.pressed.connect(func() -> void:
+			amount = n
+			refresh())
+		_amount_btns[n] = b
 	_tabs = sub_tabs(["skins", "skills", "gear", "bag"], 590, _on_tab, "character.tab_")
 	_body = Control.new()
 	_body.position = Vector2(0, 690)
@@ -41,33 +53,11 @@ func build() -> void:
 func refresh() -> void:
 	_figure.skin = view_skin
 	_figure.queue_redraw()
-	var ch := PlayerData.character()
-	var st: Dictionary = Balance.config()["character"]["stats"]
 	var bonus := Meta.battle_bonus(PlayerData.profile)
-	# 攻擊：砲台等級
-	var lv := PlayerData.turret_level()
-	var row: Array = _stat_rows["attack"]
-	row[0].text = I18n.t("character.attack", {"n": lv})
-	row[1].text = I18n.t("character.attack_val", {"x": LobbyScreenFmt.mult(Balance.turret_multiplier(lv) * float(bonus["attack_x"]))})
-	if lv >= Balance.turret_level_max():
-		InfoKit.plain(row[2], I18n.t("weapons.max_short"))
-		row[2].disabled = true
-	else:
-		_cost_face(row[2], Balance.upgrade_cost(lv))
-		row[2].disabled = lobby.busy or PlayerData.gold() < Balance.upgrade_cost(lv) or not AccountService.can_progress()
-	for stat in ["crit", "haste"]:
-		row = _stat_rows[stat]
-		var slv := int(ch.get(stat, 0))
-		row[0].text = I18n.t("character." + stat, {"n": slv})
-		var total := float(bonus["crit"]) * 100.0 if stat == "crit" else (float(bonus["rate_x"]) - 1.0) * 100.0
-		row[1].text = I18n.t("character.%s_val" % stat, {"v": "%.1f" % total})
-		if slv >= int(st[stat]["max"]):
-			InfoKit.plain(row[2], I18n.t("weapons.max_short"))
-			row[2].disabled = true
-		else:
-			var cost := Meta.stat_cost(stat, slv)
-			_cost_face(row[2], cost)
-			row[2].disabled = lobby.busy or PlayerData.gold() < cost or not AccountService.can_progress()
+	for n in _amount_btns:
+		UiKit.set_button_style(_amount_btns[n], "selected" if n == amount else "secondary")
+	for stat in ["attack", "crit", "haste"]:
+		_refresh_stat(stat, bonus)
 	mark_tabs(_tabs, tab)
 	clear(_body)
 	match tab:
@@ -81,10 +71,42 @@ func refresh() -> void:
 			_draw_bag()
 
 
-## 升級按鈕：上面「升級」、下面金幣和價格。
-func _cost_face(b: Button, cost: int) -> void:
-	var n := Art.format_price(cost)
-	InfoKit.face(b, [[["", I18n.t("lobby.upgrade")]], [["icon_gold", n]]], I18n.t("character.upgrade_cost", {"cost": n}), 42, 52.0)
+## 一項修煉：名字和等級（85/100）、目前的能力、升級按鈕（價格／滿級／通過第幾關才開放）。
+func _refresh_stat(stat: String, bonus: Dictionary) -> void:
+	var row: Array = _stat_rows[stat]
+	var lv := Meta.train_level(PlayerData.profile, stat)
+	var cleared := PlayerData.highest()
+	var next := Balance.training_next(cleared, lv)
+	# 舊存檔可能已經超過目前開放的上限：分母用它所在的那一段
+	var cap := Balance.training_cap(cleared)
+	if lv > cap:
+		cap = int(next["level"]) if not next.is_empty() else lv
+	row[0].text = I18n.t("character." + stat, {"n": lv, "max": cap})
+	match stat:
+		"attack":
+			row[1].text = I18n.t("character.attack_val", {"x": LobbyScreenFmt.mult(Balance.turret_multiplier(lv) * float(bonus["attack_x"]))})
+		"crit":
+			row[1].text = I18n.t("character.crit_val", {"v": "%.2f" % (float(bonus["crit"]) * 100.0)})
+		"haste":
+			row[1].text = I18n.t("character.haste_val", {"v": "%.2f" % ((float(bonus["rate_x"]) - 1.0) * 100.0)})
+	var b: Button = row[2]
+	var plan := Meta.train_plan(PlayerData.profile, stat, amount)
+	match String(plan["error"]):
+		"max_level":
+			InfoKit.plain(b, I18n.t("weapons.max_short"))
+			b.disabled = true
+		"level_locked":
+			var a := I18n.t("character.gate_stage", {"n": int(next["stage"])})
+			var c := I18n.t("character.gate_level", {"n": int(next["level"])})
+			InfoKit.face(b, [[["ui_lock", a]], [["", c]]], a + " " + c, 34, 46.0)
+			b.disabled = true
+		_:
+			# 金幣不夠升 1 級時照樣寫 1 級的價格，按鈕變灰
+			var n := maxi(1, int(plan["n"]))
+			var cost := Art.format_price(int(plan["cost"]))
+			var up := I18n.t("lobby.upgrade") if amount == 1 else I18n.t("character.amount", {"n": n})
+			InfoKit.face(b, [[["", up]], [["icon_gold", cost]]], I18n.t("character.upgrade_cost", {"cost": cost}), 40, 50.0)
+			b.disabled = lobby.busy or String(plan["error"]) != "" or not AccountService.can_progress()
 
 
 func _on_tab(t: String) -> void:
@@ -93,27 +115,29 @@ func _on_tab(t: String) -> void:
 
 
 func _on_stat(stat: String) -> void:
+	var before := Meta.train_level(PlayerData.profile, stat)
+	var n := amount
+	var err := ""
 	if stat == "attack":
-		var err: String = await lobby.act(func() -> String: return await AccountService.upgrade_turret(), "upgrade_ok")
+		err = await lobby.act(func() -> String: return await AccountService.upgrade_turret(n), "upgrade_ok")
 		if err == "":
 			Settings.mark_tutorial("lobby_upgrade")
-			_stat_fx(stat)
 	else:
-		var err2: String = await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat}), "upgrade_ok")
-		if err2 == "":
-			_stat_fx(stat)
+		err = await lobby.act(func() -> String: return await AccountService.meta("upgrade_stat", {"stat": stat, "count": n}), "upgrade_ok")
+	if err == "":
+		_stat_fx(stat, Meta.train_level(PlayerData.profile, stat) - before)
 
 
-## 升級成功：那一項的圖示上放光，飄「Lv +1」。
-func _stat_fx(stat: String) -> void:
+## 升級成功：那一項的圖示上放光，飄「Lv +升了幾級」。
+func _stat_fx(stat: String, n: int) -> void:
 	if is_inside_tree():
 		var i := ["attack", "crit", "haste"].find(stat)
-		lobby.celebrate(Rect2(global_position + Vector2(470, 56.0 + 178.0 * i), Vector2(100, 100)), "Lv +1")
+		lobby.celebrate(Rect2(global_position + Vector2(464, 36.0 + 148.0 * i), Vector2(100, 100)), "Lv +%d" % maxi(1, n))
 
 
-func _figure_fx() -> void:
+func _figure_fx(text := "") -> void:
 	if is_inside_tree():
-		lobby.celebrate(_figure.get_global_rect())
+		lobby.celebrate(_figure.get_global_rect(), text)
 
 
 # --- 造型 -------------------------------------------------------------------
@@ -132,42 +156,48 @@ func _draw_skins() -> void:
 		var id := String(ids[i])
 		var col := (i % per_page) % 5
 		var r := (i % per_page) / 5
-		var rect := Rect2(24 + col * 208, 4 + r * 250, 196, 242)
+		var rect := Rect2(24 + col * 208, 2 + r * 222, 196, 214)
 		var b := UiKit.button(_body, "", rect, 22, "selected" if id == view_skin else "secondary")
 		var fig := CommanderView.new()
 		fig.skin = id
 		fig.position = Vector2(8, 0)
 		b.add_child(fig)
-		fig.size = Vector2(180, 152)
-		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(4, 148, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER)
+		fig.size = Vector2(180, 128)
+		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(4, 124, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER)
 		if String(ch["skin"]) == id:
-			UiKit.label(b, I18n.t("character.wearing"), Rect2(4, 186, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, InfoKit.GREEN)
+			UiKit.label(b, I18n.t("character.wearing"), Rect2(4, 160, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, InfoKit.GREEN)
 		elif (ch["skins"] as Array).has(id):
-			UiKit.label(b, I18n.t("character.owned"), Rect2(4, 186, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
+			UiKit.label(b, I18n.t("character.owned"), Rect2(4, 160, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, UiKit.COLOR_TEXT_DIM)
 		else:
-			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 184, 188, 44), 34, "center")
+			InfoKit.chips(b, [_price_chip(skins[id]["price"])], Rect2(4, 158, 188, 44), 34, "center")
 		b.pressed.connect(func() -> void:
 			view_skin = id
 			refresh())
 	if pages > 1:
-		var prev := UiKit.button(_body, "<", Rect2(290, 500, 150, 76), 48, "secondary")
+		var prev := UiKit.button(_body, "<", Rect2(24, 448, 130, 80), 48, "secondary")
 		Sfx.tag(prev, "ui_page")
 		prev.disabled = _skin_page == 0
 		prev.pressed.connect(func() -> void:
 			_skin_page -= 1
 			refresh())
-		UiKit.label(_body, "%d / %d" % [_skin_page + 1, pages], Rect2(440, 500, 200, 76), 42, HORIZONTAL_ALIGNMENT_CENTER)
-		var next := UiKit.button(_body, ">", Rect2(640, 500, 150, 76), 48, "secondary")
+		UiKit.label(_body, "%d / %d" % [_skin_page + 1, pages], Rect2(154, 448, 160, 80), 42, HORIZONTAL_ALIGNMENT_CENTER)
+		var next := UiKit.button(_body, ">", Rect2(314, 448, 130, 80), 48, "secondary")
 		Sfx.tag(next, "ui_page")
 		next.disabled = _skin_page >= pages - 1
 		next.pressed.connect(func() -> void:
 			_skin_page += 1
 			refresh())
-	# 選中的造型：說明、加成、買／穿
+	# 收藏加成的總表
+	var all := UiKit.button(_body, "", Rect2(560, 448, 496, 80), 40, "secondary")
+	var got := I18n.t("character.collect_count", {"n": (ch["skins"] as Array).size(), "max": ids.size()})
+	InfoKit.face(all, [["icon_collection", got]], got, 40, 60.0)
+	all.pressed.connect(_open_collection)
+	# 選中的造型：名字、穿戴和收藏加成、買／穿
 	var s: Dictionary = skins[view_skin]
-	InfoKit.big(_body, I18n.t("skin.%s.name" % view_skin), Rect2(40, 582, 1000, 66), 52)
-	_draw_bonus(s.get("bonus", {}))
+	InfoKit.big(_body, I18n.t("skin.%s.name" % view_skin), Rect2(40, 532, 1000, 62), 50)
 	var owned := (ch["skins"] as Array).has(view_skin)
+	_bonus_row(I18n.t("character.wear_bonus"), s["wear"], 594, String(ch["skin"]) == view_skin)
+	_bonus_row(I18n.t("character.own_bonus"), s["own"], 660, owned)
 	if String(ch["skin"]) == view_skin:
 		var b := UiKit.button(_body, I18n.t("character.wearing"), Rect2(240, 726, 600, 124), 48, "selected")
 		b.disabled = true
@@ -192,7 +222,7 @@ func _draw_skins() -> void:
 		b.pressed.connect(func() -> void:
 			var sk := view_skin
 			if await lobby.act(func() -> String: return await AccountService.meta("buy_skin", {"skin": sk}), "buy") == "":
-				_figure_fx())
+				_figure_fx(SkinText.line(skins[sk]["own"])))
 
 
 func _price_chip(price: Dictionary) -> Array:
@@ -203,15 +233,45 @@ func _price_chip(price: Dictionary) -> Array:
 	return ["", I18n.t("character.free")]
 
 
-## 造型加成：一種一個「圖＋短字」。
-func _draw_bonus(b: Dictionary) -> void:
-	var icons := {"attack_x": "icon_power", "crit": "icon_crit", "rate_x": "icon_rapid", "chest_x": "ui_chest_monster", "elite_x": "icon_elite"}
-	var list: Array = []
-	for k in b:
-		list.append([String(icons.get(k, "")), I18n.t("bonus." + String(k), {"v": "%d" % roundi(float(b[k]) * 100.0)}), InfoKit.GREEN])
-	if list.is_empty():
-		list.append(["", I18n.t("character.bonus_none"), UiKit.COLOR_TEXT_DIM])
-	InfoKit.chips(_body, list, Rect2(40, 652, 1000, 62), 44, "center")
+## 一行加成：左邊「穿戴」或「收藏」，右邊一種一個「圖＋短字＋數字」。現在有生效的是綠字，還沒的是灰字。
+func _bonus_row(title: String, stats: Dictionary, y: float, on: bool) -> void:
+	InfoKit.pill(_body, Rect2(100, y, 880, 60))
+	UiKit.label(_body, title, Rect2(130, y + 2, 120, 56), 40, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+	InfoKit.chips(_body, SkinText.chips(stats, InfoKit.GREEN if on else UiKit.COLOR_TEXT_DIM), Rect2(270, y + 4, 690, 52), 42)
+
+
+## 收藏加成總表：上面是 12 種能力現在各加多少，下面 20 套各給什麼（還沒有的變暗），點一套就去看它。
+func _open_collection() -> void:
+	var sheet: Control = lobby.make_sheet(I18n.t("character.collect_title"))
+	var skins: Dictionary = Balance.config()["skins"]
+	var mine: Array = PlayerData.character()["skins"]
+	var total := Meta.skin_own_total(PlayerData.profile)
+	UiKit.panel(sheet, Rect2(24, 262, 1032, 336))
+	for i in SkinText.COLLECT.size():
+		var k := String(SkinText.COLLECT[i])
+		var v := float(total.get(k, 0.0))
+		var chip := SkinText.chips({k: v}, InfoKit.GREEN if v > 0.0 else UiKit.COLOR_TEXT_DIM)
+		InfoKit.chips(sheet, chip, Rect2(60 + (i % 3) * 332, 284 + (i / 3) * 74, 310, 62), 40)
+	var ids := skins.keys()
+	for i in ids.size():
+		var id := String(ids[i])
+		var owned := mine.has(id)
+		var b := UiKit.button(sheet, "", Rect2(24 + (i % 5) * 208, 616 + (i / 5) * 276, 196, 266), 30, "secondary")
+		b.accessibility_name = I18n.t("skin.%s.name" % id)
+		var fig := CommanderView.new()
+		fig.skin = id
+		fig.position = Vector2(8, 4)
+		b.add_child(fig)
+		fig.size = Vector2(180, 160)
+		fig.modulate = Color.WHITE if owned else Color(0.35, 0.38, 0.5)
+		UiKit.label(b, I18n.t("skin.%s.name" % id), Rect2(4, 162, 188, 40), 32, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE if owned else UiKit.COLOR_TEXT_DIM)
+		InfoKit.chips(b, SkinText.chips(skins[id]["own"], InfoKit.GREEN if owned else UiKit.COLOR_TEXT_DIM, false), Rect2(8, 202, 180, 46), 34, "center", 12.0)
+		if not owned:
+			UiKit.lock_icon(b, Rect2(140, 10, 46, 46))
+		b.pressed.connect(func() -> void:
+			view_skin = id
+			_skin_page = -1
+			lobby.close_sheet())
 
 
 # --- 裝備 -------------------------------------------------------------------

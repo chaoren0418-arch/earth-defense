@@ -1,0 +1,16 @@
+# 0.13.8：三項修煉同一個上限、造型的穿戴和收藏加成；「皮膚」全部改叫「造型」（REN 12/25）
+character.tab_skins|角色子分頁（REN：皮膚改叫造型）|造型
+character.attack|修煉名稱：{n} 目前等級、{max} 目前上限|攻擊 {n}/{max}
+character.crit|修煉名稱：{n} 目前等級、{max} 目前上限|暴擊 {n}/{max}
+character.haste|修煉名稱：{n} 目前等級、{max} 目前上限|攻速 {n}/{max}
+character.amount|一次升幾級的切換，也用在升級按鈕上|升 {n} 級
+character.amount_max|一次升幾級的切換：金幣夠升多少就升多少|升最多
+character.gate_stage|修煉升到上限：普通難度通過第幾關才開放下一段（鎖頭旁邊）|通過 {n} 關
+character.gate_level|修煉升到上限：接在「通過 50 關」下面|開放 {n} 級
+character.wear_bonus|造型：穿在身上才有的加成|穿戴
+character.own_bonus|造型：擁有就有的加成，沒穿也算|收藏
+character.collect_count|造型頁的按鈕：已經有幾套，按了看收藏加成總表|收藏加成 {n}/{max}
+character.collect_title|收藏加成總表的標題|收藏加成
+gearshort.counter_x|加成的短字：打被剋屬性的怪更痛|剋制
+error.bad_skin|錯誤|沒有這個造型
+error.level_locked|錯誤：修煉升到目前上限|先打過更多關卡

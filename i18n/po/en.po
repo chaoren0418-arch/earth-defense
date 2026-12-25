@@ -469,9 +469,17 @@ msgstr "Daily Challenge"
 msgid "challenge.title_stage"
 msgstr "Daily Challenge · Stage {n}"
 
-#. 能力名稱
+#. 一次升幾級的切換，也用在升級按鈕上
+msgid "character.amount"
+msgstr "升 {n} 級"
+
+#. 一次升幾級的切換：金幣夠升多少就升多少
+msgid "character.amount_max"
+msgstr "升最多"
+
+#. 修煉名稱：{n} 目前等級、{max} 目前上限
 msgid "character.attack"
-msgstr "攻擊 Lv {n}"
+msgstr "攻擊 {n}/{max}"
 
 #. {x} 是攻擊倍率
 msgid "character.attack_desc"
@@ -497,9 +505,17 @@ msgstr "購買"
 msgid "character.buy_gems"
 msgstr "用 {n} 寶石購買"
 
-#. 能力名稱
+#. 造型頁的按鈕：已經有幾套，按了看收藏加成總表
+msgid "character.collect_count"
+msgstr "收藏加成 {n}/{max}"
+
+#. 收藏加成總表的標題
+msgid "character.collect_title"
+msgstr "收藏加成"
+
+#. 修煉名稱：{n} 目前等級、{max} 目前上限
 msgid "character.crit"
-msgstr "暴擊 Lv {n}"
+msgstr "暴擊 {n}/{max}"
 
 #. {v} 是總暴擊率，{per} 是每級
 msgid "character.crit_desc"
@@ -513,13 +529,21 @@ msgstr "機率 {v}%"
 msgid "character.exchange_only"
 msgstr "到商城「兌換」用 {n} 挑戰券換"
 
-#. 免費皮膚
+#. 免費造型
 msgid "character.free"
 msgstr "免費"
 
-#. 能力名稱
+#. 修煉升到上限：接在「通過 50 關」下面
+msgid "character.gate_level"
+msgstr "開放 {n} 級"
+
+#. 修煉升到上限：普通難度通過第幾關才開放下一段（鎖頭旁邊）
+msgid "character.gate_stage"
+msgstr "通過 {n} 關"
+
+#. 修煉名稱：{n} 目前等級、{max} 目前上限
 msgid "character.haste"
-msgstr "攻速 Lv {n}"
+msgstr "攻速 {n}/{max}"
 
 #. {v} 是總射速加成，{per} 是每級
 msgid "character.haste_desc"
@@ -532,6 +556,10 @@ msgstr "加快 {v}%"
 #. 說明
 msgid "character.info_owned"
 msgstr "收集到就有加成"
+
+#. 造型：擁有就有的加成，沒穿也算
+msgid "character.own_bonus"
+msgstr "收藏"
 
 #. 已擁有
 msgid "character.owned"
@@ -565,9 +593,9 @@ msgstr "裝備"
 msgid "character.tab_skills"
 msgstr "技能"
 
-#. 角色子分頁
+#. 角色子分頁（REN：造型改叫造型）
 msgid "character.tab_skins"
-msgstr "皮膚"
+msgstr "造型"
 
 #. 去兌換
 msgid "character.to_exchange"
@@ -577,9 +605,13 @@ msgstr "去兌換"
 msgid "character.upgrade_cost"
 msgstr "升級　{cost} 金幣"
 
-#. 換上皮膚
+#. 換上造型
 msgid "character.wear"
 msgstr "換上"
+
+#. 造型：穿在身上才有的加成
+msgid "character.wear_bonus"
+msgstr "穿戴"
 
 #. 穿著
 msgid "character.wearing"
@@ -966,7 +998,7 @@ msgstr "沒有這種範圍"
 
 #. 錯誤
 msgid "error.bad_skin"
-msgstr "沒有這個皮膚"
+msgstr "沒有這個造型"
 
 #. 錯誤
 msgid "error.bad_slot"
@@ -1071,6 +1103,10 @@ msgstr "伺服器忙，等一下再試"
 #. 錯誤
 msgid "error.is_main"
 msgstr "已經是主武器"
+
+#. 錯誤：修煉升到目前上限
+msgid "error.level_locked"
+msgstr "先打過更多關卡"
 
 #. 錯誤
 msgid "error.locked"
@@ -1487,6 +1523,10 @@ msgstr "冷卻"
 #. 裝備標籤的短字
 msgid "gearshort.chest_x"
 msgstr "寶箱怪"
+
+#. 加成的短字：打被剋屬性的怪更痛
+msgid "gearshort.counter_x"
+msgstr "剋制"
 
 #. 裝備標籤的短字
 msgid "gearshort.crit"
@@ -3681,163 +3721,163 @@ msgstr "重置"
 msgid "skilltree.title"
 msgstr "技能樹"
 
-#. 皮膚說明（M 組新圖：綠斗篷、森林弓手）
+#. 造型說明（M 組新圖：綠斗篷、森林弓手）
 msgid "skin.archer.desc"
 msgstr "披著綠斗篷的森林弓手，躲在樹叢裡也射得準。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.archer.name"
 msgstr "長弓手"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.aztec.desc"
 msgstr "披著鷹羽的美洲古戰士，眼神像老鷹一樣銳利。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.aztec.name"
 msgstr "雄鷹戰士"
 
-#. 皮膚說明（M 組新圖：黃布衣、木劍）
+#. 造型說明（M 組新圖：黃布衣、木劍）
 msgid "skin.cadet.desc"
 msgstr "穿著黃布衣、拿木劍的小見習兵，每天都偷偷練劍。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.cadet.name"
 msgstr "見習兵小豆"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.centurion.desc"
 msgstr "帶領百人隊的羅馬軍官，號令一下動作飛快。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.centurion.name"
 msgstr "羅馬百夫長"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.commander.desc"
 msgstr "戴斗笠、背行囊的少年劍客，拿著木劍一路旅行守護地球。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.commander.name"
 msgstr "旅人阿遠"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.commander_f.desc"
 msgstr "綁高馬尾、背著太鼓的祭典鼓手少女，鼓聲一響就衝第一。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.commander_f.name"
 msgstr "鼓手小晴"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.cossack.desc"
 msgstr "戴毛皮高帽的草原騎兵，馬刀又重又快。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.cossack.name"
 msgstr "哥薩克騎兵"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.general.desc"
 msgstr "揮著長刀的三國猛將，一聲大喝萬軍退散。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.general.name"
 msgstr "三國猛將"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.highlander.desc"
 msgstr "穿格子裙、揮大劍的蘇格蘭高地戰士，專挑大塊頭下手。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.highlander.name"
 msgstr "高地戰士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.hwarang.desc"
 msgstr "新羅的少年劍士，劍法輕快得像花瓣飛舞。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.hwarang.name"
 msgstr "花郎劍士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.knight.desc"
 msgstr "歐洲城堡的騎士，盔甲越硬的敵人越想打。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.knight.name"
 msgstr "騎士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.musketeer.desc"
 msgstr "宮廷裡的劍士，帽子上的羽毛是招牌，細劍出手又快又準。"
 
-#. 皮膚名稱（第十階段：不用槍，改拿細劍）
+#. 造型名稱（第十階段：不用槍，改拿細劍）
 msgid "skin.musketeer.name"
 msgstr "宮廷劍士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.ninja.desc"
 msgstr "來無影去無蹤的女忍者，手裡劍一出就是一串。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.ninja.name"
 msgstr "女忍者"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.persian.desc"
 msgstr "古波斯的精銳禁衛，隊伍永遠排得整整齊齊，出手又快又準。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.persian.name"
 msgstr "波斯不死軍"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.pharaoh_guard.desc"
 msgstr "守護金字塔寶庫的衛士，最懂得哪裡藏著寶箱。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.pharaoh_guard.name"
 msgstr "法老衛士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.pirate.desc"
 msgstr "聞得到寶藏味道的海盜船長，專挑寶箱怪下手。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.pirate.name"
 msgstr "海盜船長"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.samurai.desc"
 msgstr "來自日本戰國的武士，刀光一閃就是暴擊。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.samurai.name"
 msgstr "武士"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.spartan.desc"
 msgstr "舉著大圓盾的古希臘戰士，越強的敵人越要正面迎擊。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.spartan.name"
 msgstr "斯巴達重裝兵"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.valkyrie.desc"
 msgstr "北歐神話的女武神，帶著翅膀頭盔從天而降。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.valkyrie.name"
 msgstr "女武神"
 
-#. 皮膚說明
+#. 造型說明
 msgid "skin.viking.desc"
 msgstr "北歐海上的勇士，力氣大到能舉起整艘船。"
 
-#. 皮膚名稱
+#. 造型名稱
 msgid "skin.viking.name"
 msgstr "維京戰士"
 
