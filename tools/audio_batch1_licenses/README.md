@@ -1,0 +1,33 @@
+# 地球保衛戰 第一批聲音 — Freesound 授權核對（18 頁）
+
+核對日期：2026-12-26（Asia/Taipei）／方法：逐頁讀取 Freesound 真實頁面文字核對標題、作者、授權原文。
+
+**截圖狀態：18 張 PNG 尚未取得。** 本機 headless Chromium（Playwright）連 freesound.org 被 egress proxy 拒絕（ERR_TUNNEL_CONNECTION_FAILED），系統內建 Chromium 亦無法以 headless 模式啟動（Hatch WebGL domain policy）。未偽造、未以 AI 生圖或自行排版頁面冒充。需以瀏覽器任務逐頁補拍 `<編號>.png` 存入本目錄，畫面須同時看得到標題、作者、編號（URL 或頁面）與「Creative Commons 0」。
+
+| 編號 | 標題 | 作者 | URL | 授權 | 使用於第一批檔案 | 核對狀態 | 截圖 |
+|---|---|---|---|---|---|---|---|
+| 384915 | Bow Release (Bow and Arrow) | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384915/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/w_bow_light_1.wav | 已核對 | 待補拍 384915.png |
+| 384916 | Bow Release (Bow and Arrow) 2 | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384916/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/w_bow_light_2.wav | 已核對 | 待補拍 384916.png |
+| 384917 | Bow Release (Bow and Arrow) 4 | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384917/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/w_bow_light_3.wav | 已核對（標題尾號為 4） | 待補拍 384917.png |
+| 384918 | Bow Release (Bow and Arrow) 3 | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384918/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/w_bow_light_4.wav | 已核對（標題尾號為 3） | 待補拍 384918.png |
+| 588401 | Campfire Close Crackling Sticks.mp3 | FunWithSound | https://freesound.org/people/FunWithSound/sounds/588401/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | music/amb_volcano.ogg | 已核對 | 待補拍 588401.png |
+| 456806 | Hot Bubbling Mud | Breviceps | https://freesound.org/people/Breviceps/sounds/456806/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author."；頁面描述另載 "My sounds are Public Domain (CC0)" | music/amb_volcano.ogg | 已核對（文字擷取漏授權標籤行，許可原文與描述均為 CC0） | 待補拍 456806.png |
+| 343743 | bubbling hot pot 02 | rucisko | https://freesound.org/people/rucisko/sounds/343743/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | music/amb_volcano.ogg | 已核對（文字擷取漏授權標籤行，許可原文為 CC0 標準文） | 待補拍 343743.png |
+| 386379 | Torch - Ignite flame on | ldezem | https://freesound.org/people/ldezem/sounds/386379/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/cskill_fire_1.wav, sfx/w_staff_fire_1.wav, sfx/w_staff_fire_2.wav, sfx/w_staff_fire_3.wav | 已核對 | 待補拍 386379.png |
+| 181577 | Whoosh.wav | kingsrow | https://freesound.org/people/kingsrow/sounds/181577/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/cskill_fire_1.wav, sfx/w_staff_fire_1.wav, sfx/w_staff_fire_3.wav | 已核對 | 待補拍 181577.png |
+| 181578 | Whoosh02.wav | kingsrow | https://freesound.org/people/kingsrow/sounds/181578/ | 文字擷取截斷於授權區之前，未取得授權原文 | sfx/w_staff_fire_2.wav | 待截圖確認（SOURCES.csv 記 CC0；非已證非 CC0） | 待補拍 181578.png |
+| 181581 | MatchStrike06.wav | kingsrow | https://freesound.org/people/kingsrow/sounds/181581/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/pet_fire_2.wav | 已核對 | 待補拍 181581.png |
+| 386201 | Match - Lighting and burning close stereo | ldezem | https://freesound.org/people/ldezem/sounds/386201/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/pet_fire_3.wav | 已核對 | 待補拍 386201.png |
+| 750677 | Firecracker Explosion (1) | LukaCafuka | https://freesound.org/people/LukaCafuka/sounds/750677/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/explode_1.wav | 已核對 | 待補拍 750677.png |
+| 750678 | Firecracker Explosion (2) | LukaCafuka | https://freesound.org/people/LukaCafuka/sounds/750678/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/explode_2.wav | 已核對 | 待補拍 750678.png |
+| 750679 | Firecracker Explosion (3) | LukaCafuka | https://freesound.org/people/LukaCafuka/sounds/750679/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/explode_3.wav | 已核對 | 待補拍 750679.png |
+| 434143 | Cork pop.wav | mfearnley | https://freesound.org/people/mfearnley/sounds/434143/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/kill_1.wav, sfx/kill_2.wav, sfx/kill_3.wav | 已核對 | 待補拍 434143.png |
+| 757257 | Wine cork | HenKonen | https://freesound.org/people/HenKonen/sounds/757257/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/kill_4.wav | 已核對 | 待補拍 757257.png |
+| 464052 | Match Strike | Fission9 | https://freesound.org/people/Fission9/sounds/464052/ | Creative Commons 0 — "You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author." | sfx/pet_fire_1.wav | 已核對 | 待補拍 464052.png |
+
+## 缺口
+
+- 截圖：18/18 待補拍（清單即上表全部編號）。
+- 181578（Whoosh02.wav / kingsrow，使用於 sfx/w_staff_fire_2.wav）：文字擷取截斷，未取得授權原文；補拍時須特別確認畫面授權為 Creative Commons 0。在確認前不宣稱已核對。
+- 456806、343743：文字擷取漏授權標籤行，但許可原文為 CC0 標準文（456806 描述另明載 Public Domain (CC0)）；補拍畫面應可見「Creative Commons 0」標籤。
+- 其餘 15 頁授權原文均明確為 Creative Commons 0，未發現非 CC0 者。
