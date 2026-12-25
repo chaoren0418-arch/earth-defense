@@ -1,0 +1,154 @@
+{
+ "files": [
+  {
+   "file": "music/amb_beach.ogg",
+   "sha256": "8c43f50292938a607cbdf8aaecd65f1f6a42f5f46f163e8896e2b91863782b9b",
+   "bytes": 464955
+  },
+  {
+   "file": "music/amb_city.ogg",
+   "sha256": "2ed88428cecd8f2eab4ef38de743728b75483cf4d90e7b580c442fe8d7ab3e08",
+   "bytes": 430092
+  },
+  {
+   "file": "music/amb_desert.ogg",
+   "sha256": "9ee124aad833ae9167a2edc93197abc250ae517f2658e0fa1a8bb1d48314ff9e",
+   "bytes": 460737
+  },
+  {
+   "file": "music/amb_dungeon.ogg",
+   "sha256": "22650379a66d0409abf323980843027f52e406b02e9358e242a40262378bdf13",
+   "bytes": 489102
+  },
+  {
+   "file": "music/amb_grassland.ogg",
+   "sha256": "e6749f838f84298304bd39a7080d8e7aa019cdacad1c32facb1082e96b723351",
+   "bytes": 480638
+  },
+  {
+   "file": "music/amb_lobby.ogg",
+   "sha256": "0b2ea1581ee2a679eca9fa4bce050d2f94bdc533e6f4cfdc10b6b56975acfba1",
+   "bytes": 488469
+  },
+  {
+   "file": "music/amb_waterfall.ogg",
+   "sha256": "4437aef8be7a2cf4b4454756bee8438c8811d5506030959afd2614040051c623",
+   "bytes": 435040
+  },
+  {
+   "file": "music/battle_beach.ogg",
+   "sha256": "bf0d6535b8ecf287592c024c1a207e65893adaf9c781a96945044dc58f43bdde",
+   "bytes": 947936
+  },
+  {
+   "file": "music/battle_city.ogg",
+   "sha256": "62e0315891d4cc93bff310248ac299f00b1cb7d6796310002b102c1d1f771dcf",
+   "bytes": 952764
+  },
+  {
+   "file": "music/battle_desert.ogg",
+   "sha256": "fa7c1a3e92fb2d75cf188ad636c362b99e30677c06cb9f70cd28447f5b67256c",
+   "bytes": 864097
+  },
+  {
+   "file": "music/battle_grassland.ogg",
+   "sha256": "0767536a922ea2e542f28495e32d9e775ba1b12c2ac3db94ce8eaff1b1b4a066",
+   "bytes": 876119
+  },
+  {
+   "file": "music/battle_waterfall.ogg",
+   "sha256": "ff7f4c874ed39324252d9ae66db19057a8e4ad906d1bd281bb5734867dfabc22",
+   "bytes": 889320
+  },
+  {
+   "file": "music/boss.ogg",
+   "sha256": "9f30bd74f1e17f3672f1ce3945f66f74eb070c9a0fab97b41ae711d07c74604b",
+   "bytes": 838494
+  },
+  {
+   "file": "music/dungeon.ogg",
+   "sha256": "bc704a651f9986e514b24bb1540e474ee2af379434e847bf559c5d7d2ac26db2",
+   "bytes": 789330
+  },
+  {
+   "file": "music/raid.ogg",
+   "sha256": "fe18b70f45dc4cb39c926a5165a8087ba3ed0bcd63bc4f41fe79f212aaea50da",
+   "bytes": 796808
+  },
+  {
+   "file": "preview/01_battle_grassland.m4a",
+   "sha256": "88e240b5da586cb92eb9ff5547002d40d4c35b59e7cb151652491d9644266098",
+   "bytes": 328142
+  },
+  {
+   "file": "preview/02_battle_beach.m4a",
+   "sha256": "f0a1b691aa46261ea6073dddc91f52975558ee3d45a0a2464e25b98958f67bbe",
+   "bytes": 328191
+  },
+  {
+   "file": "preview/03_battle_desert.m4a",
+   "sha256": "22881a0ea479cee6b7e632825deb678a27371049211dfa7e7579bb942d439a42",
+   "bytes": 328387
+  },
+  {
+   "file": "preview/04_battle_waterfall.m4a",
+   "sha256": "923200971a1429d124c52298e3138a187171d63892dfd44b42d8e65d7656606f",
+   "bytes": 328088
+  },
+  {
+   "file": "preview/05_battle_city.m4a",
+   "sha256": "f4ef71265e35ce5dc8d5fcd1d01f8ed2b71b3133e19af9d631f7a27e6f13c485",
+   "bytes": 328208
+  },
+  {
+   "file": "preview/06_boss.m4a",
+   "sha256": "36f8dd5935ca12f4be5b92469d4513557a3faa605b8ea5c394ef6352abd338bd",
+   "bytes": 325791
+  },
+  {
+   "file": "preview/07_raid.m4a",
+   "sha256": "b86e1d908179c98eec42299fa5c9679e903d4e083a6f0bb3943cd1c1b45e2922",
+   "bytes": 328153
+  },
+  {
+   "file": "preview/08_dungeon.m4a",
+   "sha256": "0ba9bf257fdc69021df9890983549cbc5df2c82dab5eab82413922b7e753e69f",
+   "bytes": 328387
+  },
+  {
+   "file": "preview/amb01_amb_grassland.m4a",
+   "sha256": "d9c87de68598b7fc2b3097a9833dc1bee4927be5db89197510100dd6780da8c1",
+   "bytes": 328080
+  },
+  {
+   "file": "preview/amb02_amb_beach.m4a",
+   "sha256": "c0a95963c67f4b8af97a89b947f9d0c79dbcd0706b0db1f16d4123389a701e90",
+   "bytes": 328095
+  },
+  {
+   "file": "preview/amb03_amb_desert.m4a",
+   "sha256": "3e255569864c164c1a43ea561c09f15762ecccdbe5351c06842303d6a8a0adca",
+   "bytes": 328115
+  },
+  {
+   "file": "preview/amb04_amb_waterfall.m4a",
+   "sha256": "0174078f614a5b7e1c0e590dc3f351cec270d4574b2a2550e5c64ff8607af6de",
+   "bytes": 328094
+  },
+  {
+   "file": "preview/amb05_amb_city.m4a",
+   "sha256": "80ec32f2c080359e4bc0da0df6056275d0a41e44d392dd98ef2488b43cb859ff",
+   "bytes": 328107
+  },
+  {
+   "file": "preview/amb06_amb_lobby.m4a",
+   "sha256": "ccd4b3ad83f17a7a23722154c6d6ec796540678d3ad04b9729233462b70e4833",
+   "bytes": 328085
+  },
+  {
+   "file": "preview/amb07_amb_dungeon.m4a",
+   "sha256": "b935c2a403ce5e80a35d44a7c53c62463b6230f07efa7d1137cceb58306c2850",
+   "bytes": 328122
+  }
+ ]
+}
