@@ -98,7 +98,9 @@ func _refresh_stat(stat: String, bonus: Dictionary) -> void:
 		"level_locked":
 			var a := I18n.t("character.gate_stage", {"n": int(next["stage"])})
 			var c := I18n.t("character.gate_level", {"n": int(next["level"])})
-			InfoKit.face(b, [[["ui_lock", a]], [["", c]]], a + " " + c, 34, 46.0)
+			# 按鈕窄，鎖頭放在左邊那個能力圖示的右下角，兩行字才能跟旁邊的說明一樣大
+			InfoKit.face(b, [[["", a]], [["", c]]], a + " " + c, 38, 50.0)
+			UiKit.lock_icon(b.get_node("Face"), Rect2(-316, 64, 50, 50))
 			b.disabled = true
 		_:
 			# 金幣不夠升 1 級時照樣寫 1 級的價格，按鈕變灰

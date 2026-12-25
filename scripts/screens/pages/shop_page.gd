@@ -248,14 +248,18 @@ func _draw_exchange() -> void:
 			owned = (PlayerData.character()["skins"] as Array).has(sk)
 			var cv := CommanderView.new()
 			cv.skin = sk
-			cv.position = Vector2(58, 14)
-			cv.size = Vector2(220, 170)
+			cv.position = Vector2(-14, 62)
+			cv.size = Vector2(200, 262)
 			card.add_child(cv)
-			# 穿戴、收藏加成：格子窄，只放圖和數字
+			# 右邊一欄：穿戴、收藏加成，一種一行，只放圖和數字
 			var info: Dictionary = Balance.config()["skins"][sk]
-			for row in [["character.wear_bonus", "wear", 236.0], ["character.own_bonus", "own", 284.0]]:
-				UiKit.label(card, I18n.t(String(row[0])), Rect2(14, float(row[2]), 68, 46), 32, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
-				InfoKit.chips(card, SkinText.chips(info[String(row[1])], InfoKit.GREEN, false), Rect2(82, float(row[2]) + 3, 250, 40), 32, "left", 6.0)
+			var ry := 72.0
+			for row in [["character.wear_bonus", "wear"], ["character.own_bonus", "own"]]:
+				UiKit.label(card, I18n.t(String(row[0])), Rect2(170, ry, 150, 48), 38, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+				ry += 50.0
+				for chip in SkinText.chips(info[String(row[1])], InfoKit.GREEN, false):
+					InfoKit.chips(card, [chip], Rect2(168, ry, 164, 44), 40)
+					ry += 50.0
 		elif o.has("energy"):
 			title = I18n.t("reward.name_energy")
 			qty = "×%d" % int(o["energy"])
@@ -264,7 +268,7 @@ func _draw_exchange() -> void:
 			var it := String((o["items"] as Dictionary).keys()[0])
 			title = I18n.t("item.%s.name" % it)
 			UiKit.icon(card, "item_" + it, Rect2(78, 40, 180, 180), SkillDB.rarity_color(String(Balance.item_info(it).get("rarity", "green"))))
-		UiKit.label(card, title, Rect2(8, 180, 320, 56) if o.has("skin") else Rect2(8, 256, 320, 70), 42, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		UiKit.label(card, title, Rect2(8, 12, 320, 58) if o.has("skin") else Rect2(8, 256, 320, 70), 42, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 		if qty != "":
 			InfoKit.big(card, qty, Rect2(120, 186, 180, 64), 50, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 		var b := UiKit.button(card, I18n.t("character.owned"), Rect2(20, 334, 296, 98), 42, "primary")
