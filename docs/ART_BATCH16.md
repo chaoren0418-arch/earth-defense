@@ -1,10 +1,10 @@
-# 第十六批美術規格：遊戲 logo 重做、全部美術再盤點（160 張）
+# 第十六批美術規格：遊戲 logo 重做、全部美術再盤點（162 張）
 
 REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太土了，不符合我們的風格，重做」，並要求再盤點一次「有没有muse乱做，或者是先前不小心审核通过但不符合我们特色的图案」。
 
-我們把遊戲裡約 500 張圖重新看過，**這次放到淺色底、深色底各看一次，也對照遊戲裡的實際畫面**，一共 **160 張**（12 月 24 日先列 123 張，同一天再加 H 組 17 張、I 組 17 張、J 組的無面混沌王 1 張、L 組 2 張）。之前驗收通過的也有，這是我們當時沒看出來。
+我們把遊戲裡約 500 張圖重新看過，**這次放到淺色底、深色底各看一次，也對照遊戲裡的實際畫面**，一共 **162 張**（12 月 24 日先列 123 張，同一天再加 H 組 17 張、I 組 17 張、J 組的無面混沌王 1 張、L 組 2 張、N 組 2 張）。之前驗收通過的也有，這是我們當時沒看出來。
 
-**除了 logo、I4 的 5 張和 L 組的 2 張是新檔，其他檔名全部照舊，直接取代舊圖。沒列到的不要動。**
+**除了 logo、I4 的 5 張、L 組的 2 張和 N 組的 2 張是新檔，其他檔名全部照舊，直接取代舊圖。沒列到的不要動。**
 
 | 組 | 內容 | 張數 | 現況圖 |
 |---|---|---|---|
@@ -21,8 +21,9 @@ REN 2026-12-24 看過 0.13.3 以後說：「地球保卫战这个 logo 做的太
 | **K** | **第二段驗收後要再畫的** | 32（都是重交，不加總數） | [11_redo32](screenshots/art_batch16/11_redo32.jpg) |
 | L | 復活用的光環和圖示 | 2（新檔，不急） | [12_revive](screenshots/art_batch16/12_revive.jpg) |
 | **M** | **再畫的** | 5（重交，不加總數） | [14_fix3](screenshots/art_batch16/14_fix3.jpg) |
+| **N** | **造型和修煉新版缺的圖示** | 2（新檔） | [15_icons2](screenshots/art_batch16/15_icons2.jpg) |
 
-**現在只剩 M 組的 5 張，不急：長弓手、宮廷劍士、見習兵、稀有蛋孵化、疾風獵弓。** 其他都通過了。（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
+**現在只剩 N 組的 2 張新圖示，不急。** M 組的 5 張和其他都通過了。（原本的交件順序：A → H → F → B → I → C → G → D → E，都已經交了第一次。）
 
 **A（logo）和 H、F（怪物）最急：REN 要等這兩樣到了才把下一版上線。** 請先做完這三組、先交，不要等整批做完。A 做好就單獨交，怪物做好幾隻就可以先交幾隻。
 
@@ -1049,6 +1050,85 @@ a single cute chibi forest archer boy, full body, green hooded cloak with cream 
 ### 這次不採用的（不用重畫）
 
 `tools/art_batch17/` 的 5 個元素圖示 `elem_fire`、`elem_water`、`elem_thunder`、`elem_wind`、`elem_earth` 和 `icon_gold` 畫得很好，但遊戲裡最小只有 28px，縮小後不如原本的圓形徽章好認，所以遊戲繼續用原本的。
+
+---
+
+## N. 造型和修煉新版缺的（2 張，新檔，不急）
+
+![](screenshots/art_batch16/15_icons2.jpg)
+
+角色頁改版以後，每套造型都有自己的加成。有兩個圖示還沒有，先用別的圖頂替，玩家會看錯。兩張都是新檔名，第十六批總數變成 **162 張**。
+
+### 兩張共同規格
+
+| 項目 | 規定 |
+|---|---|
+| 畫布 | **128×128**，透明背景，WebP 品質 95 以上或無損。請先用 512×512 畫好再縮小 |
+| 圓徽章 | 和 `icon_crit`、`icon_rapid`、`icon_pierce` 同一套：正圓，直徑約 112px，圓心在 (64, 64)，四邊各留約 8px 完全透明 |
+| 外框 | 最外圍一圈深色描邊約 3px，裡面一圈亮邊約 3px，再來才是底色。左上有一道淡淡的亮面 |
+| 主體 | 畫在圓徽章**裡面**，離徽章邊緣至少 5px，不能碰到、不能超出去、不能被切掉 |
+| 主體描邊 | 近黑的深咖啡或深紫，約 4px，連續不斷。三階上色，光從左上來 |
+| 細節 | 只畫說明裡的東西。小於 5px 的細節縮小後會糊掉，不要畫 |
+| 不要有 | 文字、數字、問號、箭頭、加號、皇冠、獎盃、爆炸火花、外圍光暈、影子 |
+
+**遊戲裡的大小是 28～60px，縮小後看不看得懂，比細節漂亮更重要。**
+
+### N1. `icon_counter` 剋制
+
+| 項目 | 內容 |
+|---|---|
+| 用在哪 | 造型加成那一行，「剋制 +8%」前面，大約 42px，深藍色底。旁邊常常就是紅色的 `icon_crit`、`icon_power` |
+| 意思 | 用剋制的屬性打怪，傷害更高。一眼要看出**「一個屬性壓過另一個屬性」** |
+| 現在 | 用 `icon_critdmg`（紅底爆炸）頂替，和旁邊的暴擊幾乎一樣 |
+
+**要畫成：一顆大水滴把小火焰壓扁**
+
+- **圓徽章底色：紫色** `#8A46DC`，下緣深一點 `#6A2FB8`。旁邊的攻擊、暴擊、攻速都是紅色，火和水屬性是紅色和藍色，用紫色才分得開。
+- **大水滴**：在左上，佔主體的六成。亮藍 `#43C6FF`，下緣 `#1C8FE0`，左邊一塊白色亮面。尖端朝左上，圓的那頭**往右下壓**，像從左上撞下來。
+- **小火焰**：在右下，佔三成。橘色 `#FF7A1A`，中心黃色 `#FFD84A`。上緣被水滴壓低、往旁邊歪，看得出輸了。
+- 水滴**蓋在**火焰前面，重疊一小塊，兩個都有自己的深色描邊。
+- 不要畫表情、雪花、水花、蒸氣。
+
+英文提示詞：
+
+```
+round game icon badge, purple glossy circular badge with thin dark outer outline and a light inner rim, inside it one big bright blue water drop striking diagonally from the upper left and squashing a small orange flame at the lower right, the drop overlaps the flame, very simple bold shapes, thick near-black outline, cute chibi mobile game icon, hand-painted, three-tone cel shading, light from upper left, readable at tiny size, centered, isolated on a plain solid green background, no glow outside the badge
+```
+
+負面提示詞：`text, letters, arrow, snowflake, steam, splash, explosion, face, yin yang, red badge, extra objects, cropped, thin lines`
+
+### N2. `icon_collection` 收藏加成
+
+| 項目 | 內容 |
+|---|---|
+| 用在哪 | 角色頁的紫藍色按鈕，「收藏加成 5/20」前面，大約 60px |
+| 意思 | 收集到的造型越多，加成越多。一眼要看出**「收藏的衣服」** |
+| 現在 | 用 `hall_trophy`（金色獎盃）頂替，和成就、挑戰大廳、排行榜搞混 |
+
+**要畫成：一件掛在衣架上的古裝上衣，胸前一顆大金星**
+
+- **圓徽章底色：天空藍** `#35B6F2`，下緣 `#1C8FD6`。在紫藍色按鈕上會跳出來，也不像獎盃的金色。
+- **上衣**：正面攤開，寬袖、交領、及腰，整體像一個胖胖的 T 字，寬約 82px。正紅 `#E8383B`，暗面 `#B3202A`。
+- **領子**：奶油色 `#FFF1C8` 的交領，兩條寬邊，每條約 6px。
+- **腰帶**：深紫 `#3A2A6A`，一條橫帶就好，不要蝴蝶結。
+- **金星**：腰帶下方的正中間，五角、胖胖圓角，直徑約 36px，`#FFD23F`，有深色描邊。這是最亮的地方。
+- **衣架**：只露出領口上方一個圓鉤，深咖啡色，約 4px 粗，不要畫整支衣架。
+- 不要畫人、臉、帽子、武器、櫃子、書本、花紋。
+
+英文提示詞：
+
+```
+round game icon badge, sky blue glossy circular badge with thin dark outer outline and a light inner rim, inside it one short red ancient East Asian style robe top with wide sleeves and cream crossed collar, shown flat from the front hanging on a small hook, plain dark purple sash, one big chubby golden five-point star on the front, very simple bold shapes, thick near-black outline, cute chibi mobile game icon, hand-painted, three-tone cel shading, light from upper left, readable at tiny size, centered, isolated on a plain solid green background, no glow outside the badge
+```
+
+負面提示詞：`trophy, cup, medal, crown, person, face, mannequin, wardrobe, book, text, letters, pattern, embroidery, gold badge, cropped, thin lines`
+
+### N 驗收
+- 縮到 **28、42、60px**，放在深藍 `#0E1330` 和按鈕紫藍 `#6A63E0` 上：`icon_counter` 看得出水滴和火焰，`icon_collection` 看得出衣服和星星。
+- 和 `icon_power`、`icon_crit`、`icon_critdmg`、`icon_rapid`、`icon_elite`、`elem_fire`、`elem_water` 排在一起，圓徽章一樣大、外框一樣粗，沒有兩個長得像的。
+- `icon_collection` 和 `hall_trophy`、`home_ranking` 放在一起，一眼分得出來。
+- 放在淺色、深色、洋紅三種底上，圓邊平順，沒有綠邊、沒有切平。
+- 交到 `art/skeleton-v1` 分支的 `tools/art_batch16_n/`，附 `manifest.json`、三種底色的預覽圖，再加一張縮到 28、42、60px 的預覽圖。
 
 ---
 
