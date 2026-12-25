@@ -72,7 +72,7 @@
    "fb": "coin"
   },
   "coin": {
-   "db": -7,
+   "db": -4,
    "gap": 0.08,
    "cat": "reward",
    "fb": "coin"
@@ -174,7 +174,7 @@
    "fb": "weapon_get"
   },
   "w_bow_light": {
-   "db": -13,
+   "db": -11,
    "gap": 0.07,
    "cat": "weapon",
    "fb": "shot_cannon"
@@ -372,13 +372,13 @@
    "fb": "shot_mortar"
   },
   "pet_fire": {
-   "db": -13,
+   "db": -8,
    "gap": 0.08,
    "cat": "pet",
    "fb": "pet_fire"
   },
   "pet_water": {
-   "db": -13,
+   "db": -9,
    "gap": 0.08,
    "cat": "pet",
    "fb": "pet_water"
@@ -396,25 +396,25 @@
    "fb": "pet_earth"
   },
   "pet_thunder": {
-   "db": -13,
+   "db": -8,
    "gap": 0.08,
    "cat": "pet",
    "fb": "pet_thunder"
   },
   "hit_pierce": {
-   "db": -15,
+   "db": -10,
    "gap": 0.05,
    "cat": "hit",
    "fb": "hit"
   },
   "hit_slash": {
-   "db": -14,
+   "db": -12,
    "gap": 0.05,
    "cat": "hit",
    "fb": "hit"
   },
   "hit_magic": {
-   "db": -15,
+   "db": -12,
    "gap": 0.05,
    "cat": "hit",
    "fb": "hit"
@@ -432,7 +432,7 @@
    "fb": "hit_rock"
   },
   "explode": {
-   "db": -10,
+   "db": -7,
    "gap": 0.09,
    "cat": "blast",
    "fb": "explode"
@@ -450,7 +450,7 @@
    "fb": "zap"
   },
   "kill": {
-   "db": -10,
+   "db": -8,
    "gap": 0.05,
    "cat": "kill",
    "fb": "kill"
@@ -468,7 +468,7 @@
    "fb": "boss_kill"
   },
   "battle_start": {
-   "db": -5,
+   "db": -2,
    "gap": 0.5,
    "cat": "big",
    "fb": ""
@@ -486,7 +486,7 @@
    "fb": ""
   },
   "card_open": {
-   "db": -5,
+   "db": -3,
    "gap": 0.2,
    "cat": "big",
    "fb": "card_open"
@@ -663,7 +663,7 @@
    "grassland": {
     "music": [
      "battle_grassland",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_grassland"
@@ -671,8 +671,7 @@
    },
    "forest": {
     "music": [
-     "battle_forest",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_forest"
@@ -681,7 +680,7 @@
    "beach": {
     "music": [
      "battle_beach",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_beach"
@@ -690,7 +689,7 @@
    "desert": {
     "music": [
      "battle_desert",
-     "battle"
+     "battle_volcano"
     ],
     "amb": [
      "amb_desert"
@@ -699,7 +698,7 @@
    "waterfall": {
     "music": [
      "battle_waterfall",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_waterfall"
@@ -708,7 +707,7 @@
    "snow": {
     "music": [
      "battle_snow",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_snow"
@@ -717,7 +716,7 @@
    "volcano": {
     "music": [
      "battle_volcano",
-     "battle"
+     "battle_forest"
     ],
     "amb": [
      "amb_volcano"
@@ -726,7 +725,7 @@
    "city": {
     "music": [
      "battle_city",
-     "battle"
+     "battle_snow"
     ],
     "amb": [
      "amb_city"
@@ -741,21 +740,28 @@
     "amb_lobby"
    ]
   },
+  "loading": {
+   "music": [
+    "loading"
+   ]
+  },
   "boss": {
    "music": [
-    "boss"
+    "boss",
+    "battle_volcano"
    ]
   },
   "raid": {
    "music": [
     "raid",
-    "boss"
+    "boss",
+    "battle_volcano"
    ]
   },
   "dungeon": {
    "music": [
     "dungeon",
-    "battle"
+    "battle_forest"
    ],
    "amb": [
     "amb_dungeon"

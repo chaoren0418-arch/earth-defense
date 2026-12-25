@@ -98,7 +98,7 @@ func _run() -> void:
 	battle.handle_app_paused()
 	_check(paused, "切到背景時自動暫停")
 	battle.hud.press_primary()
-	_check(root.get_node("Music").current == "battle", "戰鬥時播放戰鬥音樂")
+	_check(String(root.get_node("Music").current).begins_with("battle_"), "戰鬥時播放戰鬥音樂")
 	await _play(battle)
 	_check(battle.is_cleared(), "機器人通過第 1 關（%.1f 秒，抽卡 %d 張）" % [battle.elapsed, battle.cards_drawn])
 	_check(battle.cards_drawn > 0, "有打倒寶箱怪抽到卡")

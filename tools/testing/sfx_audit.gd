@@ -216,6 +216,17 @@ func _scenes_and_events() -> void:
 		if seen.size() == 5:
 			break
 
+	# 讀取畫面：出戰鬥時換成讀取配樂；大廳的配樂已經在播時不打斷
+	if music.has_file("loading"):
+		music.play_loading(false)
+		var go: bool = music.current == "loading" and music.current_amb == "" and music._music["a"].playing
+		music.play_scene(music.lobby_scene())
+		var keep: bool = not music.play_loading(true) and music.current == "lobby"
+		_rows.append({"kind": "場景", "what": "讀取畫面", "id": "", "ok": go and keep, "file": "loading", "new": true})
+		if not (go and keep):
+			_bad += 1
+			print("[sfx] 讀取配樂不對  換過去=", go, " 大廳不打斷=", keep)
+
 	# 戰鬥事件
 	var b := await _battle({"stage": 3})
 	var ev := ["kill", "kill_chest", "card_open", "card_pick"]

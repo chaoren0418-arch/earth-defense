@@ -2,7 +2,7 @@ extends Node
 ## 配樂和環境聲（自動載入的單例，名稱 Music）。
 ##
 ## 每個場景有自己的配樂（assets/music/battle_forest.ogg…）和環境聲（amb_forest.ogg…），對照表在 data/audio.json 的 scenes。
-## 檔案還沒有的時候用清單裡的下一個（例如 battle.ogg），都沒有就安靜，所以新配樂可以一首一首放進來。
+## 檔案還沒有的時候用清單裡的下一個（例如草原先借用森林的），都沒有就安靜，所以新配樂可以一首一首放進來。
 ##   Music.play_scene({"music": [...], "amb": [...]})   換場景（同一首不會重播，淡出淡入）
 ##   Music.jingle("win")                                 通關／失守：配樂收掉，結算音樂從頭播，環境聲繼續
 ##   Music.play("lobby")                                 只換配樂、關掉環境聲（大廳用 lobby_scene）
@@ -11,6 +11,8 @@ extends Node
 const MUSIC_DIR := "res://assets/music/"
 const FADE := 0.8
 const JINGLE_FADE := 0.35
+## 讀取時主執行緒會停住，淡入要在那之前做完，不然整段讀取都聽不到
+const LOADING_FADE := 0.2
 const BASE_DB := -6.0
 ## 新環境聲做成 −26 LUFS、配樂 −16 LUFS，本來就差 10 dB，這裡不用再壓低
 const AMB_DB := -6.0
@@ -83,8 +85,8 @@ static func lobby_scene() -> Dictionary:
 ## 戰鬥用哪一組：討伐 > 關主 > 副本 > 一般。關主關保留那個景色的環境聲。
 static func battle_scene(biome: String, boss := false, dungeon := false, raid_boss := "", raid := false) -> Dictionary:
 	var sc := scenes()
-	var base: Dictionary = (sc.get("biome", {}) as Dictionary).get(biome, {"music": ["battle"], "amb": []})
-	var out := {"music": base.get("music", ["battle"]), "amb": base.get("amb", [])}
+	var base: Dictionary = (sc.get("biome", {}) as Dictionary).get(biome, {"music": ["battle_forest"], "amb": []})
+	var out := {"music": base.get("music", ["battle_forest"]), "amb": base.get("amb", [])}
 	if raid:
 		out["music"] = sc["raid"]["music"]
 		var amb := String((sc.get("raid_amb", {}) as Dictionary).get(raid_boss, ""))
@@ -102,6 +104,18 @@ func play_scene(scene: Dictionary) -> void:
 	_stop_jingle()
 	_set_music(first(scene.get("music", [])), FADE)
 	_set_amb(first(scene.get("amb", [])), FADE)
+
+
+## 讀取畫面的配樂。to_lobby：要去登入或大廳；大廳的配樂本來就在播的話（登入 → 大廳）就讓它繼續，不要打斷。
+## 回傳有沒有換成讀取配樂。
+func play_loading(to_lobby: bool) -> bool:
+	var id := first((scenes().get("loading", {}) as Dictionary).get("music", []))
+	if id == "" or (to_lobby and current != "" and current == first(lobby_scene().get("music", []))):
+		return false
+	_stop_jingle()
+	_set_music(id, LOADING_FADE)
+	_set_amb("", LOADING_FADE)
+	return true
 
 
 func play(id: String) -> void:
