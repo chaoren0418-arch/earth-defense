@@ -402,7 +402,7 @@
    "fb": "pet_thunder"
   },
   "hit_pierce": {
-   "db": -10,
+   "db": -7,
    "gap": 0.05,
    "cat": "hit",
    "fb": "hit"

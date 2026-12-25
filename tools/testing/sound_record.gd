@@ -1,9 +1,9 @@
 extends SceneTree
 ## 把遊戲真正播出來的聲音錄成 wav（配樂、環境聲、音效混在一起，跟玩家聽到的一樣）。照真實時間跑，錄幾秒就要幾秒。
 ##   godot --headless --path . --max-fps 60 --script res://tools/testing/sound_record.gd -- stage=27 weapon=cannon seconds=40 out=/tmp/a.wav
-##   speed=1／2／3，pets=寵物,寵物。
+##   speed=1／2／3，pets=寵物,寵物，sfx=／music= 音量 0～1（預設是遊戲的預設值）。
 
-var _o := {"stage": "27", "weapon": "cannon", "pets": "ember_pig", "seconds": "40", "speed": "1", "out": "/tmp/sound.wav"}
+var _o := {"stage": "27", "weapon": "cannon", "pets": "ember_pig", "seconds": "40", "speed": "1", "sfx": "0.8", "music": "0.5", "out": "/tmp/sound.wav"}
 
 
 func _initialize() -> void:
@@ -21,8 +21,8 @@ func _run() -> void:
 	pd.persist = false
 	pd.reset()
 	st.tutorial = ["battle_basics"]
-	st.sfx_volume = 0.8
-	st.music_volume = 0.5
+	st.sfx_volume = float(_o["sfx"])
+	st.music_volume = float(_o["music"])
 	st.battle_speed = int(_o["speed"])
 	var rec := AudioEffectRecord.new()
 	AudioServer.add_bus_effect(0, rec)
