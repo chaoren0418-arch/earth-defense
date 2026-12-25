@@ -1,0 +1,389 @@
+{
+ "files": [
+  {
+   "file": "sfx/hit_pierce_1.wav",
+   "sha256": "e0eaa8b2a1b5e37a8be5a7d148188fb06e46b22b41029cd7c87a6319f051c6b4",
+   "bytes": 9304
+  },
+  {
+   "file": "sfx/hit_pierce_2.wav",
+   "sha256": "1fc040718da132a429dc710e2e52340501954bef8b903c38bc335b4ee9587674",
+   "bytes": 9304
+  },
+  {
+   "file": "sfx/hit_pierce_3.wav",
+   "sha256": "cdae7ff0d78554270a204a035fe834daff85ad87b701462c8d324875df5bec3c",
+   "bytes": 9304
+  },
+  {
+   "file": "sfx/hit_pierce_4.wav",
+   "sha256": "276740783d221b5ae94dfed35ba2afd0089cf36bb8f0d2bd27856b2b9b9c873f",
+   "bytes": 9304
+  },
+  {
+   "file": "sfx/w_axe_swing_1.wav",
+   "sha256": "960ef630e012e02a540ce9267aef4c345593960cdc68ed4c2d7c71cfe3ba8481",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_axe_swing_2.wav",
+   "sha256": "aac13c2b9afd437aad5302244f85185ce7509ff8adff4eeebb7c93b9042f161d",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_axe_swing_3.wav",
+   "sha256": "da31baa4bf81502f86a8fa7f7e89aaffe6c2036027a963236be88ff2837cd915",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_blade_ice_1.wav",
+   "sha256": "af43a81b0b63cfcce89e6c36044694c6923d4a0ca4b44466d28db01ea935400c",
+   "bytes": 14596
+  },
+  {
+   "file": "sfx/w_blade_ice_2.wav",
+   "sha256": "48ffaa07a780829bde430f11bb81a2914a99720322cf06172a33816b8d11aebe",
+   "bytes": 14596
+  },
+  {
+   "file": "sfx/w_blade_ice_3.wav",
+   "sha256": "4ca7798a6f30176942b23daf6c3e2289b2faf264695b780bb51881b1d6a6bcb7",
+   "bytes": 14596
+  },
+  {
+   "file": "sfx/w_blade_ice_4.wav",
+   "sha256": "06a11687dfafd3c5200916ccabf476c4126c879af47afcfad0149dce289c1448",
+   "bytes": 14596
+  },
+  {
+   "file": "sfx/w_blade_rain_1.wav",
+   "sha256": "8ad9027794e4f6057a6c111bed0a76081436600ee44cf6d4738d9655135e833a",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_blade_rain_2.wav",
+   "sha256": "2562224b93c95c1b2b9d91333b4319f4e65625275c193a295c4d7fcd00f50603",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_blade_thunder_1.wav",
+   "sha256": "12ba66b321cb1bb15c063576e2a4ac22bf103f2c375ae33b3ee32dcc39552dcb",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_blade_thunder_2.wav",
+   "sha256": "515f9dd695c66d437ebce109f40bdb86db0d48223c4fe6f65ab45d7dcfed9704",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_blade_thunder_3.wav",
+   "sha256": "251fcf392ea80d09a5c3ccf42f43fff0c64eafa640e0ac1d25ec097f1b8dbb2b",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_blade_wave_1.wav",
+   "sha256": "147be80e8ee0afd268ac5efb215bed6af5424077c3c705689d2c834cdd1cc397",
+   "bytes": 32678
+  },
+  {
+   "file": "sfx/w_blade_wave_2.wav",
+   "sha256": "a26489c3ce834be0260722f48092359c892f2e45cb87ce50f2f00d5e3e0f6c0b",
+   "bytes": 32678
+  },
+  {
+   "file": "sfx/w_blade_wave_3.wav",
+   "sha256": "349ef46cc492b1de7bc0ba951202241bbfbde8fb99109297addc45caa0d23168",
+   "bytes": 32678
+  },
+  {
+   "file": "sfx/w_bow_heavy_1.wav",
+   "sha256": "405369370d103fd1fcc2bd313476e1475422584c2eb5009874dcc1b87c04d911",
+   "bytes": 36206
+  },
+  {
+   "file": "sfx/w_bow_heavy_2.wav",
+   "sha256": "a262467068edba01ac4a33d6b31714ca57b81f2947c2629c33ec9b4bfa214848",
+   "bytes": 36206
+  },
+  {
+   "file": "sfx/w_bow_holy_1.wav",
+   "sha256": "03d4dd0870f00e61e9d58df02bbb03355887927366b5dc9828ebfa23789330d3",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_bow_holy_2.wav",
+   "sha256": "0d85b3a6dabdcfd1b5a9ff8967c9162268f1257abaae48f07f2c8f131ec1b186",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_hammer_thunder_1.wav",
+   "sha256": "5627af4053af665cac3dcfa1b240f5bc1495cfca8dae0f49b7f44063ce87df05",
+   "bytes": 73250
+  },
+  {
+   "file": "sfx/w_hammer_thunder_2.wav",
+   "sha256": "08e92219dbacf27b011e2ef542f5f3d71d034358581fba99021dbbb78d5be2b0",
+   "bytes": 73250
+  },
+  {
+   "file": "sfx/w_ice_spear_1.wav",
+   "sha256": "deb7e1aa275e6ca559b786a0b8161b5becc61aa41660d44df3aed10681de744c",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/w_ice_spear_2.wav",
+   "sha256": "62a98b75558c34bca5641ec3e5d1400b1de399a6c05db8d127650feda248340e",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/w_scythe_sweep_1.wav",
+   "sha256": "80cd624731cd49d71958ad0d106fed1b6e9c15050d3f3e0146d46fa165ddb2ba",
+   "bytes": 64430
+  },
+  {
+   "file": "sfx/w_scythe_sweep_2.wav",
+   "sha256": "97b547ec7293e3a00b83cd4352f2859b79e544cf69eaf29e6818fdccaa802e55",
+   "bytes": 64430
+  },
+  {
+   "file": "sfx/w_spear_thrust_1.wav",
+   "sha256": "312a8aa6bd46db073c875ee022f9edafb038054f92497fffdbc9bc48ed2d53a6",
+   "bytes": 17242
+  },
+  {
+   "file": "sfx/w_spear_thrust_2.wav",
+   "sha256": "88b3d3e010628cb4c1218572909a9f36978e245baaf68658824a69f43dec316f",
+   "bytes": 17242
+  },
+  {
+   "file": "sfx/w_spear_thrust_3.wav",
+   "sha256": "e2b692548790d9ec88e7358d7ab7b26cec54067c3e9636a7d063289d959e7839",
+   "bytes": 17242
+  },
+  {
+   "file": "sfx/w_spear_thrust_4.wav",
+   "sha256": "fe2b6925628f7a593557878d74a2cca918433dd582053d5da71016b07e7ddf04",
+   "bytes": 17242
+  },
+  {
+   "file": "sfx/w_staff_bird_1.wav",
+   "sha256": "1156524c73b76c17d46c2f60db2aed955378a9eb500725d6dc01d765275c7438",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_staff_bird_2.wav",
+   "sha256": "eb87b33854e17eff40150970cc3fffc54ed25598326193fe6514fa6dae2419f8",
+   "bytes": 60020
+  },
+  {
+   "file": "sfx/w_staff_burst_1.wav",
+   "sha256": "624edc2519f6f92628e0c19539ff80116a2da3acd4e73094998d7ddc9303ca9b",
+   "bytes": 36206
+  },
+  {
+   "file": "sfx/w_staff_burst_2.wav",
+   "sha256": "7f69ff0488a6dd3f3aaa9c338625dff5209fb54399b0a3c7e8917a909aa3fbf9",
+   "bytes": 36206
+  },
+  {
+   "file": "sfx/w_staff_burst_3.wav",
+   "sha256": "d74dc466d35d322134efdaaf2aad7840e4e50d48201007bce10857da4539e8d7",
+   "bytes": 36206
+  },
+  {
+   "file": "sfx/w_staff_holy_1.wav",
+   "sha256": "3eb5ee716f640e330ac5faa72a06b95c19247e99e8e46f24916318ac99335d8e",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_staff_holy_2.wav",
+   "sha256": "f29ec2bda2d912be2536364dc361a49a1fbfa660cc2fd666a681238288dad616",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_staff_holy_3.wav",
+   "sha256": "0a840d7ddc853d51744a6ffd03529067aaa53ecdb6f6f54c733b572cde59303d",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_staff_holy_4.wav",
+   "sha256": "2be5f7fc5417038a9294333d54097fcb7ba18ee57519c46475f6711c06af031f",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_staff_meteor_1.wav",
+   "sha256": "63e4b2af83b1987e80dec05a6912ddbd67b84eb77e6587c09e4fa7962202b6f3",
+   "bytes": 86480
+  },
+  {
+   "file": "sfx/w_staff_sun_1.wav",
+   "sha256": "fd5f9e5e683e3fad659860c64e92fc06fe49e952430324c22ea8799df6bad853",
+   "bytes": 112940
+  },
+  {
+   "file": "sfx/w_staff_thunder_1.wav",
+   "sha256": "b8ba05db5c7fd24b1141386a3afe04f705a044c16f3aee763d90f38a2427dd94",
+   "bytes": 68840
+  },
+  {
+   "file": "sfx/w_staff_thunder_2.wav",
+   "sha256": "cb4ab5f61976c28d04bd0a9426103a5d237fead59d25a722614c7fd0f3604678",
+   "bytes": 68840
+  },
+  {
+   "file": "sfx/w_throw_bag_1.wav",
+   "sha256": "28b147a05684dc78da33731fbe5cc5742a165517554dc24cdfc0d7ab38a680b1",
+   "bytes": 25622
+  },
+  {
+   "file": "sfx/w_throw_bag_2.wav",
+   "sha256": "c740bba732224089dd30314d85ea1b97e966f47820f7766a86403d3c59c2f1e5",
+   "bytes": 25622
+  },
+  {
+   "file": "sfx/w_throw_gourd_1.wav",
+   "sha256": "0e0219c7d8e168a76683701073718dfc6941fc75a19f9a1d7d97d560cd632811",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/w_throw_kunai_1.wav",
+   "sha256": "a96cb926750f11ec231a7cfbc4ce8489904be7f947902109e74098e01387ba1c",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_throw_kunai_2.wav",
+   "sha256": "d58adfe6ce9b91aaef73c7a8359571c688a15744d23a21e294489ec097b5d292",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_throw_kunai_3.wav",
+   "sha256": "77142ac03297b0c25da781cc00a758e0569fa4cfcbca47b6a2615193df27ae02",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_throw_kunai_4.wav",
+   "sha256": "adc0f420f909107fd9332e438bd5dbd4caab004a30f5be8c434f7b1d4eadcdd5",
+   "bytes": 11068
+  },
+  {
+   "file": "sfx/w_throw_needle_1.wav",
+   "sha256": "c43f98749773bccd46865e7a1491a4569696330a92f41f8865bc2b972a591cf4",
+   "bytes": 15038
+  },
+  {
+   "file": "sfx/w_throw_needle_2.wav",
+   "sha256": "2c20117a8b87c6649b0ca84174958ca81716145cdfea6c6e7b55044aa6669809",
+   "bytes": 15038
+  },
+  {
+   "file": "sfx/w_throw_needle_3.wav",
+   "sha256": "991f8757e51a9fd637a388c0aa859be5b5ffba7c5f41bdde0173a773c263bc3f",
+   "bytes": 15038
+  },
+  {
+   "file": "sfx/w_throw_spear_1.wav",
+   "sha256": "63546573b37cc2ad390ad24d9b9da18c58f0ff38016d03ade80bc5428b621911",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_throw_spear_2.wav",
+   "sha256": "e60d8d3fd5137907c761e2c8a3d6b39356691db066ee86707370738dbc392a51",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_throw_spear_3.wav",
+   "sha256": "f2d75be295ba03d07829ac3f22a2b3822e81cbe4748ca7b67ab55d696de78efd",
+   "bytes": 29150
+  },
+  {
+   "file": "sfx/w_throw_wheel_1.wav",
+   "sha256": "277a4a5953c88d91fa668e300bc2033ddbdcaa068be68e964134f720a6d70ec7",
+   "bytes": 45026
+  },
+  {
+   "file": "sfx/w_throw_wheel_2.wav",
+   "sha256": "5afa0ce29a2d10883a156f1f6eecb1391c38ff6f3cb468ca88977ae3afdb7d0e",
+   "bytes": 45026
+  },
+  {
+   "file": "sfx/w_whip_crack_1.wav",
+   "sha256": "ed4e3fa003872ee188f80a646cf5165161539885f5c3db0f32684df93bf80736",
+   "bytes": 32678
+  },
+  {
+   "file": "sfx/w_whip_crack_2.wav",
+   "sha256": "df3da30cef938078c04ac026815e3f0f3dca1ca0d9083f06f17c51112fa33878",
+   "bytes": 32678
+  },
+  {
+   "file": "sfx/w_wind_halberd_1.wav",
+   "sha256": "a9429af8eca3d8d0e8a748f5b8e16886bb526e98942572cfbd4c48d67b8fcf27",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/w_wind_halberd_2.wav",
+   "sha256": "ee6ab8dde3c75721cd0142a4be4135023e27e10578a04bdda81577d0c68fb9c1",
+   "bytes": 77660
+  },
+  {
+   "file": "sfx/w_xbow_heavy_1.wav",
+   "sha256": "16502fdababc3a555713225a91882586a2736ed2e576f5e98437088a9855657f",
+   "bytes": 23858
+  },
+  {
+   "file": "sfx/w_xbow_heavy_2.wav",
+   "sha256": "b455d542376a01e67001e4a0b8621569904b6c16df2829229f2bebd6004c59ea",
+   "bytes": 23858
+  },
+  {
+   "file": "sfx/w_xbow_heavy_3.wav",
+   "sha256": "412084702c22a7ec549b66b8790a082655c1d1ca28272ab27b3ec40b71d1c4e6",
+   "bytes": 23858
+  },
+  {
+   "file": "sfx/w_xbow_light_1.wav",
+   "sha256": "52de03488710ba633b367193ad823f9e53ba6dd152f8e7164553f86fe463ea9c",
+   "bytes": 8864
+  },
+  {
+   "file": "sfx/w_xbow_light_2.wav",
+   "sha256": "3a2ccf00beff740259b21964c7639c9dabd7bbea219c10e2b55f41151246b927",
+   "bytes": 8864
+  },
+  {
+   "file": "sfx/w_xbow_light_3.wav",
+   "sha256": "daade83ad2e1ec2ea0c05d26a8c500d9b313d6284c7e29eac18a65ffec5f1b37",
+   "bytes": 8864
+  },
+  {
+   "file": "sfx/w_xbow_light_4.wav",
+   "sha256": "3f78e9743e80207d561167bbfa828b897cece8d31bd036c32b5121b984e95863",
+   "bytes": 8864
+  },
+  {
+   "file": "preview/01_弓弩.m4a",
+   "sha256": "1a500989ae7c073cf75bb6e93a7aa61d0906b194f7f455b70e8b582760a74572",
+   "bytes": 85016
+  },
+  {
+   "file": "preview/02_暗器.m4a",
+   "sha256": "14828d03b92d4d0ec201ef85d60ad24214dfb9cd29ab8f261d2fdba8e4ceb33c",
+   "bytes": 117231
+  },
+  {
+   "file": "preview/03_刀劍長兵.m4a",
+   "sha256": "4f02c6abe626fd36210a7754a40c2b3d1bbcc8d6cc2f7f36a92b5600a19b75dc",
+   "bytes": 203859
+  },
+  {
+   "file": "preview/04_冰風雷法杖.m4a",
+   "sha256": "5b310755daec32a9c2a9259a6360c0ca1a82c8a52a5286a395931dae0ac82432",
+   "bytes": 303338
+  },
+  {
+   "file": "preview/05_hit_pierce重做.m4a",
+   "sha256": "981cf56a1ebe8936528184591ec46f3f1c580401b8030a5fc849031de4589150",
+   "bytes": 75676
+  }
+ ]
+}
