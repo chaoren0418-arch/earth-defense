@@ -1,0 +1,321 @@
+{
+ "purpose": "Freesound CC0 license screenshots requested in Issue #10 comment 8080507165 (11 retakes + 24 new)",
+ "format": "Each <id>.png.b64 is base64 of <id>.png; sha256/bytes refer to decoded PNG",
+ "screenshots": [
+  {
+   "id": 59158,
+   "file": "59158.png",
+   "b64": "59158.png.b64",
+   "sha256": "2dce3b51a29bf07fad593565218a007a99e3eac79f77652faddc1f715621d411",
+   "bytes": 79525,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/59158/"
+  },
+  {
+   "id": 82325,
+   "file": "82325.png",
+   "b64": "82325.png.b64",
+   "sha256": "57892337ec1852373e4b41d133771322cf2b52838a1d8d3172f6bc6f6b4b6eb3",
+   "bytes": 91552,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/82325/"
+  },
+  {
+   "id": 189317,
+   "file": "189317.png",
+   "b64": "189317.png.b64",
+   "sha256": "2f79c707b71bf2388f14e9939c9c71cf41c317029ca8f63e6dfdb48d8bee54ed",
+   "bytes": 104617,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/189317/"
+  },
+  {
+   "id": 200331,
+   "file": "200331.png",
+   "b64": "200331.png.b64",
+   "sha256": "557033c4d452d598ec0ce03aacfd0a65be5be8bf30b167927e0338c1f62a4101",
+   "bytes": 86826,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/200331/"
+  },
+  {
+   "id": 234554,
+   "file": "234554.png",
+   "b64": "234554.png.b64",
+   "sha256": "e8fb11423077fbfb00bb432168b64de0328e7528aba1fe39a258a23f6b1aee76",
+   "bytes": 88681,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/234554/"
+  },
+  {
+   "id": 316682,
+   "file": "316682.png",
+   "b64": "316682.png.b64",
+   "sha256": "3ab970a20af810b6a8c86df5e62c0f3682cada74c28e1013f7ac654708c22d98",
+   "bytes": 92159,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/316682/"
+  },
+  {
+   "id": 336614,
+   "file": "336614.png",
+   "b64": "336614.png.b64",
+   "sha256": "c24dfd9cb7ab4e23c367ada175611154299912993caa1979ee356d137f2f968c",
+   "bytes": 82889,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/336614/"
+  },
+  {
+   "id": 336615,
+   "file": "336615.png",
+   "b64": "336615.png.b64",
+   "sha256": "f96912b069b3b7ad760755d4e51ade4040603ecce648357027a42b38e6106d52",
+   "bytes": 88982,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/336615/"
+  },
+  {
+   "id": 336625,
+   "file": "336625.png",
+   "b64": "336625.png.b64",
+   "sha256": "85cf5eaba4c3d5d8e84d82203c2a9c74c79a6f047e5642c455bd5dff4f6d482a",
+   "bytes": 79743,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/336625/"
+  },
+  {
+   "id": 343743,
+   "file": "343743.png",
+   "b64": "343743.png.b64",
+   "sha256": "75706e25cba2848e5594f1c7ea5ed68ae020e93af045c8baf295237b8e2ba9ad",
+   "bytes": 90522,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/343743/"
+  },
+  {
+   "id": 353416,
+   "file": "353416.png",
+   "b64": "353416.png.b64",
+   "sha256": "4f6bcebb0ab0df4f803770366d3a35c94c3eff4b6ebd2206a0f1ebe09bde04b7",
+   "bytes": 101657,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/353416/"
+  },
+  {
+   "id": 361470,
+   "file": "361470.png",
+   "b64": "361470.png.b64",
+   "sha256": "c3b2c9403094d51821e7d4815d361b5b89ea3fdde4fe53878a6e219aedb56e43",
+   "bytes": 93658,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/361470/"
+  },
+  {
+   "id": 384916,
+   "file": "384916.png",
+   "b64": "384916.png.b64",
+   "sha256": "d32958255ec87c81b66fbf0ff64da01ddd03339429cb5eb52c4edcabcdd9a49f",
+   "bytes": 90719,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/384916/"
+  },
+  {
+   "id": 384917,
+   "file": "384917.png",
+   "b64": "384917.png.b64",
+   "sha256": "abcd7e2f657f07e98bdfedda00a035c3936b77f9cad4ba04316e03dede6505fa",
+   "bytes": 88161,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/384917/"
+  },
+  {
+   "id": 384918,
+   "file": "384918.png",
+   "b64": "384918.png.b64",
+   "sha256": "3d7d1f5c79e3aa5463c635c532bdc167d6e0bd3195a0d9b7986abc9d4d3e66c4",
+   "bytes": 88692,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/384918/"
+  },
+  {
+   "id": 386379,
+   "file": "386379.png",
+   "b64": "386379.png.b64",
+   "sha256": "f43c8bb38bb55fc1052f1fe612f03c39df418a45d8ac868b7f47c49225e427ca",
+   "bytes": 88446,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/386379/"
+  },
+  {
+   "id": 389590,
+   "file": "389590.png",
+   "b64": "389590.png.b64",
+   "sha256": "4387a9743c735cd110ab1608145106fb4d3a43a638ce3ff9e2238c4a4773c47b",
+   "bytes": 94429,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/389590/"
+  },
+  {
+   "id": 422619,
+   "file": "422619.png",
+   "b64": "422619.png.b64",
+   "sha256": "8db4ddc6b28e90c302aa6a63b858b3075b1b55b53f033e9d87c28c6dae2272aa",
+   "bytes": 84043,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/422619/"
+  },
+  {
+   "id": 422621,
+   "file": "422621.png",
+   "b64": "422621.png.b64",
+   "sha256": "7d863014ddd5513871d5b3ed071c540208dcc6380af13d4eec3797bd832fba10",
+   "bytes": 84309,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/422621/"
+  },
+  {
+   "id": 422625,
+   "file": "422625.png",
+   "b64": "422625.png.b64",
+   "sha256": "95248d634a350c19a9e1bf90ffb43b7f2910da5260aeb7140a0ae69c998b3251",
+   "bytes": 87888,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/422625/"
+  },
+  {
+   "id": 434143,
+   "file": "434143.png",
+   "b64": "434143.png.b64",
+   "sha256": "8bfa9ce1f82fd98a6c01a84dab5d6e655e5ef41317522694ea48926c6a40fe8a",
+   "bytes": 84597,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/434143/"
+  },
+  {
+   "id": 435508,
+   "file": "435508.png",
+   "b64": "435508.png.b64",
+   "sha256": "2e97c6699a3ce49088c8f01f8e677841d8e9d6586053d56461eca078bc036d7a",
+   "bytes": 85622,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/435508/"
+  },
+  {
+   "id": 536900,
+   "file": "536900.png",
+   "b64": "536900.png.b64",
+   "sha256": "748877b3adc35db6ce49d87a4e39dd3e099fa6f5dc46aebc0ac45811b75d9334",
+   "bytes": 99640,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/536900/"
+  },
+  {
+   "id": 536903,
+   "file": "536903.png",
+   "b64": "536903.png.b64",
+   "sha256": "115932d6b65733619517b433746f9830f3a27e03253326020578436965b39210",
+   "bytes": 94274,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/536903/"
+  },
+  {
+   "id": 575524,
+   "file": "575524.png",
+   "b64": "575524.png.b64",
+   "sha256": "a19b389ab820d5628087ab16b1e805630e0854b00a5d0c7aab9f8c8c2de85095",
+   "bytes": 96685,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/575524/"
+  },
+  {
+   "id": 588401,
+   "file": "588401.png",
+   "b64": "588401.png.b64",
+   "sha256": "8d7dc8d7fb84afb9f79989003d6c208e2e9eeb971e096f576a775c338626220c",
+   "bytes": 104548,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/588401/"
+  },
+  {
+   "id": 611106,
+   "file": "611106.png",
+   "b64": "611106.png.b64",
+   "sha256": "f6913932a0dfd772b5b90b3122128eb6d8db4a8415b913a55e96806e5e398c11",
+   "bytes": 92800,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/611106/"
+  },
+  {
+   "id": 620529,
+   "file": "620529.png",
+   "b64": "620529.png.b64",
+   "sha256": "605f3fffbc6c14afe9369670127e688ade518e057d0c13fa9fdfdf14b9a4deb5",
+   "bytes": 97033,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/620529/"
+  },
+  {
+   "id": 655669,
+   "file": "655669.png",
+   "b64": "655669.png.b64",
+   "sha256": "9e532fc03d0b1ecc04195e1be3d104111516d9109eb1725afe46c1f4856df909",
+   "bytes": 89354,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/655669/"
+  },
+  {
+   "id": 721072,
+   "file": "721072.png",
+   "b64": "721072.png.b64",
+   "sha256": "c5923ec7a2131c05b5cd568297cb129c825f1ff9a2ae51b2a89b1088c4ee2e9f",
+   "bytes": 94447,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/721072/"
+  },
+  {
+   "id": 750677,
+   "file": "750677.png",
+   "b64": "750677.png.b64",
+   "sha256": "584ed35398c354d35d8b4c5d3b81aa5a4a19996f28789b5211ced322f0e648f5",
+   "bytes": 93525,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/750677/"
+  },
+  {
+   "id": 750678,
+   "file": "750678.png",
+   "b64": "750678.png.b64",
+   "sha256": "b2f033ab398785e00f3526f182a91b0cd762f93185c45445be7fc8ff04dd42b4",
+   "bytes": 94346,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/750678/"
+  },
+  {
+   "id": 750679,
+   "file": "750679.png",
+   "b64": "750679.png.b64",
+   "sha256": "a58cb1b2b2ae0af8ad4071b027c5473bcb2d0d8fe8bfc12846b3dfedb582e697",
+   "bytes": 97107,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/750679/"
+  },
+  {
+   "id": 757257,
+   "file": "757257.png",
+   "b64": "757257.png.b64",
+   "sha256": "bfdfecc0c868c1e59d7e1d00e06d6275a93f712131b5c0630bbf82b8811d9407",
+   "bytes": 84747,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/757257/"
+  },
+  {
+   "id": 818888,
+   "file": "818888.png",
+   "b64": "818888.png.b64",
+   "sha256": "6013993645cea4a964b03852357585a893ccfbfa5f305327ffe1d3acf568a5c9",
+   "bytes": 80044,
+   "license": "Creative Commons 0",
+   "url": "https://freesound.org/s/818888/"
+  }
+ ]
+}
