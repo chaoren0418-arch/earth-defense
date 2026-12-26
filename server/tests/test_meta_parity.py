@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "server"))
 
 import app  # noqa: E402
+import balance  # noqa: E402
 import meta  # noqa: E402
 
 D1, D2 = "20261219", "20261221"
@@ -150,6 +151,28 @@ def scenario() -> list:
           {"op": "revive_pay", "battle": "d", "stage": 3, "difficulty": "normal", "n": 2},
           {"op": "revive_pay", "battle": "e", "stage": 60, "difficulty": "normal", "n": 1},
           {"op": "revive_refund"}]
+    # 0.13.8：三項修煉一次升多級、上限依關卡開放、舊等級換算；20 套造型的收藏和穿戴加成
+    s += [{"op": "progress", "stage": 49}, {"op": "wallet", "gold": 900, "gems": 0},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "crit", "count": 10}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "crit", "count": 300}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "crit", "count": 300}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "attack"}},
+          {"op": "train", "count": 10}, {"op": "wallet", "gold": 9000000, "gems": 0},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 300}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 1}},
+          {"op": "progress", "stage": 50},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 0}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 300}},
+          {"op": "train", "count": 300}, {"op": "train", "count": 1},
+          {"op": "progress", "stage": 100},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 300}},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "haste", "count": 1}}]
+    for lv in range(0, 42):
+        s += [{"op": "legacy", "crit": lv, "haste": 40 - min(lv, 40)}, {"op": "bonus"}]
+    s += [{"op": "legacy", "crit": 13, "haste": 40, "progress": 12},
+          {"op": "meta", "action": "upgrade_stat", "args": {"stat": "crit", "count": 1}}, {"op": "bonus"}]
+    for k in balance.config()["skins"]:
+        s += [{"op": "own", "skin": k}, {"op": "meta", "action": "equip_skin", "args": {"skin": k}}, {"op": "bonus"}]
     return s
 
 
@@ -193,6 +216,21 @@ def run_python(steps: list) -> list:
             r = meta.revive_settle(p, st["battle"], st["used"])
         elif op == "revive_refund":
             r = meta.revive_refund(p)
+        elif op == "train":
+            try:
+                app.apply_upgrade(p, st["count"])
+                r = {"error": ""}
+            except app.ApiError as e:
+                r = {"error": e.code}
+            for k in ("daily", "stats"):  # 遊戲端用今天的日期記任務，這裡不比日期
+                p.pop(k, None)
+        elif op == "legacy":
+            p["character"].pop("train_v", None)
+            p["character"]["crit"], p["character"]["haste"] = st["crit"], st["haste"]
+            p["progress"]["normal"] = st.get("progress", p["progress"]["normal"])
+        elif op == "own":
+            if st["skin"] not in p["character"]["skins"]:
+                p["character"]["skins"].append(st["skin"])
         elif op == "wallet":
             p["gold"], p["gems"] = st["gold"], st["gems"]
         elif op == "bonus":

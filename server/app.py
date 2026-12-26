@@ -15,7 +15,7 @@ API（JSON）：
     POST /api/v1/battles/result          回報戰鬥 {battle_id, cleared, duration_sec, kills, revives} → {result, profile}
     POST /api/v1/battles/revive          付第 n 次復活的錢 {battle_id, n, price} → {revive, profile}（重送同一次不會再扣）；
                                          {battle_id, done: k} 前 k 次已經用掉，之後不退 → {profile}
-    POST /api/v1/turret/upgrade          用金幣升級砲台 → {profile}
+    POST /api/v1/turret/upgrade          用金幣升級砲台 {count}（不帶＝1 級）→ {profile}
     POST /api/v1/weapons/upgrade         升級武器 {weapon, use_gold} → {profile}（碎片不夠時 use_gold 用金幣補）
     POST /api/v1/weapon/select           選主武器 {weapon} → {profile}
     GET  /api/v1/shop                    今天的商店品項與已買次數 → {day, offers}
@@ -66,7 +66,7 @@ import regions
 import social
 
 API_VERSION = "1"
-SERVER_VERSION = "0.13.7"
+SERVER_VERSION = "0.13.8"
 DEFAULT_DB = Path(__file__).resolve().parent / "data" / "earth_defense.db"
 DEFAULT_PACKS = Path(__file__).resolve().parent.parent / "dist" / "packs"
 MAX_BODY = 64 * 1024
@@ -520,16 +520,15 @@ def apply_challenge(profile: dict, day: str, cleared: bool, kills: int = 0, now_
     return out
 
 
-def apply_upgrade(profile: dict) -> None:
-    level = int(profile.get("turret_level", 1))
-    if level >= balance.turret_level_max():
-        raise ApiError(HTTPStatus.CONFLICT, "max_level", "砲台已滿級")
-    cost = balance.upgrade_cost(level)
-    if int(profile.get("gold", 0)) < cost:
-        raise ApiError(HTTPStatus.CONFLICT, "not_enough_gold", "金幣不足")
-    profile["gold"] = int(profile["gold"]) - cost
-    profile["turret_level"] = level + 1
-    progression.track(profile, "upgrades", 1, today())
+UPGRADE_ERRORS = {"max_level": "砲台已滿級", "level_locked": "要打過更多關卡才能再升", "not_enough_gold": "金幣不足"}
+
+
+def apply_upgrade(profile: dict, count: int = 1) -> None:
+    """攻擊修煉（砲台等級）：一次升 count 級，金幣或上限不夠就升到能升的為止。"""
+    r = meta.train(profile, "attack", count)
+    if r["error"]:
+        raise ApiError(HTTPStatus.CONFLICT, r["error"], UPGRADE_ERRORS[r["error"]])
+    progression.track(profile, "upgrades", r["n"], today())
 
 
 def apply_weapon_upgrade(profile: dict, weapon: str, use_gold: bool) -> None:
@@ -1030,8 +1029,12 @@ def refund_revives(h: Handler, profile: dict) -> tuple:
     return {k: v for k, v in holder.items() if v}, profile
 
 
-def r_upgrade(h: Handler, _body):
-    profile = h.store.update_profile(h.player_id(), apply_upgrade)
+def r_upgrade(h: Handler, body):
+    try:
+        count = int(body.get("count", 1))
+    except (TypeError, ValueError):
+        count = 1
+    profile = h.store.update_profile(h.player_id(), lambda p: apply_upgrade(p, count))
     return HTTPStatus.OK, {"profile": profile}
 
 

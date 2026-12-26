@@ -340,8 +340,8 @@ func save_late() -> void:
 	p["tickets"] = 98765
 	for w in p["weapons"]:
 		p["weapons"][w] = {"level": Balance.weapon_level_max(), "shards": 999}
-	p["character"]["crit"] = int(Balance.config()["character"]["stats"]["crit"]["max"])
-	p["character"]["haste"] = int(Balance.config()["character"]["stats"]["haste"]["max"])
+	p["character"]["crit"] = Balance.training_max()
+	p["character"]["haste"] = Balance.training_max()
 	p["character"]["skins"] = (Balance.config()["skins"] as Dictionary).keys()
 	for id in Meta.pet_ids():
 		p["pets"]["owned"][id] = {"level": int(Balance.config()["pets"]["level_max"]), "star": int(Balance.config()["pets"]["star_max"]), "copies": 99}

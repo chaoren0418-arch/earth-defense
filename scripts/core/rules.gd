@@ -152,17 +152,12 @@ static func apply_challenge(profile: Dictionary, day: String, cleared: bool, kil
 	return out
 
 
-static func upgrade_turret(profile: Dictionary) -> String:
-	var level := int(profile.get("turret_level", 1))
-	if level >= Balance.turret_level_max():
-		return "max_level"
-	var cost := Balance.upgrade_cost(level)
-	if int(profile.get("gold", 0)) < cost:
-		return "not_enough_gold"
-	profile["gold"] = int(profile["gold"]) - cost
-	profile["turret_level"] = level + 1
-	Progression.track(profile, "upgrades", 1, today())
-	return ""
+## 攻擊修煉（砲台等級）：一次升 count 級，金幣或上限不夠就升到能升的為止。
+static func upgrade_turret(profile: Dictionary, count := 1) -> String:
+	var r := Meta.train(profile, "attack", count)
+	if String(r["error"]) == "":
+		Progression.track(profile, "upgrades", int(r["n"]), today())
+	return String(r["error"])
 
 
 ## 用碎片升級武器；碎片不夠時，use_gold 為 true 就用金幣補上缺的碎片。

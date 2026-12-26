@@ -623,8 +623,8 @@ func delete_account() -> String:
 	return ""
 
 
-func upgrade_turret() -> String:
-	return await _call_or_local("/api/v1/turret/upgrade", {}, func() -> String: return Rules.upgrade_turret(PlayerData.profile))
+func upgrade_turret(count := 1) -> String:
+	return await _call_or_local("/api/v1/turret/upgrade", {"count": count}, func() -> String: return Rules.upgrade_turret(PlayerData.profile, count))
 
 
 func upgrade_weapon(weapon_id: String, use_gold: bool) -> String:

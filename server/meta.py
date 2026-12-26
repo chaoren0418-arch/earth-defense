@@ -38,6 +38,11 @@ def ensure(profile: dict) -> None:
     ch = profile["character"]
     for k in ("crit", "haste"):
         ch.setdefault(k, 0)
+    # 0.13.8：三項修煉同一個滿級，暴擊、攻速從 40 級改成 300 級。舊等級換算一次（進位，能力只會一樣或多一點點）
+    if int(ch.get("train_v", 1)) < 2:
+        for k in ("crit", "haste"):
+            ch[k] = stat_from_legacy(int(ch[k]))
+        ch["train_v"] = 2
     ch.setdefault("skin", "commander")
     if not isinstance(ch.get("skins"), list):
         ch["skins"] = []
@@ -171,26 +176,100 @@ def energy_refill(profile: dict, now: int, day: str) -> dict:
 
 # --- 指揮官能力、造型 -------------------------------------------------------
 
+def stat_from_legacy(level: int) -> int:
+    """舊制（滿級 40）的暴擊、攻速等級換成現在的等級：進位，所以能力不會變低。"""
+    old_max = int(cfg("training")["legacy_stat_max"])
+    return (max(0, min(level, old_max)) * balance.training_max() + old_max - 1) // old_max
+
+
 def stat_cost(stat: str, level: int) -> int:
     s = cfg("character")["stats"][stat]
     return max(1, rnd(float(s["cost_base"]) * float(s["cost_growth"]) ** level))
 
 
-def upgrade_stat(profile: dict, stat: str) -> dict:
+def stat_value(stat: str, level: int) -> float:
+    """暴擊、攻速在這個等級給多少加成（滿級＝max_value）。"""
+    return float(cfg("character")["stats"][stat]["max_value"]) * level / balance.training_max()
+
+
+def train_level(profile: dict, stat: str) -> int:
+    """三項修煉（attack＝砲台等級、crit、haste）目前的等級。"""
+    if stat == "attack":
+        return int(profile.get("turret_level", 1))
+    return int(profile["character"].get(stat, 0))
+
+
+def train_cost(stat: str, level: int) -> int:
+    return balance.upgrade_cost(level) if stat == "attack" else stat_cost(stat, level)
+
+
+def train_plan(profile: dict, stat: str, count: int) -> dict:
+    """想一次升 count 級，實際能升幾級、總共多少金幣（金幣或上限不夠就升到能升的為止）。
+    一級都升不了時 error 是原因（max_level／level_locked／not_enough_gold），cost 是下一級的價格。"""
     ensure(profile)
-    stats = cfg("character")["stats"]
-    if stat not in stats:
+    if stat != "attack" and stat not in cfg("character")["stats"]:
+        return {"error": "bad_stat", "n": 0, "cost": 0}
+    lv = train_level(profile, stat)
+    if lv >= balance.training_max():
+        return {"error": "max_level", "n": 0, "cost": 0}
+    cap = balance.training_cap(int(profile.get("progress", {}).get("normal", 0)))
+    if lv >= cap:
+        return {"error": "level_locked", "n": 0, "cost": 0}
+    gold = int(profile.get("gold", 0))
+    n = cost = 0
+    while n < max(1, count) and lv + n < cap:
+        c = train_cost(stat, lv + n)
+        if cost + c > gold:
+            break
+        cost += c
+        n += 1
+    if n == 0:
+        return {"error": "not_enough_gold", "n": 0, "cost": train_cost(stat, lv)}
+    return {"error": "", "n": n, "cost": cost}
+
+
+def train(profile: dict, stat: str, count: int = 1) -> dict:
+    plan = train_plan(profile, stat, count)
+    if plan["error"]:
+        return {"error": plan["error"]}
+    lv = train_level(profile, stat) + plan["n"]
+    profile["gold"] = int(profile["gold"]) - plan["cost"]
+    if stat == "attack":
+        profile["turret_level"] = lv
+    else:
+        profile["character"][stat] = lv
+    return {"error": "", "level": lv, "n": plan["n"]}
+
+
+def upgrade_stat(profile: dict, stat: str, count: int = 1) -> dict:
+    if stat == "attack":  # 攻擊走 app.apply_upgrade（要記每日任務）
         return {"error": "bad_stat"}
-    ch = profile["character"]
-    lv = int(ch.get(stat, 0))
-    if lv >= int(stats[stat]["max"]):
-        return {"error": "max_level"}
-    cost = stat_cost(stat, lv)
-    if int(profile.get("gold", 0)) < cost:
-        return {"error": "not_enough_gold"}
-    profile["gold"] = int(profile["gold"]) - cost
-    ch[stat] = lv + 1
-    return {"error": "", "level": lv + 1}
+    return train(profile, stat, count)
+
+
+SKIN_STATS = ("attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x", "cd_x", "counter_x",
+              "elem_fire", "elem_water", "elem_wind", "elem_earth", "elem_thunder")
+
+
+def _add_stats(into: dict, stats: dict) -> None:
+    for k, v in stats.items():
+        into[k] = float(into.get(k, 0.0)) + float(v)
+
+
+def skin_own_total(profile: dict) -> dict:
+    """收藏加成：擁有的每一套造型都算，沒穿也算。"""
+    ensure(profile)
+    out: dict = {}
+    for k in profile["character"]["skins"]:
+        _add_stats(out, cfg("skins").get(str(k), {}).get("own", {}))
+    return out
+
+
+def skin_total(profile: dict) -> dict:
+    """造型的全部加成＝收藏加成＋身上這套的穿戴加成。"""
+    out = skin_own_total(profile)
+    _add_stats(out, cfg("skins").get(str(profile["character"].get("skin", "commander")), {}).get("wear", {}))
+    return out
 
 
 def buy_skin(profile: dict, skin: str) -> dict:
@@ -578,13 +657,12 @@ def battle_bonus(profile: dict) -> dict:
     out = {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0,
            "pet_x": 1.0, "skill_x": 1.0, "cd_x": 1.0, "elem_x": {}, "pet_elem_x": {}, "counter_x": {}, "skill": "", "skill_evolved": False}
     ch = profile["character"]
-    st = cfg("character")["stats"]
-    out["crit"] += float(st["crit"]["per_level"]) * int(ch.get("crit", 0))
-    out["rate_x"] += float(st["haste"]["per_level"]) * int(ch.get("haste", 0))
-    paid = sum(1 for k in ch["skins"] if not cfg("skins").get(k, {}).get("free", True))
-    out["attack_x"] += float(cfg("character")["skin_collect_attack"]) * paid
-    for k, v in cfg("skins").get(str(ch.get("skin", "commander")), {}).get("bonus", {}).items():
-        out[k] += float(v)
+    out["crit"] += stat_value("crit", int(ch.get("crit", 0)))
+    out["rate_x"] += stat_value("haste", int(ch.get("haste", 0)))
+    # 造型：冷卻、剋制、屬性武器要等裝備和技能樹算完再加
+    skin = skin_total(profile)
+    for k in ("attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x"):
+        out[k] = float(out[k]) + float(skin.get(k, 0.0))
     g = profile["gear"]
     stat_of = cfg("equipment")["stat"]
     gsum = {"elem_x": {}}
@@ -617,12 +695,12 @@ def battle_bonus(profile: dict) -> dict:
         if k in caps:
             v = min(v, float(caps[k]))
         out[k] = float(out[k]) + v
-    out["cd_x"] = 1.0 - min(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"]))
+    out["cd_x"] = 1.0 - min(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"])) - float(skin.get("cd_x", 0.0))
     tree = skill_bonus(profile)
     for e in balance.elements():
-        out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e])
+        out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e]) + float(skin.get("elem_" + e, 0.0))
         out["pet_elem_x"][e] = 1.0 + float(tree["pet"][e])
-        out["counter_x"][e] = float(tree["counter"][e])
+        out["counter_x"][e] = float(tree["counter"][e]) + float(skin.get("counter_x", 0.0))
     act = str(profile["skills"].get("active", ""))
     if act and skill_level(profile, act, 1) > 0:
         out["skill"] = act
@@ -1348,7 +1426,7 @@ def dispatch(profile: dict, action: str, args: dict, now: int, day: str, rng) ->
     if action == "energy_refill":
         return energy_refill(profile, now, day)
     if action == "upgrade_stat":
-        return upgrade_stat(profile, str(a.get("stat", "")))
+        return upgrade_stat(profile, str(a.get("stat", "")), _int("count", 1))
     if action == "buy_skin":
         return buy_skin(profile, str(a.get("skin", "")))
     if action == "equip_skin":
