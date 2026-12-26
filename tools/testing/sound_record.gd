@@ -1,9 +1,10 @@
 extends SceneTree
 ## 把遊戲真正播出來的聲音錄成 wav（配樂、環境聲、音效混在一起，跟玩家聽到的一樣）。照真實時間跑，錄幾秒就要幾秒。
 ##   godot --headless --path . --max-fps 60 --script res://tools/testing/sound_record.gd -- stage=27 weapon=cannon seconds=40 out=/tmp/a.wav
+##   mode=stage／dungeon／raid，key=副本代號（dungeon）或數字（raid，選到哪隻討伐獸）。
 ##   speed=1／2／3，pets=寵物,寵物，sfx=／music= 音量 0～1（預設是遊戲的預設值）。
 
-var _o := {"stage": "27", "weapon": "cannon", "pets": "ember_pig", "seconds": "40", "speed": "1", "sfx": "0.8", "music": "0.5", "out": "/tmp/sound.wav"}
+var _o := {"stage": "27", "weapon": "cannon", "pets": "ember_pig", "seconds": "40", "speed": "1", "sfx": "0.8", "music": "0.5", "mode": "stage", "key": "", "out": "/tmp/sound.wav"}
 
 
 func _initialize() -> void:
@@ -32,8 +33,9 @@ func _run() -> void:
 	flow.battle_weapon_level = 3
 	flow.battle_turret_level = 20
 	flow.battle_challenge = {}
-	flow.battle_raid = {}
-	flow.battle_mode = "stage"
+	flow.battle_raid = Balance.raid_info(String(_o["key"]), 10, 1) if _o["mode"] == "raid" else {}
+	flow.battle_mode = "dungeon" if _o["mode"] == "dungeon" else "stage"
+	flow.battle_key = String(_o["key"]) if _o["mode"] == "dungeon" else ""
 	flow.battle_subs = []
 	flow.battle_pets = []
 	for pid in String(_o["pets"]).split(",", false):

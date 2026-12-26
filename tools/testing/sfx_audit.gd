@@ -26,12 +26,7 @@ func _initialize() -> void:
 
 func _row(kind: String, what: String, id: String) -> void:
 	var ok := int(sfx.heard_count.get(id, 0)) > 0
-	# 以前完全沒聲音的新事件：程式有呼叫、只是還沒有檔案，不算錯
-	var waiting: bool = not ok and int(sfx.played_count.get(id, 0)) > 0 and sfx.files(id).is_empty()
-	if waiting:
-		_rows.append({"kind": kind, "what": what, "id": id, "ok": true, "waiting": true, "file": "", "new": false})
-		return
-	_rows.append({"kind": kind, "what": what, "id": id, "ok": ok, "file": String(sfx.last_file.get(id, "")).get_file(), "new": sfx.has_new(id)})
+	_rows.append({"kind": kind, "what": what, "id": id, "ok": ok, "file": String(sfx.last_file.get(id, "")).get_file(), "new": sfx.has_files(id)})
 	if not ok:
 		_bad += 1
 		print("[sfx] 沒播到  %s %s（%s） 播過：%s" % [kind, what, id, str(sfx.heard_count)])
@@ -153,8 +148,7 @@ func _run() -> void:
 	for r in _rows:
 		if r["file"] != "":
 			used[r["file"]] = true
-	var wait := _rows.filter(func(r: Dictionary) -> bool: return r.has("waiting")).size()
-	print("RESULT %s：%d 項，%d 項沒聲音，%d 項已接好、等新檔，用到 %d 個不同的檔" % ["PASS" if _bad == 0 else "FAIL", _rows.size(), _bad, wait, used.size()])
+	print("RESULT %s：%d 項，%d 項沒聲音，用到 %d 個不同的檔" % ["PASS" if _bad == 0 else "FAIL", _rows.size(), _bad, used.size()])
 	paused = false
 	quit(0 if _bad == 0 else 1)
 
@@ -233,10 +227,10 @@ func _scenes_and_events() -> void:
 	await _until(b, func() -> bool: return ev.all(_heard) or b.is_cleared(), 90.0)
 	for id in ev:
 		_row("事件", id, id)
-	await _until(b, func() -> bool: return music.current == "" and (_heard("clear") or music.current_jingle != ""), 120.0)
+	await _until(b, func() -> bool: return music.current == "" and (music.current_jingle != ""), 120.0)
 	for i in 30:
 		await process_frame
-	_jingle("通關", "clear", "jingle_win", b.is_cleared())
+	_jingle("通關", "jingle_win", b.is_cleared())
 	b = await _battle({"stage": 3})
 	for id in ["enrage", "surge", "evolve"]:
 		b._on_mechanic(id)
@@ -247,7 +241,7 @@ func _scenes_and_events() -> void:
 	_row("事件", "妖怪快到防線", "danger")
 	for i in 10:
 		await process_frame
-	_jingle("失守", "defeat", "jingle_lose", b.is_game_over())
+	_jingle("失守", "jingle_lose", b.is_game_over())
 	await _crowd()
 	b = await _battle({"stage": 30})
 	b._on_cell_died(b.chain.front_cell())
@@ -255,16 +249,25 @@ func _scenes_and_events() -> void:
 
 
 func _scene(kind: String, what: String) -> void:
-	var ok: bool = music.current != "" and music._music["a"].playing and (music.current_amb == "" or music._amb["a"].playing)
-	_rows.append({"kind": kind, "what": what, "id": "", "ok": ok, "file": "%s ＋ %s" % [music.current, music.current_amb if music.current_amb != "" else "（還沒有環境聲）"], "new": false})
+	var ok: bool = music.current != "" and music._music["a"].playing and music.current_amb != "" and music._amb["a"].playing
+	_rows.append({"kind": kind, "what": what, "id": "", "ok": ok, "file": "%s ＋ %s" % [music.current, music.current_amb], "new": false})
 	if not ok:
 		_bad += 1
 		print("[sfx] 場景沒有配樂  ", what)
 
 
-func _jingle(what: String, old: String, id: String, ended: bool) -> void:
-	var ok: bool = ended and music.current == "" and (music.current_jingle == id or (music.current_jingle == "" and _heard(old)))
-	_rows.append({"kind": "結算", "what": what, "id": id, "ok": ok, "file": music.current_jingle if music.current_jingle != "" else old + ".wav", "new": music.current_jingle != ""})
+func _jingle(what: String, id: String, ended: bool) -> void:
+	var ok: bool = ended and music.current == "" and music.current_jingle == id
+	_rows.append({"kind": "結算", "what": what, "id": id, "ok": ok, "file": music.current_jingle, "new": ok})
 	if not ok:
 		_bad += 1
 		print("[sfx] 結算沒有聲音  ", what, " ended=", ended, " music=", music.current, " jingle=", music.current_jingle)
+	# 玩家關掉音樂：改播短音效
+	var st := root.get_node("Settings")
+	st.music_volume = 0.0
+	var short := String(sfx.config["jingles"]["win" if id == "jingle_win" else "lose"]["sfx"])
+	sfx.heard_count.erase(short)
+	sfx._last.erase(short)
+	music.jingle("win" if id == "jingle_win" else "lose")
+	_row("結算", what + "（音樂關掉）", short)
+	st.music_volume = 0.5
