@@ -112,12 +112,16 @@ REN 2026-12-25：
 
 圖在專案檔案 earth-defense/skins-training-1225/，用匯出的網頁版、拿掉系統字型拍的。
 
-## 缺圖（先用現有的圖頂替）
+## 新圖示 2 張（12/26 補上）
 
-| 編號 | 用在哪 | 現在頂替 |
+Muse 第十六批 N 組（art/skeleton-v1 3630cf3，tools/art_batch16_n/），sha256 都相符，四邊留 8 px 透明，沒有切邊。
+
+| 編號 | 用在哪 | 結果 |
 |---|---|---|
-| `icon_counter` | 「剋制」加成 | `icon_critdmg` |
-| `icon_collection` | 「收藏加成」按鈕 | `hall_trophy`（獎盃） |
+| `icon_counter` | 「剋制」加成 | 紫底，水滴壓火焰，縮到 28 px 還分得出來 |
+| `icon_collection` | 「收藏加成」按鈕 | 藍底，衣架上的紅衣服，和獎盃不會混 |
+
+頂替圖已拿掉。
 
 ## 檢查
 

@@ -41,7 +41,6 @@ const STAND_IN := {
 	"dmg_physical": "skill_kind_weapon", "dmg_magic": "proj_magic", "dmg_explosive": "icon_burst",
 	"eff_push": "icon_warp", "eff_pull": "icon_warp", "eff_homing": "icon_crit", "eff_bounce": "icon_lightning", "eff_ground": "icon_area", "eff_through": "icon_pierce", "eff_execute": "icon_critdmg",
 	"ui_power": "tab_battle", "ui_hp": "status_bleed", "ui_time": "skill_kind_cooldown", "ui_refresh": "skill_auto", "ui_chest_monster": "enemy_chest", "ui_best": "home_ranking",
-	"icon_counter": "icon_critdmg", "icon_collection": "hall_trophy",
 }
 
 
