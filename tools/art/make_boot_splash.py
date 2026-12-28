@@ -10,6 +10,7 @@ Muse 第九批也交了 boot_splash.png，但用了 107 色調色盤（有色階
 
 python3 tools/art/make_boot_splash.py assets/art assets/art/boot_splash.png"""
 import math
+import os
 import sys
 from collections import deque
 
@@ -27,7 +28,9 @@ HEAD_GLOW = (140, 210, 255)
 
 
 def load(name):
-    return Image.open(f"{ART}/{name}").convert("RGBA")
+    # 舊的橫長節點 12/28 改成圓形後搬到 art_source/chain_seg_wide
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "art_source", "chain_seg_wide") if name.startswith("chain_seg") else ART
+    return Image.open(f"{d}/{name}").convert("RGBA")
 
 
 def fill_belly(im):
