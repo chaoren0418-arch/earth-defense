@@ -115,6 +115,55 @@ func _revive() -> void:
 	chain.queue_free()
 
 
+## 身體節點（REN 12/28：圓形、一顆壓一顆，轉彎要順）：整條長龍的節點都落在路線上、彼此等距；
+## 同一格打倒好幾隻（含分裂怪）也不會疊在一起或空一格；打擊範圍沒有跟著改。
+func _nodes() -> void:
+	for layout in ["coil_pin_l", "coil_spiral_cw", "coil_loop_l"]:
+		var params := Balance.stage_params(130, "normal")
+		params["mechanics"] = []
+		params["layout"] = layout
+		var chain := Chain.new()
+		root.add_child(chain)
+		chain.start(params)
+		for i in 900:
+			await physics_frame
+		var t: Chain.Track = chain.tracks[0]
+		var cells: Array = t.cells.filter(func(c): return c.vis_d > 200.0 and c.vis_d < t.length)
+		cells.sort_custom(func(a, b): return a.offset > b.offset)
+		var pts: Array = []
+		var off_path := 0.0
+		for c in cells:
+			for k in ChainCell.NODES:
+				var p: Vector2 = c.position + c._node_xform(c._node_off(k)).origin
+				off_path = maxf(off_path, p.distance_to(t.curve.get_closest_point(p)))
+				pts.append(p)
+		var step := chain.spacing / ChainCell.NODES
+		var worst := 0.0
+		for i in range(1, pts.size()):
+			worst = maxf(worst, pts[i].distance_to(pts[i - 1]))
+		check(cells.size() > 5 and off_path < 1.5, "%s：%d 顆節點都在路線上（最多差 %.1f 像素）" % [layout, pts.size(), off_path])
+		check(worst < step + 1.5, "%s：節點之間沒有空隙（最大間距 %.1f，直徑 %.0f）" % [layout, worst, ChainCell.RADIUS * ChainCell.NODE_R * 2.0])
+		var normal: ChainCell = null
+		for c in cells:
+			if c.kind == "normal":
+				normal = c
+		check(is_equal_approx((normal.get_node("CollisionShape2D").shape as CircleShape2D).radius, chain.spacing * 0.5), "打擊範圍和以前一樣")
+		# 同一格打倒：相鄰兩隻分裂怪＋更前面一隻
+		var live: Array = t.cells.duplicate()
+		live.sort_custom(func(a, b): return a.offset < b.offset)
+		live[4].kind = "splitter"
+		live[5].kind = "splitter"
+		for i in [5, 4, 2]:
+			live[i].take_damage(live[i].hp * 20, "explosive")
+		for i in 3:
+			await physics_frame
+		var ok := true
+		for g in _gaps(chain, 0):
+			ok = ok and absf(g - chain.spacing) < 0.5
+		check(ok, "%s：同一格打倒兩隻分裂怪和前面一隻，整條鏈還是等距相連" % layout)
+		chain.queue_free()
+
+
 func _go() -> void:
 	var params := Balance.stage_params(20, "normal")
 	params["mechanics"] = []
@@ -175,5 +224,6 @@ func _go() -> void:
 	icon.queue_free()
 	chain.queue_free()
 	await _revive()
+	await _nodes()
 	print("chain_test fails=", _fails)
 	quit(1 if _fails > 0 else 0)
