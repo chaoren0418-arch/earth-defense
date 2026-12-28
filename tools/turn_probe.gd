@@ -5,9 +5,10 @@ extends SceneTree
 ##   xvfb-run -a -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --resolution 1080x1920 --fixed-fps 60 \
 ##       --script res://tools/turn_probe.gd -- layout=coil_spiral_cw stage=30 at=12 name=turn90 out=資料夾
 ##   kinds=armored,shielded,splitter  把長龍前面幾隻換成指定種類（看特殊節點）；mode=dungeon:gold、raid:種子
+##   fire=1 weapon=venom subs=scatter,knives  真的開火（看受傷閃白、中毒圈、補位）
 ##   split=1  拍之前把所有分裂怪打倒（看小怪節點）
 
-var _cfg := {"stage": "30", "layout": "", "at": "12", "name": "shot", "out": "/tmp/turn_shots", "kinds": "", "mode": "", "split": "0", "hit": ""}
+var _cfg := {"stage": "30", "layout": "", "at": "12", "name": "shot", "out": "/tmp/turn_shots", "kinds": "", "mode": "", "split": "0", "fire": "0", "weapon": "cannon", "subs": ""}
 
 
 func _initialize() -> void:
@@ -26,13 +27,15 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(String(_cfg["out"]))
 	flow.battle_stage = int(_cfg["stage"])
 	flow.battle_difficulty = "normal"
-	flow.battle_weapon = "cannon"
+	flow.battle_weapon = String(_cfg["weapon"])
 	flow.battle_weapon_level = 3
 	flow.battle_turret_level = 20
 	flow.battle_challenge = {}
 	flow.battle_raid = {}
 	flow.battle_mode = "stage"
 	flow.battle_subs = []
+	for w in String(_cfg["subs"]).split(",", false):
+		flow.battle_subs.append({"id": w, "level": 3})
 	flow.battle_pets = []
 	flow.simulation = true
 	flow.battle_bonus = {}
@@ -51,7 +54,7 @@ func _run() -> void:
 	await process_frame
 	var battle := current_scene
 	for g in battle.gunners:
-		g.firing_enabled = false
+		g.firing_enabled = _cfg["fire"] == "1"
 	RenderingServer.render_loop_enabled = false
 	var kinds := String(_cfg["kinds"]).split(",", false)
 	if not kinds.is_empty():
@@ -70,6 +73,8 @@ func _run() -> void:
 				if c.kind == "splitter" and c.is_targetable():
 					c.take_damage(float(c.max_hp) * 20.0, "explosive")
 		await physics_frame
+		if battle.picker.visible:
+			battle.picker.choose(0)
 	RenderingServer.render_loop_enabled = true
 	for i in 3:
 		await process_frame
