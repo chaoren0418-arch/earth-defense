@@ -9,6 +9,8 @@ extends CanvasLayer
 
 const MIN_SECONDS := {"battle": 0.9, "lobby": 0.6, "login": 0.4}
 const FADE_OUT := 0.25
+## 讀場景會讓主執行緒停住，先等讀取配樂淡入完再開始讀（畫面最少也會顯示 0.4 秒以上，不會變慢）。
+const MUSIC_LEAD := 0.25
 
 ## 測試可以關掉（直接換場）。
 var enabled := true
@@ -24,6 +26,7 @@ var _packed: PackedScene = null
 var _frames := 0
 var _changed := false
 var _fade := 0.0
+var _lead := 0.0
 
 
 func _ready() -> void:
@@ -45,6 +48,7 @@ func go(path: String, kind: String, info := {}) -> void:
 	_changed = false
 	_min = float(MIN_SECONDS.get(kind, 0.5))
 	busy = true
+	_lead = MUSIC_LEAD if get_node("/root/Music").play_loading(kind != "battle") else 0.0
 	_screen = LoadingScreen.new()
 	_screen.setup(kind, info)
 	add_child(_screen)
@@ -66,7 +70,7 @@ func _process(delta: float) -> void:
 		return
 	_frames += 1
 	var real := 0.0
-	if _packed == null and _frames >= 3:
+	if _packed == null and _frames >= 3 and _elapsed >= _lead:
 		_packed = load(_path) as PackedScene
 	if _packed != null:
 		real = 1.0

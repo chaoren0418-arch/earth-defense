@@ -90,7 +90,7 @@ python3 server/app.py --port 8787
 | `server/` | 帳號存檔伺服器、營運工具（`admin.py`）與測試 |
 | `deploy/` | Docker、docker compose（含 HTTPS 與備份）、systemd 設定 |
 | `i18n/` | 字串表、語系設定、產生的翻譯檔、核心字型 |
-| `tools/` | 字串、字型、平衡與經濟模擬、截圖、音效與音樂合成、一鍵檢查的工具 |
+| `tools/` | 字串、字型、平衡與經濟模擬、截圖、聲音清單與驗收、一鍵檢查的工具 |
 | `assets/music/` | 背景音樂（大廳、戰鬥、關主），同名 .ogg 覆蓋即可換成正式音樂 |
 | `assets/art/` | 美術素材，檔名對上就會自動換掉佔位圖形 |
 | `tests/` | 自動測試 |
@@ -114,7 +114,6 @@ xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 -
 xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/perf_probe.gd    # 效能與觸控
 xvfb-run -s "-screen 0 1080x1920x24" godot --path . --rendering-driver opengl3 --script res://tools/screenshots_phase4.gd  # 任務、設定、信箱、排行榜截圖
 python3 tools/balance/economy_report.py                                   # 任務與登入獎勵讓砲台超前多少（30 天經濟模擬）
-python3 tools/music/make_music.py                                         # 重新合成佔位背景音樂（需要 numpy、ffmpeg）
 ```
 
 ## Android

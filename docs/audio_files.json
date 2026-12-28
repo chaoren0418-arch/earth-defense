@@ -1239,6 +1239,13 @@
 "max_s": 90.0
 },
 {
+"path": "music/loading.ogg",
+"batch": 2,
+"kind": "music",
+"min_s": 45.0,
+"max_s": 70.0
+},
+{
 "path": "music/boss.ogg",
 "batch": 2,
 "kind": "music",
