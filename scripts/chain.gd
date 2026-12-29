@@ -157,7 +157,8 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(hp, kind, offset, resist)
 	cell.apply_theme(theme_stage)
-	if kind != "boss" and kind != "chest":
+	# 副本關主有自己的身體圖，不用再染色；沒有專屬身體的龍才染成副本的顏色
+	if kind != "boss" and kind != "chest" and t.body_art == "":
 		cell.self_modulate = cell_tint
 	if kind == "boss" and boss_art != "":
 		cell.boss_art = boss_art

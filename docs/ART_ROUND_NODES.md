@@ -1,7 +1,7 @@
 # 圓形身體節點美術規格（37 種身體＋1 張通用＋3 張特殊疊加層）
 
 > 給 Muse。取代第十三批的 `chain_seg_*`（344×160 的橫長節點）和 `seg_overlay_*`，舊尺寸的圖不再使用。
-> 發給 Muse 之前要先等 REN 看過轉彎對照圖、說好。
+> 2026-12-29 REN：「畫完再上線」。圓形的排法 REN 已經看過，**這一批畫完、檢查過，整個新版本（新圖、221 個音效、造型）才會一起上線**。
 
 REN 2026-12-28 的意見：
 - 「怪物身體的節點不應該設計橢圓形，這樣在怪物轉彎的時候，例如說 90 度角或 45 度角，會呈現很差的視覺效果。」
@@ -17,7 +17,12 @@ REN 之前的意見仍然有效：
 - **舊的**：寬 344、高 160，寬是高的兩倍多，一隻怪 3 節排在一條直線上。一轉彎，外側張開像扇子，內側的角互相刺穿。
 - **新的**：每顆是**圓球**，一隻怪 4 顆，**每顆沿著路線放在自己的位置、朝自己的方向**，後一顆被前一顆蓋住大半。圓形不管往哪邊轉，外形都一樣，所以整條身體是一條等寬的圓管，轉彎時也是一條順的線。
 
-程式已經改好了，也先用舊圖改的暫代圖頂著（`assets/art/chain_node_*.webp`）。新圖照檔名放進去就會換上，**不用改程式**。
+程式已經改好了，也先用舊圖改的暫代圖頂著（分支 `feature/round-body` 的 `assets/art/chain_node_*.webp`，PR #40）。新圖照檔名放進去就會換上，**不用改程式**。
+
+參考圖（分支 `feature/round-body`，`docs/art_ref/round_nodes/`）：
+- `turns_before_after.jpg`：同一條路線，左邊舊的、右邊圓形。要的就是右邊這種順的線。
+- `node_guide.png`：畫布上哪裡看得到。
+- `standins_all.jpg`：38 張暫代圖和排成一條身體的樣子。排法照這樣，**畫工要比這個乾淨、精緻**。
 
 ## 2. 畫布：每張都一樣
 
@@ -30,6 +35,8 @@ REN 之前的意見仍然有效：
 | 方向 | 圖的**上方＝往鏈頭的方向（前進方向）**，下方＝往尾巴，左右＝身體兩側。程式會把圖轉到任何角度。 |
 
 ### 哪裡看得到（最重要）
+
+看 `node_guide.png`：紅圈是本體（半徑 100），黃圈是突出上限（半徑 124），藍圈是蓋在上面的前一顆，**綠色是平常看得到的地方**，箭頭是前進方向。
 
 相鄰兩顆的圓心在圖上差 **62 px**。前一顆會蓋住這一顆的上面大半：
 
@@ -82,7 +89,7 @@ REN 之前的意見仍然有效：
 | `chain_node_water_monkey` | 瀑潭水猴 `monster_water_monkey` | #69898A／#9EBBB5 | 濕毛往下梳，毛尖有水珠的亮邊 | 每側一條短水草 #3FA066 貼著身體 | 水草比毛還搶眼，中間發黑 |
 | `chain_node_snowball` | 雪球精 `monster_snowball` | #EEF4FA／#C42C27 | 白色雪球面，下緣一條紅色針織圍巾，看得到針織紋 | 不要突出物，圍巾邊厚 6 px 就好 | 紅白各半，像糖果棒；紅色要少一點，約佔月牙的三分之一 |
 | `chain_node_salamander` | 火蜥小鬼 `monster_salamander` | #F05A2F／#F2C254 | 橘紅鱗片，下緣一排黃色腹鱗 | 每側兩個小火苗 | 可以，照這個方向畫乾淨 |
-| `chain_node_poltergeist` | 霓虹幽靈 `monster_poltergeist` | #8B72D3／#9ECEF3 | 亮紫色光滑表面，下緣三四格發亮的藍色小窗 | 圓滑的小波浪邊 | 比頭暗很多，邊緣不圓 |
+| `chain_node_poltergeist` | 霓虹幽靈 `monster_poltergeist` | #8B72D3／#9ECEF3 | 亮紫色光滑表面，下緣三四格發亮的藍色小窗 | 圓滑的小波浪邊 | 邊緣不圓，兩側的尖角太長 |
 
 ### 5-2 章節關主（20 張）
 
@@ -95,11 +102,11 @@ REN 之前的意見仍然有效：
 | `chain_node_antler_king` | 鹿角林王 `monster_antler_king` | #9C4B19／#ECC38B | 紅棕鹿毛，三四個白色斑點，大小不一 | 每側一根很短的鹿角芽（不超過 18 px） | 斑點擠在正中間 |
 | `chain_node_sea_monk` | 黑浪海僧 `monster_sea_monk` | #3C485C／#569EB7 | 深藍光滑的皮膚佔一半，下緣一圈浪花和白色泡沫 | 小浪尖往內捲 | 變成整條都是亮藍色，沒有海僧的深藍 |
 | `chain_node_tentacle_lord` | 千觸海魔 `monster_tentacle_lord` | #97418C／#DB84AF | 紫色光滑表面，下緣一排四顆粉紅吸盤 | 圓滑的小鼓包 | 可以，兩側的尖角改圓 |
-| `chain_node_riddle_sphinx` | 謎語獅身 `monster_riddle_sphinx` | #E7A015／#2E4E8F | 金色石面，邊緣藍金相間的條紋（像頭巾） | 不要突出物 | 比頭暗，條紋斷斷續續 |
+| `chain_node_riddle_sphinx` | 謎語獅身 `monster_riddle_sphinx` | #E7A015／#2E4E8F | 金色石面，邊緣藍金相間的條紋（像頭巾） | 不要突出物 | 偏橘色、不夠金，條紋斷斷續續 |
 | `chain_node_smoke_genie` | 煙霧燈魔 `monster_smoke_genie` | #558FBA／#F1B648 | 藍色捲雲紋，下緣一條細金環 | 圓滑的雲朵邊 | 金環只剩兩側，要連成一條 |
 | `chain_node_jackal_envoy` | 胡狼冥使 `monster_jackal_envoy` | #4A4742／#CFA741 | 深灰黑短毛，下緣一條金色項圈，項圈上兩顆小藍寶石 #2D6CB5 | 金色護片，圓角 | 金色尖角讓邊緣很刺，項圈看不出來 |
 | `chain_node_falls_jiao` | 瀑底蛟王 `monster_falls_jiao` | #1262A2／#E0B04A | 藍色龍鱗，一排一排，鱗邊淺藍 | 每側一片小金鰭 | 可以，照這個方向畫乾淨 |
-| `chain_node_mist_kelpie` | 霧水靈馬 `monster_mist_kelpie` | #3B80B1／#A6D0DD | 水波紋，兩三道淺藍弧線 | 小浪花，圓的 | 花紋破碎 |
+| `chain_node_mist_kelpie` | 霧水靈馬 `monster_mist_kelpie` | #3B80B1／#A6D0DD | 水波紋，兩三道淺藍弧線 | 小浪花，圓的 | 花紋破碎，邊緣一撮一撮的 |
 | `chain_node_icicle_princess` | 冰簾雪姬 `monster_icicle_princess` | #69B6D8／#B0DDEB | 冰面，大塊的切面，切面之間白線 | 每側三根短冰柱，長度一樣 | 冰柱太多太密，邊緣像刺蝟 |
 | `chain_node_ridge_ape` | 雪嶺巨猿 `monster_ridge_ape` | #D8E0E8／#638099 | 白色長毛往下梳，毛根淺灰藍 | 毛尖 | 偏灰藍，不夠白 |
 | `chain_node_frost_wolf` | 霜牙巨狼 `monster_frost_wolf` | #8CC4E4／#FFFFFF | 冰藍狼毛，毛尖白色結霜 | 每側兩撮結冰的毛尖 | 可以，邊緣再圓一點 |
@@ -115,7 +122,7 @@ REN 之前的意見仍然有效：
 |---|---|---|---|---|---|
 | `chain_node_dungeon_gold` | 金蟾蜍 `dungeon_boss_gold` | #F5BA1F／#AF5D0F | 一枚一枚圓金幣疊成的球，下緣完整的金幣面朝外 | 金幣的圓邊 | 金幣變形，看起來像碎石 |
 | `chain_node_dungeon_shard` | 水晶蟹 `dungeon_boss_shard` | #686CE2／#AEA9EE | 紫藍色水晶球，大塊切面 | 每側兩個短水晶尖 | 比頭暗，切面太碎 |
-| `chain_node_dungeon_egg` | 偷蛋狐鼬 `dungeon_boss_egg` | #DA8132／#E1B899 | 橘色狐鼬毛，毛尖淺色 | 每側露出半顆斑點蛋 #D9A6C9 | 蛋的形狀看不出來 |
+| `chain_node_dungeon_egg` | 偷蛋狐鼬 `dungeon_boss_egg` | #DA8132／#E1B899 | 橘色狐鼬毛，毛尖淺色 | 每側露出半顆斑點蛋 #D9A6C9 | 蛋的形狀看不出來，像粉紅色斑點 |
 | `chain_node_dungeon_gear` | 熔岩鎧甲 `dungeon_boss_gear` | #3A4560／#F05A2F | 圓弧鐵甲板，下緣一排鉚釘，板縫透出橘紅熔岩光 | 甲板的圓邊，不要尖角 | 太暗 |
 
 ### 5-4 討伐巨獸（5 張，第二階段用同一張）
@@ -156,7 +163,7 @@ REN 之前的意見仍然有效：
 
 ## 7. 交圖前自己檢查
 
-倉庫裡有預覽程式，會照遊戲的疊法把每張圖排成直線、45 度、90 度、180 度迴轉：
+分支 `feature/round-body` 裡有預覽程式（需要 Python 3 和 Pillow），會照遊戲的疊法把每張圖排成直線、45 度、90 度、180 度迴轉：
 
 ```
 python3 tools/art/preview_round_nodes.py 你的圖檔資料夾 preview.png --guide
@@ -175,8 +182,9 @@ python3 tools/art/preview_round_nodes.py 你的圖檔資料夾 preview.png --gui
 
 ## 8. 交付
 
-- 推到 `art/skeleton-v1` 的新資料夾 `tools/art_round_nodes/`，檔名照上面加 `.png`。
-- 附 `manifest.json`（path、sha256、width、height、bytes）和第 7 節的 `preview.png`。
-- **先交 3 張試做**：`chain_node_tanuki`（毛）、`chain_node_kappa`（硬殼）、`chain_node_dungeon_gold`（零碎的東西）。我們放進遊戲拍轉彎圖，確認後再畫其他的。
-- 其他的順序：一般怪 → 章節關主 → 副本和討伐 → 疊加層 → 通用。
-- 每張圖我們會放進遊戲，拍 45 度、90 度、迴轉三種彎看過才換上；不合格的會寫清楚哪裡要改，暫代圖先留著。
+- 推到 `art/skeleton-v1` 的新資料夾 `tools/art_round_nodes/`，檔名照上面。照以前的方式用 `<檔名>.png.b64` 就可以。
+- 附 `manifest.json`（path、sha256、width、height、bytes，寫**解碼後 PNG** 的值），和第 7 節產生的預覽圖。
+- **先畫這 3 張**：`chain_node_tanuki`（毛）、`chain_node_kappa`（硬殼）、`chain_node_dungeon_gold`（零碎的東西）。自己跑過第 7 節的預覽、每一項都符合，再用同樣的做法畫其他的。不用停下來等回覆。
+- 其他的順序：一般怪 → 章節關主 → 副本和討伐 → 疊加層 → 通用。可以分批推，每批推完在 Issue #10 留言，寫清楚這批有哪些檔名、還缺哪些。
+- 有做不到或跟規格不一樣的地方，請直接寫出來，不要寫「全部符合」。
+- 每張圖我們會放進遊戲，拍 45 度、90 度、180 度三種彎看過才換上；不合格的會寫清楚哪裡要改，暫代圖先留著。
