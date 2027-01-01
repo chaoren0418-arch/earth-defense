@@ -54,6 +54,8 @@ func _cards(i18n) -> void:
 	# 自動載入的 I18n 要等開始跑才有，所以這裡才讀腳本
 	var picker: GDScript = load("res://scripts/ui/card_picker.gd")
 	for w in WeaponDB.ORDER:
+		# REN：「有的顯示星號…看不懂」。暈眩圖是三顆星星，放在卡上會被當成等級
+		check(WeaponPoints.card_icon(w) != "status_stun", "%s 的卡片圖示是星星" % w)
 		for id in SkillDB.SKILLS.keys() + [SkillDB.signature_for(w)]:
 			if not SkillDB.applies(String(id), w):
 				continue

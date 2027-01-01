@@ -600,7 +600,7 @@ func _all_pages(tag: String, name: String) -> void:
 		if tag == "late" or (tag == "mid" and n % 8 == 1) or (tag != "mid" and n in [1, 2, 30]):
 			wp._open_detail(id)
 			await shot("%s_61_weapon_%s" % [tag, id], name + "：武器詳情 " + T(WeaponDB.name_key(id)), "page", 8)
-			if n == 1:
+			if n == 1 or id == "iaido":  # iaido 的說明最長
 				await info_buttons(lobby._sheet, "%s_61_weapon_%s" % [tag, id], name + "：武器詳情")
 	lobby.close_sheet()
 	lobby.show_tab("events")
