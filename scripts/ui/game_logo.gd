@@ -5,7 +5,7 @@ extends Control
 ##   1. `logo_<語言>`（例如 logo_zh_tw，第十六批 A 組的完整 logo，字和龍都在圖裡）
 ##   2. 舊的標題牌 LogoEmblem，遊戲名稱由程式寫上去（其他語言還沒有 logo 圖時用）
 ## 啟動圖是一張固定的圖（Godot 開機和網頁版載入時都用它）。啟動圖本身有紅龍，所以用只有字的
-## `logo_layer_text_<語言>`，由 tools/art/bake_boot_splash.sh 疊上去；logo 換了要再跑一次那支工具。
+## `logo_layer_text_<語言>`，由 tools/art/compose_splash.py 疊上去；logo 換了要再跑一次那支工具。
 
 const DESIGN := Vector2(960, 540)
 

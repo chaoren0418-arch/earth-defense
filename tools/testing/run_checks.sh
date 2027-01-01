@@ -33,6 +33,7 @@ for part in 1 2 3 4; do
 done
 step "路線長度檢查" "$GODOT" --headless --script res://tools/bake_layouts.gd -- check
 step "怪物鏈測試" "$GODOT" --headless --fixed-fps 60 --script res://tests/chain_test.gd
+step "妖怪名單和卡片文字" "$GODOT" --headless --script res://tests/content_test.gd
 step "流程測試（開發模式）" "$GODOT" --headless --fixed-fps 60 --script res://tests/flow_test.gd
 
 PORT=$(python3 -c "import socket; s=socket.socket(); s.bind(('127.0.0.1',0)); print(s.getsockname()[1])")

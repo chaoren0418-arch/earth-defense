@@ -119,7 +119,7 @@ func _ready() -> void:
 	# 下方：這場每把武器拿到的卡（0.12：卡綁定武器）
 	_cards_view = LoadoutCards.new()
 	_cards_view.badge_size = 104.0
-	_cards_view.icon_size = 46.0
+	_cards_view.icon_size = 54.0
 	root.add_child(_cards_view)
 	UiKit.place(_cards_view, root, Rect2(0, 1784, 1080, 132))
 

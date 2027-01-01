@@ -9,7 +9,7 @@ extends SceneTree
 ##
 ## part：boot（啟動、登入、讀取）、new（新帳號）、mid（中期）、late（後期全滿）、broke（沒錢沒體力）、grow（養成動作連拍）、
 ##       revive（失敗復活）、shop（購買、抽獎、領獎連拍）、battle（戰鬥動作）、weapons（50 把武器命中）、skills（主動技能）、pets（寵物技能）、
-##       kinds（怪物、關主、副本、巨獸）、cards（每種卡）、online（要先開 server/app.py 並設 EARTH_DEFENSE_SERVER）、popups（獲得彈窗）。
+##       kinds（怪物、關主、副本、巨獸）、cards（每種卡）、stages（第 from～to 關的大廳、讀取、詳情、戰鬥）、online（要先開 server/app.py 並設 EARTH_DEFENSE_SERVER）、popups（獲得彈窗）。
 
 var out := "/tmp/review"
 var part := "new"
@@ -65,6 +65,7 @@ func _run() -> void:
 		"pets": await _pets()
 		"kinds": await _kinds()
 		"cards": await _cards()
+		"stages": await _stages()
 		"revive": await _revive()
 		"online": await _online()
 	var f := FileAccess.open("%s/manifest_%s%s.json" % [out, part, "" if from_i == 0 else "_%d" % from_i], FileAccess.WRITE)
@@ -599,7 +600,7 @@ func _all_pages(tag: String, name: String) -> void:
 		if tag == "late" or (tag == "mid" and n % 8 == 1) or (tag != "mid" and n in [1, 2, 30]):
 			wp._open_detail(id)
 			await shot("%s_61_weapon_%s" % [tag, id], name + "：武器詳情 " + T(WeaponDB.name_key(id)), "page", 8)
-			if n == 1:
+			if n == 1 or id == "iaido":  # iaido 的說明最長
 				await info_buttons(lobby._sheet, "%s_61_weapon_%s" % [tag, id], name + "：武器詳情")
 	lobby.close_sheet()
 	lobby.show_tab("events")
@@ -1316,6 +1317,43 @@ func _cards() -> void:
 			lv[o["weapon"]] = {o["id"]: SkillDB.SIGNATURE_MAX - 1}
 		b.picker.open(list.slice(i, i + 3), lv, {}, ["cannon", "arc", "missile"])
 		await shot("card_w%02d" % (i / 3 + 1), "覺醒卡 " + ", ".join(list.slice(i, i + 3).map(func(o): return T(WeaponDB.name_key(o["weapon"])))), "page", 40)
+
+
+## 每一關的妖怪（0.13.10）：大廳、讀取畫面、關卡詳情、戰鬥，名字和圖要是同一隻。from、to 是關卡。
+func _stages() -> void:
+	save_late()
+	var a := maxi(1, from_i)
+	var b := mini(200, to_i)
+	await open_lobby()
+	var bp = lobby._page
+	for s in range(a, b + 1):
+		bp.stage = s
+		bp.refresh()
+		await shot("lobby_%03d" % s, "大廳 第 %d 關" % s, "page", 20)
+	for s in range(a, b + 1):
+		if want("detail_"):
+			bp.stage = s
+			bp.refresh()
+			bp._open_details()
+			await shot("detail_%03d" % s, "詳情 第 %d 關" % s, "page", 20)
+			lobby.close_sheet()
+			await fr(8)
+	for s in range(a, b + 1):
+		if want("load_"):
+			var ls = load("res://scripts/ui/loading_screen.gd").new()
+			ls.setup("battle", {"stage": s, "difficulty": "normal"})
+			var layer := CanvasLayer.new()
+			layer.layer = 90
+			root.add_child(layer)
+			layer.add_child(ls)
+			await shot("load_%03d" % s, "讀取 第 %d 關" % s, "page", 40)
+			layer.queue_free()
+			await fr(2)
+	for s in range(a, b + 1):
+		if want("battle_"):
+			var bt = await open_battle({"stage": s, "wlv": 1, "tlv": maxi(1, s / 2)})
+			await run_sim(bt, 60 * 5)
+			await shot("battle_%03d" % s, "戰鬥 第 %d 關" % s, "page", 4)
 
 
 # --- 連線 -------------------------------------------------------------------

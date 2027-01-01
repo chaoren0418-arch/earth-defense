@@ -289,145 +289,753 @@ msgstr "打關主 +{v}%"
 msgid "bonus.rate_x"
 msgstr "攻速 +{v}%"
 
-#. 卡片效果
-msgid "card.area.desc"
-msgstr "爆炸、範圍、跳躍距離 +{value}%"
-
-#. 卡名
+#. 卡片標題
 msgid "card.area.name"
-msgstr "範圍擴大"
+msgstr "範圍變大"
 
-#. 覺醒
-msgid "card.awaken"
-msgstr "覺醒！"
+#. 卡片說明
+msgid "card.area.say"
+msgstr "一次打到\n更多怪"
 
 #. 三選一上面的字
 msgid "card.chest.short"
 msgstr "選一張"
 
-#. 卡片效果
-msgid "card.crit.desc"
-msgstr "暴擊率 +{value}%（累積 {total}%）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.crit.name"
-msgstr "暴擊率"
+msgstr "暴擊機會"
 
-#. 卡片效果
-msgid "card.critdmg.desc"
-msgstr "暴擊傷害 +{value}%（基本 200%）"
+#. 卡片說明
+msgid "card.crit.say"
+msgstr "更常打出\n加倍傷害"
 
-#. 卡名
+#. 卡片標題
 msgid "card.critdmg.name"
 msgstr "暴擊傷害"
 
-#. 卡片效果
-msgid "card.elite.desc"
-msgstr "對關主和寶箱怪傷害 +{value}%"
+#. 卡片說明
+msgid "card.critdmg.say"
+msgstr "暴擊時\n打得更痛"
 
-#. 卡名
+#. 卡片標題
 msgid "card.elite.name"
-msgstr "打關主"
+msgstr "打關主更痛"
 
-#. 選卡畫面：上方標題
-msgid "card.held"
-msgstr "這場每把武器的強化"
+#. 卡片說明
+msgid "card.elite.say"
+msgstr "打寶箱怪\n也更痛"
 
-#. 卡片效果
-msgid "card.pierce.desc"
-msgstr "每次攻擊多穿透 {value} 隻怪（穿過去後傷害減半）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.pierce.name"
 msgstr "穿透"
 
-#. 多穿幾隻
-msgid "card.pierce.short"
-msgstr "多穿 {n} 隻"
+#. 卡片說明（卡片多穿的那幾隻傷害減半）
+msgid "card.pierce.say"
+msgstr "穿過去\n再打後面的怪"
 
-#. {value} 這張卡、{total} 這把武器累積
-msgid "card.power.desc"
-msgstr "攻擊力 +{value}%（累積 +{total}%）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.power.name"
 msgstr "攻擊力"
 
-#. 卡片效果
-msgid "card.range.desc"
-msgstr "射程 +{value}%：遠程打越遠越痛、近戰打得更遠"
+#. 卡片說明（一句，最多 16 字）
+msgid "card.power.say"
+msgstr "每次攻擊\n都更痛"
 
-#. 卡名
+#. 卡片說明（子彈類武器）
+msgid "card.range.far"
+msgstr "怪越遠\n打得越痛"
+
+#. 卡片標題
 msgid "card.range.name"
 msgstr "射程"
 
-#. 卡片效果
-msgid "card.rapid.desc"
-msgstr "攻擊速度 +{value}%（累積 +{total}%）"
+#. 卡片說明（近戰、觸及範圍）
+msgid "card.range.reach"
+msgstr "打得到\n更遠的怪"
 
-#. 卡名
+#. 卡片標題
 msgid "card.rapid.name"
 msgstr "攻擊速度"
 
-#. 第 3 級專屬卡
-msgid "card.sig.awaken"
-msgstr "覺醒！專長完全解放：{special}"
+#. 卡片說明
+msgid "card.rapid.say"
+msgstr "打得更快"
 
-#. 專屬卡說明，{special} 是專長說明
-msgid "card.sig.desc"
-msgstr "專長強化：{special}"
+#. 專屬卡滿級效果
+msgid "card.sig.arc.m"
+msgstr "怪也會變慢"
 
-#. 專屬卡標籤
-msgid "card.sig_tag"
-msgstr "專屬"
+#. 專屬卡說明
+msgid "card.sig.arc.s"
+msgstr "被電到的怪\n受到更多傷害"
 
-#. 弓弩的多重攻擊
+#. 專屬卡標題
+msgid "card.sig.arc.t"
+msgstr "電到更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.axe.m"
+msgstr "旁邊的怪會流血"
+
+#. 專屬卡說明
+msgid "card.sig.axe.s"
+msgstr "旁邊的怪\n也受傷"
+
+#. 專屬卡標題
+msgid "card.sig.axe.t"
+msgstr "砍到旁邊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.beam.m"
+msgstr "貫穿全部的怪"
+
+#. 專屬卡說明
+msgid "card.sig.beam.s"
+msgstr "每穿過一隻\n傷害再增加"
+
+#. 專屬卡標題
+msgid "card.sig.beam.t"
+msgstr "越穿越痛"
+
+#. 專屬卡說明
+msgid "card.sig.bomber.s"
+msgstr "火鴉飛過去\n丟一排火球"
+
+#. 專屬卡標題
+msgid "card.sig.bomber.t"
+msgstr "火球變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cannon.m"
+msgstr "打關主更痛"
+
+#. 專屬卡說明
+msgid "card.sig.cannon.s"
+msgstr "連續射同一隻\n每箭更痛"
+
+#. 專屬卡標題
+msgid "card.sig.cannon.t"
+msgstr "越射越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.chakram.m"
+msgstr "一次丟兩個"
+
+#. 專屬卡說明
+msgid "card.sig.chakram.s"
+msgstr "飛出去再飛回\n都會砍到"
+
+#. 專屬卡標題
+msgid "card.sig.chakram.t"
+msgstr "飛回更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.chrono.m"
+msgstr "時間停得更久"
+
+#. 專屬卡說明
+msgid "card.sig.chrono.s"
+msgstr "打中就讓\n長龍倒退"
+
+#. 專屬卡標題
+msgid "card.sig.chrono.t"
+msgstr "長龍倒退"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cloud.m"
+msgstr "每道雷多打一隻"
+
+#. 專屬卡說明
+msgid "card.sig.cloud.s"
+msgstr "雷雲跟著怪\n一直打雷"
+
+#. 專屬卡標題
+msgid "card.sig.cloud.t"
+msgstr "雷雲更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cluster.m"
+msgstr "小飛刃再灑一次"
+
+#. 專屬卡說明
+msgid "card.sig.cluster.s"
+msgstr "落地後\n灑出小飛刃"
+
+#. 專屬卡標題
+msgid "card.sig.cluster.t"
+msgstr "灑出小刀"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cryo.m"
+msgstr "整條長龍凍住"
+
+#. 專屬卡說明
+msgid "card.sig.cryo.s"
+msgstr "越砍越慢\n最多慢這麼多"
+
+#. 專屬卡標題
+msgid "card.sig.cryo.t"
+msgstr "長龍變慢"
+
+#. 專屬卡滿級效果
+msgid "card.sig.dart.m"
+msgstr "每彈一次更痛"
+
+#. 專屬卡說明
+msgid "card.sig.dart.s"
+msgstr "碰到左右兩邊\n會彈回來"
+
+#. 專屬卡標題
+msgid "card.sig.dart.t"
+msgstr "碰邊反彈"
+
+#. 專屬卡滿級效果
+msgid "card.sig.firecracker.m"
+msgstr "每炸一次就推退"
+
+#. 專屬卡說明
+msgid "card.sig.firecracker.s"
+msgstr "沿著長龍\n一隻一隻炸"
+
+#. 專屬卡標題
+msgid "card.sig.firecracker.t"
+msgstr "一路炸下去"
+
+#. 專屬卡滿級效果
+msgid "card.sig.gatling.m"
+msgstr "最快時多穿一隻"
+
+#. 專屬卡說明
+msgid "card.sig.gatling.s"
+msgstr "站著不動\n會越射越快"
+
+#. 專屬卡標題
+msgid "card.sig.gatling.t"
+msgstr "越射越快"
+
+#. 專屬卡說明
+msgid "card.sig.glacier.s"
+msgstr "全部長龍停住"
+
+#. 專屬卡標題
+msgid "card.sig.glacier.t"
+msgstr "凍得更久"
+
+#. 專屬卡說明
+msgid "card.sig.grenade.s"
+msgstr "爆炸後\n再彈過去炸"
+
+#. 專屬卡標題
+msgid "card.sig.grenade.t"
+msgstr "火球彈跳"
+
+#. 專屬卡滿級效果
+msgid "card.sig.grid.m"
+msgstr "往上也劈一道"
+
+#. 專屬卡說明
+msgid "card.sig.grid.s"
+msgstr "打中後\n往左右各劈一道"
+
+#. 專屬卡標題
+msgid "card.sig.grid.t"
+msgstr "橫掃一排"
+
+#. 專屬卡滿級效果
+msgid "card.sig.holy.m"
+msgstr "光箭加倍寬"
+
+#. 專屬卡說明
+msgid "card.sig.holy.s"
+msgstr "被射中的怪\n受到更多傷害"
+
+#. 專屬卡標題
+msgid "card.sig.holy.t"
+msgstr "照到更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.hunter.m"
+msgstr "也會追關主"
+
+#. 專屬卡說明
+msgid "card.sig.hunter.s"
+msgstr "打寶箱怪\n傷害加倍"
+
+#. 專屬卡標題
+msgid "card.sig.hunter.t"
+msgstr "寶箱怪剋星"
+
+#. 專屬卡滿級效果
+msgid "card.sig.iaido.m"
+msgstr "血少直接斬殺"
+
+#. 專屬卡說明
+msgid "card.sig.iaido.s"
+msgstr "瞬間斬\n最前面的怪"
+
+#. 專屬卡標題
+msgid "card.sig.iaido.t"
+msgstr "一次斬多隻"
+
+#. 專屬卡滿級效果
+msgid "card.sig.icewall.m"
+msgstr "每條長龍都擋"
+
+#. 專屬卡說明
+msgid "card.sig.icewall.s"
+msgstr "擋住長龍\n也凍傷怪"
+
+#. 專屬卡標題
+msgid "card.sig.icewall.t"
+msgstr "冰牆更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.javelin.m"
+msgstr "貫穿全部的怪"
+
+#. 專屬卡說明
+msgid "card.sig.javelin.s"
+msgstr "打中後\n長龍停住一下"
+
+#. 專屬卡標題
+msgid "card.sig.javelin.t"
+msgstr "釘住長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.knives.m"
+msgstr "流血傷害加倍"
+
+#. 專屬卡說明
+msgid "card.sig.knives.s"
+msgstr "被砍到的怪\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.knives.t"
+msgstr "持續流血"
+
+#. 專屬卡滿級效果
+msgid "card.sig.lance.m"
+msgstr "飛梭變寬"
+
+#. 專屬卡說明
+msgid "card.sig.lance.s"
+msgstr "飛得越遠\n傷害越高"
+
+#. 專屬卡標題
+msgid "card.sig.lance.t"
+msgstr "越遠越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.laser.m"
+msgstr "光束再粗一截"
+
+#. 專屬卡說明
+msgid "card.sig.laser.s"
+msgstr "一次照到\n更多怪"
+
+#. 專屬卡標題
+msgid "card.sig.laser.t"
+msgstr "光束變粗"
+
+#. 專屬卡最後一級：{text} 是滿級效果
+msgid "card.sig.max"
+msgstr "滿級效果\n{text}"
+
+#. 專屬卡滿級效果
+msgid "card.sig.meteor.m"
+msgstr "再落三顆小隕石"
+
+#. 專屬卡說明
+msgid "card.sig.meteor.s"
+msgstr "坑裡的怪\n會變慢"
+
+#. 專屬卡標題
+msgid "card.sig.meteor.t"
+msgstr "坑洞更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.mine.m"
+msgstr "長龍也停住一下"
+
+#. 專屬卡說明
+msgid "card.sig.mine.s"
+msgstr "怪踩到就爆炸"
+
+#. 專屬卡標題
+msgid "card.sig.mine.t"
+msgstr "符陣變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.missile.m"
+msgstr "爆炸範圍更大"
+
+#. 專屬卡說明
+msgid "card.sig.missile.s"
+msgstr "打倒的怪\n會再爆炸一次"
+
+#. 專屬卡標題
+msgid "card.sig.missile.t"
+msgstr "打倒再爆"
+
+#. 專屬卡滿級效果
+msgid "card.sig.mortar.m"
+msgstr "一次丟兩顆"
+
+#. 專屬卡說明
+msgid "card.sig.mortar.s"
+msgstr "地上的熔岩\n一直燒怪"
+
+#. 專屬卡標題
+msgid "card.sig.mortar.t"
+msgstr "熔岩更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.orbital.m"
+msgstr "多一道雷柱"
+
+#. 專屬卡說明
+msgid "card.sig.orbital.s"
+msgstr "雷柱\n會追著怪打"
+
+#. 專屬卡標題
+msgid "card.sig.orbital.t"
+msgstr "雷柱變粗"
+
+#. 專屬卡滿級效果
+msgid "card.sig.phantom.m"
+msgstr "變成四個分身"
+
+#. 專屬卡說明
+msgid "card.sig.phantom.s"
+msgstr "分身跟著你\n一起攻擊"
+
+#. 專屬卡標題
+msgid "card.sig.phantom.t"
+msgstr "分身更強"
+
+#. 專屬卡滿級效果
+msgid "card.sig.prism.m"
+msgstr "再多兩道"
+
+#. 專屬卡說明
+msgid "card.sig.prism.s"
+msgstr "打中後\n分出更多星光"
+
+#. 專屬卡標題
+msgid "card.sig.prism.t"
+msgstr "分出星光"
+
+#. 專屬卡滿級效果
+msgid "card.sig.quake.m"
+msgstr "長龍暈住一下"
+
+#. 專屬卡說明
+msgid "card.sig.quake.s"
+msgstr "敲地面\n把長龍震退"
+
+#. 專屬卡標題
+msgid "card.sig.quake.t"
+msgstr "震退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.railgun.m"
+msgstr "每次再補一箭"
+
+#. 專屬卡說明
+msgid "card.sig.railgun.s"
+msgstr "穿過岩石\n和全部的怪"
+
+#. 專屬卡標題
+msgid "card.sig.railgun.t"
+msgstr "金箭更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.revolver.m"
+msgstr "上弦快一半"
+
+#. 專屬卡說明
+msgid "card.sig.revolver.s"
+msgstr "每第 6 箭\n特別痛"
+
+#. 專屬卡標題
+msgid "card.sig.revolver.t"
+msgstr "第 6 箭重擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.rocket.m"
+msgstr "留下一片火"
+
+#. 專屬卡說明
+msgid "card.sig.rocket.s"
+msgstr "爆炸把長龍\n往後推"
+
+#. 專屬卡標題
+msgid "card.sig.rocket.t"
+msgstr "炸退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.scatter.m"
+msgstr "打倒的怪會炸開"
+
+#. 專屬卡說明
+msgid "card.sig.scatter.s"
+msgstr "打中就把長龍\n往後推"
+
+#. 專屬卡標題
+msgid "card.sig.scatter.t"
+msgstr "推退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.scythe.m"
+msgstr "一次丟兩把"
+
+#. 專屬卡說明
+msgid "card.sig.scythe.s"
+msgstr "鐮刀轉圈\n一直砍"
+
+#. 專屬卡標題
+msgid "card.sig.scythe.t"
+msgstr "轉得更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.shotgun.m"
+msgstr "飛針多穿一隻"
+
+#. 專屬卡說明
+msgid "card.sig.shotgun.s"
+msgstr "怪越靠近你\n打得越痛"
+
+#. 專屬卡標題
+msgid "card.sig.shotgun.t"
+msgstr "越近越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.singularity.m"
+msgstr "吸得更大更久"
+
+#. 專屬卡說明
+msgid "card.sig.singularity.s"
+msgstr "葫蘆吸住長龍\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.singularity.t"
+msgstr "吸怪更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.smartgun.m"
+msgstr "補的那箭加倍"
+
+#. 專屬卡說明
+msgid "card.sig.smartgun.s"
+msgstr "打倒怪就補一箭\n那一箭更痛"
+
+#. 專屬卡標題
+msgid "card.sig.smartgun.t"
+msgstr "補箭更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.sniper.m"
+msgstr "打倒怪馬上再射"
+
+#. 專屬卡說明
+msgid "card.sig.sniper.s"
+msgstr "暴擊機會增加"
+
+#. 專屬卡標題
+msgid "card.sig.sniper.t"
+msgstr "更常暴擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.sunflare.m"
+msgstr "再多爆一顆"
+
+#. 專屬卡說明
+msgid "card.sig.sunflare.s"
+msgstr "爆炸後\n再燒 3 秒"
+
+#. 專屬卡標題
+msgid "card.sig.sunflare.t"
+msgstr "燒得更痛"
+
+#. 專屬卡說明
+msgid "card.sig.swordrain.s"
+msgstr "天上落下飛劍"
+
+#. 專屬卡標題
+msgid "card.sig.swordrain.t"
+msgstr "飛劍變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.swordwave.m"
+msgstr "一次兩道刀光"
+
+#. 專屬卡說明
+msgid "card.sig.swordwave.s"
+msgstr "一刀砍到\n更多怪"
+
+#. 專屬卡標題
+msgid "card.sig.swordwave.t"
+msgstr "刀光變寬"
+
+#. 專屬卡滿級效果
+msgid "card.sig.thorn.m"
+msgstr "怪變得更慢"
+
+#. 專屬卡說明
+msgid "card.sig.thorn.s"
+msgstr "刺傷怪\n也讓怪變慢"
+
+#. 專屬卡標題
+msgid "card.sig.thorn.t"
+msgstr "荊棘更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.tornado.m"
+msgstr "每條長龍都有"
+
+#. 專屬卡說明
+msgid "card.sig.tornado.s"
+msgstr "龍捲風沿著長龍\n往後捲"
+
+#. 專屬卡標題
+msgid "card.sig.tornado.t"
+msgstr "捲得更遠"
+
+#. 專屬卡滿級效果
+msgid "card.sig.twin.m"
+msgstr "變成三排箭"
+
+#. 專屬卡說明
+msgid "card.sig.twin.s"
+msgstr "暴擊機會增加"
+
+#. 專屬卡標題
+msgid "card.sig.twin.t"
+msgstr "更常暴擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.venom.m"
+msgstr "死掉傳給四隻"
+
+#. 專屬卡說明
+msgid "card.sig.venom.s"
+msgstr "中毒的怪\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.venom.t"
+msgstr "中毒扣血"
+
+#. 專屬卡滿級效果
+msgid "card.sig.whip.m"
+msgstr "掃到就推退長龍"
+
+#. 專屬卡說明
+msgid "card.sig.whip.s"
+msgstr "前面的怪\n全部掃到"
+
+#. 專屬卡標題
+msgid "card.sig.whip.t"
+msgstr "掃得更遠"
+
+#. 專屬卡滿級效果
+msgid "card.sig.zantetsu.m"
+msgstr "一次斬兩隻"
+
+#. 專屬卡說明
+msgid "card.sig.zantetsu.s"
+msgstr "一刀削掉\n一部分的血"
+
+#. 專屬卡標題
+msgid "card.sig.zantetsu.t"
+msgstr "直接削血"
+
+#. 卡片標題（弓弩）
 msgid "card.spread.bow"
-msgstr "每次多射 {value} 支箭（多出的箭威力較弱）"
+msgstr "箭變多"
 
-#. 卡名
+#. 卡片通用名稱（審查、測試用）
 msgid "card.spread.name"
-msgstr "多重攻擊"
+msgstr "攻擊變多"
 
-#. 長兵的多重攻擊
+#. 卡片標題（長兵）
 msgid "card.spread.polearm"
-msgstr "每次多 {value} 道槍芒（多出的威力較弱）"
+msgstr "槍芒變多"
 
-#. 多幾道攻擊
-msgid "card.spread.short"
-msgstr "多 {n} 道"
+#. 卡片說明（多出來的每發是 40% 傷害）
+msgid "card.spread.say"
+msgstr "一次打出更多\n多的威力較小"
 
-#. 法杖的多重攻擊
+#. 卡片標題（法杖）
 msgid "card.spread.staff"
-msgstr "每次多放 {value} 道法術（多出的威力較弱）"
+msgstr "法術變多"
 
-#. 刀劍的多重攻擊
+#. 卡片標題（刀劍）
 msgid "card.spread.sword"
-msgstr "每次多 {value} 道刀光（多出的威力較弱）"
+msgstr "刀光變多"
 
-#. 暗器的多重攻擊
+#. 卡片標題（暗器）
 msgid "card.spread.thrown"
-msgstr "每次多丟 {value} 把暗器（多出的威力較弱）"
+msgstr "暗器變多"
 
-#. 累積
-msgid "card.total"
-msgstr "共 {v}"
+#. 卡片數字單位（箭）
+msgid "card.unit.arrow"
+msgstr "{n} 支"
 
-#. 卡片效果
-msgid "card.velocity.desc"
-msgstr "攻擊飛得更快 +{value}%，比較不會打空，傷害也稍微提高"
+#. 卡片數字單位（暗器、劍）
+msgid "card.unit.ba"
+msgstr "{n} 把"
 
-#. 卡名
+#. 卡片數字單位（次數）
+msgid "card.unit.ci"
+msgstr "{n} 次"
+
+#. 卡片數字單位（刀光、槍芒、法術）
+msgid "card.unit.dao"
+msgstr "{n} 道"
+
+#. 卡片數字單位（符陣）
+msgid "card.unit.ge"
+msgstr "{n} 個"
+
+#. 卡片數字單位（火球）
+msgid "card.unit.ke"
+msgstr "{n} 顆"
+
+#. 卡片數字單位
+msgid "card.unit.pct"
+msgstr "{n}%"
+
+#. 卡片數字單位（小飛刃）
+msgid "card.unit.pian"
+msgstr "{n} 片"
+
+#. 卡片數字單位
+msgid "card.unit.sec"
+msgstr "{n} 秒"
+
+#. 卡片數字單位（倍數）
+msgid "card.unit.x"
+msgstr "{n} 倍"
+
+#. 卡片數字單位（怪）
+msgid "card.unit.zhi"
+msgstr "{n} 隻"
+
+#. 卡片標題
 msgid "card.velocity.name"
-msgstr "飛行速度"
+msgstr "飛得更快"
 
-#. 卡片效果
-msgid "card.width.desc"
-msgstr "攻擊變寬 +{value}%，一次打到更多怪"
+#. 卡片說明
+msgid "card.velocity.say"
+msgstr "比較不會打空"
 
-#. 卡名
+#. 卡片標題
 msgid "card.width.name"
-msgstr "攻擊加寬"
+msgstr "攻擊變寬"
+
+#. 卡片說明
+msgid "card.width.say"
+msgstr "一次打到\n更多怪"
 
 #. 每日挑戰再打一次
 msgid "challenge.already_claimed"
@@ -1810,11 +2418,11 @@ msgstr "近戰傷害比較高"
 
 #. 讀取提示
 msgid "loading.tip.5"
-msgstr "專屬卡選 3 次會覺醒"
+msgstr "有些卡選滿會多一個效果"
 
 #. 讀取提示
 msgid "loading.tip.6"
-msgstr "武器 Lv5 開專屬卡"
+msgstr "武器 Lv5 開場多一張卡"
 
 #. 讀取提示
 msgid "loading.tip.7"
@@ -1835,6 +2443,14 @@ msgstr "回到基地"
 #. 讀取
 msgid "loading.to_login"
 msgstr "回登入畫面"
+
+#. 戰鬥下方、選卡上方：專屬卡等級
+msgid "loadout.lv"
+msgstr "Lv{n}"
+
+#. 戰鬥下方、選卡上方：專屬卡滿級
+msgid "loadout.max"
+msgstr "滿級"
 
 msgid "lobby.backpack"
 msgstr "バッグ"
@@ -2187,6 +2803,18 @@ msgstr "{item} ×{n}"
 msgid "mode.progress"
 msgstr "進度 {n}%"
 
+#. 第 27 關的妖怪（取材森林小矮人）
+msgid "monster.acorn_knight.name"
+msgstr "橡果小兵"
+
+#. 第 69 關的妖怪（取材沉船亡靈（可愛版））
+msgid "monster.anchor_wraith.name"
+msgstr "錨鍊雷魂"
+
+#. 第 87 關的妖怪（取材沙漠蜥蜴妖）
+msgid "monster.antenna_lizard.name"
+msgstr "雷冠蜥蜴"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.antler_king.desc"
 msgstr "原型：森林之王、林中精靈　特徵：長樹葉的鹿角"
@@ -2195,13 +2823,97 @@ msgstr "原型：森林之王、林中精靈　特徵：長樹葉的鹿角"
 msgid "monster.antler_king.name"
 msgstr "鹿角林王"
 
+#. 第 188 關的妖怪（取材都市怪談）
+msgid "monster.aquarium_head.name"
+msgstr "魚缸頭大叔"
+
+#. 第 173 關的妖怪（取材地底鐵匠精靈）
+msgid "monster.arc_forge.name"
+msgstr "電焊小矮人"
+
+#. 第 184 關的妖怪（取材遊戲機怪談）
+msgid "monster.arcade_ghost.name"
+msgstr "街機鬼影"
+
+#. 第 42 關的妖怪（取材會滾的石頭怪）
+msgid "monster.armadillo_rock.name"
+msgstr "滾石犰狳"
+
 #. 怪物種類
 msgid "monster.armored"
 msgstr "石殼鬼"
 
+#. 第 155 關的妖怪（取材火山灰鳥）
+msgid "monster.ash_crow.name"
+msgstr "灰羽烏鴉"
+
+#. 第 132 關的妖怪（取材極光精）
+msgid "monster.aurora_moth.name"
+msgstr "極光蛾"
+
+#. 第 49 關的妖怪（取材獾妖怪）
+msgid "monster.badger_barrel.name"
+msgstr "木桶獾公"
+
+#. 第 196 關的妖怪（取材遊樂園怪談）
+msgid "monster.balloon_clown.name"
+msgstr "氣球小丑魂"
+
+#. 第 22 關的妖怪（取材雷神的鼓、竹妖）
+msgid "monster.bamboo_drum.name"
+msgstr "竹筒雷鼓童"
+
+#. 第 175 關的妖怪（取材石牛）
+msgid "monster.basalt_ox.name"
+msgstr "柱岩石牛"
+
+#. 第 148 關的妖怪（取材海豹精）
+msgid "monster.blue_seal_bell.name"
+msgstr "冰鈴海豹"
+
+#. 第 28 關的妖怪（取材山豬王傳說）
+msgid "monster.boar_bramble.name"
+msgstr "荊棘山豬"
+
+#. 第 41 關的妖怪（取材沼澤女妖）
+msgid "monster.bog_lady.name"
+msgstr "沼澤睡蓮女"
+
+#. 第 136 關的妖怪（取材冰柱精）
+msgid "monster.bolt_icicle.name"
+msgstr "雷冰柱小子"
+
+#. 第 94 關的妖怪（取材木乃伊）
+msgid "monster.bolt_mummy.name"
+msgstr "電線木乃伊"
+
+#. 第 169 關的妖怪（取材松果精）
+msgid "monster.bomb_pinecone.name"
+msgstr "爆炸松果"
+
 #. 怪物種類
 msgid "monster.boss"
 msgstr "關主"
+
+#. 第 191 關的妖怪（取材塗壁）
+msgid "monster.brick_bully.name"
+msgstr "磚牆大塊頭"
+
+#. 第 114 關的妖怪（取材橋下山怪）
+msgid "monster.bridge_troll.name"
+msgstr "守橋矮巨人"
+
+#. 第 183 關的妖怪（取材電纜妖怪）
+msgid "monster.cable_eel.name"
+msgstr "電線鰻"
+
+#. 第 78 關的妖怪（取材仙人掌精）
+msgid "monster.cactus_boxer.name"
+msgstr "仙人掌拳手"
+
+#. 第 48 關的妖怪（取材蠟燭精）
+msgid "monster.candle_wax.name"
+msgstr "融蠟樹燭怪"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.chaos_king.desc"
@@ -2211,9 +2923,53 @@ msgstr "原型：混沌巨獸　特徵：星空身體＋金色彎角"
 msgid "monster.chaos_king.name"
 msgstr "星空混沌王"
 
+#. 第 33 關的妖怪（取材燒炭小鬼）
+msgid "monster.charcoal_boy.name"
+msgstr "炭燒童子"
+
 #. 怪物種類
 msgid "monster.chest"
 msgstr "寶匣妖"
+
+#. 第 166 關的妖怪（取材赤鬼）
+msgid "monster.chili_oni.name"
+msgstr "辣油赤鬼"
+
+#. 第 146 關的妖怪（取材火鍋精）
+msgid "monster.chili_penguin.name"
+msgstr "辣鍋企鵝"
+
+#. 第 171 關的妖怪（取材飛鼠妖）
+msgid "monster.cinder_kite.name"
+msgstr "火山飛鼠"
+
+#. 第 23 關的妖怪（取材土偶、陶俑）
+msgid "monster.clay_doll.name"
+msgstr "土偶寶寶"
+
+#. 第 71 關的妖怪（取材章魚壺精）
+msgid "monster.clay_octopus.name"
+msgstr "陶壺章魚"
+
+#. 第 124 關的妖怪（取材鱉精）
+msgid "monster.clay_turtle.name"
+msgstr "泥塑鱉精"
+
+#. 第 111 關的妖怪（取材雷神小鬼）
+msgid "monster.cloud_drummer.name"
+msgstr "雷雲小鬼"
+
+#. 第 99 關的妖怪（取材蜃氣精）
+msgid "monster.cloud_mirage.name"
+msgstr "綠洲水母仙"
+
+#. 第 158 關的妖怪（取材岩蟹）
+msgid "monster.cooling_crab.name"
+msgstr "冷卻岩蟹"
+
+#. 第 64 關的妖怪（取材珊瑚精）
+msgid "monster.coral_bride.name"
+msgstr "珊瑚火娘"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.crow_tengu.desc"
@@ -2223,6 +2979,42 @@ msgstr "原型：鴉天狗　特徵：烏鴉嘴＋羽毛扇"
 msgid "monster.crow_tengu.name"
 msgstr "鴉羽山伏"
 
+#. 第 13 關的妖怪（取材花精、風的孩子）
+msgid "monster.dandelion_puff.name"
+msgstr "蒲公英球仙"
+
+#. 第 91 關的妖怪（取材椰棗樹精）
+msgid "monster.date_palm_hermit.name"
+msgstr "椰棗駝背仙"
+
+#. 第 29 關的妖怪（取材蝸牛精）
+msgid "monster.dew_snail.name"
+msgstr "露珠蝸牛婆"
+
+#. 第 8 關的妖怪（取材地牛、鼴鼠精）
+msgid "monster.dirt_mole.name"
+msgstr "鑽地鼴公"
+
+#. 第 107 關的妖怪（取材蜻蜓精）
+msgid "monster.dragonfly_ace.name"
+msgstr "急風蜻蜓"
+
+#. 第 58 關的妖怪（取材漂流木精）
+msgid "monster.driftwood_imp.name"
+msgstr "營火漂流木"
+
+#. 第 197 關的妖怪（取材蜂怪）
+msgid "monster.drone_wasp.name"
+msgstr "快遞蜂群怪"
+
+#. 第 85 關的妖怪（取材塵捲風、沙漠精靈）
+msgid "monster.dust_devil.name"
+msgstr "旋沙小魔"
+
+#. 第 65 關的妖怪（取材電鰻精）
+msgid "monster.eel_dragon.name"
+msgstr "帶電海鰻"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.eight_head_serpent.desc"
 msgstr "原型：八頭大蛇傳說　特徵：8 顆小蛇頭"
@@ -2230,6 +3022,26 @@ msgstr "原型：八頭大蛇傳說　特徵：8 顆小蛇頭"
 #. 第 170 關關主（取材八頭大蛇）
 msgid "monster.eight_head_serpent.name"
 msgstr "八首火蛇"
+
+#. 第 112 關的妖怪（取材鯰魚地震傳說）
+msgid "monster.electric_loach.name"
+msgstr "帶電鯰公"
+
+#. 第 138 關的妖怪（取材雪貂妖）
+msgid "monster.ember_fox_scarf.name"
+msgstr "暖爐雪貂"
+
+#. 第 4 關的妖怪（取材葫蘆成精）
+msgid "monster.ember_gourd.name"
+msgstr "火口葫蘆"
+
+#. 第 86 關的妖怪（取材陶罐裡的精靈）
+msgid "monster.ember_jar.name"
+msgstr "藏火陶罐"
+
+#. 第 116 關的妖怪（取材蓮花童子（改成妖精））
+msgid "monster.ember_lotus.name"
+msgstr "火蓮花童"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.falls_jiao.desc"
@@ -2239,6 +3051,34 @@ msgstr "原型：蛟龍　特徵：長鬍鬚＋水花"
 msgid "monster.falls_jiao.name"
 msgstr "瀑底蛟王"
 
+#. 第 192 關的妖怪（取材電器付喪神）
+msgid "monster.fan_spirit.name"
+msgstr "電扇旋風怪"
+
+#. 第 89 關的妖怪（取材沙漠狐狸）
+msgid "monster.fennec_thief.name"
+msgstr "大耳沙狐賊"
+
+#. 第 31 關的妖怪（取材泥鰍精）
+msgid "monster.fern_eel.name"
+msgstr "蕨葉泥鰍"
+
+#. 第 105 關的妖怪（取材青鷺火）
+msgid "monster.fire_heron.name"
+msgstr "火冠夜鷺"
+
+#. 第 34 關的妖怪（取材飛蛾精）
+msgid "monster.fire_moth.name"
+msgstr "撲火蛾娘"
+
+#. 第 12 關的妖怪（取材老鼠精、過年鞭炮）
+msgid "monster.firecracker_rat.name"
+msgstr "爆竹鼠"
+
+#. 第 156 關的妖怪（取材牛頭怪（可愛版））
+msgid "monster.flame_bull.name"
+msgstr "火鬃牛頭"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.flame_djinn.desc"
 msgstr "原型：火焰魔神　特徵：火焰頭髮"
@@ -2246,6 +3086,10 @@ msgstr "原型：火焰魔神　特徵：火焰頭髮"
 #. 第 160 關關主（取材火焰魔神）
 msgid "monster.flame_djinn.name"
 msgstr "烈焰魔神"
+
+#. 第 133 關的妖怪（取材雪夜笛聲怪談）
+msgid "monster.flute_ghost.name"
+msgstr "吹雪笛魂"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.fox_lantern.desc"
@@ -2255,6 +3099,10 @@ msgstr "原型：九尾狐　特徵：九條尾巴＋燈籠"
 msgid "monster.fox_lantern.name"
 msgstr "九尾燈狐"
 
+#. 第 141 關的妖怪（取材雪夜路燈怪）
+msgid "monster.frost_lantern.name"
+msgstr "凍電路燈"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.frost_wolf.desc"
 msgstr "原型：北歐巨狼傳說　特徵：背上冰刺"
@@ -2262,6 +3110,14 @@ msgstr "原型：北歐巨狼傳說　特徵：背上冰刺"
 #. 第 150 關關主（取材巨狼）
 msgid "monster.frost_wolf.name"
 msgstr "霜牙巨狼"
+
+#. 第 131 關的妖怪（取材雪橇犬靈）
+msgid "monster.gale_husky.name"
+msgstr "雪橇風犬"
+
+#. 第 164 關的妖怪（取材溫泉蛙）
+msgid "monster.geyser_frog.name"
+msgstr "間歇泉蛙"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.ghoul.desc"
@@ -2271,6 +3127,26 @@ msgstr "原型：沙漠的食屍鬼傳說　特徵：破布頭巾＋大耳朵"
 msgid "monster.ghoul.name"
 msgstr "沙丘小鬼"
 
+#. 第 149 關的妖怪（取材雪精）
+msgid "monster.glass_jelly.name"
+msgstr "雪花水母"
+
+#. 第 43 關的妖怪（取材夜光菇精）
+msgid "monster.glow_mushroom.name"
+msgstr "夜光菇妹"
+
+#. 第 182 關的妖怪（取材夜市怪談）
+msgid "monster.grill_skewer.name"
+msgstr "烤串攤老鬼"
+
+#. 第 52 關的妖怪（取材魷魚精）
+msgid "monster.grill_squid.name"
+msgstr "烤魷魚妖"
+
+#. 第 96 關的妖怪（取材飛毯）
+msgid "monster.gust_carpet.name"
+msgstr "飛毯妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.headless_rider.desc"
 msgstr "原型：無頭騎士　特徵：手夾頭盔＋鬼火"
@@ -2278,6 +3154,14 @@ msgstr "原型：無頭騎士　特徵：手夾頭盔＋鬼火"
 #. 第 180 關關主（取材無頭騎士）
 msgid "monster.headless_rider.name"
 msgstr "無頭機車騎士"
+
+#. 第 129 關的妖怪（取材犛牛妖）
+msgid "monster.hearth_yak.name"
+msgstr "火爐犛牛"
+
+#. 第 38 關的妖怪（取材刺蝟精）
+msgid "monster.hedge_monk.name"
+msgstr "刺球行者"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.hen_hut_hag.desc"
@@ -2287,6 +3171,26 @@ msgstr "原型：斯拉夫傳說的雞腳小屋女巫　特徵：雞腳小屋"
 msgid "monster.hen_hut_hag.name"
 msgstr "雞腳屋婆婆"
 
+#. 第 142 關的妖怪（取材烤地瓜精）
+msgid "monster.hot_potato.name"
+msgstr "暖薯寶寶"
+
+#. 第 108 關的妖怪（取材溫泉猴）
+msgid "monster.hot_spring_ape.name"
+msgstr "泡湯石猿"
+
+#. 第 168 關的妖怪（取材龜仙）
+msgid "monster.hotpool_turtle.name"
+msgstr "溫泉龜仙"
+
+#. 第 179 關的妖怪（取材狗精、消防栓）
+msgid "monster.hydrant_hound.name"
+msgstr "消防栓小狗"
+
+#. 第 144 關的妖怪（取材冰下鯉魚）
+msgid "monster.ice_carp.name"
+msgstr "冰封錦鯉"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.icicle_princess.desc"
 msgstr "原型：雪女　特徵：冰柱簾子"
@@ -2294,6 +3198,10 @@ msgstr "原型：雪女　特徵：冰柱簾子"
 #. 第 130 關關主（取材雪女）
 msgid "monster.icicle_princess.name"
 msgstr "冰簾雪姬"
+
+#. 第 135 關的妖怪（取材火爐精）
+msgid "monster.iron_stove.name"
+msgstr "鐵爐胖怪"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.jackal_envoy.desc"
@@ -2303,6 +3211,10 @@ msgstr "原型：胡狼頭的冥界守護者　特徵：胡狼長耳＋金項圈
 msgid "monster.jackal_envoy.name"
 msgstr "胡狼冥使"
 
+#. 第 57 關的妖怪（取材水母精）
+msgid "monster.jelly_lantern.name"
+msgstr "水燈籠水母"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.kappa.desc"
 msgstr "原型：河童　特徵：頭頂水碗"
@@ -2310,6 +3222,14 @@ msgstr "原型：河童　特徵：頭頂水碗"
 #. 海邊的一般怪（取材河童）
 msgid "monster.kappa.name"
 msgstr "頂碗水童"
+
+#. 第 106 關的妖怪（取材水甕精）
+msgid "monster.kiln_pot.name"
+msgstr "燒窯水甕怪"
+
+#. 第 7 關的妖怪（取材風箏成精）
+msgid "monster.kite_sprite.name"
+msgstr "紙鳶小妖"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.kodama.desc"
@@ -2319,9 +3239,65 @@ msgstr "原型：樹靈、森林小精靈　特徵：頭頂蘑菇＋木紋身體
 msgid "monster.kodama.name"
 msgstr "苔苔木靈"
 
+#. 第 82 關的妖怪（取材燈火精）
+msgid "monster.lamp_moth.name"
+msgstr "油燈飛蛾"
+
+#. 第 6 關的妖怪（取材螢火蟲精）
+msgid "monster.lantern_bug.name"
+msgstr "提燈螢火蟲"
+
+#. 第 102 關的妖怪（取材溫泉怪）
+msgid "monster.lava_frog.name"
+msgstr "溫泉火蛙"
+
+#. 第 55 關的妖怪（取材龍蝦兵）
+msgid "monster.lava_lobster.name"
+msgstr "燒紅龍蝦將"
+
+#. 第 37 關的妖怪（取材麻雀精、樹葉精）
+msgid "monster.leaf_sparrow.name"
+msgstr "葉羽麻雀"
+
+#. 第 74 關的妖怪（取材獨眼怪、燈塔怪談）
+msgid "monster.lighthouse_eye.name"
+msgstr "燈塔獨眼怪"
+
+#. 第 3 關的妖怪（取材青蛙精、河邊小仙）
+msgid "monster.lily_frog.name"
+msgstr "荷葉蛙仙"
+
+#. 第 25 關的妖怪（取材鯉魚精）
+msgid "monster.lotus_carp.name"
+msgstr "戴蓮錦鯉"
+
+#. 第 199 關的妖怪（取材不倒翁付喪神）
+msgid "monster.lucky_daruma.name"
+msgstr "火眼不倒翁"
+
+#. 第 167 關的妖怪（取材岩漿魚）
+msgid "monster.magma_koi.name"
+msgstr "岩漿池鯉"
+
+#. 第 154 關的妖怪（取材火山蝸牛）
+msgid "monster.magma_snail.name"
+msgstr "熔殼蝸牛"
+
+#. 第 137 關的妖怪（取材猛獁象）
+msgid "monster.mammoth_cub.name"
+msgstr "長毛象寶"
+
+#. 第 46 關的妖怪（取材紅葉妖怪）
+msgid "monster.maple_dancer.name"
+msgstr "紅葉旋舞怪"
+
 #. 怪物種類
 msgid "monster.mini"
 msgstr "小影狐"
+
+#. 第 83 關的妖怪（取材海市蜃樓）
+msgid "monster.mirage_mask.name"
+msgstr "蜃影面具"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.mist_kelpie.desc"
@@ -2330,6 +3306,34 @@ msgstr "原型：水馬精靈　特徵：水做的鬃毛"
 #. 第 120 關關主（取材水馬精靈）
 msgid "monster.mist_kelpie.name"
 msgstr "霧水靈馬"
+
+#. 第 109 關的妖怪（取材鮭魚精）
+msgid "monster.mist_salmon.name"
+msgstr "逆流鮭武士"
+
+#. 第 113 關的妖怪（取材石妖）
+msgid "monster.moss_boulder.name"
+msgstr "苔石抱抱怪"
+
+#. 第 32 關的妖怪（取材井裡的妖怪、釣瓶）
+msgid "monster.moss_bucket.name"
+msgstr "井底桶姑"
+
+#. 第 153 關的妖怪（取材泥火山）
+msgid "monster.mud_bubble.name"
+msgstr "泥漿泡泡怪"
+
+#. 第 117 關的妖怪（取材河馬怪）
+msgid "monster.mud_hippo.name"
+msgstr "泥浴河馬婆"
+
+#. 第 19 關的妖怪（取材菇精、土地公公）
+msgid "monster.mushroom_grandpa.name"
+msgstr "蘑菇老爹"
+
+#. 第 72 關的妖怪（取材海馬精）
+msgid "monster.neon_seahorse.name"
+msgstr "電光海馬"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.nian_lion.desc"
@@ -2351,6 +3355,58 @@ msgstr "夜城血伯爵"
 msgid "monster.normal"
 msgstr "一般"
 
+#. 第 79 關的妖怪（取材駱駝妖）
+msgid "monster.oasis_camel.name"
+msgstr "水囊駱駝"
+
+#. 第 97 關的妖怪（取材方尖碑守衛）
+msgid "monster.obelisk_eye.name"
+msgstr "方尖石眼"
+
+#. 第 165 關的妖怪（取材黑貓怪談）
+msgid "monster.obsidian_cat.name"
+msgstr "黑曜石貓"
+
+#. 第 161 關的妖怪（取材油罈精）
+msgid "monster.oil_jar.name"
+msgstr "火油胖罈"
+
+#. 第 44 關的妖怪（取材貓頭鷹賢者）
+msgid "monster.owl_wizard.name"
+msgstr "雷紋貓頭鷹"
+
+#. 第 68 關的妖怪（取材椰子精）
+msgid "monster.palm_coconut.name"
+msgstr "椰子猴頭"
+
+#. 第 185 關的妖怪（取材折紙付喪神）
+msgid "monster.paper_plane.name"
+msgstr "紙飛機群妖"
+
+#. 第 54 關的妖怪（取材蚌殼精）
+msgid "monster.pearl_clam.name"
+msgstr "吐珠蚌姑"
+
+#. 第 122 關的妖怪（取材小水龍）
+msgid "monster.pearl_dragonet.name"
+msgstr "玉珠小蛟"
+
+#. 第 5 關的妖怪（取材紅番小鬼、辣味妖精）
+msgid "monster.pepper_imp.name"
+msgstr "辣椒小鬼"
+
+#. 第 162 關的妖怪（取材鳳凰幼鳥）
+msgid "monster.phoenix_chick.name"
+msgstr "火鳳雛鳥"
+
+#. 第 193 關的妖怪（取材鴿子王）
+msgid "monster.pigeon_boss.name"
+msgstr "廣場鴿老大"
+
+#. 第 178 關的妖怪（取材都市怪談、一反木棉）
+msgid "monster.plastic_bag.name"
+msgstr "飄飄袋妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.poltergeist.desc"
 msgstr "原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊"
@@ -2358,6 +3414,38 @@ msgstr "原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊"
 #. 城市的一般怪（取材搗蛋鬼）
 msgid "monster.poltergeist.name"
 msgstr "霓虹幽靈"
+
+#. 第 16 關的妖怪（取材水靈、泥妖）
+msgid "monster.puddle_slime.name"
+msgstr "水窪泥寶"
+
+#. 第 53 關的妖怪（取材河豚精）
+msgid "monster.puff_fish.name"
+msgstr "氣鼓鼓河豚"
+
+#. 第 11 關的妖怪（取材人參、蘿蔔成精）
+msgid "monster.radish_ghost.name"
+msgstr "拔蘿蔔精"
+
+#. 第 187 關的妖怪（取材鞋子付喪神）
+msgid "monster.rain_boots.name"
+msgstr "雨靴雙胞胎"
+
+#. 第 9 關的妖怪（取材唐傘小僧（改成藍色、哭臉））
+msgid "monster.rain_umbrella.name"
+msgstr "哭哭傘妖"
+
+#. 第 118 關的妖怪（取材虹鱒精）
+msgid "monster.rainbow_trout.name"
+msgstr "虹光鱒娘"
+
+#. 第 84 關的妖怪（取材響尾蛇精）
+msgid "monster.rattle_snake.name"
+msgstr "響鈴沙蛇"
+
+#. 第 115 關的妖怪（取材水邊風精）
+msgid "monster.reed_piper.name"
+msgstr "吹蘆葦的風童"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.riddle_sphinx.desc"
@@ -2375,6 +3463,26 @@ msgstr "原型：雪人傳說　特徵：抱大雪球"
 msgid "monster.ridge_ape.name"
 msgstr "雪嶺巨猿"
 
+#. 第 125 關的妖怪（取材貓又（改成水藍色））
+msgid "monster.ripple_cat.name"
+msgstr "水紋貓又"
+
+#. 第 194 關的妖怪（取材家電付喪神）
+msgid "monster.robot_vacuum.name"
+msgstr "掃地機器妖"
+
+#. 第 39 關的妖怪（取材會走路的樹根）
+msgid "monster.root_hand.name"
+msgstr "拉腳樹根怪"
+
+#. 第 174 關的妖怪（取材寶石壁虎）
+msgid "monster.ruby_gecko.name"
+msgstr "紅寶壁虎"
+
+#. 第 75 關的妖怪（取材魟魚精）
+msgid "monster.sail_ray.name"
+msgstr "乘風魟魚"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.salamander.desc"
 msgstr "原型：火蜥蜴、火精靈　特徵：尾巴火苗"
@@ -2382,6 +3490,26 @@ msgstr "原型：火蜥蜴、火精靈　特徵：尾巴火苗"
 #. 火山的一般怪（取材火蜥蜴）
 msgid "monster.salamander.name"
 msgstr "火蜥小鬼"
+
+#. 第 98 關的妖怪（取材狼蛛精）
+msgid "monster.salamander_cook.name"
+msgstr "沙鍋火蛛"
+
+#. 第 92 關的妖怪（取材沙漠飛魟）
+msgid "monster.sand_ray.name"
+msgstr "滑沙魟"
+
+#. 第 63 關的妖怪（取材海龜精）
+msgid "monster.sand_turtle.name"
+msgstr "沙堡海龜"
+
+#. 第 95 關的妖怪（取材沙蟲傳說）
+msgid "monster.sand_worm.name"
+msgstr "吞沙蟲寶"
+
+#. 第 81 關的妖怪（取材甲蟲精）
+msgid "monster.scarab_roll.name"
+msgstr "滾沙聖甲蟲"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.sea_monk.desc"
@@ -2391,9 +3519,21 @@ msgstr "原型：海坊主　特徵：光頭＋海浪下半身"
 msgid "monster.sea_monk.name"
 msgstr "黑浪海僧"
 
+#. 第 67 關的妖怪（取材石怪）
+msgid "monster.shell_golem.name"
+msgstr "貝殼石巨嬰"
+
 #. 怪物種類
 msgid "monster.shielded"
 msgstr "燈籠盾妖"
+
+#. 第 61 關的妖怪（取材幽靈船）
+msgid "monster.ship_ghost.name"
+msgstr "破帆船靈"
+
+#. 第 163 關的妖怪（取材鐮鼬（改成煙））
+msgid "monster.smoke_ferret.name"
+msgstr "煙捲鼬"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.smoke_genie.desc"
@@ -2403,6 +3543,26 @@ msgstr "原型：神燈精靈　特徵：油燈＋煙霧下半身"
 msgid "monster.smoke_genie.name"
 msgstr "煙霧燈魔"
 
+#. 第 45 關的妖怪（取材蛞蝓精）
+msgid "monster.snail_cart.name"
+msgstr "背屋蛞蝓"
+
+#. 第 145 關的妖怪（取材白熊妖）
+msgid "monster.snow_drum_bear.name"
+msgstr "雪堆白熊童"
+
+#. 第 127 關的妖怪（取材雪兔精）
+msgid "monster.snow_hare.name"
+msgstr "疾風雪兔"
+
+#. 第 143 關的妖怪（取材礦坑精靈）
+msgid "monster.snow_mole_cart.name"
+msgstr "雪洞礦鼠"
+
+#. 第 134 關的妖怪（取材雪鴞精）
+msgid "monster.snow_owl_post.name"
+msgstr "送信雪鴞"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.snowball.desc"
 msgstr "原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手"
@@ -2411,9 +3571,81 @@ msgstr "原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手"
 msgid "monster.snowball.name"
 msgstr "雪球精"
 
+#. 第 157 關的妖怪（取材打鐵精）
+msgid "monster.spark_anvil.name"
+msgstr "打鐵鐵砧怪"
+
+#. 第 77 關的妖怪（取材蠍子精）
+msgid "monster.spark_scorpion.name"
+msgstr "電尾蠍子"
+
 #. 怪物種類
 msgid "monster.splitter"
 msgstr "分影狐"
+
+#. 第 47 關的妖怪（取材鍬形蟲精）
+msgid "monster.stag_beetle.name"
+msgstr "雙鉗雷蟲"
+
+#. 第 128 關的妖怪（取材企鵝怪）
+msgid "monster.static_penguin.name"
+msgstr "靜電企鵝"
+
+#. 第 21 關的妖怪（取材雷羊）
+msgid "monster.static_sheep.name"
+msgstr "靜電綿羊怪"
+
+#. 第 152 關的妖怪（取材溫泉石怪）
+msgid "monster.steam_golem.name"
+msgstr "蒸汽岩娃"
+
+#. 第 121 關的妖怪（取材蟹精）
+msgid "monster.steam_teapot.name"
+msgstr "蒸氣鐵甲蟹"
+
+#. 第 172 關的妖怪（取材火山湖怪）
+msgid "monster.steam_whale_pup.name"
+msgstr "蒸氣小鯨"
+
+#. 第 15 關的妖怪（取材石獅、狛犬（改成小狗））
+msgid "monster.stone_dog.name"
+msgstr "守門石犬"
+
+#. 第 147 關的妖怪（取材雪山石怪）
+msgid "monster.stone_yeti.name"
+msgstr "石膚雪怪"
+
+#. 第 66 關的妖怪（取材海鳥妖）
+msgid "monster.storm_gull.name"
+msgstr "雷雲海鷗"
+
+#. 第 181 關的妖怪（取材夜蛾）
+msgid "monster.streetlamp_moth.name"
+msgstr "街燈蛾伯"
+
+#. 第 35 關的妖怪（取材北歐山怪、樹樁）
+msgid "monster.stump_troll.name"
+msgstr "年輪矮怪"
+
+#. 第 186 關的妖怪（取材地鐵風聲怪談）
+msgid "monster.subway_wind.name"
+msgstr "地鐵風怪"
+
+#. 第 56 關的妖怪（取材寄居蟹精）
+msgid "monster.sun_crab.name"
+msgstr "日曬寄居蟹"
+
+#. 第 24 關的妖怪（取材向日葵精）
+msgid "monster.sun_sunflower.name"
+msgstr "烈日葵妖"
+
+#. 第 73 關的妖怪（取材海盜鸚鵡）
+msgid "monster.sunset_parrot.name"
+msgstr "火羽鸚鵡"
+
+#. 第 119 關的妖怪（取材燕子精）
+msgid "monster.swallow_blade.name"
+msgstr "水燕剪尾妖"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.tanuki.desc"
@@ -2423,6 +3655,10 @@ msgstr "原型：東亞的狸貓妖怪　特徵：頭上一片葉子＋大肚子
 msgid "monster.tanuki.name"
 msgstr "圓滾狸"
 
+#. 第 17 關的妖怪（取材文福茶釜（改成紫砂壺））
+msgid "monster.tea_kettle.name"
+msgstr "咕嚕茶壺妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.tentacle_lord.desc"
 msgstr "原型：深海巨妖傳說　特徵：觸手捲船錨"
@@ -2430,6 +3666,46 @@ msgstr "原型：深海巨妖傳說　特徵：觸手捲船錨"
 #. 第 70 關關主（取材深海巨妖）
 msgid "monster.tentacle_lord.name"
 msgstr "千觸海魔"
+
+#. 第 36 關的妖怪（取材獨角仙精）
+msgid "monster.thunder_beetle.name"
+msgstr "雷角甲蟲"
+
+#. 第 2 關的妖怪（取材雷鳥、雷公雞）
+msgid "monster.thunder_chick.name"
+msgstr "炸毛雷雞"
+
+#. 第 104 關的妖怪（取材蠑螈妖）
+msgid "monster.thunder_newt.name"
+msgstr "雷紋蠑螈"
+
+#. 第 139 關的妖怪（取材雪山羊怪）
+msgid "monster.thunder_ram.name"
+msgstr "雷角羊王子"
+
+#. 第 177 關的妖怪（取材家電付喪神）
+msgid "monster.toaster_imp.name"
+msgstr "吐司機小鬼"
+
+#. 第 103 關的妖怪（取材溪魚精）
+msgid "monster.torch_goby.name"
+msgstr "提火溪魚"
+
+#. 第 18 關的妖怪（取材稻草人怪談）
+msgid "monster.torch_scarecrow.name"
+msgstr "火把稻草人"
+
+#. 第 62 關的妖怪（取材海豹妖）
+msgid "monster.torch_seal.name"
+msgstr "頂火海豹"
+
+#. 第 59 關的妖怪（取材海膽精）
+msgid "monster.torch_urchin.name"
+msgstr "火刺海膽"
+
+#. 第 195 關的妖怪（取材三眼妖怪、紅綠燈）
+msgid "monster.traffic_light.name"
+msgstr "三眼號誌怪"
 
 #. 怪物特色
 msgid "monster.trait.armored"
@@ -2455,6 +3731,22 @@ msgstr "法術 -50%"
 msgid "monster.trait.splitter"
 msgstr "變 2 隻"
 
+#. 第 189 關的妖怪（取材招牌付喪神）
+msgid "monster.umbrella_rack.name"
+msgstr "狂風招牌怪"
+
+#. 第 198 關的妖怪（取材販賣機怪談）
+msgid "monster.vending_toad.name"
+msgstr "販賣機河童"
+
+#. 第 159 關的妖怪（取材蝙蝠妖）
+msgid "monster.volt_bat.name"
+msgstr "火山電蝠"
+
+#. 第 93 關的妖怪（取材禿鷹妖）
+msgid "monster.vulture_monk.name"
+msgstr "風袍禿鷹"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.water_monkey.desc"
 msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
@@ -2462,6 +3754,18 @@ msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
 #. 瀑布的一般怪（取材水猴子）
 msgid "monster.water_monkey.name"
 msgstr "瀑潭水猴"
+
+#. 第 123 關的妖怪（取材水車精）
+msgid "monster.waterwheel_gear.name"
+msgstr "水車輪怪"
+
+#. 第 88 關的妖怪（取材井靈）
+msgid "monster.well_spirit.name"
+msgstr "枯井水靈"
+
+#. 第 14 關的妖怪（取材風鈴、晴天娃娃）
+msgid "monster.wind_bell.name"
+msgstr "風鈴娃娃"
 
 #. 寵物名稱
 msgid "pet.bolt_cat.name"
@@ -2665,10 +3969,6 @@ msgstr "出戰位 {n}"
 
 msgid "picker.held"
 msgstr "所持スキル"
-
-#. 新卡
-msgid "picker.new"
-msgstr "新"
 
 #. 三選一
 msgid "picker.title"
@@ -4165,7 +5465,7 @@ msgstr "旁邊也砍到"
 
 #. 武器專長
 msgid "weapon.axe.special"
-msgstr "劈砍：砍中的怪前後相鄰的怪也受傷，每級比例提高；覺醒後被劈到的怪會流血"
+msgstr "劈砍：砍中的怪前後相鄰的怪也受傷，每級比例提高；專屬卡滿級後被劈到的怪會流血"
 
 #. 覺醒（短）
 msgid "weapon.axe.top"
@@ -4187,7 +5487,7 @@ msgstr "越後面越痛"
 
 #. 武器專長
 msgid "weapon.beam.special"
-msgstr "破甲：每穿過一隻，後面的傷害 +15%；覺醒後無限貫穿"
+msgstr "破甲：每穿過一隻，後面的傷害 +15%；專屬卡滿級後無限貫穿"
 
 #. 覺醒（短）
 msgid "weapon.beam.top"
@@ -4231,7 +5531,7 @@ msgstr "越射越痛"
 
 #. 武器專長
 msgid "weapon.cannon.special"
-msgstr "集火：連續射同一隻，每箭傷害累加（最多 +50%）；覺醒後對關主與寶箱怪 +50%"
+msgstr "集火：連續射同一隻，每箭傷害累加（最多 +50%）；專屬卡滿級後對關主與寶箱怪 +50%"
 
 #. 覺醒（短）
 msgid "weapon.cannon.top"
@@ -4253,7 +5553,7 @@ msgstr "去回都砍"
 
 #. 武器專長
 msgid "weapon.chakram.special"
-msgstr "迴旋：去回各砍一次；覺醒後一次丟兩個"
+msgstr "迴旋：去回各砍一次；專屬卡滿級後一次丟兩個"
 
 #. 覺醒（短）
 msgid "weapon.chakram.top"
@@ -4275,7 +5575,7 @@ msgstr "60 支停時間"
 
 #. 武器專長
 msgid "weapon.chrono.special"
-msgstr "逆時：每支讓所有長龍倒退，累積 60 支時間停止，每級倒退更多；覺醒後停得更久"
+msgstr "逆時：每支讓所有長龍倒退，累積 60 支時間停止，每級倒退更多；專屬卡滿級後停得更久"
 
 #. 覺醒（短）
 msgid "weapon.chrono.top"
@@ -4297,7 +5597,7 @@ msgstr "跟著怪飄"
 
 #. 武器專長
 msgid "weapon.cloud.special"
-msgstr "雷雲術：每 0.3 秒落雷，每級存在更久；覺醒後每道雷再跳到旁邊 1 隻"
+msgstr "雷雲術：每 0.3 秒落雷，每級存在更久；專屬卡滿級後每道雷再跳到旁邊 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.cloud.top"
@@ -4319,7 +5619,7 @@ msgstr "灑出 5 片刀"
 
 #. 武器專長
 msgid "weapon.cluster.special"
-msgstr "散花：落地灑出 5 片小飛刃；覺醒後小飛刃落地再灑一次"
+msgstr "散花：落地灑出 5 片小飛刃；專屬卡滿級後小飛刃落地再灑一次"
 
 #. 覺醒（短）
 msgid "weapon.cluster.top"
@@ -4341,7 +5641,7 @@ msgstr "長龍變慢"
 
 #. 武器專長
 msgid "weapon.cryo.special"
-msgstr "寒霜：減速最多 25%；覺醒後減速滿了會把整條凍住 1 秒"
+msgstr "寒霜：減速最多 25%；專屬卡滿級後減速滿了會把整條凍住 1 秒"
 
 #. 覺醒（短）
 msgid "weapon.cryo.top"
@@ -4363,7 +5663,7 @@ msgstr "斜著飛"
 
 #. 武器專長
 msgid "weapon.dart.special"
-msgstr "反彈：碰到畫面左右邊反彈繼續打，每級多彈 1 次；覺醒後每彈一次傷害 +30%"
+msgstr "反彈：碰到畫面左右邊反彈繼續打，每級多彈 1 次；專屬卡滿級後每彈一次傷害 +30%"
 
 #. 覺醒（短）
 msgid "weapon.dart.top"
@@ -4385,7 +5685,7 @@ msgstr "一隻接一隻"
 
 #. 武器專長
 msgid "weapon.firecracker.special"
-msgstr "連爆術：沿著長龍往後一隻一隻炸，每級多炸 2 響；覺醒後每一響都把長龍往回推"
+msgstr "連爆術：沿著長龍往後一隻一隻炸，每級多炸 2 響；專屬卡滿級後每一響都把長龍往回推"
 
 #. 覺醒（短）
 msgid "weapon.firecracker.top"
@@ -4407,7 +5707,7 @@ msgstr "站著不動最快"
 
 #. 武器專長
 msgid "weapon.gatling.special"
-msgstr "連珠：站定 2.5 秒攻速最高 ×1.8；覺醒後最快時箭貫穿 1 隻"
+msgstr "連珠：站定 2.5 秒攻速最高 ×1.8；專屬卡滿級後最快時箭貫穿 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.gatling.top"
@@ -4473,7 +5773,7 @@ msgstr "橫掃一排"
 
 #. 武器專長
 msgid "weapon.grid.special"
-msgstr "十字：命中後橫掃左右那一排，每級更痛；覺醒後也往上劈一道"
+msgstr "十字：命中後橫掃左右那一排，每級更痛；專屬卡滿級後也往上劈一道"
 
 #. 覺醒（短）
 msgid "weapon.grid.top"
@@ -4495,7 +5795,7 @@ msgstr "受傷提高"
 
 #. 武器專長
 msgid "weapon.holy.special"
-msgstr "破曉：被射中的怪 4 秒內受到所有傷害提高，每級提高更多；覺醒後光箭變寬一倍"
+msgstr "破曉：被射中的怪 4 秒內受到所有傷害提高，每級提高更多；專屬卡滿級後光箭變寬一倍"
 
 #. 覺醒（短）
 msgid "weapon.holy.top"
@@ -4517,7 +5817,7 @@ msgstr "傷害 ×2"
 
 #. 武器專長
 msgid "weapon.hunter.special"
-msgstr "尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主"
+msgstr "尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；專屬卡滿級後沒有寶箱怪時改追關主"
 
 #. 覺醒（短）
 msgid "weapon.hunter.top"
@@ -4539,7 +5839,7 @@ msgstr "不怕岩石"
 
 #. 武器專長
 msgid "weapon.iaido.special"
-msgstr "拔刀：瞬間斬中射程內最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺"
+msgstr "拔刀：瞬間斬中射程內最前面的幾隻；專屬卡滿級後血量低於 15% 的一般怪直接斬殺"
 
 #. 覺醒（短）
 msgid "weapon.iaido.top"
@@ -4561,7 +5861,7 @@ msgstr "凍傷又更痛"
 
 #. 武器專長
 msgid "weapon.icewall.special"
-msgstr "冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；覺醒後每條長龍都擋"
+msgstr "冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；專屬卡滿級後每條長龍都擋"
 
 #. 覺醒（短）
 msgid "weapon.icewall.top"
@@ -4583,7 +5883,7 @@ msgstr "長龍停一下"
 
 #. 武器專長
 msgid "weapon.javelin.special"
-msgstr "釘住：被打中的長龍停住一下（同一條有冷卻），每級停更久；覺醒後無限貫穿"
+msgstr "釘住：被打中的長龍停住一下（同一條有冷卻），每級停更久；專屬卡滿級後無限貫穿"
 
 #. 覺醒（短）
 msgid "weapon.javelin.top"
@@ -4606,7 +5906,7 @@ msgstr "持續流血"
 
 #. 武器專長
 msgid "weapon.knives.special"
-msgstr "流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍"
+msgstr "流血：被劃到的怪 2 秒內持續掉血；專屬卡滿級後流血傷害加倍"
 
 #. 覺醒（短）
 msgid "weapon.knives.top"
@@ -4628,7 +5928,7 @@ msgstr "飛越遠越痛"
 
 #. 武器專長
 msgid "weapon.lance.special"
-msgstr "追月：每飛 100 像素傷害 +8%；覺醒後飛梭變寬"
+msgstr "追月：每飛 100 像素傷害 +8%；專屬卡滿級後飛梭變寬"
 
 #. 覺醒（短）
 msgid "weapon.lance.top"
@@ -4650,7 +5950,7 @@ msgstr "跟著你移動"
 
 #. 武器專長
 msgid "weapon.laser.special"
-msgstr "聖光術：光束上所有的怪持續受傷（會被岩石擋），每級光束變粗；覺醒後再粗一截"
+msgstr "聖光術：光束上所有的怪持續受傷（會被岩石擋），每級光束變粗；專屬卡滿級後再粗一截"
 
 #. 覺醒（短）
 msgid "weapon.laser.top"
@@ -4672,7 +5972,7 @@ msgstr "留下減速坑"
 
 #. 武器專長
 msgid "weapon.meteor.special"
-msgstr "隕星術：大範圍爆炸並留下減速坑，每級坑存在更久；覺醒後再落 3 顆小隕石"
+msgstr "隕星術：大範圍爆炸並留下減速坑，每級坑存在更久；專屬卡滿級後再落 3 顆小隕石"
 
 #. 覺醒（短）
 msgid "weapon.meteor.top"
@@ -4694,7 +5994,7 @@ msgstr "最多 4 個"
 
 #. 武器專長
 msgid "weapon.mine.special"
-msgstr "地火陣：同時最多 4 個符陣，每級多 1 個；覺醒後爆炸讓那條長龍停住一下"
+msgstr "地火陣：同時最多 4 個符陣，每級多 1 個；專屬卡滿級後爆炸讓那條長龍停住一下"
 
 #. 覺醒（短）
 msgid "weapon.mine.top"
@@ -4716,7 +6016,7 @@ msgstr "打倒再爆一次"
 
 #. 武器專長
 msgid "weapon.missile.special"
-msgstr "爆裂術：被魔彈打倒的怪會再爆炸，可以連鎖；覺醒後範圍更大"
+msgstr "爆裂術：被魔彈打倒的怪會再爆炸，可以連鎖；專屬卡滿級後範圍更大"
 
 #. 覺醒（短）
 msgid "weapon.missile.top"
@@ -4738,7 +6038,7 @@ msgstr "留下熔岩"
 
 #. 武器專長
 msgid "weapon.mortar.special"
-msgstr "熔岩術：熔岩池持續燒經過的怪；覺醒後一次拋兩顆"
+msgstr "熔岩術：熔岩池持續燒經過的怪；專屬卡滿級後一次拋兩顆"
 
 #. 覺醒（短）
 msgid "weapon.mortar.top"
@@ -4760,7 +6060,7 @@ msgstr "追著怪打"
 
 #. 武器專長
 msgid "weapon.orbital.special"
-msgstr "雷柱：雷柱跟著射程內最危險的怪；覺醒後多一道雷柱"
+msgstr "雷柱：雷柱跟著射程內最危險的怪；專屬卡滿級後多一道雷柱"
 
 #. 覺醒（短）
 msgid "weapon.orbital.top"
@@ -4782,7 +6082,7 @@ msgstr "一起攻擊"
 
 #. 武器專長
 msgid "weapon.phantom.special"
-msgstr "影分身：兩個影子跟著攻擊，每級影子更強；覺醒後變成 4 個影子"
+msgstr "影分身：兩個影子跟著攻擊，每級影子更強；專屬卡滿級後變成 4 個影子"
 
 #. 覺醒（短）
 msgid "weapon.phantom.top"
@@ -4804,7 +6104,7 @@ msgstr "各貫穿 1 隻"
 
 #. 武器專長
 msgid "weapon.prism.special"
-msgstr "七星：打中第一隻後分成 3 道星光，各貫穿 1 隻；覺醒後多分 2 道"
+msgstr "七星：打中第一隻後分成 3 道星光，各貫穿 1 隻；專屬卡滿級後多分 2 道"
 
 #. 覺醒（短）
 msgid "weapon.prism.top"
@@ -4826,7 +6126,7 @@ msgstr "長龍後退"
 
 #. 武器專長
 msgid "weapon.quake.special"
-msgstr "震地：射程內所有怪受傷，所有長龍後退；覺醒後震暈 0.5 秒"
+msgstr "震地：射程內所有怪受傷，所有長龍後退；專屬卡滿級後震暈 0.5 秒"
 
 #. 覺醒（短）
 msgid "weapon.quake.top"
@@ -4848,7 +6148,7 @@ msgstr "穿過岩石"
 
 #. 武器專長
 msgid "weapon.railgun.special"
-msgstr "射日：無視石殼，對石殼鬼 +30%；覺醒後每次再補一箭"
+msgstr "射日：無視石殼，對石殼鬼 +30%；專屬卡滿級後每次再補一箭"
 
 #. 覺醒（短）
 msgid "weapon.railgun.top"
@@ -4870,7 +6170,7 @@ msgstr "第 6 箭加倍"
 
 #. 武器專長
 msgid "weapon.revolver.special"
-msgstr "連弩：第 6 箭傷害加倍並貫穿，每級更痛；覺醒後上弦快一半"
+msgstr "連弩：第 6 箭傷害加倍並貫穿，每級更痛；專屬卡滿級後上弦快一半"
 
 #. 覺醒（短）
 msgid "weapon.revolver.top"
@@ -4892,7 +6192,7 @@ msgstr "推退長龍"
 
 #. 武器專長
 msgid "weapon.rocket.special"
-msgstr "破軍：爆炸把打中的長龍往後推，每級推更遠；覺醒後落點留下一片火"
+msgstr "破軍：爆炸把打中的長龍往後推，每級推更遠；專屬卡滿級後落點留下一片火"
 
 #. 覺醒（短）
 msgid "weapon.rocket.top"
@@ -4914,7 +6214,7 @@ msgstr "推退長龍"
 
 #. 武器專長
 msgid "weapon.scatter.special"
-msgstr "衝擊：飛鏢把打中的那條長龍往後推；覺醒後射倒怪會炸出碎鏢"
+msgstr "衝擊：飛鏢把打中的那條長龍往後推；專屬卡滿級後射倒怪會炸出碎鏢"
 
 #. 覺醒（短）
 msgid "weapon.scatter.top"
@@ -4936,7 +6236,7 @@ msgstr "附近都砍到"
 
 #. 武器專長
 msgid "weapon.scythe.special"
-msgstr "迴旋斬：長鐮在怪身上旋轉砍擊，每級轉更久；覺醒後同時兩把"
+msgstr "迴旋斬：長鐮在怪身上旋轉砍擊，每級轉更久；專屬卡滿級後同時兩把"
 
 #. 覺醒（短）
 msgid "weapon.scythe.top"
@@ -4958,7 +6258,7 @@ msgstr "越近越痛"
 
 #. 武器專長
 msgid "weapon.shotgun.special"
-msgstr "近身：怪越靠近防線，飛針傷害越高；覺醒後飛針貫穿 1 隻"
+msgstr "近身：怪越靠近防線，飛針傷害越高；專屬卡滿級後飛針貫穿 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.shotgun.top"
@@ -4980,7 +6280,7 @@ msgstr "持續受傷"
 
 #. 武器專長
 msgid "weapon.singularity.special"
-msgstr "吞天：葫蘆把經過的長龍往回拉並持續傷害；覺醒後吸得更大、更久"
+msgstr "吞天：葫蘆把經過的長龍往回拉並持續傷害；專屬卡滿級後吸得更大、更久"
 
 #. 覺醒（短）
 msgid "weapon.singularity.top"
@@ -5002,7 +6302,7 @@ msgstr "打倒再一箭"
 
 #. 武器專長
 msgid "weapon.smartgun.special"
-msgstr "追魂：自動追向前段血最少的怪，射倒立刻再射一箭；覺醒後補的那箭傷害加倍"
+msgstr "追魂：自動追向前段血最少的怪，射倒立刻再射一箭；專屬卡滿級後補的那箭傷害加倍"
 
 #. 覺醒（短）
 msgid "weapon.smartgun.top"
@@ -5025,7 +6325,7 @@ msgstr "暴擊 +25%"
 
 #. 武器專長
 msgid "weapon.sniper.special"
-msgstr "穿雲：瞄準最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後射倒怪立刻再搭一箭"
+msgstr "穿雲：瞄準最前面 10 隻裡血最多的怪，暴擊率 +25%；專屬卡滿級後射倒怪立刻再搭一箭"
 
 #. 覺醒（短）
 msgid "weapon.sniper.top"
@@ -5047,7 +6347,7 @@ msgstr "燒 3 秒"
 
 #. 武器專長
 msgid "weapon.sunflare.special"
-msgstr "金烏術：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在長龍中段再爆一顆"
+msgstr "金烏術：半徑 260 大爆炸並灼燒 3 秒；專屬卡滿級後同時在長龍中段再爆一顆"
 
 #. 覺醒（短）
 msgid "weapon.sunflare.top"
@@ -5091,7 +6391,7 @@ msgstr "穿過岩石"
 
 #. 武器專長
 msgid "weapon.swordwave.special"
-msgstr "月牙：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道"
+msgstr "月牙：刀光寬 150、無限貫穿、穿過岩石；專屬卡滿級後一次揮出兩道"
 
 #. 覺醒（短）
 msgid "weapon.swordwave.top"
@@ -5113,7 +6413,7 @@ msgstr "受傷又變慢"
 
 #. 武器專長
 msgid "weapon.thorn.special"
-msgstr "荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；覺醒後減速上限更高"
+msgstr "荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；專屬卡滿級後減速上限更高"
 
 #. 覺醒（短）
 msgid "weapon.thorn.top"
@@ -5135,7 +6435,7 @@ msgstr "整條推退"
 
 #. 武器專長
 msgid "weapon.tornado.special"
-msgstr "龍捲：經過的每一隻都受傷，整條長龍往回推一點，每級捲更遠；覺醒後每條長龍各一個"
+msgstr "龍捲：經過的每一隻都受傷，整條長龍往回推一點，每級捲更遠；專屬卡滿級後每條長龍各一個"
 
 #. 覺醒（短）
 msgid "weapon.tornado.top"
@@ -5157,7 +6457,7 @@ msgstr "暴擊提高"
 
 #. 武器專長
 msgid "weapon.twin.special"
-msgstr "比翼：兩條平行箭道，每級暴擊率提高；覺醒後中間再多一箭"
+msgstr "比翼：兩條平行箭道，每級暴擊率提高；專屬卡滿級後中間再多一箭"
 
 #. 覺醒（短）
 msgid "weapon.twin.top"
@@ -5179,7 +6479,7 @@ msgstr "死了會傳染"
 
 #. 武器專長
 msgid "weapon.venom.special"
-msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻"
+msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；專屬卡滿級後傳 4 隻"
 
 #. 覺醒（短）
 msgid "weapon.venom.top"
@@ -5201,7 +6501,7 @@ msgstr "前方全打到"
 
 #. 武器專長
 msgid "weapon.whip.special"
-msgstr "橫掃：掃到前方範圍內所有的怪，每級範圍變大；覺醒後掃到的長龍往回彈"
+msgstr "橫掃：掃到前方範圍內所有的怪，每級範圍變大；專屬卡滿級後掃到的長龍往回彈"
 
 #. 覺醒（短）
 msgid "weapon.whip.top"
@@ -5223,7 +6523,7 @@ msgstr "找血最多的"
 
 #. 武器專長
 msgid "weapon.zantetsu.special"
-msgstr "斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；覺醒後一次斬兩隻"
+msgstr "斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；專屬卡滿級後一次斬兩隻"
 
 #. 覺醒（短）
 msgid "weapon.zantetsu.top"
@@ -5249,9 +6549,9 @@ msgstr "刀劍"
 msgid "weaponcat.thrown"
 msgstr "暗器"
 
-#. 覺醒
+#. 武器詳情：專屬卡滿級的效果
 msgid "weapons.awaken"
-msgstr "覺醒"
+msgstr "專屬卡滿級"
 
 #. 上陣武器
 msgid "weapons.battle_title"
@@ -5337,9 +6637,9 @@ msgstr "放副武器 {n}"
 msgid "weapons.sig_at"
 msgstr "Lv {n} 解鎖"
 
-#. 專屬卡
+#. 武器詳情：武器等級到了，開場自帶一張卡
 msgid "weapons.sig_card"
-msgstr "專屬卡"
+msgstr "開場多一張卡"
 
 #. 專屬卡開了
 msgid "weapons.sig_open"

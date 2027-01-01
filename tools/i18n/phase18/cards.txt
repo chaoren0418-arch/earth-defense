@@ -1,0 +1,190 @@
+# 0.13.10：三選一卡片重寫（REN 2027-01-01：說明要簡化，或用清楚文字；星號、「新」看不懂）
+# 每張卡都是：白話標題、一句說明、「現在 → 選了之後」的數字
+card.power.name|卡片標題|攻擊力
+card.power.say|卡片說明（一句，最多 16 字）|每次攻擊\n都更痛
+card.rapid.name|卡片標題|攻擊速度
+card.rapid.say|卡片說明|打得更快
+card.crit.name|卡片標題|暴擊機會
+card.crit.say|卡片說明|更常打出\n加倍傷害
+card.critdmg.name|卡片標題|暴擊傷害
+card.critdmg.say|卡片說明|暴擊時\n打得更痛
+card.area.name|卡片標題|範圍變大
+card.area.say|卡片說明|一次打到\n更多怪
+card.elite.name|卡片標題|打關主更痛
+card.elite.say|卡片說明|打寶箱怪\n也更痛
+card.spread.name|卡片通用名稱（審查、測試用）|攻擊變多
+card.spread.bow|卡片標題（弓弩）|箭變多
+card.spread.thrown|卡片標題（暗器）|暗器變多
+card.spread.sword|卡片標題（刀劍）|刀光變多
+card.spread.polearm|卡片標題（長兵）|槍芒變多
+card.spread.staff|卡片標題（法杖）|法術變多
+card.spread.say|卡片說明（多出來的每發是 40% 傷害）|一次打出更多\n多的威力較小
+card.pierce.name|卡片標題|穿透
+card.pierce.say|卡片說明（卡片多穿的那幾隻傷害減半）|穿過去\n再打後面的怪
+card.velocity.name|卡片標題|飛得更快
+card.velocity.say|卡片說明|比較不會打空
+card.width.name|卡片標題|攻擊變寬
+card.width.say|卡片說明|一次打到\n更多怪
+card.range.name|卡片標題|射程
+card.range.far|卡片說明（子彈類武器）|怪越遠\n打得越痛
+card.range.reach|卡片說明（近戰、觸及範圍）|打得到\n更遠的怪
+card.sig.max|專屬卡最後一級：{text} 是滿級效果|滿級效果\n{text}
+card.unit.pct|卡片數字單位|{n}%
+card.unit.sec|卡片數字單位|{n} 秒
+card.unit.x|卡片數字單位（倍數）|{n} 倍
+card.unit.zhi|卡片數字單位（怪）|{n} 隻
+card.unit.arrow|卡片數字單位（箭）|{n} 支
+card.unit.dao|卡片數字單位（刀光、槍芒、法術）|{n} 道
+card.unit.ba|卡片數字單位（暗器、劍）|{n} 把
+card.unit.ke|卡片數字單位（火球）|{n} 顆
+card.unit.ci|卡片數字單位（次數）|{n} 次
+card.unit.pian|卡片數字單位（小飛刃）|{n} 片
+card.unit.ge|卡片數字單位（符陣）|{n} 個
+loadout.lv|戰鬥下方、選卡上方：專屬卡等級|Lv{n}
+loadout.max|戰鬥下方、選卡上方：專屬卡滿級|滿級
+card.sig.cannon.t|專屬卡標題|越射越痛
+card.sig.cannon.s|專屬卡說明|連續射同一隻\n每箭更痛
+card.sig.cannon.m|專屬卡滿級效果|打關主更痛
+card.sig.scatter.t|專屬卡標題|推退長龍
+card.sig.scatter.s|專屬卡說明|打中就把長龍\n往後推
+card.sig.scatter.m|專屬卡滿級效果|打倒的怪會炸開
+card.sig.beam.t|專屬卡標題|越穿越痛
+card.sig.beam.s|專屬卡說明|每穿過一隻\n傷害再增加
+card.sig.beam.m|專屬卡滿級效果|貫穿全部的怪
+card.sig.missile.t|專屬卡標題|打倒再爆
+card.sig.missile.s|專屬卡說明|打倒的怪\n會再爆炸一次
+card.sig.missile.m|專屬卡滿級效果|爆炸範圍更大
+card.sig.arc.t|專屬卡標題|電到更痛
+card.sig.arc.s|專屬卡說明|被電到的怪\n受到更多傷害
+card.sig.arc.m|專屬卡滿級效果|怪也會變慢
+card.sig.cryo.t|專屬卡標題|長龍變慢
+card.sig.cryo.s|專屬卡說明|越砍越慢\n最多慢這麼多
+card.sig.cryo.m|專屬卡滿級效果|整條長龍凍住
+card.sig.railgun.t|專屬卡標題|金箭更痛
+card.sig.railgun.s|專屬卡說明|穿過岩石\n和全部的怪
+card.sig.railgun.m|專屬卡滿級效果|每次再補一箭
+card.sig.mortar.t|專屬卡標題|熔岩更久
+card.sig.mortar.s|專屬卡說明|地上的熔岩\n一直燒怪
+card.sig.mortar.m|專屬卡滿級效果|一次丟兩顆
+card.sig.singularity.t|專屬卡標題|吸怪更久
+card.sig.singularity.s|專屬卡說明|葫蘆吸住長龍\n一直扣血
+card.sig.singularity.m|專屬卡滿級效果|吸得更大更久
+card.sig.orbital.t|專屬卡標題|雷柱變粗
+card.sig.orbital.s|專屬卡說明|雷柱\n會追著怪打
+card.sig.orbital.m|專屬卡滿級效果|多一道雷柱
+card.sig.hunter.t|專屬卡標題|寶箱怪剋星
+card.sig.hunter.s|專屬卡說明|打寶箱怪\n傷害加倍
+card.sig.hunter.m|專屬卡滿級效果|也會追關主
+card.sig.sniper.t|專屬卡標題|更常暴擊
+card.sig.sniper.s|專屬卡說明|暴擊機會增加
+card.sig.sniper.m|專屬卡滿級效果|打倒怪馬上再射
+card.sig.gatling.t|專屬卡標題|越射越快
+card.sig.gatling.s|專屬卡說明|站著不動\n會越射越快
+card.sig.gatling.m|專屬卡滿級效果|最快時多穿一隻
+card.sig.lance.t|專屬卡標題|越遠越痛
+card.sig.lance.s|專屬卡說明|飛得越遠\n傷害越高
+card.sig.lance.m|專屬卡滿級效果|飛梭變寬
+card.sig.prism.t|專屬卡標題|分出星光
+card.sig.prism.s|專屬卡說明|打中後\n分出更多星光
+card.sig.prism.m|專屬卡滿級效果|再多兩道
+card.sig.grenade.t|專屬卡標題|火球彈跳
+card.sig.grenade.s|專屬卡說明|爆炸後\n再彈過去炸
+card.sig.cluster.t|專屬卡標題|灑出小刀
+card.sig.cluster.s|專屬卡說明|落地後\n灑出小飛刃
+card.sig.cluster.m|專屬卡滿級效果|小飛刃再灑一次
+card.sig.knives.t|專屬卡標題|持續流血
+card.sig.knives.s|專屬卡說明|被砍到的怪\n一直扣血
+card.sig.knives.m|專屬卡滿級效果|流血傷害加倍
+card.sig.swordwave.t|專屬卡標題|刀光變寬
+card.sig.swordwave.s|專屬卡說明|一刀砍到\n更多怪
+card.sig.swordwave.m|專屬卡滿級效果|一次兩道刀光
+card.sig.iaido.t|專屬卡標題|一次斬多隻
+card.sig.iaido.s|專屬卡說明|瞬間斬\n最前面的怪
+card.sig.iaido.m|專屬卡滿級效果|血少直接斬殺
+card.sig.chakram.t|專屬卡標題|飛回更痛
+card.sig.chakram.s|專屬卡說明|飛出去再飛回\n都會砍到
+card.sig.chakram.m|專屬卡滿級效果|一次丟兩個
+card.sig.swordrain.t|專屬卡標題|飛劍變多
+card.sig.swordrain.s|專屬卡說明|天上落下飛劍
+card.sig.venom.t|專屬卡標題|中毒扣血
+card.sig.venom.s|專屬卡說明|中毒的怪\n一直扣血
+card.sig.venom.m|專屬卡滿級效果|死掉傳給四隻
+card.sig.quake.t|專屬卡標題|震退長龍
+card.sig.quake.s|專屬卡說明|敲地面\n把長龍震退
+card.sig.quake.m|專屬卡滿級效果|長龍暈住一下
+card.sig.sunflare.t|專屬卡標題|燒得更痛
+card.sig.sunflare.s|專屬卡說明|爆炸後\n再燒 3 秒
+card.sig.sunflare.m|專屬卡滿級效果|再多爆一顆
+card.sig.twin.t|專屬卡標題|更常暴擊
+card.sig.twin.s|專屬卡說明|暴擊機會增加
+card.sig.twin.m|專屬卡滿級效果|變成三排箭
+card.sig.dart.t|專屬卡標題|碰邊反彈
+card.sig.dart.s|專屬卡說明|碰到左右兩邊\n會彈回來
+card.sig.dart.m|專屬卡滿級效果|每彈一次更痛
+card.sig.axe.t|專屬卡標題|砍到旁邊
+card.sig.axe.s|專屬卡說明|旁邊的怪\n也受傷
+card.sig.axe.m|專屬卡滿級效果|旁邊的怪會流血
+card.sig.firecracker.t|專屬卡標題|一路炸下去
+card.sig.firecracker.s|專屬卡說明|沿著長龍\n一隻一隻炸
+card.sig.firecracker.m|專屬卡滿級效果|每炸一次就推退
+card.sig.thorn.t|專屬卡標題|荊棘更久
+card.sig.thorn.s|專屬卡說明|刺傷怪\n也讓怪變慢
+card.sig.thorn.m|專屬卡滿級效果|怪變得更慢
+card.sig.shotgun.t|專屬卡標題|越近越痛
+card.sig.shotgun.s|專屬卡說明|怪越靠近你\n打得越痛
+card.sig.shotgun.m|專屬卡滿級效果|飛針多穿一隻
+card.sig.javelin.t|專屬卡標題|釘住長龍
+card.sig.javelin.s|專屬卡說明|打中後\n長龍停住一下
+card.sig.javelin.m|專屬卡滿級效果|貫穿全部的怪
+card.sig.whip.t|專屬卡標題|掃得更遠
+card.sig.whip.s|專屬卡說明|前面的怪\n全部掃到
+card.sig.whip.m|專屬卡滿級效果|掃到就推退長龍
+card.sig.rocket.t|專屬卡標題|炸退長龍
+card.sig.rocket.s|專屬卡說明|爆炸把長龍\n往後推
+card.sig.rocket.m|專屬卡滿級效果|留下一片火
+card.sig.cloud.t|專屬卡標題|雷雲更久
+card.sig.cloud.s|專屬卡說明|雷雲跟著怪\n一直打雷
+card.sig.cloud.m|專屬卡滿級效果|每道雷多打一隻
+card.sig.revolver.t|專屬卡標題|第 6 箭重擊
+card.sig.revolver.s|專屬卡說明|每第 6 箭\n特別痛
+card.sig.revolver.m|專屬卡滿級效果|上弦快一半
+card.sig.laser.t|專屬卡標題|光束變粗
+card.sig.laser.s|專屬卡說明|一次照到\n更多怪
+card.sig.laser.m|專屬卡滿級效果|光束再粗一截
+card.sig.scythe.t|專屬卡標題|轉得更久
+card.sig.scythe.s|專屬卡說明|鐮刀轉圈\n一直砍
+card.sig.scythe.m|專屬卡滿級效果|一次丟兩把
+card.sig.mine.t|專屬卡標題|符陣變多
+card.sig.mine.s|專屬卡說明|怪踩到就爆炸
+card.sig.mine.m|專屬卡滿級效果|長龍也停住一下
+card.sig.icewall.t|專屬卡標題|冰牆更久
+card.sig.icewall.s|專屬卡說明|擋住長龍\n也凍傷怪
+card.sig.icewall.m|專屬卡滿級效果|每條長龍都擋
+card.sig.smartgun.t|專屬卡標題|補箭更痛
+card.sig.smartgun.s|專屬卡說明|打倒怪就補一箭\n那一箭更痛
+card.sig.smartgun.m|專屬卡滿級效果|補的那箭加倍
+card.sig.grid.t|專屬卡標題|橫掃一排
+card.sig.grid.s|專屬卡說明|打中後\n往左右各劈一道
+card.sig.grid.m|專屬卡滿級效果|往上也劈一道
+card.sig.phantom.t|專屬卡標題|分身更強
+card.sig.phantom.s|專屬卡說明|分身跟著你\n一起攻擊
+card.sig.phantom.m|專屬卡滿級效果|變成四個分身
+card.sig.bomber.t|專屬卡標題|火球變多
+card.sig.bomber.s|專屬卡說明|火鴉飛過去\n丟一排火球
+card.sig.tornado.t|專屬卡標題|捲得更遠
+card.sig.tornado.s|專屬卡說明|龍捲風沿著長龍\n往後捲
+card.sig.tornado.m|專屬卡滿級效果|每條長龍都有
+card.sig.chrono.t|專屬卡標題|長龍倒退
+card.sig.chrono.s|專屬卡說明|打中就讓\n長龍倒退
+card.sig.chrono.m|專屬卡滿級效果|時間停得更久
+card.sig.holy.t|專屬卡標題|照到更痛
+card.sig.holy.s|專屬卡說明|被射中的怪\n受到更多傷害
+card.sig.holy.m|專屬卡滿級效果|光箭加倍寬
+card.sig.zantetsu.t|專屬卡標題|直接削血
+card.sig.zantetsu.s|專屬卡說明|一刀削掉\n一部分的血
+card.sig.zantetsu.m|專屬卡滿級效果|一次斬兩隻
+card.sig.meteor.t|專屬卡標題|坑洞更久
+card.sig.meteor.s|專屬卡說明|坑裡的怪\n會變慢
+card.sig.meteor.m|專屬卡滿級效果|再落三顆小隕石
+card.sig.glacier.t|專屬卡標題|凍得更久
+card.sig.glacier.s|專屬卡說明|全部長龍停住

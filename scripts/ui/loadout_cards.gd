@@ -1,10 +1,10 @@
 class_name LoadoutCards
 extends Control
-## 0.12：這場每把武器拿到了哪些卡。一把武器一組：左邊武器徽章（右下角金星＝專長卡等級），
+## 0.12：這場每把武器拿到了哪些卡。一把武器一組：左邊武器徽章（右下角 Lv＝專屬卡等級，到頂寫「滿級」），
 ## 右邊最多 6 個小卡圖示（兩排三個，右下角是等級）。戰鬥畫面下方和選卡畫面上方共用。
 
 var badge_size := 100.0
-var icon_size := 44.0
+var icon_size := 54.0
 var _groups: Array = []
 
 
@@ -37,7 +37,7 @@ func show_cards(weapons: Array, levels: Dictionary) -> void:
 		b.set_weapon(wid)
 		var sig := int(lv.get(SkillDB.signature_for(wid), 0))
 		if sig > 0:
-			var star := UiKit.label(g, "★%d" % sig, Rect2(badge_size * 0.48, badge_size * 0.62, badge_size * 0.6, badge_size * 0.4), int(badge_size * 0.32), HORIZONTAL_ALIGNMENT_RIGHT, Color(1.0, 0.85, 0.3))
+			var star := UiKit.label(g, I18n.t("loadout.max") if sig >= SkillDB.SIGNATURE_MAX else I18n.t("loadout.lv", {"n": sig}), Rect2(badge_size * 0.3, badge_size * 0.62, badge_size * 0.78, badge_size * 0.4), int(badge_size * 0.32), HORIZONTAL_ALIGNMENT_RIGHT, Color(1.0, 0.85, 0.3))
 			star.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.0))
 			star.add_theme_constant_override("outline_size", 8)
 		if i == 0 and n > 1:

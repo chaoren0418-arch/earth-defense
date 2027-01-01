@@ -153,4 +153,7 @@ static func label_spot(art_id: String) -> Variant:
 	var v = _spots.get(art_id)
 	if typeof(v) == TYPE_ARRAY and v.size() == 2:
 		return Vector2(float(v[0]), float(v[1]))
+	# 新妖怪還沒量過位置時，先用規格裡留給數字的地方（身體中間偏下，docs/ART_STAGE_MONSTERS.md）
+	if art_id.begins_with("monster_"):
+		return Vector2(0.0, 0.18)
 	return null

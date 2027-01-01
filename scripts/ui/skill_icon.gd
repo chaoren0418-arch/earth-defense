@@ -64,8 +64,8 @@ func _draw() -> void:
 		var fs := int(r * 0.9)
 		draw_string(font, Vector2(0, center.y + fs * 0.35), skill_name.substr(0, 1), HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
 	if show_level and level > 0:
-		var fs := int(maxf(16.0, r * 0.45))
+		var fs := int(maxf(24.0, r * 0.5))
 		var pos := Vector2(0, size.y - 2)
 		var text := "Lv%d" % level
-		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_RIGHT, size.x, fs, 6, Color.BLACK)
+		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_RIGHT, size.x, fs, 9, Color.BLACK)
 		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_RIGHT, size.x, fs, Color(1, 0.95, 0.5))
