@@ -78,7 +78,8 @@ var knock_cap_per_sec := 0.0
 var time := 0.0
 
 var _initial_cells := 0
-var _pending_spawns := 0
+## 分裂出來、下一格才生的小怪：{track, hp, offset, resist}。
+var _pending: Array[Dictionary] = []
 var _running := false
 ## 有一條鏈走到終點、停下來等玩家決定要不要復活。
 var _breached := false
@@ -123,7 +124,7 @@ func start(params: Dictionary) -> void:
 	mechanics = params.get("mechanics", [])
 	enraged = false
 	killed = 0
-	_pending_spawns = 0
+	_pending.clear()
 	time = 0.0
 	_breached = false
 	_hold_until = -1.0
@@ -139,8 +140,8 @@ func start(params: Dictionary) -> void:
 	for i in kinds.size():
 		if String(kinds[i]) == "boss":
 			var bid := boss_body_id(params)
-			if bid != "" and Art.texture("chain_seg_" + bid):
-				tracks[int(assign[i][0])].body_art = "chain_seg_" + bid
+			if bid != "" and Art.texture("chain_node_" + bid):
+				tracks[int(assign[i][0])].body_art = "chain_node_" + bid
 	total_cells = hps.size()
 	_initial_cells = total_cells
 	# 0.12：從鏈尾往鏈頭生成，畫的順序就是鏈頭在最上面（鏈身一節壓一節，像參考圖）
@@ -156,13 +157,15 @@ func _spawn_cell(track_index: int, hp: int, kind: String, offset: float, resist:
 	var cell := CELL_SCENE.instantiate() as ChainCell
 	cell.setup(hp, kind, offset, resist)
 	cell.apply_theme(theme_stage)
-	if kind != "boss" and kind != "chest":
+	# 副本關主有自己的身體圖，不用再染色；沒有專屬身體的龍才染成副本的顏色
+	if kind != "boss" and kind != "chest" and t.body_art == "":
 		cell.self_modulate = cell_tint
 	if kind == "boss" and boss_art != "":
 		cell.boss_art = boss_art
 		if boss_radius > 0.0:
 			cell.radius = boss_radius
 	cell.seg_len = spacing
+	cell.path = t.curve
 	cell.track = track_index
 	cell.element = t.element
 	if t.body_art != "":
@@ -230,7 +233,7 @@ func is_running() -> bool:
 
 
 func remaining() -> int:
-	var n := _pending_spawns
+	var n := _pending.size()
 	for t in tracks:
 		n += t.cells.size()
 	return n
@@ -382,7 +385,7 @@ func _ensure_label_layer() -> void:
 		return
 	_label_layer = Node2D.new()
 	_label_layer.name = "CellLabels"
-	_label_layer.z_index = 1
+	_label_layer.z_index = 2
 	_label_layer.draw.connect(_draw_labels)
 	add_child(_label_layer)
 
@@ -392,6 +395,7 @@ func _draw_labels() -> void:
 		for c in t.cells:
 			if is_instance_valid(c) and c.visible:
 				_label_layer.draw_set_transform(c.position, 0.0, c.scale)
+				c.draw_marks(_label_layer)
 				c.draw_label(_label_layer, Vector2.ZERO)
 	_label_layer.draw_set_transform(Vector2.ZERO)
 	_draw_status_icons()
@@ -477,9 +481,7 @@ func _physics_process(delta: float) -> void:
 				head_cell = cell
 		for cell in t.cells:
 			var h := cell == head_cell
-			if h != cell.is_head:
-				cell.is_head = h
-				cell.queue_redraw()
+			cell.set_head(h)
 			var d := t.head - cell.offset
 			cell.progress = d
 			cell.danger = d / t.length
@@ -500,6 +502,7 @@ func _physics_process(delta: float) -> void:
 				if absf(angle_difference(cell.facing, f)) > 0.03:
 					cell.facing = f
 					cell.queue_redraw()
+			cell.follow_path()
 			if d >= t.length and _running:
 				_running = false
 				_breached = true
@@ -537,6 +540,10 @@ func _close_gap(cell: ChainCell, inserted: int) -> void:
 	for c in t.cells:
 		if c != cell and c.offset > o + 0.5:
 			c.offset += shift
+	# 同一格裡還沒生出來的小怪也要跟著移，不然範圍攻擊一次打倒好幾隻時，會有兩隻疊在一起、另一處空一格
+	for p in _pending:
+		if int(p["track"]) == cell.track and float(p["offset"]) > o + 0.5:
+			p["offset"] = float(p["offset"]) + shift
 
 
 func _on_cell_died(cell: ChainCell) -> void:
@@ -564,15 +571,27 @@ func _split(cell: ChainCell) -> void:
 	var n := int(m["minis"])
 	for k in n:
 		var off := cell.offset + spacing * k
-		_pending_spawns += 1
-		_spawn_pending.call_deferred(cell.track, maxi(1, roundi(cell.max_hp * float(m["mini_hp"]))), off, cell.resist_multiplier)
+		var p := {"track": cell.track, "hp": maxi(1, roundi(cell.max_hp * float(m["mini_hp"]))), "offset": off, "resist": cell.resist_multiplier}
+		_pending.append(p)
+		_spawn_pending.call_deferred(p)
 	total_cells += n
 
 
-func _spawn_pending(track_index: int, hp: int, offset: float, resist: float) -> void:
-	_pending_spawns -= 1
+func _spawn_pending(p: Dictionary) -> void:
+	if not _pending.has(p):
+		return  # 已經換關
+	_pending.erase(p)
+	var track_index := int(p["track"])
+	var offset := float(p["offset"])
 	if _running or _breached:
-		_spawn_cell(track_index, hp, "mini", offset, resist)
+		var mini := _spawn_cell(track_index, int(p["hp"]), "mini", offset, float(p["resist"]))
+		# 插進繪圖順序裡：排在前一隻的下面，身體才是一節壓一節，不會有小怪浮在上面
+		var front: ChainCell = null
+		for c in tracks[track_index].cells:
+			if c.offset < offset - 0.5 and (front == null or c.offset > front.offset):
+				front = c
+		if front:
+			move_child(mini, front.get_index())
 
 
 func _draw() -> void:

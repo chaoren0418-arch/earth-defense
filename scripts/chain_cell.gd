@@ -26,8 +26,12 @@ const ART_IDS := {
 	"mini": "enemy_mini",
 }
 const SIZES := {"boss": 92.0, "mini": 42.0}
-## 一隻怪的鏈身畫幾圈（0.12.1 起 3 圈，血量數字只有一個）。
-const RINGS := 3
+## 一隻怪的鏈身畫幾顆圓形節點（血量數字只有一個）。節點間距約是直徑的 1/3，一顆壓一顆，看起來是一條圓管。
+const NODES := 4
+## 節點本體的半徑 = radius × 這個數；兩側的毛、角、鰭可以再突出到本體的 1.24 倍。
+const NODE_R := 1.04
+## 節點圖：256×256，本體是正中間半徑 100 的圓（docs/ART_ROUND_NODES.md）。
+const NODE_ART_R := 100.0 / 256.0
 const DOT_COLORS := {"poison": Color(0.5, 1.0, 0.35, 0.85), "bleed": Color(1.0, 0.3, 0.35, 0.85), "burn": Color(1.0, 0.6, 0.2, 0.85)}
 
 ## 0.12.6：副本關主、討伐巨獸的專屬圖（空字串 = 照一般關主）。
@@ -42,7 +46,7 @@ var kind := "normal"
 ## 第十階段：一般怪依地區、關主依章節有自己的造型（theme_id），Muse 交圖前用主題色染色暫代。
 var theme_id := ""
 var theme_tint := Color.WHITE
-## 0.12 鏈身（一圈一圈的節點）：顏色跟這區一般怪的主題色；is_head = 這條鏈最前面那隻（畫妖怪頭）；facing = 前進方向。
+## 0.12 鏈身節點：顏色跟這區一般怪的主題色；is_head = 這條鏈最前面那隻（畫妖怪頭）；facing = 前進方向。
 var body_tint := Color(0.92, 0.72, 0.5)
 var body_art := ""
 ## 0.12.1：鏈頭一律畫這區的妖怪（裝甲、護盾等特殊怪當頭時，用外圈特效表示種類）。
@@ -51,8 +55,14 @@ var is_head := false
 ## 0.12.1：大廳、圖鑑等預覽圖用（MonsterIcon）：一般怪也畫整隻妖怪，不畫鏈身節點。
 var portrait := false
 var facing := 0.0
-## 鏈身節點沿路線的厚度（Chain 依間距設定），畫出來剛好一節接一節。
+## 一隻怪在路線上佔的長度（Chain 依間距設定），節點平均排在這段長度裡。
 var seg_len := 100.0
+## 走的路線（Chain 設定）。每顆節點都放在路線上自己的位置、朝自己的方向，轉彎時才會是一條順的線；沒有路線就排成直線（預覽圖用）。
+var path: Curve2D
+## 妖怪頭、寶箱的圖畫在這個子節點（高一層），見 _draw_whole。
+var _top: Node2D
+var _drawn_front := Vector2.INF
+var _drawn_back := Vector2.INF
 var radius := RADIUS
 ## 抗性屬性受到的傷害倍率（例：0.5 = 減半）。
 var resist_multiplier := 0.5
@@ -108,7 +118,7 @@ func apply_theme(stage: int) -> void:
 	var body := Balance.monster_theme(stage, "normal")
 	var bt: Array = body["tint"]
 	body_tint = Color(float(bt[0]), float(bt[1]), float(bt[2])) if String(body["id"]) != "" else Color(0.92, 0.72, 0.5)
-	body_art = "chain_seg_" + String(body["id"]) if String(body["id"]) != "" else ""
+	body_art = "chain_node_" + String(body["id"]) if String(body["id"]) != "" else ""
 	head_theme = String(body["id"])
 
 
@@ -123,7 +133,7 @@ func setup(hp_value: int, cell_kind: String, chain_offset: float, resist: float)
 
 
 func _ready() -> void:
-	# 0.12.1：一隻怪變成 3 圈、間距變大，打擊範圍跟著蓋滿自己那一段（相鄰的怪之間沒有空隙）
+	# 0.12.1：一隻怪佔一段身體、間距變大，打擊範圍跟著蓋滿自己那一段（相鄰的怪之間沒有空隙）
 	var want := radius * 1.2
 	if kind != "boss" and kind != "mini":
 		want = maxf(want, seg_len * 0.5)
@@ -132,6 +142,10 @@ func _ready() -> void:
 		var circle := CircleShape2D.new()
 		circle.radius = want
 		shape.shape = circle
+
+
+	if not portrait and (kind == "chest" or kind == "boss" or is_head):
+		_make_top()
 
 
 func is_targetable() -> bool:
@@ -277,51 +291,78 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
-	# 0.12：鏈頭、關主、寶箱畫整隻（妖怪頭、寶箱圖）；其他是一圈一圈的鏈身節點
+	# 0.12：鏈頭、關主、寶箱畫整隻（妖怪頭、寶箱圖）；其他是圓形的鏈身節點
 	var whole := portrait or is_head or kind == "boss" or kind == "chest"
-	if not whole:
-		_draw_segment()
-	else:
-		if kind == "chest" and not portrait:
-			_draw_segment()
-		var head := is_head and kind != "chest" and not portrait
-		var fwd := Vector2.RIGHT.rotated(facing)
-		if head:
+	if not portrait:
+		if is_head and kind != "chest":
 			_draw_collar()
-		# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R），稍微往前、往前進方向歪頭，往左走時左右翻面
-		var art_size := _art_size(head)
-		var art_id := _art_id(head)
-		if art_id == String(ART_IDS.get(kind, "enemy_cell")) and theme_id != "" and kind != "boss":
-			tint *= theme_tint
-		# 討伐巨獸的圖是正面朝下（面向指揮官），不歪頭、不左右翻面
-		var xf := _art_xform(head)
-		if xf != Transform2D.IDENTITY:
-			draw_set_transform_matrix(xf)
-		if not Art.draw_centered(self, art_id, art_size, tint):
-			_draw_placeholder()
-		elif _flash > 0.0:
-			draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
-		draw_set_transform(Vector2.ZERO)
-		if head:
-			var hc := fwd * seg_len * 0.12
-			if kind == "shielded":
-				draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(0.6, 0.85, 1.0, 0.9), 8.0)
-				draw_arc(hc, radius * 1.75, PI * 1.15, PI * 1.6, 12, Color(1, 1, 1, 0.8), 5.0)
-			elif kind == "armored":
-				for j in 8:
-					draw_circle(hc + Vector2.RIGHT.rotated(TAU * (j + 0.5) / 8.0) * radius * 1.7, 11.0, Color(0.88, 0.9, 0.95))
-			elif kind == "splitter":
-				draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(1.0, 0.6, 0.25, 0.9), 7.0)
-	for d in dots:
-		var dc: Color = DOT_COLORS.get(d["tag"], Color(1, 0.5, 0.3))
-		draw_arc(Vector2.ZERO, radius + 3, 0.0, TAU, 24, dc, 3.0)
-	if is_shocked():
-		draw_arc(Vector2.ZERO, radius + 6, 0.0, TAU, 24, Color(0.55, 0.9, 1.0, 0.8), 4.0)
-	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp:
-		draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
+		elif kind != "boss":
+			_draw_segment()
+	if _top:
+		_top.queue_redraw()
+	elif whole:
+		_draw_whole(self)
 	if not labels_by_chain:
+		draw_marks(self)
 		draw_label(self, Vector2.ZERO)
+
+
+## 整隻的圖（妖怪頭、關主、寶箱）。戰鬥裡畫在 _top（高一層）：旁邊的身體節點和交叉的長龍都不會切到它。
+func _draw_whole(c: CanvasItem) -> void:
+	var head := is_head and kind != "chest" and not portrait
+	# 0.12.1（REN：鏈頭怪怪的）：鏈頭明顯比節點大（4.0R），稍微往前、往前進方向歪頭，往左走時左右翻面
+	var art_id := _art_id(head)
+	var tint := Color(2.2, 2.2, 2.2) if _flash > 0.0 else Color.WHITE
+	if art_id == String(ART_IDS.get(kind, "enemy_cell")) and theme_id != "" and kind != "boss":
+		tint *= theme_tint
+	# 討伐巨獸的圖是正面朝下（面向指揮官），不歪頭、不左右翻面
+	var xf := _art_xform(head)
+	if xf != Transform2D.IDENTITY:
+		c.draw_set_transform_matrix(xf)
+	if not Art.draw_centered(c, art_id, _art_size(head), tint):
+		_draw_placeholder(c)
+	elif _flash > 0.0 and kind != "chest":
+		c.draw_circle(Vector2.ZERO, radius * 0.95, Color(1, 1, 1, 0.45))
+	c.draw_set_transform(Vector2.ZERO)
+	if head:
+		var hc := Vector2.RIGHT.rotated(facing) * seg_len * 0.12
+		if kind == "shielded":
+			c.draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(0.6, 0.85, 1.0, 0.9), 8.0)
+			c.draw_arc(hc, radius * 1.75, PI * 1.15, PI * 1.6, 12, Color(1, 1, 1, 0.8), 5.0)
+		elif kind == "armored":
+			for j in 8:
+				c.draw_circle(hc + Vector2.RIGHT.rotated(TAU * (j + 0.5) / 8.0) * radius * 1.7, 11.0, Color(0.88, 0.9, 0.95))
+		elif kind == "splitter":
+			c.draw_arc(hc, radius * 1.75, 0.0, TAU, 40, Color(1.0, 0.6, 0.25, 0.9), 7.0)
+
+
+## 鏈頭換人時由 Chain 呼叫。
+func set_head(value: bool) -> void:
+	if is_head == value:
+		return
+	is_head = value
+	if value and _top == null:
+		_make_top()
+	queue_redraw()
+
+
+func _make_top() -> void:
+	_top = Node2D.new()
+	_top.z_index = 1
+	_top.draw.connect(func() -> void:
+		if is_head or kind == "boss" or kind == "chest":
+			_draw_whole(_top))
+	add_child(_top)
+
+
+## 狀態圈（持續傷害、感電、再生）。平常由 Chain 的文字層畫，才不會被前一隻的節點蓋掉一截。
+func draw_marks(c: CanvasItem) -> void:
+	for d in dots:
+		c.draw_arc(Vector2.ZERO, radius + 3, 0.0, TAU, 24, DOT_COLORS.get(d["tag"], Color(1, 0.5, 0.3)), 3.0)
+	if is_shocked():
+		c.draw_arc(Vector2.ZERO, radius + 6, 0.0, TAU, 24, Color(0.55, 0.9, 1.0, 0.8), 4.0)
+	if regen_per_sec > 0.0 and _since_hit >= regen_delay and hp < max_hp:
+		c.draw_arc(Vector2.ZERO, radius + 4, -PI * 0.5, -PI * 0.5 + TAU * float(hp) / max_hp, 24, Color(0.4, 1.0, 0.5, 0.9), 4.0)
 
 
 ## 整隻畫的圖（鏈頭、關主、寶箱）用哪一張。
@@ -351,140 +392,88 @@ func _art_xform(head: bool) -> Transform2D:
 	return Transform2D(lean, Vector2(flip, 1.0), 0.0, Vector2.RIGHT.rotated(facing) * seg_len * 0.12)
 
 
-## 鏈頭下面的「領圈」：比身體節點大一號的兩圈，接在頭後面，讓頭和身體自然接起來。
-func _draw_collar() -> void:
-	var fwd := Vector2.RIGHT.rotated(facing)
-	var rot := facing + PI * 0.5
-	var across := radius * 1.4
-	var along := seg_len * 0.26
-	var col := body_tint
+## 路線上離這隻怪中心 off 像素（正 = 往鏈頭）的地方：相對位置和前進方向。超出路線兩端時沿著端點的方向延伸。
+func _path_at(off: float) -> Transform2D:
+	if path == null:
+		return Transform2D(facing, Vector2.RIGHT.rotated(facing) * off)
+	var total := path.get_baked_length()
+	var d := vis_d + off
+	var c := clampf(d, 0.0, total)
+	var here := path.sample_baked(c)
+	var dir := (path.sample_baked(minf(c + 12.0, total)) - path.sample_baked(maxf(c - 12.0, 0.0))).normalized()
+	return Transform2D(dir.angle(), here + dir * (d - c) - position)
+
+
+## 第 k 顆節點（0 = 最後面）離這隻怪中心多遠（像素）。相鄰兩隻怪的節點也剛好等距接續。
+func _node_off(k: int) -> float:
+	return ((k + 0.5) / NODES - 0.5) * seg_len
+
+
+## Chain 每格呼叫：走在彎道上時節點的相對位置會變，變了才重畫（直線上不用重畫）。
+func follow_path() -> void:
+	var front := _path_at(seg_len * 0.5).origin
+	var back := _path_at(-seg_len * 0.5).origin
+	if front.distance_squared_to(_drawn_front) > 1.0 or back.distance_squared_to(_drawn_back) > 1.0:
+		_drawn_front = front
+		_drawn_back = back
+		queue_redraw()
+
+
+## 一顆節點的繪圖位置：圖的上方轉到前進方向。
+func _node_xform(off: float, grow := 1.0) -> Transform2D:
+	var at := _path_at(off)
+	return Transform2D(at.get_rotation() + PI * 0.5, Vector2(grow, grow), 0.0, at.origin)
+
+
+func _body_texture() -> Texture2D:
 	var tex: Texture2D = Art.texture(body_art) if body_art != "" else null
-	if tex == null:
-		tex = Art.texture("chain_seg")
-	for k in 2:
-		var c := -fwd * seg_len * (0.42 if k == 0 else 0.2)
-		var a := across * (0.92 if k == 0 else 1.0)
-		if tex:
-			draw_set_transform(c, rot, Vector2.ONE)
-			draw_texture_rect(tex, Rect2(-a, -along, a * 2.0, along * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
-			continue
-		var squash := Vector2(1.0, along / a)
-		draw_set_transform(c + Vector2(6, 10), rot, squash)
-		draw_circle(Vector2.ZERO, a, Color(0, 0, 0, 0.22))
-		draw_set_transform(c, rot, squash)
-		draw_circle(Vector2.ZERO, a, col.darkened(0.65))
-		draw_circle(Vector2.ZERO, a - 7.0, col.darkened(0.3))
-		draw_circle(Vector2(0, -a * 0.14), a - 15.0, col.darkened(0.05))
-		draw_arc(Vector2(0, -a * 0.08), a - 13.0, PI * 1.1, PI * 1.9, 20, col.lightened(0.5), 10.0)
-	draw_set_transform(Vector2.ZERO)
-	# 頭底下的影子
-	draw_set_transform(fwd * seg_len * 0.12 + Vector2(10, radius * 1.45), 0.0, Vector2(1.0, 0.32))
-	draw_circle(Vector2.ZERO, radius * 1.45, Color(0, 0, 0, 0.25))
-	draw_set_transform(Vector2.ZERO)
+	return tex if tex else Art.texture("chain_node")
 
 
-## 鏈身節點（一圈一圈）：垂直於前進方向的扁圓環，深色描邊、主題色、上緣亮邊。
-## 有 Muse 的 chain_seg_<主題>.png（或通用的 chain_seg.png）就用圖，圖的「前進方向」朝上，程式會轉到路線方向。
-func _draw_segment() -> void:
-	var across := radius * 1.2
-	# 沿路線的厚度比間距大：一節壓著一節（鏈頭那側畫在上面），看起來是一條一圈一圈的身體
-	# 0.12.1：一隻怪 = 前、中、後三圈（間距 1/3），只有中間那圈上面顯示一個血量數字
-	var along := seg_len * 0.24
-	var col := body_tint
-	if _flash > 0.0:
-		col = col.lerp(Color.WHITE, 0.7)
-	# REN 12/23：特殊怪不再整節換成固定顏色的圖，而是「這隻妖怪自己的身體」上面疊一層（鐵甲、護盾、裂紋）。
-	# 有 Muse 的 seg_overlay_<種類> 就用圖，沒有就用程式畫的代替。
-	var tex: Texture2D = null
-	if body_art != "":
-		tex = Art.texture(body_art)
-	if tex == null:
-		tex = Art.texture("chain_seg")
-	var rot := facing + PI * 0.5
+## 在目前的座標轉換裡畫一顆圓形節點（r = 本體半徑）。沒有圖就畫一顆球代替。
+func _draw_node(tex: Texture2D, r: float) -> void:
 	if tex:
-		var fw := Vector2.RIGHT.rotated(facing)
-		var mod := Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE
-		var sc := 0.86 if kind == "mini" else 1.0
-		var over: Texture2D = Art.texture("seg_overlay_" + kind) if kind in ["armored", "shielded", "splitter"] else null
-		for k in RINGS:
-			draw_set_transform(fw * seg_len * _ring_at(k), rot, Vector2(sc, sc))
-			draw_texture_rect(tex, Rect2(-across, -along, across * 2.0, along * 2.0), false, mod)
-			if over:
-				draw_texture_rect(over, Rect2(-across, -along, across * 2.0, along * 2.0), false)
-			elif kind in ["armored", "shielded", "splitter"]:
-				_draw_overlay(across, along, k)
-		draw_set_transform(Vector2.ZERO)
+		var half := r * 0.5 / NODE_ART_R
+		draw_texture_rect(tex, Rect2(-half, -half, half * 2.0, half * 2.0), false, Color(2.0, 2.0, 2.0) if _flash > 0.0 else Color.WHITE)
 		return
-	var squash := Vector2(1.0, along / across)
-	var ol := col.darkened(0.65)
-	var fwd := Vector2.RIGHT.rotated(facing)
-	for k in RINGS:
-		var c := fwd * seg_len * _ring_at(k)
-		var shade := col.darkened(0.08 * (RINGS - 1 - k))
-		# 影子、深色外圈、本體、前緣的亮邊（朝鏈頭方向）、後緣的暗紋
-		draw_set_transform(c + Vector2(6, 10), rot, squash)
-		draw_circle(Vector2.ZERO, across, Color(0, 0, 0, 0.22))
-		draw_set_transform(c, rot, squash)
-		draw_circle(Vector2.ZERO, across, ol)
-		draw_circle(Vector2.ZERO, across - 7.0, shade.darkened(0.25))
-		draw_circle(Vector2(0, -across * 0.14), across - 15.0, shade)
-		draw_arc(Vector2(0, -across * 0.08), across - 13.0, PI * 1.1, PI * 1.9, 20, shade.lightened(0.5), 10.0)
-		if kind == "armored":
-			for j in 5:
-				draw_circle(Vector2.RIGHT.rotated(PI + PI * (j + 0.5) / 5.0) * across * 0.8, 8.0, Color(0.88, 0.9, 0.95))
-		elif kind == "shielded":
-			draw_arc(Vector2.ZERO, across + 5.0, 0.0, TAU, 32, Color(0.6, 0.85, 1.0, 0.95), 7.0)
-		elif kind == "splitter" and k == RINGS - 1:
-			draw_line(Vector2(-across * 0.45, -across * 0.3), Vector2(across * 0.05, across * 0.25), col.darkened(0.6), 7.0)
-			draw_line(Vector2(across * 0.05, across * 0.25), Vector2(across * 0.4, -across * 0.05), col.darkened(0.6), 7.0)
+	var col := body_tint.lerp(Color.WHITE, 0.7) if _flash > 0.0 else body_tint
+	draw_circle(Vector2.ZERO, r, col.darkened(0.65))
+	draw_circle(Vector2.ZERO, r - 5.0, col.darkened(0.25))
+	draw_circle(Vector2(0, -r * 0.1), r * 0.82, col)
+	draw_arc(Vector2.ZERO, r * 0.72, PI * 1.1, PI * 1.9, 20, col.lightened(0.5), 7.0)
+
+
+## 鏈頭後面的脖子：後半段的兩顆節點，往頭的方向慢慢變大，讓頭和身體自然接起來。
+func _draw_collar() -> void:
+	# 頭底下的影子
+	draw_set_transform(Vector2.RIGHT.rotated(facing) * seg_len * 0.12 + Vector2(10, radius * 1.45), 0.0, Vector2(1.0, 0.32))
+	draw_circle(Vector2.ZERO, radius * 1.45, Color(0, 0, 0, 0.25))
+	var tex := _body_texture()
+	# 關主、巨獸的頭大很多，脖子跟著粗一點
+	var big := clampf(radius / RADIUS, 1.0, 1.6)
+	for k in NODES / 2:
+		var t := float(k + 1) / (NODES / 2)
+		draw_set_transform_matrix(_node_xform(_node_off(k)))
+		_draw_node(tex, RADIUS * NODE_R * lerpf(1.0, 1.06 * big, t))
 	draw_set_transform(Vector2.ZERO)
 
 
-## 特殊節點的疊加層（還沒有 Muse 的圖時用程式畫）：在目前的座標轉換裡、一節的範圍內畫。
-func _draw_overlay(across: float, along: float, k: int) -> void:
-	match kind:
-		"armored":
-			# 兩條左右橫跨的鐵箍＋鉚釘
-			for yy in [along * 0.4]:
-				var band := Rect2(-across * 0.96, yy - along * 0.16, across * 1.92, along * 0.32)
-				draw_rect(band.grow(3.0), Color(0.12, 0.13, 0.17))
-				draw_rect(band, Color(0.62, 0.66, 0.74))
-				draw_rect(Rect2(band.position, Vector2(band.size.x, band.size.y * 0.35)), Color(0.86, 0.89, 0.95))
-				for j in 5:
-					var x := -across * 0.8 + across * 1.6 * j / 4.0
-					draw_circle(Vector2(x, yy), along * 0.12, Color(0.12, 0.13, 0.17))
-					draw_circle(Vector2(x, yy), along * 0.08, Color(0.9, 0.92, 0.96))
-		"shielded":
-			# 沿外形一圈淺藍發光邊＋上方一道反光
-			var ring := PackedVector2Array()
-			for j in 33:
-				var a := TAU * j / 32.0
-				ring.append(Vector2(cos(a) * across * 0.97, sin(a) * along * 0.93))
-			var fill := PackedVector2Array(ring)
-			fill.remove_at(fill.size() - 1)
-			draw_colored_polygon(fill, Color(0.45, 0.8, 1.0, 0.18))
-			draw_polyline(ring, Color(0.3, 0.7, 1.0, 0.55), 12.0)
-			draw_polyline(ring, Color(0.62, 0.9, 1.0, 0.95), 5.0)
-			var arc := PackedVector2Array()
-			for j in 9:
-				var a := PI * 1.15 + PI * 0.45 * j / 8.0
-				arc.append(Vector2(cos(a) * across * 0.8, sin(a) * along * 0.72))
-			draw_polyline(arc, Color(1, 1, 1, 0.8), 5.0)
-		"splitter":
-			if k == RINGS - 1:
-				var c := Color(1.0, 0.55, 0.15)
-				var pts := [Vector2(-across * 0.9, -along * 0.1), Vector2(-across * 0.55, along * 0.25), Vector2(-across * 0.35, -along * 0.05), Vector2(-across * 0.2, along * 0.45)]
-				var pts2 := [Vector2(across * 0.92, along * 0.05), Vector2(across * 0.6, -along * 0.3), Vector2(across * 0.4, along * 0.1), Vector2(across * 0.25, -along * 0.4)]
-				for pl in [pts, pts2]:
-					for i in pl.size() - 1:
-						draw_line(pl[i], pl[i + 1], Color(0.2, 0.05, 0.0), 10.0)
-						draw_line(pl[i], pl[i + 1], c, 6.0)
-						draw_line(pl[i], pl[i + 1], Color(1.0, 0.92, 0.5), 2.0)
-
-
-## 第 k 圈（0 = 最後面）在沿路線方向的位置，以 seg_len 為單位：-1/3、0、+1/3。
-func _ring_at(k: int) -> float:
-	return (float(k) - float(RINGS - 1) * 0.5) / float(RINGS)
+## 鏈身：NODES 顆圓形節點沿著路線一顆壓一顆（靠鏈頭的畫在上面），每顆照自己位置的路線方向轉。
+## 圖是 chain_node_<主題>（沒有就用通用的 chain_node）。
+## 特殊怪（REN 12/23）：這隻妖怪自己的身體，兩側再疊 node_overlay_<種類>（石甲、護片、藍火），一眼認得出來又不打斷配色。
+func _draw_segment() -> void:
+	var tex := _body_texture()
+	var r := RADIUS * NODE_R * (0.74 if kind == "mini" else 1.0)
+	for k in NODES:
+		draw_set_transform_matrix(_node_xform(_node_off(k)))
+		_draw_node(tex, r)
+	if kind in ["armored", "shielded", "splitter"]:
+		var over: Texture2D = Art.texture("node_overlay_" + kind)
+		if over:
+			var half := r * 0.5 / NODE_ART_R
+			draw_set_transform_matrix(_node_xform(0.0))
+			draw_texture_rect(over, Rect2(-half, -half, half * 2.0, half * 2.0), false)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## 血量數字。平常由 Chain 的文字層一次畫完所有怪物的數字（同一張字型貼圖可以合併成少數幾次繪圖呼叫，
@@ -516,44 +505,44 @@ func draw_label(canvas: CanvasItem, at: Vector2) -> void:
 	canvas.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, w, size, Color.WHITE)
 
 
-func _draw_placeholder() -> void:
+func _draw_placeholder(c: CanvasItem) -> void:
 	if _flash > 0.0:
-		draw_circle(Vector2.ZERO, radius, Color(1.0, 0.92, 0.96))
+		c.draw_circle(Vector2.ZERO, radius, Color(1.0, 0.92, 0.96))
 		return
 	match kind:
 		"chest":
-			draw_circle(Vector2.ZERO, radius + 10, Color(1.0, 0.85, 0.2, 0.25))
+			c.draw_circle(Vector2.ZERO, radius + 10, Color(1.0, 0.85, 0.2, 0.25))
 			var rect := Rect2(-radius, -radius, radius * 2, radius * 2)
-			draw_rect(rect, Color(0.95, 0.68, 0.12))
-			draw_rect(rect.grow(-8), Color(1.0, 0.82, 0.3))
-			draw_rect(Rect2(-radius, -6, radius * 2, 12), Color(0.6, 0.35, 0.08))
+			c.draw_rect(rect, Color(0.95, 0.68, 0.12))
+			c.draw_rect(rect.grow(-8), Color(1.0, 0.82, 0.3))
+			c.draw_rect(Rect2(-radius, -6, radius * 2, 12), Color(0.6, 0.35, 0.08))
 		"armored":
 			var pts := PackedVector2Array()
 			for i in 8:
 				pts.append(Vector2.RIGHT.rotated(TAU * (i + 0.5) / 8.0) * (radius + 2))
-			draw_colored_polygon(pts, Color(0.45, 0.48, 0.55))
-			draw_circle(Vector2.ZERO, radius - 12, Color(0.62, 0.22, 0.45))
+			c.draw_colored_polygon(pts, Color(0.45, 0.48, 0.55))
+			c.draw_circle(Vector2.ZERO, radius - 12, Color(0.62, 0.22, 0.45))
 		"shielded":
-			draw_circle(Vector2.ZERO, radius, Color(0.3, 0.6, 1.0, 0.35))
-			draw_arc(Vector2.ZERO, radius - 2, 0.0, TAU, 32, Color(0.55, 0.85, 1.0), 5.0)
-			draw_circle(Vector2.ZERO, radius - 12, Color(0.86, 0.3, 0.58))
+			c.draw_circle(Vector2.ZERO, radius, Color(0.3, 0.6, 1.0, 0.35))
+			c.draw_arc(Vector2.ZERO, radius - 2, 0.0, TAU, 32, Color(0.55, 0.85, 1.0), 5.0)
+			c.draw_circle(Vector2.ZERO, radius - 12, Color(0.86, 0.3, 0.58))
 		"boss":
 			# 關主：外圈尖刺 + 深紅核心
 			var spikes := PackedVector2Array()
 			for i in 24:
 				var rr := radius + (14.0 if i % 2 == 0 else 0.0)
 				spikes.append(Vector2.RIGHT.rotated(TAU * i / 24.0) * rr)
-			draw_colored_polygon(spikes, Color(0.95, 0.35, 0.2))
-			draw_circle(Vector2.ZERO, radius - 4, Color(0.7, 0.12, 0.15))
-			draw_circle(Vector2.ZERO, radius - 22, Color(0.25, 0.04, 0.08))
+			c.draw_colored_polygon(spikes, Color(0.95, 0.35, 0.2))
+			c.draw_circle(Vector2.ZERO, radius - 4, Color(0.7, 0.12, 0.15))
+			c.draw_circle(Vector2.ZERO, radius - 22, Color(0.25, 0.04, 0.08))
 		"splitter":
-			draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
-			draw_circle(Vector2.ZERO, radius - 8, Color(0.95, 0.6, 0.25))
-			draw_line(Vector2(-radius * 0.7, -radius * 0.7), Vector2(radius * 0.7, radius * 0.7), Color(0.35, 0.15, 0.05), 6.0)
+			c.draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
+			c.draw_circle(Vector2.ZERO, radius - 8, Color(0.95, 0.6, 0.25))
+			c.draw_line(Vector2(-radius * 0.7, -radius * 0.7), Vector2(radius * 0.7, radius * 0.7), Color(0.35, 0.15, 0.05), 6.0)
 		"mini":
-			draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
-			draw_circle(Vector2.ZERO, radius - 5, Color(0.95, 0.6, 0.25))
+			c.draw_circle(Vector2.ZERO, radius, Color(0.75, 0.45, 0.15))
+			c.draw_circle(Vector2.ZERO, radius - 5, Color(0.95, 0.6, 0.25))
 		_:
-			draw_circle(Vector2.ZERO, radius, Color(0.55, 0.15, 0.4))
-			draw_circle(Vector2.ZERO, radius - 6, Color(0.86, 0.3, 0.58))
-			draw_circle(Vector2(-14, -14), 8, Color(1, 1, 1, 0.35))
+			c.draw_circle(Vector2.ZERO, radius, Color(0.55, 0.15, 0.4))
+			c.draw_circle(Vector2.ZERO, radius - 6, Color(0.86, 0.3, 0.58))
+			c.draw_circle(Vector2(-14, -14), 8, Color(1, 1, 1, 0.35))

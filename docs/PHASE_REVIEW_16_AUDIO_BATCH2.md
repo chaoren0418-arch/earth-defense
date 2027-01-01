@@ -36,6 +36,6 @@
 
 ## 4. 還沒解決的
 
-- **35 個 Freesound 錄音還沒有授權證明**，清單在 `docs/audio_sources/unverified.csv`。交來的 21 張截圖有 13 張沒拍到授權文字（其中 2 個已從別處證明），第二批新用的 24 個沒有截圖。這裡連不上 freesound.org，已在 Issue #10 請 Muse 補。**補齊前不能上線。**
+- ~~35 個 Freesound 錄音還沒有授權證明~~ **2026-12-28 解決：** Muse 補交 35 張截圖（`art/skeleton-v1` a3311a6，`tools/audio_license_shots2/`），逐張打開看過，每張都拍到自己的 Freesound 編號和「License: Creative Commons 0」，和 `docs/audio_sources/unverified.csv` 的 35 個編號一一對上。沒有授權問題擋著上線了。
 - Muse 說明的替代：討伐開場用拍手代替喊聲；城市沒有攤販叫賣和小孩笑聲；草原沒有蜜蜂；「重新整理」用竹簾聲。
 - 沒有在真的手機瀏覽器播過，好不好聽要靠耳朵。
