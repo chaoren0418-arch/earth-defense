@@ -98,7 +98,7 @@ func _run() -> void:
 	battle.handle_app_paused()
 	_check(paused, "切到背景時自動暫停")
 	battle.hud.press_primary()
-	_check(root.get_node("Music").current == "battle", "戰鬥時播放戰鬥音樂")
+	_check(String(root.get_node("Music").current).begins_with("battle_"), "戰鬥時播放戰鬥音樂")
 	await _play(battle)
 	_check(battle.is_cleared(), "機器人通過第 1 關（%.1f 秒，抽卡 %d 張）" % [battle.elapsed, battle.cards_drawn])
 	_check(battle.cards_drawn > 0, "有打倒寶箱怪抽到卡")
@@ -109,7 +109,7 @@ func _run() -> void:
 	_check(pd.weapon_shards(w1) - shards_before == int(expect["shards"][w1]), "首通碎片正確（%s +%d）" % [w1, int(expect["shards"][w1])])
 	_check(battle.hud.primary_action() == "next", "結算畫面有「下一關」")
 	var sfx = root.get_node("Sfx")
-	_check((sfx.played_count.get("clear", 0) > 0 or root.get_node("Music").current_jingle != "") and sfx.played_count.get("hit_pierce", 0) > 0, "有播放命中與過關的聲音")
+	_check(root.get_node("Music").current_jingle == "jingle_win" and sfx.played_count.get("hit_pierce", 0) > 0, "有播放命中與過關的聲音")
 
 	_check(settings.tutorial_seen("battle_basics"), "新手提示看完後記錄下來")
 

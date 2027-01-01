@@ -2,9 +2,8 @@ extends Node
 ## 音效（自動載入的單例，名稱 Sfx）。
 ##
 ## Sfx.play("kill") 依序找：
-##   1. 新音效的變化版 assets/sfx/kill_1.wav、kill_2.wav…（每次換一個，不連續播同一個）
-##   2. 沒有新檔時，播 data/audio.json 裡寫的舊檔（fb），所以新音效可以一批一批放進來，不會出錯
-##   3. 都沒有就安靜略過
+##   1. 變化版 assets/sfx/kill_1.wav、kill_2.wav…（每次換一個，不連續播同一個）
+##   2. 沒有檔案就安靜略過
 ## 每種聲音的音量、最短間隔、類別都在 data/audio.json（由 tools/sfx/audio_spec.py 產生）。
 ## - 同一種聲音 gap 秒內只播一次；同一類（命中、武器、寵物…）最多同時 max 個，超過就停掉同類最舊的。
 ##   這樣打怪再熱鬧，也不會搶掉寶箱、關主登場這些重要的聲音。
@@ -15,9 +14,7 @@ const CONFIG := "res://data/audio.json"
 const VOICES := 20
 const MAX_VARIANTS := 9
 const TAG := &"sfx"
-const DEFAULT := {"db": -8.0, "gap": 0.045, "cat": "ui", "fb": ""}
-## 舊檔的峰值大多在 −6 到 −12 dBFS，新檔都對齊到 −3 dBFS：舊檔頂著用的時候補一點音量。
-const OLD_DB := 4.0
+const DEFAULT := {"db": -8.0, "gap": 0.045, "cat": "ui"}
 
 var config: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
@@ -63,7 +60,7 @@ static func _file(name: String) -> String:
 	return ""
 
 
-## 這個聲音會用到的檔案（新檔的全部變化版，或一個舊檔）；空陣列 = 沒有聲音。
+## 這個聲音會用到的檔案（全部變化版）；空陣列 = 沒有聲音。
 func files(id: String) -> Array:
 	if _cache.has(id):
 		return _cache[id]
@@ -73,17 +70,12 @@ func files(id: String) -> Array:
 		if f == "":
 			break
 		out.append(f)
-	if out.is_empty():
-		var known: bool = (config.get("sfx", {}) as Dictionary).has(id)
-		var old := _file(String(info(id)["fb"]) if known else id)
-		if old != "":
-			out.append(old)
 	_cache[id] = out
 	return out
 
 
-## 有沒有新音效（不是用舊檔頂著）。
-func has_new(id: String) -> bool:
+## 有沒有這個聲音的檔案。
+func has_files(id: String) -> bool:
 	return _file(id + "_1") != ""
 
 
@@ -124,7 +116,7 @@ func play(id: String, volume_db := 0.0, pitch_jitter := 0.04, variant := -1) -> 
 	_cats[i] = String(cfg["cat"])
 	_started[i] = Time.get_ticks_usec()
 	p.stream = s
-	p.volume_db = float(cfg["db"]) + volume_db + (0.0 if has_new(id) else OLD_DB) + linear_to_db(vol)
+	p.volume_db = float(cfg["db"]) + volume_db + linear_to_db(vol)
 	p.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
 	p.play()
 	heard_count[id] = int(heard_count.get(id, 0)) + 1
@@ -138,7 +130,7 @@ func play_weapon(weapon: String, volume_db := 0.0) -> bool:
 
 
 func weapon_sound(weapon: String) -> String:
-	if has_new("w_" + weapon):
+	if has_files("w_" + weapon):
 		return "w_" + weapon
 	return String((config.get("weapons", {}) as Dictionary).get(weapon, "w_bow_light"))
 
