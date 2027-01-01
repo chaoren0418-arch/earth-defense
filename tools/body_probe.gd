@@ -20,7 +20,7 @@ func _entries() -> Array:
 	var normals: Dictionary = Balance.config()["bestiary"]["normal_by_biome"]
 	for b in biomes:
 		var id := String(normals[String(b["id"])]["id"])
-		out.append({"label": "monster.%s.name" % id, "stage": int(b["from"]) + 2, "kind": "normal", "body": "chain_node_" + id})
+		out.append({"label": "monster.%s.name" % id, "stage": int(b["from"]), "kind": "normal", "body": "chain_node_" + id})
 	var bosses: Array = Balance.config()["bestiary"]["bosses"]
 	for i in bosses.size():
 		var id := String(bosses[i]["id"])

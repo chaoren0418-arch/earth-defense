@@ -852,12 +852,40 @@ static func chapter_boss(stage: int) -> Dictionary:
 	return bosses[clampi(chapter(stage) - 1, 0, bosses.size() - 1)]
 
 
-## 這一關某種怪物的主題：一般怪依地區、關主依章節；其他種類沒有變化（回傳空 id）。
+static var _stage_monsters: Dictionary = {}
+static var _stage_id_cache: Dictionary = {}
+
+
+## 每一關的妖怪名單（data/stage_monsters.json，由 tools/monsters/build_roster.py 產生）。
+## 伺服器不用這份資料：妖怪只影響造型和名字，屬性（stage_elements）、血量、獎勵都跟妖怪無關。
+static func stage_monsters() -> Dictionary:
+	if _stage_monsters.is_empty():
+		_stage_monsters = JSON.parse_string(FileAccess.get_file_as_string("res://data/stage_monsters.json"))
+	return _stage_monsters
+
+
+## 第 stage 關的一般怪（0.13.10，REN 2027-01-01：每一關應該有不同的妖怪，以前一個地區 25 關都是同一隻）。
+## 那一關自己的妖怪有圖（monster_<id> 和 chain_node_<id> 都到了）就用牠，不用改程式；還沒有圖先用替身（現有的圖重排，同一隻至少隔 25 關）。
+static func stage_monster_id(stage: int) -> String:
+	if _stage_id_cache.has(stage):
+		return _stage_id_cache[stage]
+	var d := stage_monsters()
+	var list: Array = d["stages"]
+	var i := clampi(stage, 1, list.size()) - 1
+	var id := String(list[i])
+	if id == "" or Art.texture("monster_" + id) == null or Art.texture("chain_node_" + id) == null:
+		id = String(d["stand_in"][i])
+	_stage_id_cache[stage] = id
+	return id
+
+
+## 這一關某種怪物的主題：一般怪每關一隻、關主依章節；其他種類沒有變化（回傳空 id）。
 static func monster_theme(stage: int, kind: String) -> Dictionary:
 	if stage <= 0:
 		return {"id": "", "tint": [1.0, 1.0, 1.0]}
 	if kind == "normal":
-		return config()["bestiary"]["normal_by_biome"].get(Meta.biome(stage), {"id": "", "tint": [1.0, 1.0, 1.0]})
+		var id := stage_monster_id(stage)
+		return {"id": id, "tint": stage_monsters()["tint"].get(id, [1.0, 1.0, 1.0])}
 	if kind == "boss":
 		return chapter_boss(stage)
 	return {"id": "", "tint": [1.0, 1.0, 1.0]}

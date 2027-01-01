@@ -2806,6 +2806,18 @@ msgstr "{item} ×{n}"
 msgid "mode.progress"
 msgstr "進度 {n}%"
 
+#. 第 27 關的妖怪（取材森林小矮人）
+msgid "monster.acorn_knight.name"
+msgstr "橡果小兵"
+
+#. 第 69 關的妖怪（取材沉船亡靈（可愛版））
+msgid "monster.anchor_wraith.name"
+msgstr "錨鍊雷魂"
+
+#. 第 87 關的妖怪（取材沙漠蜥蜴妖）
+msgid "monster.antenna_lizard.name"
+msgstr "雷冠蜥蜴"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.antler_king.desc"
 msgstr "原型：森林之王、林中精靈　特徵：長樹葉的鹿角"
@@ -2814,13 +2826,97 @@ msgstr "原型：森林之王、林中精靈　特徵：長樹葉的鹿角"
 msgid "monster.antler_king.name"
 msgstr "鹿角林王"
 
+#. 第 188 關的妖怪（取材都市怪談）
+msgid "monster.aquarium_head.name"
+msgstr "魚缸頭大叔"
+
+#. 第 173 關的妖怪（取材地底鐵匠精靈）
+msgid "monster.arc_forge.name"
+msgstr "電焊小矮人"
+
+#. 第 184 關的妖怪（取材遊戲機怪談）
+msgid "monster.arcade_ghost.name"
+msgstr "街機鬼影"
+
+#. 第 42 關的妖怪（取材會滾的石頭怪）
+msgid "monster.armadillo_rock.name"
+msgstr "滾石犰狳"
+
 #. 怪物種類
 msgid "monster.armored"
 msgstr "石殼鬼"
 
+#. 第 155 關的妖怪（取材火山灰鳥）
+msgid "monster.ash_crow.name"
+msgstr "灰羽烏鴉"
+
+#. 第 132 關的妖怪（取材極光精）
+msgid "monster.aurora_moth.name"
+msgstr "極光蛾"
+
+#. 第 49 關的妖怪（取材獾妖怪）
+msgid "monster.badger_barrel.name"
+msgstr "木桶獾公"
+
+#. 第 196 關的妖怪（取材遊樂園怪談）
+msgid "monster.balloon_clown.name"
+msgstr "氣球小丑魂"
+
+#. 第 22 關的妖怪（取材雷神的鼓、竹妖）
+msgid "monster.bamboo_drum.name"
+msgstr "竹筒雷鼓童"
+
+#. 第 175 關的妖怪（取材石牛）
+msgid "monster.basalt_ox.name"
+msgstr "柱岩石牛"
+
+#. 第 148 關的妖怪（取材海豹精）
+msgid "monster.blue_seal_bell.name"
+msgstr "冰鈴海豹"
+
+#. 第 28 關的妖怪（取材山豬王傳說）
+msgid "monster.boar_bramble.name"
+msgstr "荊棘山豬"
+
+#. 第 41 關的妖怪（取材沼澤女妖）
+msgid "monster.bog_lady.name"
+msgstr "沼澤睡蓮女"
+
+#. 第 136 關的妖怪（取材冰柱精）
+msgid "monster.bolt_icicle.name"
+msgstr "雷冰柱小子"
+
+#. 第 94 關的妖怪（取材木乃伊）
+msgid "monster.bolt_mummy.name"
+msgstr "電線木乃伊"
+
+#. 第 169 關的妖怪（取材松果精）
+msgid "monster.bomb_pinecone.name"
+msgstr "爆炸松果"
+
 #. 怪物種類
 msgid "monster.boss"
 msgstr "關主"
+
+#. 第 191 關的妖怪（取材塗壁）
+msgid "monster.brick_bully.name"
+msgstr "磚牆大塊頭"
+
+#. 第 114 關的妖怪（取材橋下山怪）
+msgid "monster.bridge_troll.name"
+msgstr "守橋矮巨人"
+
+#. 第 183 關的妖怪（取材電纜妖怪）
+msgid "monster.cable_eel.name"
+msgstr "電線鰻"
+
+#. 第 78 關的妖怪（取材仙人掌精）
+msgid "monster.cactus_boxer.name"
+msgstr "仙人掌拳手"
+
+#. 第 48 關的妖怪（取材蠟燭精）
+msgid "monster.candle_wax.name"
+msgstr "融蠟樹燭怪"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.chaos_king.desc"
@@ -2830,9 +2926,53 @@ msgstr "原型：混沌巨獸　特徵：星空身體＋金色彎角"
 msgid "monster.chaos_king.name"
 msgstr "星空混沌王"
 
+#. 第 33 關的妖怪（取材燒炭小鬼）
+msgid "monster.charcoal_boy.name"
+msgstr "炭燒童子"
+
 #. 怪物種類
 msgid "monster.chest"
 msgstr "寶匣妖"
+
+#. 第 166 關的妖怪（取材赤鬼）
+msgid "monster.chili_oni.name"
+msgstr "辣油赤鬼"
+
+#. 第 146 關的妖怪（取材火鍋精）
+msgid "monster.chili_penguin.name"
+msgstr "辣鍋企鵝"
+
+#. 第 171 關的妖怪（取材飛鼠妖）
+msgid "monster.cinder_kite.name"
+msgstr "火山飛鼠"
+
+#. 第 23 關的妖怪（取材土偶、陶俑）
+msgid "monster.clay_doll.name"
+msgstr "土偶寶寶"
+
+#. 第 71 關的妖怪（取材章魚壺精）
+msgid "monster.clay_octopus.name"
+msgstr "陶壺章魚"
+
+#. 第 124 關的妖怪（取材鱉精）
+msgid "monster.clay_turtle.name"
+msgstr "泥塑鱉精"
+
+#. 第 111 關的妖怪（取材雷神小鬼）
+msgid "monster.cloud_drummer.name"
+msgstr "雷雲小鬼"
+
+#. 第 99 關的妖怪（取材蜃氣精）
+msgid "monster.cloud_mirage.name"
+msgstr "綠洲水母仙"
+
+#. 第 158 關的妖怪（取材岩蟹）
+msgid "monster.cooling_crab.name"
+msgstr "冷卻岩蟹"
+
+#. 第 64 關的妖怪（取材珊瑚精）
+msgid "monster.coral_bride.name"
+msgstr "珊瑚火娘"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.crow_tengu.desc"
@@ -2842,6 +2982,42 @@ msgstr "原型：鴉天狗　特徵：烏鴉嘴＋羽毛扇"
 msgid "monster.crow_tengu.name"
 msgstr "鴉羽山伏"
 
+#. 第 13 關的妖怪（取材花精、風的孩子）
+msgid "monster.dandelion_puff.name"
+msgstr "蒲公英球仙"
+
+#. 第 91 關的妖怪（取材椰棗樹精）
+msgid "monster.date_palm_hermit.name"
+msgstr "椰棗駝背仙"
+
+#. 第 29 關的妖怪（取材蝸牛精）
+msgid "monster.dew_snail.name"
+msgstr "露珠蝸牛婆"
+
+#. 第 8 關的妖怪（取材地牛、鼴鼠精）
+msgid "monster.dirt_mole.name"
+msgstr "鑽地鼴公"
+
+#. 第 107 關的妖怪（取材蜻蜓精）
+msgid "monster.dragonfly_ace.name"
+msgstr "急風蜻蜓"
+
+#. 第 58 關的妖怪（取材漂流木精）
+msgid "monster.driftwood_imp.name"
+msgstr "營火漂流木"
+
+#. 第 197 關的妖怪（取材蜂怪）
+msgid "monster.drone_wasp.name"
+msgstr "快遞蜂群怪"
+
+#. 第 85 關的妖怪（取材塵捲風、沙漠精靈）
+msgid "monster.dust_devil.name"
+msgstr "旋沙小魔"
+
+#. 第 65 關的妖怪（取材電鰻精）
+msgid "monster.eel_dragon.name"
+msgstr "帶電海鰻"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.eight_head_serpent.desc"
 msgstr "原型：八頭大蛇傳說　特徵：8 顆小蛇頭"
@@ -2849,6 +3025,26 @@ msgstr "原型：八頭大蛇傳說　特徵：8 顆小蛇頭"
 #. 第 170 關關主（取材八頭大蛇）
 msgid "monster.eight_head_serpent.name"
 msgstr "八首火蛇"
+
+#. 第 112 關的妖怪（取材鯰魚地震傳說）
+msgid "monster.electric_loach.name"
+msgstr "帶電鯰公"
+
+#. 第 138 關的妖怪（取材雪貂妖）
+msgid "monster.ember_fox_scarf.name"
+msgstr "暖爐雪貂"
+
+#. 第 4 關的妖怪（取材葫蘆成精）
+msgid "monster.ember_gourd.name"
+msgstr "火口葫蘆"
+
+#. 第 86 關的妖怪（取材陶罐裡的精靈）
+msgid "monster.ember_jar.name"
+msgstr "藏火陶罐"
+
+#. 第 116 關的妖怪（取材蓮花童子（改成妖精））
+msgid "monster.ember_lotus.name"
+msgstr "火蓮花童"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.falls_jiao.desc"
@@ -2858,6 +3054,34 @@ msgstr "原型：蛟龍　特徵：長鬍鬚＋水花"
 msgid "monster.falls_jiao.name"
 msgstr "瀑底蛟王"
 
+#. 第 192 關的妖怪（取材電器付喪神）
+msgid "monster.fan_spirit.name"
+msgstr "電扇旋風怪"
+
+#. 第 89 關的妖怪（取材沙漠狐狸）
+msgid "monster.fennec_thief.name"
+msgstr "大耳沙狐賊"
+
+#. 第 31 關的妖怪（取材泥鰍精）
+msgid "monster.fern_eel.name"
+msgstr "蕨葉泥鰍"
+
+#. 第 105 關的妖怪（取材青鷺火）
+msgid "monster.fire_heron.name"
+msgstr "火冠夜鷺"
+
+#. 第 34 關的妖怪（取材飛蛾精）
+msgid "monster.fire_moth.name"
+msgstr "撲火蛾娘"
+
+#. 第 12 關的妖怪（取材老鼠精、過年鞭炮）
+msgid "monster.firecracker_rat.name"
+msgstr "爆竹鼠"
+
+#. 第 156 關的妖怪（取材牛頭怪（可愛版））
+msgid "monster.flame_bull.name"
+msgstr "火鬃牛頭"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.flame_djinn.desc"
 msgstr "原型：火焰魔神　特徵：火焰頭髮"
@@ -2865,6 +3089,10 @@ msgstr "原型：火焰魔神　特徵：火焰頭髮"
 #. 第 160 關關主（取材火焰魔神）
 msgid "monster.flame_djinn.name"
 msgstr "烈焰魔神"
+
+#. 第 133 關的妖怪（取材雪夜笛聲怪談）
+msgid "monster.flute_ghost.name"
+msgstr "吹雪笛魂"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.fox_lantern.desc"
@@ -2874,6 +3102,10 @@ msgstr "原型：九尾狐　特徵：九條尾巴＋燈籠"
 msgid "monster.fox_lantern.name"
 msgstr "九尾燈狐"
 
+#. 第 141 關的妖怪（取材雪夜路燈怪）
+msgid "monster.frost_lantern.name"
+msgstr "凍電路燈"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.frost_wolf.desc"
 msgstr "原型：北歐巨狼傳說　特徵：背上冰刺"
@@ -2881,6 +3113,14 @@ msgstr "原型：北歐巨狼傳說　特徵：背上冰刺"
 #. 第 150 關關主（取材巨狼）
 msgid "monster.frost_wolf.name"
 msgstr "霜牙巨狼"
+
+#. 第 131 關的妖怪（取材雪橇犬靈）
+msgid "monster.gale_husky.name"
+msgstr "雪橇風犬"
+
+#. 第 164 關的妖怪（取材溫泉蛙）
+msgid "monster.geyser_frog.name"
+msgstr "間歇泉蛙"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.ghoul.desc"
@@ -2890,6 +3130,26 @@ msgstr "原型：沙漠的食屍鬼傳說　特徵：破布頭巾＋大耳朵"
 msgid "monster.ghoul.name"
 msgstr "沙丘小鬼"
 
+#. 第 149 關的妖怪（取材雪精）
+msgid "monster.glass_jelly.name"
+msgstr "雪花水母"
+
+#. 第 43 關的妖怪（取材夜光菇精）
+msgid "monster.glow_mushroom.name"
+msgstr "夜光菇妹"
+
+#. 第 182 關的妖怪（取材夜市怪談）
+msgid "monster.grill_skewer.name"
+msgstr "烤串攤老鬼"
+
+#. 第 52 關的妖怪（取材魷魚精）
+msgid "monster.grill_squid.name"
+msgstr "烤魷魚妖"
+
+#. 第 96 關的妖怪（取材飛毯）
+msgid "monster.gust_carpet.name"
+msgstr "飛毯妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.headless_rider.desc"
 msgstr "原型：無頭騎士　特徵：手夾頭盔＋鬼火"
@@ -2897,6 +3157,14 @@ msgstr "原型：無頭騎士　特徵：手夾頭盔＋鬼火"
 #. 第 180 關關主（取材無頭騎士）
 msgid "monster.headless_rider.name"
 msgstr "無頭機車騎士"
+
+#. 第 129 關的妖怪（取材犛牛妖）
+msgid "monster.hearth_yak.name"
+msgstr "火爐犛牛"
+
+#. 第 38 關的妖怪（取材刺蝟精）
+msgid "monster.hedge_monk.name"
+msgstr "刺球行者"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.hen_hut_hag.desc"
@@ -2906,6 +3174,26 @@ msgstr "原型：斯拉夫傳說的雞腳小屋女巫　特徵：雞腳小屋"
 msgid "monster.hen_hut_hag.name"
 msgstr "雞腳屋婆婆"
 
+#. 第 142 關的妖怪（取材烤地瓜精）
+msgid "monster.hot_potato.name"
+msgstr "暖薯寶寶"
+
+#. 第 108 關的妖怪（取材溫泉猴）
+msgid "monster.hot_spring_ape.name"
+msgstr "泡湯石猿"
+
+#. 第 168 關的妖怪（取材龜仙）
+msgid "monster.hotpool_turtle.name"
+msgstr "溫泉龜仙"
+
+#. 第 179 關的妖怪（取材狗精、消防栓）
+msgid "monster.hydrant_hound.name"
+msgstr "消防栓小狗"
+
+#. 第 144 關的妖怪（取材冰下鯉魚）
+msgid "monster.ice_carp.name"
+msgstr "冰封錦鯉"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.icicle_princess.desc"
 msgstr "原型：雪女　特徵：冰柱簾子"
@@ -2913,6 +3201,10 @@ msgstr "原型：雪女　特徵：冰柱簾子"
 #. 第 130 關關主（取材雪女）
 msgid "monster.icicle_princess.name"
 msgstr "冰簾雪姬"
+
+#. 第 135 關的妖怪（取材火爐精）
+msgid "monster.iron_stove.name"
+msgstr "鐵爐胖怪"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.jackal_envoy.desc"
@@ -2922,6 +3214,10 @@ msgstr "原型：胡狼頭的冥界守護者　特徵：胡狼長耳＋金項圈
 msgid "monster.jackal_envoy.name"
 msgstr "胡狼冥使"
 
+#. 第 57 關的妖怪（取材水母精）
+msgid "monster.jelly_lantern.name"
+msgstr "水燈籠水母"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.kappa.desc"
 msgstr "原型：河童　特徵：頭頂水碗"
@@ -2929,6 +3225,14 @@ msgstr "原型：河童　特徵：頭頂水碗"
 #. 海邊的一般怪（取材河童）
 msgid "monster.kappa.name"
 msgstr "頂碗水童"
+
+#. 第 106 關的妖怪（取材水甕精）
+msgid "monster.kiln_pot.name"
+msgstr "燒窯水甕怪"
+
+#. 第 7 關的妖怪（取材風箏成精）
+msgid "monster.kite_sprite.name"
+msgstr "紙鳶小妖"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.kodama.desc"
@@ -2938,9 +3242,65 @@ msgstr "原型：樹靈、森林小精靈　特徵：頭頂蘑菇＋木紋身體
 msgid "monster.kodama.name"
 msgstr "苔苔木靈"
 
+#. 第 82 關的妖怪（取材燈火精）
+msgid "monster.lamp_moth.name"
+msgstr "油燈飛蛾"
+
+#. 第 6 關的妖怪（取材螢火蟲精）
+msgid "monster.lantern_bug.name"
+msgstr "提燈螢火蟲"
+
+#. 第 102 關的妖怪（取材溫泉怪）
+msgid "monster.lava_frog.name"
+msgstr "溫泉火蛙"
+
+#. 第 55 關的妖怪（取材龍蝦兵）
+msgid "monster.lava_lobster.name"
+msgstr "燒紅龍蝦將"
+
+#. 第 37 關的妖怪（取材麻雀精、樹葉精）
+msgid "monster.leaf_sparrow.name"
+msgstr "葉羽麻雀"
+
+#. 第 74 關的妖怪（取材獨眼怪、燈塔怪談）
+msgid "monster.lighthouse_eye.name"
+msgstr "燈塔獨眼怪"
+
+#. 第 3 關的妖怪（取材青蛙精、河邊小仙）
+msgid "monster.lily_frog.name"
+msgstr "荷葉蛙仙"
+
+#. 第 25 關的妖怪（取材鯉魚精）
+msgid "monster.lotus_carp.name"
+msgstr "戴蓮錦鯉"
+
+#. 第 199 關的妖怪（取材不倒翁付喪神）
+msgid "monster.lucky_daruma.name"
+msgstr "火眼不倒翁"
+
+#. 第 167 關的妖怪（取材岩漿魚）
+msgid "monster.magma_koi.name"
+msgstr "岩漿池鯉"
+
+#. 第 154 關的妖怪（取材火山蝸牛）
+msgid "monster.magma_snail.name"
+msgstr "熔殼蝸牛"
+
+#. 第 137 關的妖怪（取材猛獁象）
+msgid "monster.mammoth_cub.name"
+msgstr "長毛象寶"
+
+#. 第 46 關的妖怪（取材紅葉妖怪）
+msgid "monster.maple_dancer.name"
+msgstr "紅葉旋舞怪"
+
 #. 怪物種類
 msgid "monster.mini"
 msgstr "小影狐"
+
+#. 第 83 關的妖怪（取材海市蜃樓）
+msgid "monster.mirage_mask.name"
+msgstr "蜃影面具"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.mist_kelpie.desc"
@@ -2949,6 +3309,34 @@ msgstr "原型：水馬精靈　特徵：水做的鬃毛"
 #. 第 120 關關主（取材水馬精靈）
 msgid "monster.mist_kelpie.name"
 msgstr "霧水靈馬"
+
+#. 第 109 關的妖怪（取材鮭魚精）
+msgid "monster.mist_salmon.name"
+msgstr "逆流鮭武士"
+
+#. 第 113 關的妖怪（取材石妖）
+msgid "monster.moss_boulder.name"
+msgstr "苔石抱抱怪"
+
+#. 第 32 關的妖怪（取材井裡的妖怪、釣瓶）
+msgid "monster.moss_bucket.name"
+msgstr "井底桶姑"
+
+#. 第 153 關的妖怪（取材泥火山）
+msgid "monster.mud_bubble.name"
+msgstr "泥漿泡泡怪"
+
+#. 第 117 關的妖怪（取材河馬怪）
+msgid "monster.mud_hippo.name"
+msgstr "泥浴河馬婆"
+
+#. 第 19 關的妖怪（取材菇精、土地公公）
+msgid "monster.mushroom_grandpa.name"
+msgstr "蘑菇老爹"
+
+#. 第 72 關的妖怪（取材海馬精）
+msgid "monster.neon_seahorse.name"
+msgstr "電光海馬"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.nian_lion.desc"
@@ -2970,6 +3358,58 @@ msgstr "夜城血伯爵"
 msgid "monster.normal"
 msgstr "一般"
 
+#. 第 79 關的妖怪（取材駱駝妖）
+msgid "monster.oasis_camel.name"
+msgstr "水囊駱駝"
+
+#. 第 97 關的妖怪（取材方尖碑守衛）
+msgid "monster.obelisk_eye.name"
+msgstr "方尖石眼"
+
+#. 第 165 關的妖怪（取材黑貓怪談）
+msgid "monster.obsidian_cat.name"
+msgstr "黑曜石貓"
+
+#. 第 161 關的妖怪（取材油罈精）
+msgid "monster.oil_jar.name"
+msgstr "火油胖罈"
+
+#. 第 44 關的妖怪（取材貓頭鷹賢者）
+msgid "monster.owl_wizard.name"
+msgstr "雷紋貓頭鷹"
+
+#. 第 68 關的妖怪（取材椰子精）
+msgid "monster.palm_coconut.name"
+msgstr "椰子猴頭"
+
+#. 第 185 關的妖怪（取材折紙付喪神）
+msgid "monster.paper_plane.name"
+msgstr "紙飛機群妖"
+
+#. 第 54 關的妖怪（取材蚌殼精）
+msgid "monster.pearl_clam.name"
+msgstr "吐珠蚌姑"
+
+#. 第 122 關的妖怪（取材小水龍）
+msgid "monster.pearl_dragonet.name"
+msgstr "玉珠小蛟"
+
+#. 第 5 關的妖怪（取材紅番小鬼、辣味妖精）
+msgid "monster.pepper_imp.name"
+msgstr "辣椒小鬼"
+
+#. 第 162 關的妖怪（取材鳳凰幼鳥）
+msgid "monster.phoenix_chick.name"
+msgstr "火鳳雛鳥"
+
+#. 第 193 關的妖怪（取材鴿子王）
+msgid "monster.pigeon_boss.name"
+msgstr "廣場鴿老大"
+
+#. 第 178 關的妖怪（取材都市怪談、一反木棉）
+msgid "monster.plastic_bag.name"
+msgstr "飄飄袋妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.poltergeist.desc"
 msgstr "原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊"
@@ -2977,6 +3417,38 @@ msgstr "原型：搗蛋鬼、城市怪談　特徵：霓虹發光邊"
 #. 城市的一般怪（取材搗蛋鬼）
 msgid "monster.poltergeist.name"
 msgstr "霓虹幽靈"
+
+#. 第 16 關的妖怪（取材水靈、泥妖）
+msgid "monster.puddle_slime.name"
+msgstr "水窪泥寶"
+
+#. 第 53 關的妖怪（取材河豚精）
+msgid "monster.puff_fish.name"
+msgstr "氣鼓鼓河豚"
+
+#. 第 11 關的妖怪（取材人參、蘿蔔成精）
+msgid "monster.radish_ghost.name"
+msgstr "拔蘿蔔精"
+
+#. 第 187 關的妖怪（取材鞋子付喪神）
+msgid "monster.rain_boots.name"
+msgstr "雨靴雙胞胎"
+
+#. 第 9 關的妖怪（取材唐傘小僧（改成藍色、哭臉））
+msgid "monster.rain_umbrella.name"
+msgstr "哭哭傘妖"
+
+#. 第 118 關的妖怪（取材虹鱒精）
+msgid "monster.rainbow_trout.name"
+msgstr "虹光鱒娘"
+
+#. 第 84 關的妖怪（取材響尾蛇精）
+msgid "monster.rattle_snake.name"
+msgstr "響鈴沙蛇"
+
+#. 第 115 關的妖怪（取材水邊風精）
+msgid "monster.reed_piper.name"
+msgstr "吹蘆葦的風童"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.riddle_sphinx.desc"
@@ -2994,6 +3466,26 @@ msgstr "原型：雪人傳說　特徵：抱大雪球"
 msgid "monster.ridge_ape.name"
 msgstr "雪嶺巨猿"
 
+#. 第 125 關的妖怪（取材貓又（改成水藍色））
+msgid "monster.ripple_cat.name"
+msgstr "水紋貓又"
+
+#. 第 194 關的妖怪（取材家電付喪神）
+msgid "monster.robot_vacuum.name"
+msgstr "掃地機器妖"
+
+#. 第 39 關的妖怪（取材會走路的樹根）
+msgid "monster.root_hand.name"
+msgstr "拉腳樹根怪"
+
+#. 第 174 關的妖怪（取材寶石壁虎）
+msgid "monster.ruby_gecko.name"
+msgstr "紅寶壁虎"
+
+#. 第 75 關的妖怪（取材魟魚精）
+msgid "monster.sail_ray.name"
+msgstr "乘風魟魚"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.salamander.desc"
 msgstr "原型：火蜥蜴、火精靈　特徵：尾巴火苗"
@@ -3001,6 +3493,26 @@ msgstr "原型：火蜥蜴、火精靈　特徵：尾巴火苗"
 #. 火山的一般怪（取材火蜥蜴）
 msgid "monster.salamander.name"
 msgstr "火蜥小鬼"
+
+#. 第 98 關的妖怪（取材狼蛛精）
+msgid "monster.salamander_cook.name"
+msgstr "沙鍋火蛛"
+
+#. 第 92 關的妖怪（取材沙漠飛魟）
+msgid "monster.sand_ray.name"
+msgstr "滑沙魟"
+
+#. 第 63 關的妖怪（取材海龜精）
+msgid "monster.sand_turtle.name"
+msgstr "沙堡海龜"
+
+#. 第 95 關的妖怪（取材沙蟲傳說）
+msgid "monster.sand_worm.name"
+msgstr "吞沙蟲寶"
+
+#. 第 81 關的妖怪（取材甲蟲精）
+msgid "monster.scarab_roll.name"
+msgstr "滾沙聖甲蟲"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.sea_monk.desc"
@@ -3010,9 +3522,21 @@ msgstr "原型：海坊主　特徵：光頭＋海浪下半身"
 msgid "monster.sea_monk.name"
 msgstr "黑浪海僧"
 
+#. 第 67 關的妖怪（取材石怪）
+msgid "monster.shell_golem.name"
+msgstr "貝殼石巨嬰"
+
 #. 怪物種類
 msgid "monster.shielded"
 msgstr "燈籠盾妖"
+
+#. 第 61 關的妖怪（取材幽靈船）
+msgid "monster.ship_ghost.name"
+msgstr "破帆船靈"
+
+#. 第 163 關的妖怪（取材鐮鼬（改成煙））
+msgid "monster.smoke_ferret.name"
+msgstr "煙捲鼬"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.smoke_genie.desc"
@@ -3022,6 +3546,26 @@ msgstr "原型：神燈精靈　特徵：油燈＋煙霧下半身"
 msgid "monster.smoke_genie.name"
 msgstr "煙霧燈魔"
 
+#. 第 45 關的妖怪（取材蛞蝓精）
+msgid "monster.snail_cart.name"
+msgstr "背屋蛞蝓"
+
+#. 第 145 關的妖怪（取材白熊妖）
+msgid "monster.snow_drum_bear.name"
+msgstr "雪堆白熊童"
+
+#. 第 127 關的妖怪（取材雪兔精）
+msgid "monster.snow_hare.name"
+msgstr "疾風雪兔"
+
+#. 第 143 關的妖怪（取材礦坑精靈）
+msgid "monster.snow_mole_cart.name"
+msgstr "雪洞礦鼠"
+
+#. 第 134 關的妖怪（取材雪鴞精）
+msgid "monster.snow_owl_post.name"
+msgstr "送信雪鴞"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.snowball.desc"
 msgstr "原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手"
@@ -3030,9 +3574,81 @@ msgstr "原型：雪精、雪童子　特徵：紅毛線帽＋樹枝手"
 msgid "monster.snowball.name"
 msgstr "雪球精"
 
+#. 第 157 關的妖怪（取材打鐵精）
+msgid "monster.spark_anvil.name"
+msgstr "打鐵鐵砧怪"
+
+#. 第 77 關的妖怪（取材蠍子精）
+msgid "monster.spark_scorpion.name"
+msgstr "電尾蠍子"
+
 #. 怪物種類
 msgid "monster.splitter"
 msgstr "分影狐"
+
+#. 第 47 關的妖怪（取材鍬形蟲精）
+msgid "monster.stag_beetle.name"
+msgstr "雙鉗雷蟲"
+
+#. 第 128 關的妖怪（取材企鵝怪）
+msgid "monster.static_penguin.name"
+msgstr "靜電企鵝"
+
+#. 第 21 關的妖怪（取材雷羊）
+msgid "monster.static_sheep.name"
+msgstr "靜電綿羊怪"
+
+#. 第 152 關的妖怪（取材溫泉石怪）
+msgid "monster.steam_golem.name"
+msgstr "蒸汽岩娃"
+
+#. 第 121 關的妖怪（取材蟹精）
+msgid "monster.steam_teapot.name"
+msgstr "蒸氣鐵甲蟹"
+
+#. 第 172 關的妖怪（取材火山湖怪）
+msgid "monster.steam_whale_pup.name"
+msgstr "蒸氣小鯨"
+
+#. 第 15 關的妖怪（取材石獅、狛犬（改成小狗））
+msgid "monster.stone_dog.name"
+msgstr "守門石犬"
+
+#. 第 147 關的妖怪（取材雪山石怪）
+msgid "monster.stone_yeti.name"
+msgstr "石膚雪怪"
+
+#. 第 66 關的妖怪（取材海鳥妖）
+msgid "monster.storm_gull.name"
+msgstr "雷雲海鷗"
+
+#. 第 181 關的妖怪（取材夜蛾）
+msgid "monster.streetlamp_moth.name"
+msgstr "街燈蛾伯"
+
+#. 第 35 關的妖怪（取材北歐山怪、樹樁）
+msgid "monster.stump_troll.name"
+msgstr "年輪矮怪"
+
+#. 第 186 關的妖怪（取材地鐵風聲怪談）
+msgid "monster.subway_wind.name"
+msgstr "地鐵風怪"
+
+#. 第 56 關的妖怪（取材寄居蟹精）
+msgid "monster.sun_crab.name"
+msgstr "日曬寄居蟹"
+
+#. 第 24 關的妖怪（取材向日葵精）
+msgid "monster.sun_sunflower.name"
+msgstr "烈日葵妖"
+
+#. 第 73 關的妖怪（取材海盜鸚鵡）
+msgid "monster.sunset_parrot.name"
+msgstr "火羽鸚鵡"
+
+#. 第 119 關的妖怪（取材燕子精）
+msgid "monster.swallow_blade.name"
+msgstr "水燕剪尾妖"
 
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.tanuki.desc"
@@ -3042,6 +3658,10 @@ msgstr "原型：東亞的狸貓妖怪　特徵：頭上一片葉子＋大肚子
 msgid "monster.tanuki.name"
 msgstr "圓滾狸"
 
+#. 第 17 關的妖怪（取材文福茶釜（改成紫砂壺））
+msgid "monster.tea_kettle.name"
+msgstr "咕嚕茶壺妖"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.tentacle_lord.desc"
 msgstr "原型：深海巨妖傳說　特徵：觸手捲船錨"
@@ -3049,6 +3669,46 @@ msgstr "原型：深海巨妖傳說　特徵：觸手捲船錨"
 #. 第 70 關關主（取材深海巨妖）
 msgid "monster.tentacle_lord.name"
 msgstr "千觸海魔"
+
+#. 第 36 關的妖怪（取材獨角仙精）
+msgid "monster.thunder_beetle.name"
+msgstr "雷角甲蟲"
+
+#. 第 2 關的妖怪（取材雷鳥、雷公雞）
+msgid "monster.thunder_chick.name"
+msgstr "炸毛雷雞"
+
+#. 第 104 關的妖怪（取材蠑螈妖）
+msgid "monster.thunder_newt.name"
+msgstr "雷紋蠑螈"
+
+#. 第 139 關的妖怪（取材雪山羊怪）
+msgid "monster.thunder_ram.name"
+msgstr "雷角羊王子"
+
+#. 第 177 關的妖怪（取材家電付喪神）
+msgid "monster.toaster_imp.name"
+msgstr "吐司機小鬼"
+
+#. 第 103 關的妖怪（取材溪魚精）
+msgid "monster.torch_goby.name"
+msgstr "提火溪魚"
+
+#. 第 18 關的妖怪（取材稻草人怪談）
+msgid "monster.torch_scarecrow.name"
+msgstr "火把稻草人"
+
+#. 第 62 關的妖怪（取材海豹妖）
+msgid "monster.torch_seal.name"
+msgstr "頂火海豹"
+
+#. 第 59 關的妖怪（取材海膽精）
+msgid "monster.torch_urchin.name"
+msgstr "火刺海膽"
+
+#. 第 195 關的妖怪（取材三眼妖怪、紅綠燈）
+msgid "monster.traffic_light.name"
+msgstr "三眼號誌怪"
 
 #. 怪物特色
 msgid "monster.trait.armored"
@@ -3074,6 +3734,22 @@ msgstr "法術 -50%"
 msgid "monster.trait.splitter"
 msgstr "變 2 隻"
 
+#. 第 189 關的妖怪（取材招牌付喪神）
+msgid "monster.umbrella_rack.name"
+msgstr "狂風招牌怪"
+
+#. 第 198 關的妖怪（取材販賣機怪談）
+msgid "monster.vending_toad.name"
+msgstr "販賣機河童"
+
+#. 第 159 關的妖怪（取材蝙蝠妖）
+msgid "monster.volt_bat.name"
+msgstr "火山電蝠"
+
+#. 第 93 關的妖怪（取材禿鷹妖）
+msgid "monster.vulture_monk.name"
+msgstr "風袍禿鷹"
+
 #. 首頁大圖的怪物介紹（取材與辨識特徵）
 msgid "monster.water_monkey.desc"
 msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
@@ -3081,6 +3757,18 @@ msgstr "原型：水猴子傳說　特徵：滴水的亂髮"
 #. 瀑布的一般怪（取材水猴子）
 msgid "monster.water_monkey.name"
 msgstr "瀑潭水猴"
+
+#. 第 123 關的妖怪（取材水車精）
+msgid "monster.waterwheel_gear.name"
+msgstr "水車輪怪"
+
+#. 第 88 關的妖怪（取材井靈）
+msgid "monster.well_spirit.name"
+msgstr "枯井水靈"
+
+#. 第 14 關的妖怪（取材風鈴、晴天娃娃）
+msgid "monster.wind_bell.name"
+msgstr "風鈴娃娃"
 
 #. 寵物名稱
 msgid "pet.bolt_cat.name"
