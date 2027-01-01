@@ -1,7 +1,7 @@
 extends LobbyPage
 ## 商店分頁，五個子分頁：
 ## 特惠（每天換一組、可花寶石刷新、倒數到換日）、寶箱（抽獎、寶箱等級）、限時禮包（每週一次）、
-## 兌換（挑戰券換蛋、寶箱、體力、限定皮膚）、儲值（之後才開放，先只有畫面）。
+## 兌換（挑戰券換蛋、寶箱、體力、限定造型）、儲值（之後才開放，先只有畫面）。
 
 const SUBS := ["deals", "gacha", "limited", "exchange", "topup"]
 
@@ -248,9 +248,18 @@ func _draw_exchange() -> void:
 			owned = (PlayerData.character()["skins"] as Array).has(sk)
 			var cv := CommanderView.new()
 			cv.skin = sk
-			cv.position = Vector2(48, 20)
-			cv.size = Vector2(240, 230)
+			cv.position = Vector2(-14, 62)
+			cv.size = Vector2(200, 262)
 			card.add_child(cv)
+			# 右邊一欄：穿戴、收藏加成，一種一行，只放圖和數字
+			var info: Dictionary = Balance.config()["skins"][sk]
+			var ry := 72.0
+			for row in [["character.wear_bonus", "wear"], ["character.own_bonus", "own"]]:
+				UiKit.label(card, I18n.t(String(row[0])), Rect2(170, ry, 150, 48), 38, HORIZONTAL_ALIGNMENT_LEFT, UiKit.COLOR_YELLOW)
+				ry += 50.0
+				for chip in SkinText.chips(info[String(row[1])], InfoKit.GREEN, false):
+					InfoKit.chips(card, [chip], Rect2(168, ry, 164, 44), 40)
+					ry += 50.0
 		elif o.has("energy"):
 			title = I18n.t("reward.name_energy")
 			qty = "×%d" % int(o["energy"])
@@ -259,7 +268,7 @@ func _draw_exchange() -> void:
 			var it := String((o["items"] as Dictionary).keys()[0])
 			title = I18n.t("item.%s.name" % it)
 			UiKit.icon(card, "item_" + it, Rect2(78, 40, 180, 180), SkillDB.rarity_color(String(Balance.item_info(it).get("rarity", "green"))))
-		UiKit.label(card, title, Rect2(8, 256, 320, 70), 42, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
+		UiKit.label(card, title, Rect2(8, 12, 320, 58) if o.has("skin") else Rect2(8, 256, 320, 70), 42, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE)
 		if qty != "":
 			InfoKit.big(card, qty, Rect2(120, 186, 180, 64), 50, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 		var b := UiKit.button(card, I18n.t("character.owned"), Rect2(20, 334, 296, 98), 42, "primary")

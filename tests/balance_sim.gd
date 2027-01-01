@@ -16,7 +16,9 @@ extends SceneTree
 ##   max_sec  單場最長模擬秒數（預設 400）
 ##   revives  復活次數上限（預設 0 = 輸了就結束）；revive_to 退回到路線的幾成（預設用 balance.json revive.retreat_to）
 ##   subs     0.12 副武器（逗號分隔，傷害照 balance.json weapon_slots.sub_damage_x）
-##   meta     1 = 套用「照進度正常養成的玩家」的角色能力、裝備、皮膚、寵物（expected_profile）；0 = 全部不算
+##   meta     1 = 套用「照進度正常養成的玩家」的角色能力、裝備、造型、寵物（expected_profile）；0 = 全部不算
+##   skins    造型：few（預設，每 40 關多 1 套）／none（只有免費的）／all（20 套都有）；wear=造型 指定穿哪套
+##   train    暴擊、攻速的等級：expected（預設）／max（滿級）／0
 ## 結果行以 "SIM " 開頭，方便 tools/run_balance.py 收集。
 
 var _cfg := {}
@@ -99,7 +101,9 @@ func _next_job() -> void:
 	flow.battle_challenge = {}
 	flow.battle_mode = "stage"
 	if _cfg.get("meta", "0") == "1":
-		var prof := expected_profile(int(_job["stage"]))
+		var prof := expected_profile(int(_job["stage"]), String(_cfg.get("skins", "few")), String(_cfg.get("train", "expected")))
+		if _cfg.has("wear"):
+			prof["character"]["skin"] = _cfg["wear"]
 		if _cfg.get("tree", "0") == "1":
 			expected_tree(prof, Balance.weapon_element(String(_job["weapon"])))
 		flow.battle_bonus = Meta.battle_bonus(prof)
@@ -168,21 +172,29 @@ static func expected_tree(p: Dictionary, first: String) -> void:
 
 
 ## 照進度正常養成的玩家（平衡用的「預期」模型，故意偏保守）：
-## - 角色暴擊、急速：每 8 關各升 1 級（最多 40）
+## - 角色暴擊、急速：每 8 關各升 7.5 級（和 0.13.7 以前每 8 關 1 級、滿級 40 一樣多），不超過目前開放的上限
 ## - 裝備：4 個部位都有，稀有度每 50 關升一階（綠→金），等級約 關卡/10
-## - 皮膚：每 40 關多買 1 套付費皮膚（收集加成），穿第一套付費皮膚
+## - 造型：每 40 關多買 1 套付費造型（收藏加成），第 40 關起穿武士
 ## - 寵物：第 5 關起 1 隻（火焰犬，等級 關卡/6），第 30 關起第 2 隻（電氣鼠），每 60 關多 1 星
-static func expected_profile(stage: int) -> Dictionary:
+static func expected_profile(stage: int, skins := "few", train := "expected") -> Dictionary:
 	var p := {"progress": {"normal": stage}}
 	Meta.ensure(p)
-	var lv := mini(40, stage / 8)
+	var lv := mini(Meta.stat_from_legacy(stage / 8), Balance.training_cap(stage - 1))
+	if train == "max":
+		lv = Balance.training_max()
+	elif train == "0":
+		lv = 0
 	p["character"]["crit"] = lv
 	p["character"]["haste"] = lv
 	var paid := ["cadet", "samurai", "pirate", "viking", "knight"]
-	for i in mini(paid.size(), stage / 40):
-		p["character"]["skins"].append(paid[i])
-	if stage >= 40:
+	if skins == "all":
+		p["character"]["skins"] = Balance.config()["skins"].keys()
 		p["character"]["skin"] = "samurai"
+	elif skins == "few":
+		for i in mini(paid.size(), stage / 40):
+			p["character"]["skins"].append(paid[i])
+		if stage >= 40:
+			p["character"]["skin"] = "samurai"
 	var rarities := ["green", "blue", "red", "purple", "gold"]
 	var ri := mini(4, stage / 50)
 	for slot in Balance.config()["equipment"]["slots"]:

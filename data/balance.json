@@ -174,8 +174,27 @@
     "checkpoint_gold_x": 2.0,
     "upgrade_cost_base": 15.0,
     "upgrade_cost_growth": 1.075,
-    "turret_damage_per_level": 1.05,
-    "turret_level_max": 400
+    "turret_damage_per_level": 1.05
+  },
+  "training": {
+    "_note": "角色頁的三項修煉（攻擊、暴擊、攻速）共用同一個等級上限：普通難度打過 stage 關，上限就是 level。最後一段的 level 就是滿級。",
+    "steps": [
+      {
+        "stage": 0,
+        "level": 100
+      },
+      {
+        "stage": 50,
+        "level": 200
+      },
+      {
+        "stage": 100,
+        "level": 300
+      }
+    ],
+    "_note_legacy": "0.13.7 以前暴擊、攻速滿級 40（現在的 1 級＝以前的 2/15 級）、攻擊滿級 400。舊存檔讀進來時換算一次（character.train_v），已經超過目前上限的保留。",
+    "legacy_stat_max": 40,
+    "legacy_attack_max": 400
   },
   "weapons": {
     "cannon": {
@@ -1181,7 +1200,7 @@
           50,
           100,
           200,
-          400
+          300
         ],
         "gems": [
           10,
@@ -1250,39 +1269,51 @@
     }
   },
   "character": {
+    "_note_skins": "造型：wear 穿著時的加成，own 擁有就永久生效的收藏加成（沒穿也算）。種類見 Meta.SKIN_STATS；elem_火水風地雷 是那個屬性的武器傷害，cd_x 是冷卻縮短。20 套的 wear 種類組合都不一樣（server/tests/test_training_skins.py 會檢查）。",
     "stats": {
       "crit": {
-        "max": 40,
-        "per_level": 0.005,
-        "cost_base": 120.0,
-        "cost_growth": 1.22
+        "max_value": 0.2,
+        "cost_base": 15.0,
+        "cost_growth": 1.0267
       },
       "haste": {
-        "max": 40,
-        "per_level": 0.01,
-        "cost_base": 120.0,
-        "cost_growth": 1.22
+        "max_value": 0.4,
+        "cost_base": 15.0,
+        "cost_growth": 1.0267
       }
-    },
-    "skin_collect_attack": 0.01
+    }
   },
   "skins": {
     "commander": {
       "price": {},
-      "bonus": {},
+      "wear": {
+        "attack_x": 0.02
+      },
+      "own": {
+        "attack_x": 0.01
+      },
       "free": true
     },
     "commander_f": {
       "price": {},
-      "bonus": {},
+      "wear": {
+        "rate_x": 0.02
+      },
+      "own": {
+        "rate_x": 0.01
+      },
       "free": true
     },
     "cadet": {
       "price": {
         "gems": 200
       },
-      "bonus": {
+      "wear": {
+        "cd_x": 0.06,
         "rate_x": 0.03
+      },
+      "own": {
+        "cd_x": 0.05
       },
       "free": false
     },
@@ -1290,8 +1321,11 @@
       "price": {
         "gems": 300
       },
-      "bonus": {
-        "crit": 0.03
+      "wear": {
+        "crit": 0.04
+      },
+      "own": {
+        "crit": 0.01
       },
       "free": false
     },
@@ -1299,8 +1333,12 @@
       "price": {
         "gems": 300
       },
-      "bonus": {
-        "chest_x": 0.15
+      "wear": {
+        "chest_x": 0.2,
+        "elem_water": 0.06
+      },
+      "own": {
+        "elem_water": 0.04
       },
       "free": false
     },
@@ -1308,8 +1346,12 @@
       "price": {
         "gems": 400
       },
-      "bonus": {
+      "wear": {
+        "elem_thunder": 0.08,
         "attack_x": 0.05
+      },
+      "own": {
+        "elem_thunder": 0.04
       },
       "free": false
     },
@@ -1317,8 +1359,11 @@
       "price": {
         "gems": 400
       },
-      "bonus": {
-        "elite_x": 0.1
+      "wear": {
+        "elite_x": 0.12
+      },
+      "own": {
+        "elite_x": 0.05
       },
       "free": false
     },
@@ -1326,8 +1371,12 @@
       "price": {
         "tickets": 300
       },
-      "bonus": {
+      "wear": {
+        "pet_x": 0.12,
         "rate_x": 0.05
+      },
+      "own": {
+        "pet_x": 0.06
       },
       "free": false
     },
@@ -1335,9 +1384,12 @@
       "price": {
         "tickets": 300
       },
-      "bonus": {
-        "crit": 0.02,
-        "rate_x": 0.03
+      "wear": {
+        "elem_wind": 0.08,
+        "rate_x": 0.05
+      },
+      "own": {
+        "elem_wind": 0.04
       },
       "free": false
     },
@@ -1345,9 +1397,12 @@
       "price": {
         "gems": 600
       },
-      "bonus": {
-        "attack_x": 0.04,
-        "crit": 0.02
+      "wear": {
+        "attack_x": 0.05,
+        "crit": 0.03
+      },
+      "own": {
+        "attack_x": 0.02
       },
       "free": false
     },
@@ -1355,9 +1410,12 @@
       "price": {
         "tickets": 350
       },
-      "bonus": {
-        "rate_x": 0.04,
-        "crit": 0.01
+      "wear": {
+        "rate_x": 0.05,
+        "crit": 0.02
+      },
+      "own": {
+        "rate_x": 0.02
       },
       "free": false
     },
@@ -1365,9 +1423,12 @@
       "price": {
         "gems": 450
       },
-      "bonus": {
-        "elite_x": 0.08,
-        "attack_x": 0.02
+      "wear": {
+        "elite_x": 0.1,
+        "rate_x": 0.04
+      },
+      "own": {
+        "elite_x": 0.05
       },
       "free": false
     },
@@ -1375,9 +1436,12 @@
       "price": {
         "gems": 450
       },
-      "bonus": {
-        "crit": 0.03,
-        "rate_x": 0.02
+      "wear": {
+        "elem_fire": 0.08,
+        "crit": 0.04
+      },
+      "own": {
+        "elem_fire": 0.04
       },
       "free": false
     },
@@ -1385,8 +1449,12 @@
       "price": {
         "gems": 600
       },
-      "bonus": {
+      "wear": {
+        "skill_x": 0.12,
         "attack_x": 0.06
+      },
+      "own": {
+        "skill_x": 0.08
       },
       "free": false
     },
@@ -1394,8 +1462,12 @@
       "price": {
         "tickets": 400
       },
-      "bonus": {
-        "chest_x": 0.2
+      "wear": {
+        "chest_x": 0.25,
+        "elem_earth": 0.08
+      },
+      "own": {
+        "elem_earth": 0.04
       },
       "free": false
     },
@@ -1403,8 +1475,12 @@
       "price": {
         "gems": 500
       },
-      "bonus": {
+      "wear": {
+        "counter_x": 0.08,
         "crit": 0.04
+      },
+      "own": {
+        "crit": 0.01
       },
       "free": false
     },
@@ -1412,8 +1488,12 @@
       "price": {
         "gems": 450
       },
-      "bonus": {
-        "elite_x": 0.12
+      "wear": {
+        "elite_x": 0.15,
+        "skill_x": 0.08
+      },
+      "own": {
+        "elite_x": 0.05
       },
       "free": false
     },
@@ -1421,8 +1501,12 @@
       "price": {
         "tickets": 450
       },
-      "bonus": {
-        "rate_x": 0.06
+      "wear": {
+        "rate_x": 0.07,
+        "skill_x": 0.1
+      },
+      "own": {
+        "rate_x": 0.02
       },
       "free": false
     },
@@ -1430,9 +1514,12 @@
       "price": {
         "gems": 500
       },
-      "bonus": {
-        "attack_x": 0.03,
-        "crit": 0.02
+      "wear": {
+        "attack_x": 0.04,
+        "rate_x": 0.03
+      },
+      "own": {
+        "attack_x": 0.02
       },
       "free": false
     },
@@ -1440,9 +1527,12 @@
       "price": {
         "gems": 700
       },
-      "bonus": {
-        "attack_x": 0.05,
-        "elite_x": 0.05
+      "wear": {
+        "attack_x": 0.06,
+        "elite_x": 0.06
+      },
+      "own": {
+        "attack_x": 0.02
       },
       "free": false
     }

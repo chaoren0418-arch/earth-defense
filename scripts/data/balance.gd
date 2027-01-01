@@ -161,7 +161,7 @@ static func stage_hp_x(stage: int, difficulty := "normal", variant: Dictionary =
 	return x
 
 
-## 第七階段起玩家有角色能力、裝備、寵物、皮膚：照「正常養成」預期多出來的戰力，在血量上補回來。
+## 第七階段起玩家有角色能力、裝備、寵物、造型：照「正常養成」預期多出來的戰力，在血量上補回來。
 ## stage.meta_hp_x 是 [[關卡, 倍率], ...]，中間線性內插。
 ## 關主關（每 10 關）用 stage.meta_hp_x_boss：關主是一隻血很厚的怪，靠單體火力，補的比例比一般關少。
 static func meta_hp_x(stage: int) -> float:
@@ -386,8 +386,33 @@ static func turret_multiplier(level: int) -> float:
 	return pow(float(config()["economy"]["turret_damage_per_level"]), level - 1)
 
 
+## 攻擊（砲台等級）的滿級：和暴擊、攻速共用 training 的最後一段。
 static func turret_level_max() -> int:
-	return int(config()["economy"]["turret_level_max"])
+	return training_max()
+
+
+# --- 修煉（角色頁的攻擊、暴擊、攻速）的等級上限 -----------------------------------
+
+## 三項共用的滿級。
+static func training_max() -> int:
+	return int(config()["training"]["steps"][-1]["level"])
+
+
+## 普通難度打過第 cleared 關時，目前開放到幾級。
+static func training_cap(cleared: int) -> int:
+	var cap := 0
+	for s in config()["training"]["steps"]:
+		if cleared >= int(s["stage"]):
+			cap = int(s["level"])
+	return cap
+
+
+## 下一段：{"stage": 打過第幾關, "level": 開放到幾級}。level 已經超過的段落跳過（舊存檔），全開了回傳空字典。
+static func training_next(cleared: int, level := 0) -> Dictionary:
+	for s in config()["training"]["steps"]:
+		if cleared < int(s["stage"]) and level < int(s["level"]):
+			return {"stage": int(s["stage"]), "level": int(s["level"])}
+	return {}
 
 
 # --- 武器：稀有度、解鎖、等級 -------------------------------------------------------

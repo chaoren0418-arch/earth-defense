@@ -11,7 +11,7 @@ extends RefCounted
 ## 存檔裡的欄位：
 ##   energy       {"value": 體力, "at": 這個值是哪個時間點（Unix 秒）的}
 ##   tickets      挑戰券（挑戰大廳給，兌換商店用）
-##   character    {"crit": 暴擊等級, "haste": 急速等級, "skin": 目前造型, "skins": [擁有的造型]}
+##   character    {"crit": 暴擊等級, "haste": 急速等級, "train_v": 2＝等級已換算成 300 級制, "skin": 目前造型, "skins": [擁有的造型]}
 ##   pets         {"owned": {寵物: {"level", "star", "copies"}}, "slots": [出戰寵物 1, 出戰寵物 2]}
 ##   gear         {"next_id": 下一件的編號, "bag": [{"uid", "slot", "rarity", "level"}], "equipped": {部位: uid}}
 ##   dungeons     {"day": 日期, "used": {副本: 今天用了幾次}}
@@ -50,6 +50,11 @@ static func ensure(profile: Dictionary) -> void:
 	for k in ["crit", "haste"]:
 		if not ch.has(k):
 			ch[k] = 0
+	# 0.13.8：三項修煉同一個滿級，暴擊、攻速從 40 級改成 300 級。舊等級換算一次（進位，能力只會一樣或多一點點）
+	if int(ch.get("train_v", 1)) < 2:
+		for k in ["crit", "haste"]:
+			ch[k] = stat_from_legacy(int(ch[k]))
+		ch["train_v"] = 2
 	if not ch.has("skin"):
 		ch["skin"] = "commander"
 	if typeof(ch.get("skins")) != TYPE_ARRAY:
@@ -195,25 +200,101 @@ static func energy_refill(profile: Dictionary, now: int, day: String) -> Diction
 
 # --- 指揮官能力、造型 -------------------------------------------------------
 
+## 舊制（滿級 40）的暴擊、攻速等級換成現在的等級：進位，所以能力不會變低。
+static func stat_from_legacy(level: int) -> int:
+	var old_max := int(cfg("training")["legacy_stat_max"])
+	return (clampi(level, 0, old_max) * Balance.training_max() + old_max - 1) / old_max
+
+
 static func stat_cost(stat: String, level: int) -> int:
 	var s: Dictionary = cfg("character")["stats"][stat]
 	return maxi(1, rnd(float(s["cost_base"]) * pow(float(s["cost_growth"]), level)))
 
 
-static func upgrade_stat(profile: Dictionary, stat: String) -> Dictionary:
+## 暴擊、攻速在這個等級給多少加成（滿級＝max_value）。
+static func stat_value(stat: String, level: int) -> float:
+	return float(cfg("character")["stats"][stat]["max_value"]) * level / Balance.training_max()
+
+
+## 三項修煉（attack＝砲台等級、crit、haste）目前的等級、升下一級的金幣。
+static func train_level(profile: Dictionary, stat: String) -> int:
+	if stat == "attack":
+		return int(profile.get("turret_level", 1))
+	return int(profile["character"].get(stat, 0))
+
+
+static func train_cost(stat: String, level: int) -> int:
+	return Balance.upgrade_cost(level) if stat == "attack" else stat_cost(stat, level)
+
+
+## 想一次升 count 級，實際能升幾級、總共多少金幣（金幣或上限不夠就升到能升的為止）。
+## 回傳 {"error", "n", "cost"}；一級都升不了時 error 是原因（max_level／level_locked／not_enough_gold），cost 是下一級的價格。
+static func train_plan(profile: Dictionary, stat: String, count: int) -> Dictionary:
 	ensure(profile)
-	if not cfg("character")["stats"].has(stat):
+	if stat != "attack" and not cfg("character")["stats"].has(stat):
+		return {"error": "bad_stat", "n": 0, "cost": 0}
+	var lv := train_level(profile, stat)
+	if lv >= Balance.training_max():
+		return {"error": "max_level", "n": 0, "cost": 0}
+	var cap := Balance.training_cap(int(profile.get("progress", {}).get("normal", 0)))
+	if lv >= cap:
+		return {"error": "level_locked", "n": 0, "cost": 0}
+	var gold := int(profile.get("gold", 0))
+	var n := 0
+	var cost := 0
+	while n < maxi(1, count) and lv + n < cap:
+		var c := train_cost(stat, lv + n)
+		if cost + c > gold:
+			break
+		cost += c
+		n += 1
+	if n == 0:
+		return {"error": "not_enough_gold", "n": 0, "cost": train_cost(stat, lv)}
+	return {"error": "", "n": n, "cost": cost}
+
+
+static func train(profile: Dictionary, stat: String, count := 1) -> Dictionary:
+	var plan := train_plan(profile, stat, count)
+	if String(plan["error"]) != "":
+		return {"error": plan["error"]}
+	var lv := train_level(profile, stat) + int(plan["n"])
+	profile["gold"] = int(profile["gold"]) - int(plan["cost"])
+	if stat == "attack":
+		profile["turret_level"] = lv
+	else:
+		profile["character"][stat] = lv
+	return {"error": "", "level": lv, "n": int(plan["n"])}
+
+
+static func upgrade_stat(profile: Dictionary, stat: String, count := 1) -> Dictionary:
+	if stat == "attack":  # 攻擊走 Rules.upgrade_turret（要記每日任務）
 		return {"error": "bad_stat"}
-	var ch: Dictionary = profile["character"]
-	var lv := int(ch.get(stat, 0))
-	if lv >= int(cfg("character")["stats"][stat]["max"]):
-		return {"error": "max_level"}
-	var cost := stat_cost(stat, lv)
-	if int(profile.get("gold", 0)) < cost:
-		return {"error": "not_enough_gold"}
-	profile["gold"] = int(profile["gold"]) - cost
-	ch[stat] = lv + 1
-	return {"error": "", "level": lv + 1}
+	return train(profile, stat, count)
+
+
+const SKIN_STATS := ["attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x", "cd_x", "counter_x",
+	"elem_fire", "elem_water", "elem_wind", "elem_earth", "elem_thunder"]
+
+
+static func _add_stats(into: Dictionary, stats: Dictionary) -> void:
+	for k in stats:
+		into[String(k)] = float(into.get(String(k), 0.0)) + float(stats[k])
+
+
+## 收藏加成：擁有的每一套造型都算，沒穿也算。
+static func skin_own_total(profile: Dictionary) -> Dictionary:
+	ensure(profile)
+	var out := {}
+	for k in profile["character"]["skins"]:
+		_add_stats(out, cfg("skins").get(String(k), {}).get("own", {}))
+	return out
+
+
+## 造型的全部加成＝收藏加成＋身上這套的穿戴加成。
+static func skin_total(profile: Dictionary) -> Dictionary:
+	var out := skin_own_total(profile)
+	_add_stats(out, cfg("skins").get(String(profile["character"].get("skin", "commander")), {}).get("wear", {}))
+	return out
 
 
 static func buy_skin(profile: Dictionary, skin: String) -> Dictionary:
@@ -628,17 +709,12 @@ static func battle_bonus(profile: Dictionary) -> Dictionary:
 	var out := {"attack_x": 1.0, "crit": 0.0, "rate_x": 1.0, "elite_x": 1.0, "chest_x": 1.0,
 		"pet_x": 1.0, "skill_x": 1.0, "cd_x": 1.0, "elem_x": {}, "pet_elem_x": {}, "counter_x": {}, "skill": "", "skill_evolved": false}
 	var ch: Dictionary = profile["character"]
-	var st: Dictionary = cfg("character")["stats"]
-	out["crit"] = float(out["crit"]) + float(st["crit"]["per_level"]) * int(ch.get("crit", 0))
-	out["rate_x"] = float(out["rate_x"]) + float(st["haste"]["per_level"]) * int(ch.get("haste", 0))
-	var paid := 0
-	for k in ch["skins"]:
-		if not bool(cfg("skins").get(k, {}).get("free", true)):
-			paid += 1
-	out["attack_x"] = float(out["attack_x"]) + float(cfg("character")["skin_collect_attack"]) * paid
-	var skin_bonus: Dictionary = cfg("skins").get(String(ch.get("skin", "commander")), {}).get("bonus", {})
-	for k in skin_bonus:
-		out[k] = float(out[k]) + float(skin_bonus[k])
+	out["crit"] = float(out["crit"]) + stat_value("crit", int(ch.get("crit", 0)))
+	out["rate_x"] = float(out["rate_x"]) + stat_value("haste", int(ch.get("haste", 0)))
+	# 造型：冷卻、剋制、屬性武器要等裝備和技能樹算完再加
+	var skin := skin_total(profile)
+	for k in ["attack_x", "crit", "rate_x", "elite_x", "chest_x", "pet_x", "skill_x"]:
+		out[k] = float(out[k]) + float(skin.get(k, 0.0))
 	var g: Dictionary = profile["gear"]
 	var stat_of: Dictionary = cfg("equipment")["stat"]
 	var gsum := {"elem_x": {}}
@@ -675,13 +751,13 @@ static func battle_bonus(profile: Dictionary) -> Dictionary:
 		if caps.has(k):
 			v = minf(v, float(caps[k]))
 		out[k] = float(out[k]) + v
-	out["cd_x"] = 1.0 - minf(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"]))
+	out["cd_x"] = 1.0 - minf(float(gsum.get("cd_x", 0.0)), float(caps["cd_x"])) - float(skin.get("cd_x", 0.0))
 	# 0.13：技能樹
 	var tree := skill_bonus(profile)
 	for e in Balance.elements():
-		out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e])
+		out["elem_x"][e] = 1.0 + float(gsum["elem_x"].get(e, 0.0)) + float(tree["weapon"][e]) + float(skin.get("elem_" + String(e), 0.0))
 		out["pet_elem_x"][e] = 1.0 + float(tree["pet"][e])
-		out["counter_x"][e] = float(tree["counter"][e])
+		out["counter_x"][e] = float(tree["counter"][e]) + float(skin.get("counter_x", 0.0))
 	var act := String(profile["skills"].get("active", ""))
 	if act != "" and skill_level(profile, act, 1) > 0:
 		out["skill"] = act
@@ -1444,7 +1520,7 @@ static func dispatch(profile: Dictionary, action: String, args: Dictionary, now:
 		"energy_refill":
 			return energy_refill(profile, now, day)
 		"upgrade_stat":
-			return upgrade_stat(profile, String(args.get("stat", "")))
+			return upgrade_stat(profile, String(args.get("stat", "")), int(args.get("count", 1)))
 		"buy_skin":
 			return buy_skin(profile, String(args.get("skin", "")))
 		"equip_skin":

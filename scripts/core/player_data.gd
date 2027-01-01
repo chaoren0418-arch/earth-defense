@@ -281,7 +281,8 @@ func _sanitize() -> void:
 		profile["items"] = {}
 	if typeof(profile.get("challenge")) != TYPE_DICTIONARY:
 		profile["challenge"] = {"day": "", "cleared": false}
-	profile["turret_level"] = clampi(int(profile.get("turret_level", 1)), 1, Balance.turret_level_max())
+	# 0.13.8 滿級從 400 改成 300：以前練超過的保留，不砍等級
+	profile["turret_level"] = clampi(int(profile.get("turret_level", 1)), 1, int(Balance.config()["training"]["legacy_attack_max"]))
 	var progress: Dictionary = profile["progress"]
 	for d in progress:
 		progress[d] = clampi(int(progress[d]), 0, Balance.max_stage())

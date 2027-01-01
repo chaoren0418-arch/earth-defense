@@ -46,6 +46,18 @@ func _initialize() -> void:
 				r = Meta.revive_settle(p, String(st["battle"]), int(st["used"]))
 			"revive_refund":
 				r = Meta.revive_refund(p)
+			"train":
+				r = {"error": Rules.upgrade_turret(p, int(st["count"]))}
+				p.erase("daily")
+				p.erase("stats")
+			"legacy":
+				p["character"].erase("train_v")
+				p["character"]["crit"] = int(st["crit"])
+				p["character"]["haste"] = int(st["haste"])
+				p["progress"]["normal"] = int(st.get("progress", p["progress"]["normal"]))
+			"own":
+				if not p["character"]["skins"].has(String(st["skin"])):
+					p["character"]["skins"].append(String(st["skin"]))
 			"wallet":
 				p["gold"] = int(st["gold"])
 				p["gems"] = int(st["gems"])
