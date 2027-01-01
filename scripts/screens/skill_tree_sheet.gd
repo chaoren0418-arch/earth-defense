@@ -41,7 +41,8 @@ func _ready() -> void:
 	bg.draw.connect(func() -> void:
 		var tex := Art.texture("skilltree_bg")
 		if tex:
-			bg.draw_texture_rect(tex, Rect2(Vector2.ZERO, GameConfig.SCREEN_SIZE), false))
+			# 第 17 批的背景是一棵掛燈籠的大樹，細節多：壓暗一半，節點和連線才看得清楚
+			bg.draw_texture_rect(tex, Rect2(Vector2.ZERO, GameConfig.SCREEN_SIZE), false, Color(0.5, 0.5, 0.58)))
 	add_child(bg)
 	var clip := Control.new()
 	clip.position = CLIP.position
