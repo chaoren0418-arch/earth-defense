@@ -458,8 +458,9 @@ func _fire_bullets(count: int) -> void:
 					bullet.homing_target = finisher_target
 					bullet.ignore_rocks = finisher_target != null
 					bullet.art_size = Vector2(24, 40)
-					if _finisher_bonus and awakened():
-						bullet.damage *= 2.0
+					if _finisher_bonus:
+						# 0.13.10：以前第 1、2 級專屬卡完全沒有效果，只有滿級加倍；改成每級都變痛，滿級一樣是 2 倍
+						bullet.damage *= 1.0 + float(special["bonus"]) + float(special["bonus_lv"]) * sig + (float(special["bonus_max"]) if awakened() else 0.0)
 				"crossfire":
 					bullet.art_size = Vector2(24, 90)
 				"clones":

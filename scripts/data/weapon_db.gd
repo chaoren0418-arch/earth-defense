@@ -366,8 +366,8 @@ const WEAPONS := {
 		"damage": 28.0, "interval": 0.16, "shots": 1, "spread_deg": 0.0, "pierce": 0,
 		"splash_radius": 0.0, "splash_ratio": 0.0, "bullet_speed": 1800.0,
 		"bullet_art": "proj_arrow", "shape": 5, "color": Color(0.5, 1.0, 0.85),
-		# 補刀：子彈自動追向前段血最少的怪；打死怪立刻再開一槍；覺醒後補刀那槍傷害加倍
-		"special": {"id": "finisher", "front": 15},
+		# 補刀：子彈自動追向前段血最少的怪；打死怪立刻再開一槍，那一槍每級 +30%；覺醒後補刀那槍傷害加倍（+100%）
+		"special": {"id": "finisher", "front": 15, "bonus": 0.0, "bonus_lv": 0.3, "bonus_max": 0.1},
 	},
 	"grid": {
 		"pattern": "grid", "damage_type": "energy",

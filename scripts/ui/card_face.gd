@@ -43,7 +43,7 @@ func _draw() -> void:
 		else:
 			draw_rect(Rect2(0, y0, w, y1 - y0 + 1), col)
 	# 中間的光芒（徽章後面）
-	var center := Vector2(w * 0.5, 130.0)
+	var center := Vector2(w * 0.5, 135.0)
 	var rays := 12
 	for i in rays:
 		var a := TAU * i / rays + _t * 0.4
@@ -53,7 +53,7 @@ func _draw() -> void:
 	draw_circle(center, 92.0, Color(c.r, c.g, c.b, 0.18))
 	draw_circle(center, 80.0, Color(0, 0, 0, 0.25))
 	# 下半部說明區的底板
-	_round_rect(Rect2(14, 336, w - 28, h - 350), 18.0, Color(0, 0, 0, 0.28))
+	_round_rect(Rect2(14, 340, w - 28, h - 354), 18.0, Color(0, 0, 0, 0.34))
 	# 上方稀有度緞帶
 	var rib := PackedVector2Array([Vector2(w * 0.18, 10), Vector2(w * 0.82, 10), Vector2(w * 0.76, 52), Vector2(w * 0.24, 52)])
 	draw_colored_polygon(rib, c.darkened(0.15))
@@ -72,7 +72,7 @@ func _draw() -> void:
 	if rarity == "gold" or rarity == "purple":
 		for i in 6:
 			var k := fmod(_t * 0.6 + i / 6.0, 1.0)
-			var p := Vector2(w * (0.12 + 0.76 * fmod(i * 0.37, 1.0)), h * (0.85 - 0.7 * k))
+			var p := Vector2(w * (0.12 + 0.76 * fmod(i * 0.37, 1.0)), h * (0.36 - 0.3 * k))  # 只在圖的附近飄，不要飄到字旁邊（看起來像標點）
 			var a := sin(k * PI)
 			draw_circle(p, 3.0 + 2.0 * a, Color(1, 1, 0.85, 0.8 * a))
 

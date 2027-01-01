@@ -80,6 +80,10 @@ const INNATE_CRIT := ["sniper", "twin"]
 const WIDTH_EXTRA := ["crescent", "lockon", "cutter", "spin_zone"]
 
 
+## 專屬卡滿級後變成無限貫穿的武器。
+const PIERCE_ALL_AWAKENED := ["beam", "javelin"]
+
+
 ## 這張卡對這把武器有沒有用（寶箱只出有用的卡）。
 static func applies(id: String, weapon_id: String) -> bool:
 	if is_signature(id):
@@ -207,6 +211,9 @@ static func pool_for(weapon_id: String, levels: Dictionary) -> Array[String]:
 		if applies(id, weapon_id):
 			# 0.12.3：暴擊傷害要先有暴擊率才有用：抽過暴擊卡、或武器本身會暴擊才出現
 			if id == "critdmg" and int(levels.get("crit", 0)) <= 0 and not INNATE_CRIT.has(weapon_id):
+				continue
+			# 0.13.10：專屬卡滿級後本來就貫穿全部的武器，不再給穿透卡（選了沒有任何效果）
+			if id == "pierce" and PIERCE_ALL_AWAKENED.has(weapon_id) and int(levels.get(signature_for(weapon_id), 0)) >= SIGNATURE_MAX:
 				continue
 			cands.append(id)
 	cands.append(signature_for(weapon_id))

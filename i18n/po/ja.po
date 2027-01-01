@@ -289,145 +289,753 @@ msgstr "打關主 +{v}%"
 msgid "bonus.rate_x"
 msgstr "攻速 +{v}%"
 
-#. 卡片效果
-msgid "card.area.desc"
-msgstr "爆炸、範圍、跳躍距離 +{value}%"
-
-#. 卡名
+#. 卡片標題
 msgid "card.area.name"
-msgstr "範圍擴大"
+msgstr "範圍變大"
 
-#. 覺醒
-msgid "card.awaken"
-msgstr "覺醒！"
+#. 卡片說明
+msgid "card.area.say"
+msgstr "一次打到\n更多怪"
 
 #. 三選一上面的字
 msgid "card.chest.short"
 msgstr "選一張"
 
-#. 卡片效果
-msgid "card.crit.desc"
-msgstr "暴擊率 +{value}%（累積 {total}%）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.crit.name"
-msgstr "暴擊率"
+msgstr "暴擊機會"
 
-#. 卡片效果
-msgid "card.critdmg.desc"
-msgstr "暴擊傷害 +{value}%（基本 200%）"
+#. 卡片說明
+msgid "card.crit.say"
+msgstr "更常打出\n加倍傷害"
 
-#. 卡名
+#. 卡片標題
 msgid "card.critdmg.name"
 msgstr "暴擊傷害"
 
-#. 卡片效果
-msgid "card.elite.desc"
-msgstr "對關主和寶箱怪傷害 +{value}%"
+#. 卡片說明
+msgid "card.critdmg.say"
+msgstr "暴擊時\n打得更痛"
 
-#. 卡名
+#. 卡片標題
 msgid "card.elite.name"
-msgstr "打關主"
+msgstr "打關主更痛"
 
-#. 選卡畫面：上方標題
-msgid "card.held"
-msgstr "這場每把武器的強化"
+#. 卡片說明
+msgid "card.elite.say"
+msgstr "打寶箱怪\n也更痛"
 
-#. 卡片效果
-msgid "card.pierce.desc"
-msgstr "每次攻擊多穿透 {value} 隻怪（穿過去後傷害減半）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.pierce.name"
 msgstr "穿透"
 
-#. 多穿幾隻
-msgid "card.pierce.short"
-msgstr "多穿 {n} 隻"
+#. 卡片說明（卡片多穿的那幾隻傷害減半）
+msgid "card.pierce.say"
+msgstr "穿過去\n再打後面的怪"
 
-#. {value} 這張卡、{total} 這把武器累積
-msgid "card.power.desc"
-msgstr "攻擊力 +{value}%（累積 +{total}%）"
-
-#. 卡名
+#. 卡片標題
 msgid "card.power.name"
 msgstr "攻擊力"
 
-#. 卡片效果
-msgid "card.range.desc"
-msgstr "射程 +{value}%：遠程打越遠越痛、近戰打得更遠"
+#. 卡片說明（一句，最多 16 字）
+msgid "card.power.say"
+msgstr "每次攻擊\n都更痛"
 
-#. 卡名
+#. 卡片說明（子彈類武器）
+msgid "card.range.far"
+msgstr "怪越遠\n打得越痛"
+
+#. 卡片標題
 msgid "card.range.name"
 msgstr "射程"
 
-#. 卡片效果
-msgid "card.rapid.desc"
-msgstr "攻擊速度 +{value}%（累積 +{total}%）"
+#. 卡片說明（近戰、觸及範圍）
+msgid "card.range.reach"
+msgstr "打得到\n更遠的怪"
 
-#. 卡名
+#. 卡片標題
 msgid "card.rapid.name"
 msgstr "攻擊速度"
 
-#. 第 3 級專屬卡
-msgid "card.sig.awaken"
-msgstr "覺醒！專長完全解放：{special}"
+#. 卡片說明
+msgid "card.rapid.say"
+msgstr "打得更快"
 
-#. 專屬卡說明，{special} 是專長說明
-msgid "card.sig.desc"
-msgstr "專長強化：{special}"
+#. 專屬卡滿級效果
+msgid "card.sig.arc.m"
+msgstr "怪也會變慢"
 
-#. 專屬卡標籤
-msgid "card.sig_tag"
-msgstr "專屬"
+#. 專屬卡說明
+msgid "card.sig.arc.s"
+msgstr "被電到的怪\n受到更多傷害"
 
-#. 弓弩的多重攻擊
+#. 專屬卡標題
+msgid "card.sig.arc.t"
+msgstr "電到更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.axe.m"
+msgstr "旁邊的怪會流血"
+
+#. 專屬卡說明
+msgid "card.sig.axe.s"
+msgstr "旁邊的怪\n也受傷"
+
+#. 專屬卡標題
+msgid "card.sig.axe.t"
+msgstr "砍到旁邊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.beam.m"
+msgstr "貫穿全部的怪"
+
+#. 專屬卡說明
+msgid "card.sig.beam.s"
+msgstr "每穿過一隻\n傷害再增加"
+
+#. 專屬卡標題
+msgid "card.sig.beam.t"
+msgstr "越穿越痛"
+
+#. 專屬卡說明
+msgid "card.sig.bomber.s"
+msgstr "火鴉飛過去\n丟一排火球"
+
+#. 專屬卡標題
+msgid "card.sig.bomber.t"
+msgstr "火球變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cannon.m"
+msgstr "打關主更痛"
+
+#. 專屬卡說明
+msgid "card.sig.cannon.s"
+msgstr "連續射同一隻\n每箭更痛"
+
+#. 專屬卡標題
+msgid "card.sig.cannon.t"
+msgstr "越射越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.chakram.m"
+msgstr "一次丟兩個"
+
+#. 專屬卡說明
+msgid "card.sig.chakram.s"
+msgstr "飛出去再飛回\n都會砍到"
+
+#. 專屬卡標題
+msgid "card.sig.chakram.t"
+msgstr "飛回更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.chrono.m"
+msgstr "時間停得更久"
+
+#. 專屬卡說明
+msgid "card.sig.chrono.s"
+msgstr "打中就讓\n長龍倒退"
+
+#. 專屬卡標題
+msgid "card.sig.chrono.t"
+msgstr "長龍倒退"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cloud.m"
+msgstr "每道雷多打一隻"
+
+#. 專屬卡說明
+msgid "card.sig.cloud.s"
+msgstr "雷雲跟著怪\n一直打雷"
+
+#. 專屬卡標題
+msgid "card.sig.cloud.t"
+msgstr "雷雲更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cluster.m"
+msgstr "小飛刃再灑一次"
+
+#. 專屬卡說明
+msgid "card.sig.cluster.s"
+msgstr "落地後\n灑出小飛刃"
+
+#. 專屬卡標題
+msgid "card.sig.cluster.t"
+msgstr "灑出小刀"
+
+#. 專屬卡滿級效果
+msgid "card.sig.cryo.m"
+msgstr "整條長龍凍住"
+
+#. 專屬卡說明
+msgid "card.sig.cryo.s"
+msgstr "越砍越慢\n最多慢這麼多"
+
+#. 專屬卡標題
+msgid "card.sig.cryo.t"
+msgstr "長龍變慢"
+
+#. 專屬卡滿級效果
+msgid "card.sig.dart.m"
+msgstr "每彈一次更痛"
+
+#. 專屬卡說明
+msgid "card.sig.dart.s"
+msgstr "碰到左右兩邊\n會彈回來"
+
+#. 專屬卡標題
+msgid "card.sig.dart.t"
+msgstr "碰邊反彈"
+
+#. 專屬卡滿級效果
+msgid "card.sig.firecracker.m"
+msgstr "每炸一次就推退"
+
+#. 專屬卡說明
+msgid "card.sig.firecracker.s"
+msgstr "沿著長龍\n一隻一隻炸"
+
+#. 專屬卡標題
+msgid "card.sig.firecracker.t"
+msgstr "一路炸下去"
+
+#. 專屬卡滿級效果
+msgid "card.sig.gatling.m"
+msgstr "最快時多穿一隻"
+
+#. 專屬卡說明
+msgid "card.sig.gatling.s"
+msgstr "站著不動\n會越射越快"
+
+#. 專屬卡標題
+msgid "card.sig.gatling.t"
+msgstr "越射越快"
+
+#. 專屬卡說明
+msgid "card.sig.glacier.s"
+msgstr "全部長龍停住"
+
+#. 專屬卡標題
+msgid "card.sig.glacier.t"
+msgstr "凍得更久"
+
+#. 專屬卡說明
+msgid "card.sig.grenade.s"
+msgstr "爆炸後\n再彈過去炸"
+
+#. 專屬卡標題
+msgid "card.sig.grenade.t"
+msgstr "火球彈跳"
+
+#. 專屬卡滿級效果
+msgid "card.sig.grid.m"
+msgstr "往上也劈一道"
+
+#. 專屬卡說明
+msgid "card.sig.grid.s"
+msgstr "打中後\n往左右各劈一道"
+
+#. 專屬卡標題
+msgid "card.sig.grid.t"
+msgstr "橫掃一排"
+
+#. 專屬卡滿級效果
+msgid "card.sig.holy.m"
+msgstr "光箭加倍寬"
+
+#. 專屬卡說明
+msgid "card.sig.holy.s"
+msgstr "被射中的怪\n受到更多傷害"
+
+#. 專屬卡標題
+msgid "card.sig.holy.t"
+msgstr "照到更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.hunter.m"
+msgstr "也會追關主"
+
+#. 專屬卡說明
+msgid "card.sig.hunter.s"
+msgstr "打寶箱怪\n傷害加倍"
+
+#. 專屬卡標題
+msgid "card.sig.hunter.t"
+msgstr "寶箱怪剋星"
+
+#. 專屬卡滿級效果
+msgid "card.sig.iaido.m"
+msgstr "血少直接斬殺"
+
+#. 專屬卡說明
+msgid "card.sig.iaido.s"
+msgstr "瞬間斬\n最前面的怪"
+
+#. 專屬卡標題
+msgid "card.sig.iaido.t"
+msgstr "一次斬多隻"
+
+#. 專屬卡滿級效果
+msgid "card.sig.icewall.m"
+msgstr "每條長龍都擋"
+
+#. 專屬卡說明
+msgid "card.sig.icewall.s"
+msgstr "擋住長龍\n也凍傷怪"
+
+#. 專屬卡標題
+msgid "card.sig.icewall.t"
+msgstr "冰牆更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.javelin.m"
+msgstr "貫穿全部的怪"
+
+#. 專屬卡說明
+msgid "card.sig.javelin.s"
+msgstr "打中後\n長龍停住一下"
+
+#. 專屬卡標題
+msgid "card.sig.javelin.t"
+msgstr "釘住長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.knives.m"
+msgstr "流血傷害加倍"
+
+#. 專屬卡說明
+msgid "card.sig.knives.s"
+msgstr "被砍到的怪\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.knives.t"
+msgstr "持續流血"
+
+#. 專屬卡滿級效果
+msgid "card.sig.lance.m"
+msgstr "飛梭變寬"
+
+#. 專屬卡說明
+msgid "card.sig.lance.s"
+msgstr "飛得越遠\n傷害越高"
+
+#. 專屬卡標題
+msgid "card.sig.lance.t"
+msgstr "越遠越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.laser.m"
+msgstr "光束再粗一截"
+
+#. 專屬卡說明
+msgid "card.sig.laser.s"
+msgstr "一次照到\n更多怪"
+
+#. 專屬卡標題
+msgid "card.sig.laser.t"
+msgstr "光束變粗"
+
+#. 專屬卡最後一級：{text} 是滿級效果
+msgid "card.sig.max"
+msgstr "滿級效果\n{text}"
+
+#. 專屬卡滿級效果
+msgid "card.sig.meteor.m"
+msgstr "再落三顆小隕石"
+
+#. 專屬卡說明
+msgid "card.sig.meteor.s"
+msgstr "坑裡的怪\n會變慢"
+
+#. 專屬卡標題
+msgid "card.sig.meteor.t"
+msgstr "坑洞更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.mine.m"
+msgstr "長龍也停住一下"
+
+#. 專屬卡說明
+msgid "card.sig.mine.s"
+msgstr "怪踩到就爆炸"
+
+#. 專屬卡標題
+msgid "card.sig.mine.t"
+msgstr "符陣變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.missile.m"
+msgstr "爆炸範圍更大"
+
+#. 專屬卡說明
+msgid "card.sig.missile.s"
+msgstr "打倒的怪\n會再爆炸一次"
+
+#. 專屬卡標題
+msgid "card.sig.missile.t"
+msgstr "打倒再爆"
+
+#. 專屬卡滿級效果
+msgid "card.sig.mortar.m"
+msgstr "一次丟兩顆"
+
+#. 專屬卡說明
+msgid "card.sig.mortar.s"
+msgstr "地上的熔岩\n一直燒怪"
+
+#. 專屬卡標題
+msgid "card.sig.mortar.t"
+msgstr "熔岩更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.orbital.m"
+msgstr "多一道雷柱"
+
+#. 專屬卡說明
+msgid "card.sig.orbital.s"
+msgstr "雷柱\n會追著怪打"
+
+#. 專屬卡標題
+msgid "card.sig.orbital.t"
+msgstr "雷柱變粗"
+
+#. 專屬卡滿級效果
+msgid "card.sig.phantom.m"
+msgstr "變成四個分身"
+
+#. 專屬卡說明
+msgid "card.sig.phantom.s"
+msgstr "分身跟著你\n一起攻擊"
+
+#. 專屬卡標題
+msgid "card.sig.phantom.t"
+msgstr "分身更強"
+
+#. 專屬卡滿級效果
+msgid "card.sig.prism.m"
+msgstr "再多兩道"
+
+#. 專屬卡說明
+msgid "card.sig.prism.s"
+msgstr "打中後\n分出更多星光"
+
+#. 專屬卡標題
+msgid "card.sig.prism.t"
+msgstr "分出星光"
+
+#. 專屬卡滿級效果
+msgid "card.sig.quake.m"
+msgstr "長龍暈住一下"
+
+#. 專屬卡說明
+msgid "card.sig.quake.s"
+msgstr "敲地面\n把長龍震退"
+
+#. 專屬卡標題
+msgid "card.sig.quake.t"
+msgstr "震退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.railgun.m"
+msgstr "每次再補一箭"
+
+#. 專屬卡說明
+msgid "card.sig.railgun.s"
+msgstr "穿過岩石\n和全部的怪"
+
+#. 專屬卡標題
+msgid "card.sig.railgun.t"
+msgstr "金箭更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.revolver.m"
+msgstr "上弦快一半"
+
+#. 專屬卡說明
+msgid "card.sig.revolver.s"
+msgstr "每第 6 箭\n特別痛"
+
+#. 專屬卡標題
+msgid "card.sig.revolver.t"
+msgstr "第 6 箭重擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.rocket.m"
+msgstr "留下一片火"
+
+#. 專屬卡說明
+msgid "card.sig.rocket.s"
+msgstr "爆炸把長龍\n往後推"
+
+#. 專屬卡標題
+msgid "card.sig.rocket.t"
+msgstr "炸退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.scatter.m"
+msgstr "打倒的怪會炸開"
+
+#. 專屬卡說明
+msgid "card.sig.scatter.s"
+msgstr "打中就把長龍\n往後推"
+
+#. 專屬卡標題
+msgid "card.sig.scatter.t"
+msgstr "推退長龍"
+
+#. 專屬卡滿級效果
+msgid "card.sig.scythe.m"
+msgstr "一次丟兩把"
+
+#. 專屬卡說明
+msgid "card.sig.scythe.s"
+msgstr "鐮刀轉圈\n一直砍"
+
+#. 專屬卡標題
+msgid "card.sig.scythe.t"
+msgstr "轉得更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.shotgun.m"
+msgstr "飛針多穿一隻"
+
+#. 專屬卡說明
+msgid "card.sig.shotgun.s"
+msgstr "怪越靠近你\n打得越痛"
+
+#. 專屬卡標題
+msgid "card.sig.shotgun.t"
+msgstr "越近越痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.singularity.m"
+msgstr "吸得更大更久"
+
+#. 專屬卡說明
+msgid "card.sig.singularity.s"
+msgstr "葫蘆吸住長龍\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.singularity.t"
+msgstr "吸怪更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.smartgun.m"
+msgstr "補的那箭加倍"
+
+#. 專屬卡說明
+msgid "card.sig.smartgun.s"
+msgstr "打倒怪就補一箭\n那一箭更痛"
+
+#. 專屬卡標題
+msgid "card.sig.smartgun.t"
+msgstr "補箭更痛"
+
+#. 專屬卡滿級效果
+msgid "card.sig.sniper.m"
+msgstr "打倒怪馬上再射"
+
+#. 專屬卡說明
+msgid "card.sig.sniper.s"
+msgstr "暴擊機會增加"
+
+#. 專屬卡標題
+msgid "card.sig.sniper.t"
+msgstr "更常暴擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.sunflare.m"
+msgstr "再多爆一顆"
+
+#. 專屬卡說明
+msgid "card.sig.sunflare.s"
+msgstr "爆炸後\n再燒 3 秒"
+
+#. 專屬卡標題
+msgid "card.sig.sunflare.t"
+msgstr "燒得更痛"
+
+#. 專屬卡說明
+msgid "card.sig.swordrain.s"
+msgstr "天上落下飛劍"
+
+#. 專屬卡標題
+msgid "card.sig.swordrain.t"
+msgstr "飛劍變多"
+
+#. 專屬卡滿級效果
+msgid "card.sig.swordwave.m"
+msgstr "一次兩道刀光"
+
+#. 專屬卡說明
+msgid "card.sig.swordwave.s"
+msgstr "一刀砍到\n更多怪"
+
+#. 專屬卡標題
+msgid "card.sig.swordwave.t"
+msgstr "刀光變寬"
+
+#. 專屬卡滿級效果
+msgid "card.sig.thorn.m"
+msgstr "怪變得更慢"
+
+#. 專屬卡說明
+msgid "card.sig.thorn.s"
+msgstr "刺傷怪\n也讓怪變慢"
+
+#. 專屬卡標題
+msgid "card.sig.thorn.t"
+msgstr "荊棘更久"
+
+#. 專屬卡滿級效果
+msgid "card.sig.tornado.m"
+msgstr "每條長龍都有"
+
+#. 專屬卡說明
+msgid "card.sig.tornado.s"
+msgstr "龍捲風沿著長龍\n往後捲"
+
+#. 專屬卡標題
+msgid "card.sig.tornado.t"
+msgstr "捲得更遠"
+
+#. 專屬卡滿級效果
+msgid "card.sig.twin.m"
+msgstr "變成三排箭"
+
+#. 專屬卡說明
+msgid "card.sig.twin.s"
+msgstr "暴擊機會增加"
+
+#. 專屬卡標題
+msgid "card.sig.twin.t"
+msgstr "更常暴擊"
+
+#. 專屬卡滿級效果
+msgid "card.sig.venom.m"
+msgstr "死掉傳給四隻"
+
+#. 專屬卡說明
+msgid "card.sig.venom.s"
+msgstr "中毒的怪\n一直扣血"
+
+#. 專屬卡標題
+msgid "card.sig.venom.t"
+msgstr "中毒扣血"
+
+#. 專屬卡滿級效果
+msgid "card.sig.whip.m"
+msgstr "掃到就推退長龍"
+
+#. 專屬卡說明
+msgid "card.sig.whip.s"
+msgstr "前面的怪\n全部掃到"
+
+#. 專屬卡標題
+msgid "card.sig.whip.t"
+msgstr "掃得更遠"
+
+#. 專屬卡滿級效果
+msgid "card.sig.zantetsu.m"
+msgstr "一次斬兩隻"
+
+#. 專屬卡說明
+msgid "card.sig.zantetsu.s"
+msgstr "一刀削掉\n一部分的血"
+
+#. 專屬卡標題
+msgid "card.sig.zantetsu.t"
+msgstr "直接削血"
+
+#. 卡片標題（弓弩）
 msgid "card.spread.bow"
-msgstr "每次多射 {value} 支箭（多出的箭威力較弱）"
+msgstr "箭變多"
 
-#. 卡名
+#. 卡片通用名稱（審查、測試用）
 msgid "card.spread.name"
-msgstr "多重攻擊"
+msgstr "攻擊變多"
 
-#. 長兵的多重攻擊
+#. 卡片標題（長兵）
 msgid "card.spread.polearm"
-msgstr "每次多 {value} 道槍芒（多出的威力較弱）"
+msgstr "槍芒變多"
 
-#. 多幾道攻擊
-msgid "card.spread.short"
-msgstr "多 {n} 道"
+#. 卡片說明（多出來的每發是 40% 傷害）
+msgid "card.spread.say"
+msgstr "一次打出更多\n多的威力較小"
 
-#. 法杖的多重攻擊
+#. 卡片標題（法杖）
 msgid "card.spread.staff"
-msgstr "每次多放 {value} 道法術（多出的威力較弱）"
+msgstr "法術變多"
 
-#. 刀劍的多重攻擊
+#. 卡片標題（刀劍）
 msgid "card.spread.sword"
-msgstr "每次多 {value} 道刀光（多出的威力較弱）"
+msgstr "刀光變多"
 
-#. 暗器的多重攻擊
+#. 卡片標題（暗器）
 msgid "card.spread.thrown"
-msgstr "每次多丟 {value} 把暗器（多出的威力較弱）"
+msgstr "暗器變多"
 
-#. 累積
-msgid "card.total"
-msgstr "共 {v}"
+#. 卡片數字單位（箭）
+msgid "card.unit.arrow"
+msgstr "{n} 支"
 
-#. 卡片效果
-msgid "card.velocity.desc"
-msgstr "攻擊飛得更快 +{value}%，比較不會打空，傷害也稍微提高"
+#. 卡片數字單位（暗器、劍）
+msgid "card.unit.ba"
+msgstr "{n} 把"
 
-#. 卡名
+#. 卡片數字單位（次數）
+msgid "card.unit.ci"
+msgstr "{n} 次"
+
+#. 卡片數字單位（刀光、槍芒、法術）
+msgid "card.unit.dao"
+msgstr "{n} 道"
+
+#. 卡片數字單位（符陣）
+msgid "card.unit.ge"
+msgstr "{n} 個"
+
+#. 卡片數字單位（火球）
+msgid "card.unit.ke"
+msgstr "{n} 顆"
+
+#. 卡片數字單位
+msgid "card.unit.pct"
+msgstr "{n}%"
+
+#. 卡片數字單位（小飛刃）
+msgid "card.unit.pian"
+msgstr "{n} 片"
+
+#. 卡片數字單位
+msgid "card.unit.sec"
+msgstr "{n} 秒"
+
+#. 卡片數字單位（倍數）
+msgid "card.unit.x"
+msgstr "{n} 倍"
+
+#. 卡片數字單位（怪）
+msgid "card.unit.zhi"
+msgstr "{n} 隻"
+
+#. 卡片標題
 msgid "card.velocity.name"
-msgstr "飛行速度"
+msgstr "飛得更快"
 
-#. 卡片效果
-msgid "card.width.desc"
-msgstr "攻擊變寬 +{value}%，一次打到更多怪"
+#. 卡片說明
+msgid "card.velocity.say"
+msgstr "比較不會打空"
 
-#. 卡名
+#. 卡片標題
 msgid "card.width.name"
-msgstr "攻擊加寬"
+msgstr "攻擊變寬"
+
+#. 卡片說明
+msgid "card.width.say"
+msgstr "一次打到\n更多怪"
 
 #. 每日挑戰再打一次
 msgid "challenge.already_claimed"
@@ -1836,6 +2444,14 @@ msgstr "回到基地"
 msgid "loading.to_login"
 msgstr "回登入畫面"
 
+#. 戰鬥下方、選卡上方：專屬卡等級
+msgid "loadout.lv"
+msgstr "Lv{n}"
+
+#. 戰鬥下方、選卡上方：專屬卡滿級
+msgid "loadout.max"
+msgstr "滿級"
+
 msgid "lobby.backpack"
 msgstr "バッグ"
 
@@ -2665,10 +3281,6 @@ msgstr "出戰位 {n}"
 
 msgid "picker.held"
 msgstr "所持スキル"
-
-#. 新卡
-msgid "picker.new"
-msgstr "新"
 
 #. 三選一
 msgid "picker.title"
