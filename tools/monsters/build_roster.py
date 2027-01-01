@@ -45,10 +45,17 @@ def has_art(kind, mid):
     return any((ROOT / "assets/art" / f"{kind}_{mid}{e}").exists() for e in (".webp", ".png"))
 
 
-def arrange(fixed, pool, cute, late, n=200):
+# 替身的屬性感：這些妖怪放在這些屬性的關會很奇怪（雪人是火屬性、火蜥蜴是水屬性），有別隻可用就避開
+CLASH = {"snowball": "fire", "icicle_princess": "fire", "frost_wolf": "fire", "ridge_ape": "fire", "falls_jiao": "fire", "mist_kelpie": "fire", "sea_monk": "fire",
+         "kappa": "fire", "water_monkey": "fire", "tentacle_lord": "fire", "salamander": "water", "flame_djinn": "water", "eight_head_serpent": "water", "nian_lion": "water"}
+# 最後的關主留到後面才出現；前面幾關先不拿來當替身（章節關主第一次出場才有份量）
+NOT_BEFORE = {"chaos_king": 60, "night_count": 30, "headless_rider": 20}
+
+
+def arrange(fixed, pool, cute, elem, n=200):
     """fixed：{關: id}（不能動）。回傳 (最小間隔, 每關的 id)。"""
     for gap in range(len(pool) - 1, 2, -1):
-        for seed in range(400):
+        for seed in range(1500):
             rng = random.Random(gap * 1000 + seed)
             seq, last, ok = {}, {}, True
             for s in range(1, n + 1):
@@ -59,15 +66,13 @@ def arrange(fixed, pool, cute, late, n=200):
                     seq[s] = fixed[s]
                 else:
                     nxt = lambda i: min((f for f in fixed if f > s and fixed[f] == i), default=9999)
-                    c = [i for i in pool if s - last.get(i, -999) >= gap and nxt(i) - s >= gap]
+                    c = [i for i in pool if s - last.get(i, -999) >= gap and nxt(i) - s >= gap and s >= NOT_BEFORE.get(i, 0)]
                     if not c:
                         ok = False
                         break
                     if s < 10 and [i for i in c if i in cute]:
                         c = [i for i in c if i in cute]
-                    # 最後三章的關主不要在前 25 關就出來（還有別隻可用的時候）
-                    if s <= 25 and [i for i in c if i not in late]:
-                        c = [i for i in c if i not in late]
+                    c = [i for i in c if CLASH.get(i) != elem[s]] or c
                     # 越久沒出現的越優先，差不多久的隨機挑；下一次固定出場越近的越要先用掉
                     seq[s] = min(c, key=lambda i: (last.get(i, -40) + rng.random() * 12, nxt(i)))
                 last[seq[s]] = s
@@ -94,7 +99,7 @@ def main():
     old = [r["id"] for r in rs if r["look"] == "已完成"]
     fixed = {10 * (i + 1): b for i, b in enumerate(bosses)}
     fixed.update({s: m for s, m in stages.items() if m in old})
-    gap, seq = arrange(fixed, old + bosses, old, bosses[-3:])
+    gap, seq = arrange(fixed, old + bosses, old, {s: element(s, cfg) for s in range(1, 201)})
     # 關主關的其他長龍（沒有帶關主的那幾條）也要有一隻：挑前後最久沒出現的一般怪
     lead = dict(seq)
     for s in fixed:
@@ -120,6 +125,8 @@ def main():
             if r["look"] != "已完成":
                 f.write(f"monster.{r['id']}.name|第 {r['stage']} 關的妖怪（取材{r['origin']}）|{r['name']}\n")
     missing = [r["stage"] for r in rs if not (has_art("monster", r["id"]) and has_art("chain_node", r["id"]))]
+    bad = [s for s in range(1, 201) if s not in fixed and CLASH.get(lead[s]) == element(s, cfg)]
+    print("屬性感不合的替身：", bad)
     print(f"替身同一隻最少隔 {gap} 關；還沒有圖的關 {len(missing)} 關")
     print("第 1～30 關：", " ".join(f"{s}{lead[s]}" for s in range(1, 31)))
 

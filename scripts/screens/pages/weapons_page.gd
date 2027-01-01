@@ -280,7 +280,7 @@ func _open_detail(w: String) -> void:
 		var c := InfoKit.pill(sheet, Rect2(60 + i * 488, 858, 472, 130), InfoKit.CARD_BG, InfoKit.CARD_BORDER, 24)
 		InfoKit.chips(c, [[pts[i], I18n.t("weapon.%s.p%d" % [w, i + 1])]], Rect2(18, 22, 436, 86), 46, "center", 10.0)
 	var aw := InfoKit.pill(sheet, Rect2(60, 1002, 960, 92), Color(0.4, 0.29, 0.04, 0.95), UiKit.COLOR_YELLOW, 24)
-	InfoKit.chips(aw, [["", "★★★ " + I18n.t("weapons.awaken") if pts[2] == "A" else I18n.t("weapons.per_level"), UiKit.COLOR_YELLOW], ["", I18n.t("weapon.%s.top" % w)]], Rect2(20, 14, 920, 64), 44, "center", 40.0)
+	InfoKit.chips(aw, [["", I18n.t("weapons.awaken") if pts[2] == "A" else I18n.t("weapons.per_level"), UiKit.COLOR_YELLOW], ["", I18n.t("weapon.%s.top" % w)]], Rect2(20, 14, 920, 64), 44, "center", 40.0)
 	UiKit.icon(sheet, "icon_shard", Rect2(110, 1206, 84, 84))
 	_shard_bar(sheet, w, Rect2(204, 1220, 766, 56), 42)
 	if level <= 0:

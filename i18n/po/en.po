@@ -2418,11 +2418,11 @@ msgstr "近戰傷害比較高"
 
 #. 讀取提示
 msgid "loading.tip.5"
-msgstr "專屬卡選 3 次會覺醒"
+msgstr "有些卡選滿會多一個效果"
 
 #. 讀取提示
 msgid "loading.tip.6"
-msgstr "武器 Lv5 開專屬卡"
+msgstr "武器 Lv5 開場多一張卡"
 
 #. 讀取提示
 msgid "loading.tip.7"
@@ -5468,7 +5468,7 @@ msgstr "旁邊也砍到"
 
 #. 武器專長
 msgid "weapon.axe.special"
-msgstr "劈砍：砍中的怪前後相鄰的怪也受傷，每級比例提高；覺醒後被劈到的怪會流血"
+msgstr "劈砍：砍中的怪前後相鄰的怪也受傷，每級比例提高；滿級後被劈到的怪會流血"
 
 #. 覺醒（短）
 msgid "weapon.axe.top"
@@ -5490,7 +5490,7 @@ msgstr "越後面越痛"
 
 #. 武器專長
 msgid "weapon.beam.special"
-msgstr "破甲：每穿過一隻，後面的傷害 +15%；覺醒後無限貫穿"
+msgstr "破甲：每穿過一隻，後面的傷害 +15%；滿級後無限貫穿"
 
 #. 覺醒（短）
 msgid "weapon.beam.top"
@@ -5534,7 +5534,7 @@ msgstr "越射越痛"
 
 #. 武器專長
 msgid "weapon.cannon.special"
-msgstr "集火：連續射同一隻，每箭傷害累加（最多 +50%）；覺醒後對關主與寶箱怪 +50%"
+msgstr "集火：連續射同一隻，每箭傷害累加（最多 +50%）；滿級後對關主與寶箱怪 +50%"
 
 #. 覺醒（短）
 msgid "weapon.cannon.top"
@@ -5556,7 +5556,7 @@ msgstr "去回都砍"
 
 #. 武器專長
 msgid "weapon.chakram.special"
-msgstr "迴旋：去回各砍一次；覺醒後一次丟兩個"
+msgstr "迴旋：去回各砍一次；滿級後一次丟兩個"
 
 #. 覺醒（短）
 msgid "weapon.chakram.top"
@@ -5578,7 +5578,7 @@ msgstr "60 支停時間"
 
 #. 武器專長
 msgid "weapon.chrono.special"
-msgstr "逆時：每支讓所有長龍倒退，累積 60 支時間停止，每級倒退更多；覺醒後停得更久"
+msgstr "逆時：每支讓所有長龍倒退，累積 60 支時間停止，每級倒退更多；滿級後停得更久"
 
 #. 覺醒（短）
 msgid "weapon.chrono.top"
@@ -5600,7 +5600,7 @@ msgstr "跟著怪飄"
 
 #. 武器專長
 msgid "weapon.cloud.special"
-msgstr "雷雲術：每 0.3 秒落雷，每級存在更久；覺醒後每道雷再跳到旁邊 1 隻"
+msgstr "雷雲術：每 0.3 秒落雷，每級存在更久；滿級後每道雷再跳到旁邊 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.cloud.top"
@@ -5622,7 +5622,7 @@ msgstr "灑出 5 片刀"
 
 #. 武器專長
 msgid "weapon.cluster.special"
-msgstr "散花：落地灑出 5 片小飛刃；覺醒後小飛刃落地再灑一次"
+msgstr "散花：落地灑出 5 片小飛刃；滿級後小飛刃落地再灑一次"
 
 #. 覺醒（短）
 msgid "weapon.cluster.top"
@@ -5644,7 +5644,7 @@ msgstr "長龍變慢"
 
 #. 武器專長
 msgid "weapon.cryo.special"
-msgstr "寒霜：減速最多 25%；覺醒後減速滿了會把整條凍住 1 秒"
+msgstr "寒霜：減速最多 25%；滿級後減速滿了會把整條凍住 1 秒"
 
 #. 覺醒（短）
 msgid "weapon.cryo.top"
@@ -5666,7 +5666,7 @@ msgstr "斜著飛"
 
 #. 武器專長
 msgid "weapon.dart.special"
-msgstr "反彈：碰到畫面左右邊反彈繼續打，每級多彈 1 次；覺醒後每彈一次傷害 +30%"
+msgstr "反彈：碰到畫面左右邊反彈繼續打，每級多彈 1 次；滿級後每彈一次傷害 +30%"
 
 #. 覺醒（短）
 msgid "weapon.dart.top"
@@ -5688,7 +5688,7 @@ msgstr "一隻接一隻"
 
 #. 武器專長
 msgid "weapon.firecracker.special"
-msgstr "連爆術：沿著長龍往後一隻一隻炸，每級多炸 2 響；覺醒後每一響都把長龍往回推"
+msgstr "連爆術：沿著長龍往後一隻一隻炸，每級多炸 2 響；滿級後每一響都把長龍往回推"
 
 #. 覺醒（短）
 msgid "weapon.firecracker.top"
@@ -5710,7 +5710,7 @@ msgstr "站著不動最快"
 
 #. 武器專長
 msgid "weapon.gatling.special"
-msgstr "連珠：站定 2.5 秒攻速最高 ×1.8；覺醒後最快時箭貫穿 1 隻"
+msgstr "連珠：站定 2.5 秒攻速最高 ×1.8；滿級後最快時箭貫穿 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.gatling.top"
@@ -5776,7 +5776,7 @@ msgstr "橫掃一排"
 
 #. 武器專長
 msgid "weapon.grid.special"
-msgstr "十字：命中後橫掃左右那一排，每級更痛；覺醒後也往上劈一道"
+msgstr "十字：命中後橫掃左右那一排，每級更痛；滿級後也往上劈一道"
 
 #. 覺醒（短）
 msgid "weapon.grid.top"
@@ -5798,7 +5798,7 @@ msgstr "受傷提高"
 
 #. 武器專長
 msgid "weapon.holy.special"
-msgstr "破曉：被射中的怪 4 秒內受到所有傷害提高，每級提高更多；覺醒後光箭變寬一倍"
+msgstr "破曉：被射中的怪 4 秒內受到所有傷害提高，每級提高更多；滿級後光箭變寬一倍"
 
 #. 覺醒（短）
 msgid "weapon.holy.top"
@@ -5820,7 +5820,7 @@ msgstr "傷害 ×2"
 
 #. 武器專長
 msgid "weapon.hunter.special"
-msgstr "尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；覺醒後沒有寶箱怪時改追關主"
+msgstr "尋寶：箭追蹤寶箱怪、繞過岩石，對寶箱怪傷害 ×2；滿級後沒有寶箱怪時改追關主"
 
 #. 覺醒（短）
 msgid "weapon.hunter.top"
@@ -5842,7 +5842,7 @@ msgstr "不怕岩石"
 
 #. 武器專長
 msgid "weapon.iaido.special"
-msgstr "拔刀：瞬間斬中射程內最前面的幾隻；覺醒後血量低於 15% 的一般怪直接斬殺"
+msgstr "拔刀：瞬間斬中射程內最前面的幾隻；滿級後血量低於 15% 的一般怪直接斬殺"
 
 #. 覺醒（短）
 msgid "weapon.iaido.top"
@@ -5864,7 +5864,7 @@ msgstr "凍傷又更痛"
 
 #. 武器專長
 msgid "weapon.icewall.special"
-msgstr "冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；覺醒後每條長龍都擋"
+msgstr "冰牆：擋住鏈頭，附近的怪持續凍傷、受到的傷害提高，每級擋更久；滿級後每條長龍都擋"
 
 #. 覺醒（短）
 msgid "weapon.icewall.top"
@@ -5886,7 +5886,7 @@ msgstr "長龍停一下"
 
 #. 武器專長
 msgid "weapon.javelin.special"
-msgstr "釘住：被打中的長龍停住一下（同一條有冷卻），每級停更久；覺醒後無限貫穿"
+msgstr "釘住：被打中的長龍停住一下（同一條有冷卻），每級停更久；滿級後無限貫穿"
 
 #. 覺醒（短）
 msgid "weapon.javelin.top"
@@ -5909,7 +5909,7 @@ msgstr "持續流血"
 
 #. 武器專長
 msgid "weapon.knives.special"
-msgstr "流血：被劃到的怪 2 秒內持續掉血；覺醒後流血傷害加倍"
+msgstr "流血：被劃到的怪 2 秒內持續掉血；滿級後流血傷害加倍"
 
 #. 覺醒（短）
 msgid "weapon.knives.top"
@@ -5931,7 +5931,7 @@ msgstr "飛越遠越痛"
 
 #. 武器專長
 msgid "weapon.lance.special"
-msgstr "追月：每飛 100 像素傷害 +8%；覺醒後飛梭變寬"
+msgstr "追月：每飛 100 像素傷害 +8%；滿級後飛梭變寬"
 
 #. 覺醒（短）
 msgid "weapon.lance.top"
@@ -5953,7 +5953,7 @@ msgstr "跟著你移動"
 
 #. 武器專長
 msgid "weapon.laser.special"
-msgstr "聖光術：光束上所有的怪持續受傷（會被岩石擋），每級光束變粗；覺醒後再粗一截"
+msgstr "聖光術：光束上所有的怪持續受傷（會被岩石擋），每級光束變粗；滿級後再粗一截"
 
 #. 覺醒（短）
 msgid "weapon.laser.top"
@@ -5975,7 +5975,7 @@ msgstr "留下減速坑"
 
 #. 武器專長
 msgid "weapon.meteor.special"
-msgstr "隕星術：大範圍爆炸並留下減速坑，每級坑存在更久；覺醒後再落 3 顆小隕石"
+msgstr "隕星術：大範圍爆炸並留下減速坑，每級坑存在更久；滿級後再落 3 顆小隕石"
 
 #. 覺醒（短）
 msgid "weapon.meteor.top"
@@ -5997,7 +5997,7 @@ msgstr "最多 4 個"
 
 #. 武器專長
 msgid "weapon.mine.special"
-msgstr "地火陣：同時最多 4 個符陣，每級多 1 個；覺醒後爆炸讓那條長龍停住一下"
+msgstr "地火陣：同時最多 4 個符陣，每級多 1 個；滿級後爆炸讓那條長龍停住一下"
 
 #. 覺醒（短）
 msgid "weapon.mine.top"
@@ -6019,7 +6019,7 @@ msgstr "打倒再爆一次"
 
 #. 武器專長
 msgid "weapon.missile.special"
-msgstr "爆裂術：被魔彈打倒的怪會再爆炸，可以連鎖；覺醒後範圍更大"
+msgstr "爆裂術：被魔彈打倒的怪會再爆炸，可以連鎖；滿級後範圍更大"
 
 #. 覺醒（短）
 msgid "weapon.missile.top"
@@ -6041,7 +6041,7 @@ msgstr "留下熔岩"
 
 #. 武器專長
 msgid "weapon.mortar.special"
-msgstr "熔岩術：熔岩池持續燒經過的怪；覺醒後一次拋兩顆"
+msgstr "熔岩術：熔岩池持續燒經過的怪；滿級後一次拋兩顆"
 
 #. 覺醒（短）
 msgid "weapon.mortar.top"
@@ -6063,7 +6063,7 @@ msgstr "追著怪打"
 
 #. 武器專長
 msgid "weapon.orbital.special"
-msgstr "雷柱：雷柱跟著射程內最危險的怪；覺醒後多一道雷柱"
+msgstr "雷柱：雷柱跟著射程內最危險的怪；滿級後多一道雷柱"
 
 #. 覺醒（短）
 msgid "weapon.orbital.top"
@@ -6085,7 +6085,7 @@ msgstr "一起攻擊"
 
 #. 武器專長
 msgid "weapon.phantom.special"
-msgstr "影分身：兩個影子跟著攻擊，每級影子更強；覺醒後變成 4 個影子"
+msgstr "影分身：兩個影子跟著攻擊，每級影子更強；滿級後變成 4 個影子"
 
 #. 覺醒（短）
 msgid "weapon.phantom.top"
@@ -6107,7 +6107,7 @@ msgstr "各貫穿 1 隻"
 
 #. 武器專長
 msgid "weapon.prism.special"
-msgstr "七星：打中第一隻後分成 3 道星光，各貫穿 1 隻；覺醒後多分 2 道"
+msgstr "七星：打中第一隻後分成 3 道星光，各貫穿 1 隻；滿級後多分 2 道"
 
 #. 覺醒（短）
 msgid "weapon.prism.top"
@@ -6129,7 +6129,7 @@ msgstr "長龍後退"
 
 #. 武器專長
 msgid "weapon.quake.special"
-msgstr "震地：射程內所有怪受傷，所有長龍後退；覺醒後震暈 0.5 秒"
+msgstr "震地：射程內所有怪受傷，所有長龍後退；滿級後震暈 0.5 秒"
 
 #. 覺醒（短）
 msgid "weapon.quake.top"
@@ -6151,7 +6151,7 @@ msgstr "穿過岩石"
 
 #. 武器專長
 msgid "weapon.railgun.special"
-msgstr "射日：無視石殼，對石殼鬼 +30%；覺醒後每次再補一箭"
+msgstr "射日：無視石殼，對石殼鬼 +30%；滿級後每次再補一箭"
 
 #. 覺醒（短）
 msgid "weapon.railgun.top"
@@ -6173,7 +6173,7 @@ msgstr "第 6 箭加倍"
 
 #. 武器專長
 msgid "weapon.revolver.special"
-msgstr "連弩：第 6 箭傷害加倍並貫穿，每級更痛；覺醒後上弦快一半"
+msgstr "連弩：第 6 箭傷害加倍並貫穿，每級更痛；滿級後上弦快一半"
 
 #. 覺醒（短）
 msgid "weapon.revolver.top"
@@ -6195,7 +6195,7 @@ msgstr "推退長龍"
 
 #. 武器專長
 msgid "weapon.rocket.special"
-msgstr "破軍：爆炸把打中的長龍往後推，每級推更遠；覺醒後落點留下一片火"
+msgstr "破軍：爆炸把打中的長龍往後推，每級推更遠；滿級後落點留下一片火"
 
 #. 覺醒（短）
 msgid "weapon.rocket.top"
@@ -6217,7 +6217,7 @@ msgstr "推退長龍"
 
 #. 武器專長
 msgid "weapon.scatter.special"
-msgstr "衝擊：飛鏢把打中的那條長龍往後推；覺醒後射倒怪會炸出碎鏢"
+msgstr "衝擊：飛鏢把打中的那條長龍往後推；滿級後射倒怪會炸出碎鏢"
 
 #. 覺醒（短）
 msgid "weapon.scatter.top"
@@ -6239,7 +6239,7 @@ msgstr "附近都砍到"
 
 #. 武器專長
 msgid "weapon.scythe.special"
-msgstr "迴旋斬：長鐮在怪身上旋轉砍擊，每級轉更久；覺醒後同時兩把"
+msgstr "迴旋斬：長鐮在怪身上旋轉砍擊，每級轉更久；滿級後同時兩把"
 
 #. 覺醒（短）
 msgid "weapon.scythe.top"
@@ -6261,7 +6261,7 @@ msgstr "越近越痛"
 
 #. 武器專長
 msgid "weapon.shotgun.special"
-msgstr "近身：怪越靠近防線，飛針傷害越高；覺醒後飛針貫穿 1 隻"
+msgstr "近身：怪越靠近防線，飛針傷害越高；滿級後飛針貫穿 1 隻"
 
 #. 覺醒（短）
 msgid "weapon.shotgun.top"
@@ -6283,7 +6283,7 @@ msgstr "持續受傷"
 
 #. 武器專長
 msgid "weapon.singularity.special"
-msgstr "吞天：葫蘆把經過的長龍往回拉並持續傷害；覺醒後吸得更大、更久"
+msgstr "吞天：葫蘆把經過的長龍往回拉並持續傷害；滿級後吸得更大、更久"
 
 #. 覺醒（短）
 msgid "weapon.singularity.top"
@@ -6305,7 +6305,7 @@ msgstr "打倒再一箭"
 
 #. 武器專長
 msgid "weapon.smartgun.special"
-msgstr "追魂：自動追向前段血最少的怪，射倒立刻再射一箭；覺醒後補的那箭傷害加倍"
+msgstr "追魂：自動追向前段血最少的怪，射倒立刻再射一箭；滿級後補的那箭傷害加倍"
 
 #. 覺醒（短）
 msgid "weapon.smartgun.top"
@@ -6328,7 +6328,7 @@ msgstr "暴擊 +25%"
 
 #. 武器專長
 msgid "weapon.sniper.special"
-msgstr "穿雲：瞄準最前面 10 隻裡血最多的怪，暴擊率 +25%；覺醒後射倒怪立刻再搭一箭"
+msgstr "穿雲：瞄準最前面 10 隻裡血最多的怪，暴擊率 +25%；滿級後射倒怪立刻再搭一箭"
 
 #. 覺醒（短）
 msgid "weapon.sniper.top"
@@ -6350,7 +6350,7 @@ msgstr "燒 3 秒"
 
 #. 武器專長
 msgid "weapon.sunflare.special"
-msgstr "金烏術：半徑 260 大爆炸並灼燒 3 秒；覺醒後同時在長龍中段再爆一顆"
+msgstr "金烏術：半徑 260 大爆炸並灼燒 3 秒；滿級後同時在長龍中段再爆一顆"
 
 #. 覺醒（短）
 msgid "weapon.sunflare.top"
@@ -6394,7 +6394,7 @@ msgstr "穿過岩石"
 
 #. 武器專長
 msgid "weapon.swordwave.special"
-msgstr "月牙：刀光寬 150、無限貫穿、穿過岩石；覺醒後一次揮出兩道"
+msgstr "月牙：刀光寬 150、無限貫穿、穿過岩石；滿級後一次揮出兩道"
 
 #. 覺醒（短）
 msgid "weapon.swordwave.top"
@@ -6416,7 +6416,7 @@ msgstr "受傷又變慢"
 
 #. 武器專長
 msgid "weapon.thorn.special"
-msgstr "荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；覺醒後減速上限更高"
+msgstr "荊棘：荊棘叢持續傷害並減速（最多 4 叢），每級存在更久；滿級後減速上限更高"
 
 #. 覺醒（短）
 msgid "weapon.thorn.top"
@@ -6438,7 +6438,7 @@ msgstr "整條推退"
 
 #. 武器專長
 msgid "weapon.tornado.special"
-msgstr "龍捲：經過的每一隻都受傷，整條長龍往回推一點，每級捲更遠；覺醒後每條長龍各一個"
+msgstr "龍捲：經過的每一隻都受傷，整條長龍往回推一點，每級捲更遠；滿級後每條長龍各一個"
 
 #. 覺醒（短）
 msgid "weapon.tornado.top"
@@ -6460,7 +6460,7 @@ msgstr "暴擊提高"
 
 #. 武器專長
 msgid "weapon.twin.special"
-msgstr "比翼：兩條平行箭道，每級暴擊率提高；覺醒後中間再多一箭"
+msgstr "比翼：兩條平行箭道，每級暴擊率提高；滿級後中間再多一箭"
 
 #. 覺醒（短）
 msgid "weapon.twin.top"
@@ -6482,7 +6482,7 @@ msgstr "死了會傳染"
 
 #. 武器專長
 msgid "weapon.venom.special"
-msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；覺醒後傳 4 隻"
+msgstr "中毒：最多疊 5 層持續傷害，怪死掉時傳給旁邊 2 隻；滿級後傳 4 隻"
 
 #. 覺醒（短）
 msgid "weapon.venom.top"
@@ -6504,7 +6504,7 @@ msgstr "前方全打到"
 
 #. 武器專長
 msgid "weapon.whip.special"
-msgstr "橫掃：掃到前方範圍內所有的怪，每級範圍變大；覺醒後掃到的長龍往回彈"
+msgstr "橫掃：掃到前方範圍內所有的怪，每級範圍變大；滿級後掃到的長龍往回彈"
 
 #. 覺醒（短）
 msgid "weapon.whip.top"
@@ -6526,7 +6526,7 @@ msgstr "找血最多的"
 
 #. 武器專長
 msgid "weapon.zantetsu.special"
-msgstr "斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；覺醒後一次斬兩隻"
+msgstr "斬鐵：額外削掉目前血量的一定比例（對關主打折），每級削更多；滿級後一次斬兩隻"
 
 #. 覺醒（短）
 msgid "weapon.zantetsu.top"
@@ -6552,9 +6552,9 @@ msgstr "刀劍"
 msgid "weaponcat.thrown"
 msgstr "暗器"
 
-#. 覺醒
+#. 武器詳情：專屬卡滿級的效果
 msgid "weapons.awaken"
-msgstr "覺醒"
+msgstr "滿級效果"
 
 #. 上陣武器
 msgid "weapons.battle_title"
@@ -6640,9 +6640,9 @@ msgstr "放副武器 {n}"
 msgid "weapons.sig_at"
 msgstr "Lv {n} 解鎖"
 
-#. 專屬卡
+#. 武器詳情：武器等級到了，開場自帶一張卡
 msgid "weapons.sig_card"
-msgstr "專屬卡"
+msgstr "開場多一張卡"
 
 #. 專屬卡開了
 msgid "weapons.sig_open"
