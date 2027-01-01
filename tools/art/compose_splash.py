@@ -58,8 +58,8 @@ def vignette():
     """上下寬而柔的深藍，接到 project.godot 的 bg_color #0B1430；左右很淡，三種螢幕比例留邊都接得順。"""
     yy = np.arange(H)[:, None] / H
     xx = np.arange(W)[None, :] / W
-    top = 0.80 * smooth(1 - yy / 0.17)
-    bot = 0.88 * smooth((yy - 0.80) / 0.20)
+    top = 0.97 * smooth(1 - yy / 0.17)
+    bot = 0.97 * smooth((yy - 0.80) / 0.20)
     side = 0.38 * smooth(1 - np.minimum(xx, 1 - xx) / 0.12)
     a = np.maximum(np.maximum(top, bot), side)
     v = np.zeros((H, W, 4), np.uint8)
