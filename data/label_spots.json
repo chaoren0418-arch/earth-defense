@@ -167,5 +167,93 @@
  "raid_boss_storm_roc_p2": [
   0.0,
   0.1
+ ],
+ "monster_thunder_chick": [
+  -0.07,
+  0.235
+ ],
+ "monster_lily_frog": [
+  -0.04,
+  0.22
+ ],
+ "monster_ember_gourd": [
+  -0.01,
+  0.22
+ ],
+ "monster_pepper_imp": [
+  -0.015,
+  0.23
+ ],
+ "monster_lantern_bug": [
+  -0.04,
+  0.275
+ ],
+ "monster_kite_sprite": [
+  0.0,
+  0.1
+ ],
+ "monster_dirt_mole": [
+  0.0,
+  0.26
+ ],
+ "monster_rain_umbrella": [
+  0.0,
+  0.11
+ ],
+ "monster_radish_ghost": [
+  0.0,
+  0.2
+ ],
+ "monster_firecracker_rat": [
+  -0.13,
+  0.25
+ ],
+ "monster_dandelion_puff": [
+  0.0,
+  0.19
+ ],
+ "monster_wind_bell": [
+  0.0,
+  0.11
+ ],
+ "monster_stone_dog": [
+  -0.01,
+  0.23
+ ],
+ "monster_puddle_slime": [
+  0.0,
+  0.25
+ ],
+ "monster_tea_kettle": [
+  0.03,
+  0.21
+ ],
+ "monster_torch_scarecrow": [
+  0.0,
+  0.27
+ ],
+ "monster_mushroom_grandpa": [
+  -0.04,
+  0.28
+ ],
+ "monster_static_sheep": [
+  -0.12,
+  0.18
+ ],
+ "monster_bamboo_drum": [
+  -0.06,
+  0.13
+ ],
+ "monster_clay_doll": [
+  -0.04,
+  0.2
+ ],
+ "monster_sun_sunflower": [
+  0.0,
+  0.31
+ ],
+ "monster_lotus_carp": [
+  -0.04,
+  0.12
  ]
 }
